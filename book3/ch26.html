@@ -80,7 +80,12 @@ def answer(question, k=2):
 
 for q in ["How many leave days can I carry forward?", "Can I fly business class to Delhi (2 hours)?", "What's the dress code?"]:
     used, reply = answer(q)
-    print(f"Q: {q}\n   docs {used} -&gt; {reply}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+    print(f"Q: {q}\n   docs {used} -&gt; {reply}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Q: How many leave days can I carry forward?
+   docs [0, 3] -&gt; According to document [0], employees can carry forward up to 8 unused leave days. [0]
+Q: Can I fly business class to Delhi (2 hours)?
+   docs [1, 3] -&gt; No. [1] states "book economy for flights under 6 hours; business class above 6 hours with VP approval." Since the flight to Delhi is 2 hours (under 6 hours), business class is not permitted. [1]
+Q: What's the dress code?
+   docs [0, 1] -&gt; I don't know.</pre></div>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Mini agent</span><span class="l-hi">Mini agent</span></h2></div>
 <div class="story">
@@ -117,7 +122,8 @@ def multiply(a: float, b: float) -&gt; float:
     return round(a * b, 2)
 
 SYSTEM = ("You are a currency agent. Tools: " + "; ".join(f"{n}: {f.__doc__}" for n, f in TOOLS.items()) +
-          '\nTo use a tool reply ONLY with JSON like {"tool": "multiply", "args": {"a": 2, "b": 3}}.'
+          '\nYou do NOT know any exchange rates and must not do arithmetic yourself: always call the tools.'
+          '\nTo use a tool reply ONLY with JSON like {"tool": "inr_rate", "args": {"currency": "USD"}}.'
           '\nWhen you know the answer reply ONLY with JSON like {"final": "..."}.')
 
 messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "How many rupees is 250 US dollars?"}]
@@ -134,7 +140,16 @@ for step in range(1, 7):                      # a loop with a step limit (Chapte
     result = TOOLS[action["tool"]](**action["args"])  # Chapter 10: look up the function, unpack the args
     print(f"step {step}: {action['tool']}({action['args']}) -&gt; {result}")
     messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"Tool result: {result}"}]
-print("check:", 250 * 84.1)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+print("check:", 250 * 84.1)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">step 1: inr_rate({'currency': 'USD'}) -&gt; 84.1
+step 2: FINAL -&gt; 21025
+check: 21025.0</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">The model guessed instead of using the tools</span><span class="l-hi">Model ne tools ki jagah andaaza lagaaya</span></h4>
+  <p class="l-en">The first version of this prompt only listed the tools. The model skipped them and answered "20000" straight away: confident, fast and wrong (the right answer is 21,025). Adding one line, "You do NOT know any exchange rates and must not do arithmetic yourself: always call the tools", made it fetch the real rate. Always check an agent's <em>steps</em>, not only its final answer, and tell it plainly what it must not guess.</p>
+  <p class="l-hi">Is prompt ke pehle version mein sirf tools ginaaye the. Model ne unhe chhod kar seedha "20000" jawab diya: yakeen bhara, tez aur galat (sahi jawab 21,025 hai). Ek line jodne se, "You do NOT know any exchange rates and must not do arithmetic yourself: always call the tools", usne asli rate laaya. Agent ke sirf aakhri jawab nahi, <em>steps</em> bhi hamesha jaancho, aur saaf batao use kya andaaza nahi lagaana.</p>
+</div>
 
 <div class="ai-link">
   <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>

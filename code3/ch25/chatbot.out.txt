@@ -1,0 +1,12 @@
+you  : Hi! My name is Asha.
+haron: Hello Asha! Ready for some chai? 😊
+you  : What's a good snack with chai?
+haron: How about crispy samosas? They're perfect with chai! 😊
+you  : What is my name?
+haron: You're Asha! 😊
+you  : /history
+haron: (6 messages so far)
+you  : /clear
+haron: (memory cleared)
+you  : What is my name?
+haron: I don't know your name, but I'd be happy to help you find it if you tell me! 😊

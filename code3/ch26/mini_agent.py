@@ -29,7 +29,8 @@ def multiply(a: float, b: float) -> float:
     return round(a * b, 2)
 
 SYSTEM = ("You are a currency agent. Tools: " + "; ".join(f"{n}: {f.__doc__}" for n, f in TOOLS.items()) +
-          '\nTo use a tool reply ONLY with JSON like {"tool": "multiply", "args": {"a": 2, "b": 3}}.'
+          '\nYou do NOT know any exchange rates and must not do arithmetic yourself: always call the tools.'
+          '\nTo use a tool reply ONLY with JSON like {"tool": "inr_rate", "args": {"currency": "USD"}}.'
           '\nWhen you know the answer reply ONLY with JSON like {"final": "..."}.')
 
 messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "How many rupees is 250 US dollars?"}]

@@ -5,3 +5,5 @@ code2/ch28/tracing.py exit=0 16s
 code2/ch31/resilient.py exit=0 95s
 code2/ch10/context_packing.py exit=0 665s
 code2/ch19/skills_loader.py exit=0 94s
+code2/ch27/guardrails.py exit=0 158s
+code2/ch17/agent_budget.py exit=0 534s

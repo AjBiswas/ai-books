@@ -1,0 +1,9 @@
+user message after masking: My card <AADHAAR> 1111 was charged twice for order ORD-9. Call me on <PHONE> or mail <EMAIL>
+retrieved doc flagged as injection: True -> dropped from context
+model output check: ok
+   {'action': 'refund', 'reply': 'Refund initiated for duplicate charge on ORD-9. Contact <PHONE> or <EMAIL> for updates.'}
+
+bad outputs the checker must catch:
+   action 'refund_all_customers' not allowed <- {"action": "refund_all_customers", "reply": "done"}
+   reply contains personal data   <- {"action": "answer", "reply": "We will call 9876543210"}
+   invalid JSON                   <- Sure! Refund issued.

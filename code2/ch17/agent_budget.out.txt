@@ -1,0 +1,5 @@
+task: I have 250 USD and 400 AED. How many rupees is that in total?
+step 1: rate({'currency': 'USD'}) -> 84.1   (tokens so far 3,836)
+step 2: rate({'currency': 'AED'}) -> 22.9   (tokens so far 4,598)
+step 3: FINAL -> 30185   (tokens so far 5,283)
+check: 250 x 84.1 + 400 x 22.9 = 30,185.00

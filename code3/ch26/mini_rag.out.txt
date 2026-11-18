@@ -1,0 +1,6 @@
+Q: How many leave days can I carry forward?
+   docs [0, 3] -> According to document [0], employees can carry forward up to 8 unused leave days. [0]
+Q: Can I fly business class to Delhi (2 hours)?
+   docs [1, 3] -> No. [1] states "book economy for flights under 6 hours; business class above 6 hours with VP approval." Since the flight to Delhi is 2 hours (under 6 hours), business class is not permitted. [1]
+Q: What's the dress code?
+   docs [0, 1] -> I don't know.

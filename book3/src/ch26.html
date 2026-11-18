@@ -27,6 +27,13 @@
 </div>
 <!--EX:ch26/mini_agent-->
 
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">The model guessed instead of using the tools</span><span class="l-hi">Model ne tools ki jagah andaaza lagaaya</span></h4>
+  <p class="l-en">The first version of this prompt only listed the tools. The model skipped them and answered "20000" straight away: confident, fast and wrong (the right answer is 21,025). Adding one line, "You do NOT know any exchange rates and must not do arithmetic yourself: always call the tools", made it fetch the real rate. Always check an agent's <em>steps</em>, not only its final answer, and tell it plainly what it must not guess.</p>
+  <p class="l-hi">Is prompt ke pehle version mein sirf tools ginaaye the. Model ne unhe chhod kar seedha "20000" jawab diya: yakeen bhara, tez aur galat (sahi jawab 21,025 hai). Ek line jodne se, "You do NOT know any exchange rates and must not do arithmetic yourself: always call the tools", usne asli rate laaya. Agent ke sirf aakhri jawab nahi, <em>steps</em> bhi hamesha jaancho, aur saaf batao use kya andaaza nahi lagaana.</p>
+</div>
+
 <div class="ai-link">
   <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
   <h4><span class="l-en">You can now read real AI code</span><span class="l-hi">Ab aap asli AI code padh sakte ho</span></h4>
