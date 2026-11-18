@@ -80,7 +80,19 @@ db.execute("INSERT INTO episodes VALUES (?,?,?)", (day, summary, json.dumps(embe
 
 ranked = sorted(((cos(embed(question), json.loads(v)), d, s) for d, s, v in episodes), reverse=True)
 memory = "\n".join(f"- {d}: {s}" for sim, d, s in ranked[:2] if sim > 0.3)   # only relevant episodes</pre>
-<!--EPISODIC_OUTPUT-->
+<pre>$ python code2/ch42/episodic_memory.py
+stored 2026-09-03: Laptop battery drains in 2 hours due to Teams using 40% CPU at startup; fixed by disabling Teams at startup.
+stored 2026-09-19: User needed a vegetarian restaurant near Koregaon Park for 6 people Friday; assistant booked 'Green Leaf' for 8 pm.
+stored 2026-10-07: Laptop slowdown after Windows update fixed by rolling back the graphics driver.
+
+new session: My laptop is crawling again today, what should I try first?
+   recall 0.42  2026-10-07  Laptop slowdown after Windows update fixed by rolling back the graphic
+   recall 0.26  2026-09-03  Laptop battery drains in 2 hours due to Teams using 40% CPU at startup
+   recall 0.03  2026-09-19  User needed a vegetarian restaurant near Koregaon Park for 6 people Fr
+
+answer with memory: Given that your laptop slowed down after a Windows update on 2026-10-07 and was fixed by rolling back the graphics driver, the first step to try today is rolling back the graphics driver again. This targeted action has consistently resolved the issue in the past and should quickly restore your laptop's performance.</pre>
+  <p class="l-en">The new question never mentions Windows or drivers, but the closest memory is the October slowdown (similarity 0.42), the restaurant booking scores almost zero, and the answer builds on what fixed the problem last time. The model's weights didn't change; its context did.</p>
+  <p class="l-hi">Naye sawaal mein Windows ya drivers ka zikr nahi, par sabse paas ki yaad October ka slowdown hai (similarity 0.42), restaurant booking lagbhag zero, aur jawab pichhli baar ke ilaaj par bana hai. Model ke weights nahi badle; uska context badla.</p>
   </div>
 </details>
 

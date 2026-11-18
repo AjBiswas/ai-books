@@ -1,0 +1,4 @@
+0.994  leave policy
+0.994  holiday rules
+0.274  laptop refresh
+0.180  cafeteria menu

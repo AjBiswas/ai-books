@@ -1,0 +1,2 @@
+Python is widely used in AI for developing machine learning models and applications using frameworks like TensorFlow and PyTorch.
+(175 s on a laptop CPU)

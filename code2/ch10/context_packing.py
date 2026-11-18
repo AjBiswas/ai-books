@@ -62,9 +62,10 @@ print(f"packed: {used} tokens of {sum(toks(p[2]) for p in PIECES)} available")
 
 
 def ask(ctx):
-    out = post("chat", {"model": "qwen3:4b", "stream": False, "think": True, "options": {"temperature": 0, "num_predict": 4096},
-                        "messages": [{"role": "user", "content": f"{ctx}\n\nCustomer: {Q}"}]})
-    return out["message"]["content"].strip(), out["prompt_eval_count"]
+    out = post("chat", {"model": "qwen3:4b", "stream": False, "think": True, "options": {"temperature": 0, "num_predict": 8192},
+                        "messages": [{"role": "user", "content": f"{ctx}\n\nCustomer: {Q} Answer in two sentences."}]})
+    text = out["message"]["content"].strip() or "(empty: the model spent its whole token budget thinking)"
+    return text, out["prompt_eval_count"]
 
 
 ans, n = ask(context)

@@ -1,0 +1,81 @@
+  <div class="story">
+    <p class="l-en">Haron has 100 customer reviews to summarise with a model. Each call takes 2 seconds, mostly <em>waiting</em> for the server to reply. One after another, that's over three minutes of mostly idle waiting. But while one request waits, why not send the next? <strong>Concurrency</strong> means overlapping the waiting: send many requests, then collect the answers as they arrive. Python's <code>asyncio</code> and threads make it straightforward, and it's how real AI apps process thousands of items without taking all day.</p>
+    <p class="l-hi">Haron ke paas model se saaransh banaane ko 100 customer reviews hain. Har call 2 second leti hai, zyaadatar server ke jawab ka <em>intezaar</em>. Ek ke baad ek, teen minute se zyaada, zyaadatar khaali intezaar. Par jab ek request ruki hai, agli kyun na bhejein? <strong>Concurrency</strong> matlab intezaar ko ek saath karna: kai requests bhejo, phir jawab aate hi ikattha karo. Python ka <code>asyncio</code> aur threads ise aasaan banaate hain, aur asli AI apps aise hi hazaaron items din bhar lagaaye bina process karti hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Waiting versus working: why concurrency helps</span><span class="l-hi">Intezaar vs kaam: concurrency kyun madad karti</span></li>
+    <li><b>2</b><span class="l-en"><code>async</code>, <code>await</code> and <code>asyncio.gather</code></span><span class="l-hi"><code>async</code>, <code>await</code> aur <code>asyncio.gather</code></span></li>
+    <li><b>3</b><span class="l-en">Respecting rate limits with a semaphore</span><span class="l-hi">Semaphore se rate limits ka maan</span></li>
+    <li><b>4</b><span class="l-en">Threads for ordinary blocking code</span><span class="l-hi">Saade blocking code ke liye threads</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">One cook, many pots</span><span class="l-hi">Ek rasoiya, kai bartan</span></h2></div>
+<div class="story">
+  <p class="l-en">A good cook doesn't stand watching one pot boil. They put rice on, then dal, then chai, and attend to whichever is ready. Their hands are never busy with two things at once, but the <em>waiting</em> overlaps. That's <code>asyncio</code>: one Python program that starts many slow tasks, and whenever a task has to wait (<code>await</code>), works on another. Network calls to AI models are almost all waiting, so this is a huge win.</p>
+  <p class="l-hi">Achha rasoiya ek bartan ko ubalte nahi dekhta rehta. Woh chawal chadhata hai, phir daal, phir chai, aur jo tayyar ho use dekhta hai. Uske haath kabhi ek saath do kaam nahi karte, par <em>intezaar</em> ek saath hota hai. Yahi <code>asyncio</code> hai: ek Python program jo kai dheeme kaam shuru karta hai, aur jab kisi kaam ko rukna ho (<code>await</code>), doosre par kaam karta hai. AI models ki network calls lagbhag poori intezaar hain, isliye yeh bahut bada faayda hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">async, await, gather</span><span class="l-hi">async, await, gather</span></h2></div>
+<div class="story">
+  <p class="l-en">Mark a function <code>async def</code> to make it a coroutine. Inside, <code>await</code> something slow (here <code>asyncio.sleep</code> stands in for a network call). <code>asyncio.gather(...)</code> runs many coroutines at the same time and returns all their results, in order. <code>asyncio.run(main())</code> starts the whole thing. Three 1-second calls take 3 seconds one at a time, and 1 second together.</p>
+  <p class="l-hi">Function ko coroutine banaane ke liye <code>async def</code> likho. Andar kuch dheema <code>await</code> karo (yahan <code>asyncio.sleep</code> network call ki jagah hai). <code>asyncio.gather(...)</code> kai coroutines ek saath chalaata hai aur unke saare nateeje kram se lautaata hai. <code>asyncio.run(main())</code> sab shuru karta hai. Teen 1-second calls ek-ek karke 3 second leti hain, aur saath mein 1 second.</p>
+</div>
+<!--EX:ch24/sequential_vs_async-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Fast, but polite: rate limits</span><span class="l-hi">Tez, par vinamra: rate limits</span></h4>
+  <p class="l-en">AI providers allow only so many requests per minute; send 1,000 at once and most come back as 429 errors. An <code>asyncio.Semaphore(2)</code> is a door that lets only 2 tasks through at a time: the rest wait their turn. Here five calls run two at a time and finish in 3 seconds. Real batch jobs combine this with retries (Chapter 12) and a budget (Chapter 15).</p>
+  <p class="l-hi">AI providers ek minute mein seemit requests allow karte hain; ek saath 1,000 bhejo toh zyaadatar 429 errors ban kar lautti hain. <code>asyncio.Semaphore(2)</code> ek darwaaza hai jo ek baar mein sirf 2 kaamon ko jaane deta hai: baaki apni baari ka intezaar karte hain. Yahan paanch calls do-do karke chalti hain aur 3 second mein khatam. Asli batch jobs ise retries (Chapter 12) aur budget (Chapter 15) ke saath jodte hain.</p>
+</div>
+<!--EX:ch24/semaphore-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Threads for ordinary code</span><span class="l-hi">Saade code ke liye threads</span></h2></div>
+<div class="story">
+  <p class="l-en">Many libraries aren't async: they just block while they wait. For those, a <code>ThreadPoolExecutor</code> runs several calls in parallel threads; <code>pool.map(fn, items)</code> is like a parallel <code>for</code> loop. Threads are great for waiting (network, files), not for heavy maths: for that, use NumPy (Chapter 22) or multiple processes.</p>
+  <p class="l-hi">Kai libraries async nahi hain: intezaar ke waqt bas ruk jaati hain. Unke liye <code>ThreadPoolExecutor</code> kai calls parallel threads mein chalaata hai; <code>pool.map(fn, items)</code> parallel <code>for</code> loop jaisa hai. Threads intezaar (network, files) ke liye badhiya hain, bhaari hisaab ke liye nahi: uske liye NumPy (Chapter 22) ya kai processes.</p>
+</div>
+<!--EX:ch24/threads-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Forgetting await, and time.sleep in async code</span><span class="l-hi">await bhoolna, aur async code mein time.sleep</span></h4>
+  <p class="l-en">Calling an async function without <code>await</code> gives you a coroutine object that never runs (Python warns "coroutine was never awaited"). And <code>time.sleep</code> inside async code freezes <em>everything</em>, because it blocks the one cook: use <code>await asyncio.sleep</code> and async libraries.</p>
+  <p class="l-hi">Async function ko bina <code>await</code> bulaane se coroutine object milta hai jo kabhi nahi chalta (Python chetaata hai "coroutine was never awaited"). Aur async code mein <code>time.sleep</code> <em>sab kuch</em> jama deta hai, kyunki woh akele rasoiye ko rok deta hai: <code>await asyncio.sleep</code> aur async libraries use karo.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Concurrency overlaps waiting; AI API calls are mostly waiting.</li><li><code>async def</code> + <code>await</code>; <code>asyncio.gather</code> runs many at once; <code>asyncio.run</code> starts it.</li><li>A semaphore caps how many run at once, to respect rate limits.</li><li><code>ThreadPoolExecutor</code> runs ordinary blocking calls in parallel.</li><li>Never <code>time.sleep</code> in async code; always <code>await</code> coroutines.</li></ol>
+  <ol class="l-hi"><li>Concurrency intezaar ko ek saath karti hai; AI API calls zyaadatar intezaar hain.</li><li><code>async def</code> + <code>await</code>; <code>asyncio.gather</code> kai ek saath; <code>asyncio.run</code> shuru karta hai.</li><li>Semaphore ek saath chalne walon ki seema baandhta hai, rate limits ke liye.</li><li><code>ThreadPoolExecutor</code> saadi blocking calls parallel chalaata hai.</li><li>Async code mein kabhi <code>time.sleep</code> nahi; coroutines ko hamesha <code>await</code>.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">In <code>sequential_vs_async.py</code>, make 10 calls with random waits between 0.5 and 2 seconds. How long does <code>gather</code> take? <span class="level">core</span></p><p class="l-hi"><code>sequential_vs_async.py</code> mein 0.5 se 2 second ke random intezaar wali 10 calls karo. <code>gather</code> kitna samay leta hai? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Change the semaphore to 3 and predict the total time before running. <span class="level">core</span></p><p class="l-hi">Semaphore 3 karo aur chalaane se pehle kul samay ka andaaza lagao. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.columns("scA", [
+    { en: "one at a time", hi: "ek-ek karke", cls: "box-amb", step: 0, items: [
+      { en: "call 1: wait 1s", hi: "call 1: 1s intezaar", step: 0 },
+      { en: "then call 2: wait 1s", hi: "phir call 2: 1s intezaar", step: 0 },
+      { en: "then call 3: wait 1s → 3 s total", hi: "phir call 3: 1s intezaar → kul 3 s", step: 0 } ] },
+    { en: "together (asyncio.gather)", hi: "saath mein (asyncio.gather)", cls: "box-sig", step: 1, items: [
+      { en: "start calls 1, 2 and 3", hi: "calls 1, 2 aur 3 shuru", step: 1 },
+      { en: "all three wait at the same time", hi: "teeno ek saath intezaar", step: 1 },
+      { en: "collect three answers → 1 s total", hi: "teen jawab ikattha → kul 1 s", cls: "box-plm", step: 2 } ] }
+  ], [
+    ["One at a time, every wait adds up: three calls, three seconds.", "Ek-ek karke har intezaar judta hai: teen calls, teen second."],
+    ["With asyncio, all three requests are sent and wait together.", "asyncio ke saath teeno requests bheji jaati hain aur saath intezaar karti hain."],
+    ["The total is the longest single wait, not the sum: one second.", "Kul samay sabse lamba ek intezaar hai, jod nahi: ek second."]
+  ]);
+})();
+</script>

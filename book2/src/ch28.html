@@ -49,6 +49,35 @@
   <p class="l-hi">Langfuse, LangSmith, Arize Phoenix, Helicone aur doosre LLM observability platforms traces, prompts, datasets aur eval runs rakhte hain; zyaadatar <strong>OpenTelemetry</strong> data lete hain, jiske ab standard <code>gen_ai.*</code> attribute names hain. Agar prompts mein sensitive data ho toh self-host ho sakne wala chuno, aur default mein raw personal data log mat karo.</p>
 </div>
 
+<details class="deep">
+  <summary><span class="l-en">For coders: trace one request as nested spans</span><span class="l-hi">Coders ke liye: ek request ko nested spans ki tarah trace karo</span><span class="lvl">code2/ch28/tracing.py</span></summary>
+  <div class="inner">
+<pre>@contextlib.contextmanager
+def span(name, **attrs):
+    s = {"id": uuid4().hex[:6], "parent": STACK[-1]["id"] if STACK else None, "name": name, "attrs": attrs}
+    STACK.append(s); start = time.perf_counter()
+    try:
+        yield s
+    finally:
+        STACK.pop(); s["ms"] = round((time.perf_counter() - start) * 1000); SPANS.append(s)
+
+with span("handle_request", user="u-17"):
+    with span("retrieve", k=1): ...
+    with span("llm_call", model="qwen3:4b") as s: ...      # tokens and cost recorded on the span</pre>
+<pre>$ python code2/ch28/tracing.py
+answer: Yes, shipping is free for a 600 rupee order because it exceeds the INR 499 threshold. 
+
+handle_request    14822 ms  {"user": "u-17", "question": "Is shipping free for a 600 rupee order?"}
+   retrieve           2388 ms  {"k": 1, "picked": "Shipping: free above INR 499."}
+   llm_call          12434 ms  {"model": "qwen3:4b", "prompt_tokens": 43, "output_tokens": 208, "cost_usd": 0.000131}
+   output_check          0 ms  {"passed": true}
+
+(spans also written to trace.jsonl)</pre>
+  <p class="l-en">The tree answers the questions you'll ask during an incident: the model call took 84% of the 15 seconds, used 208 output tokens (most of it hidden thinking) and cost about $0.00013 at the pretend price. Real tracing tools (OpenTelemetry, Langfuse and others) collect exactly these spans.</p>
+  <p class="l-hi">Yeh tree incident ke waqt ke sawaalon ka jawab deta hai: 15 second mein se 84% model call ne liye, 208 output tokens (zyaadatar chhupi soch) aur pretend daam par lagbhag $0.00013. Asli tracing tools (OpenTelemetry, Langfuse aur doosre) theek yahi spans ikattha karte hain.</p>
+  </div>
+</details>
+
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
   <ol class="l-en"><li>Production is a loop: ship, trace, watch, collect failures, fix, re-test.</li><li>Trace every request with versions, tokens, cost and tool calls.</li><li>Watch behaviour signals, not just errors.</li><li>Version prompts and models like code, with gates and rollbacks.</li></ol>

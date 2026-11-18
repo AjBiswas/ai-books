@@ -3,3 +3,5 @@ code2/ch42/episodic_memory.py exit=0 334s
 code2/ch15/memory.py exit=0 224s
 code2/ch28/tracing.py exit=0 16s
 code2/ch31/resilient.py exit=0 95s
+code2/ch10/context_packing.py exit=0 665s
+code2/ch19/skills_loader.py exit=0 94s

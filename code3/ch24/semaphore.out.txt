@@ -1,0 +1,6 @@
+  start 0 at 0.0s
+  start 1 at 0.0s
+  start 2 at 1.0s
+  start 3 at 1.0s
+  start 4 at 2.0s
+[0, 1, 4, 9, 16] total 3.0s

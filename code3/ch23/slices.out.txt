@@ -1,0 +1,8 @@
+language   en    hi
+model              
+big       1.0  0.67
+small     1.0  0.33
+       accuracy  cost  accuracy_per_rupee
+model                                    
+big        0.83  2.40                0.35
+small      0.67  0.12                5.56

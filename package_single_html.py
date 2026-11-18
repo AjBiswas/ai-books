@@ -161,6 +161,7 @@ parts.append("""<script>
 </script>
 <script>
 """ + read(os.path.join(ROOT, "quiz.js")) + """
+""" + read(os.path.join(ROOT, "book3", "quiz_b3.js")) + """
 </script>
 <script>
 """ + read(os.path.join(ROOT, "progress.js")) + """

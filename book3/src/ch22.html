@@ -1,0 +1,98 @@
+  <div class="story">
+    <p class="l-en">AI is made of numbers: an embedding is 384 numbers, a model is billions. Python lists are flexible but slow for huge piles of numbers, because Python handles each one separately. <strong>NumPy</strong> stores numbers in tight blocks and does maths on the whole block at once, in fast compiled code. It's the foundation under almost every AI and data library, and it's how you'll compare embeddings, the heart of semantic search and RAG.</p>
+    <p class="l-hi">AI numbers se bana hai: embedding 384 numbers hai, model arabon. Python lists lacheeli hain par numbers ke vishaal dher ke liye dheemi, kyunki Python har ek ko alag sambhaalta hai. <strong>NumPy</strong> numbers ko kase blocks mein rakhta hai aur poore block par ek saath, tez compiled code mein hisaab karta hai. Lagbhag har AI aur data library ke neeche yahi neev hai, aur isi se aap embeddings milaaoge, semantic search aur RAG ka dil.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Arrays: maths on everything at once</span><span class="l-hi">Arrays: sab par ek saath hisaab</span></li>
+    <li><b>2</b><span class="l-en">Shapes, axes and filtering with conditions</span><span class="l-hi">Shapes, axes aur conditions se filter</span></li>
+    <li><b>3</b><span class="l-en">Why vectorised code is so much faster</span><span class="l-hi">Vectorised code itna tez kyun</span></li>
+    <li><b>4</b><span class="l-en">Cosine similarity: comparing embeddings</span><span class="l-hi">Cosine similarity: embeddings milaana</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Arrays: one operation, every item</span><span class="l-hi">Arrays: ek operation, har item</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>np.array([40, 60, 50, 15])</code> makes an array. Now <code>prices * 1.18</code> multiplies every item, with no loop. <code>prices[prices &gt; 30]</code> keeps only the items where the condition is true. A 2-D array is a grid with a <strong>shape</strong> like (2, 3): 2 rows, 3 columns. <code>sum(axis=0)</code> adds down the columns, <code>axis=1</code> across the rows. Every AI tensor, from an image to a batch of embeddings, is an array with a shape.</p>
+  <p class="l-hi"><code>np.array([40, 60, 50, 15])</code> array banata hai. Ab <code>prices * 1.18</code> har item ko guna karta hai, bina loop. <code>prices[prices &gt; 30]</code> sirf woh items rakhta hai jahan condition sach ho. 2-D array ek grid hai jiska <strong>shape</strong> (2, 3) jaisa: 2 rows, 3 columns. <code>sum(axis=0)</code> columns mein neeche jodta, <code>axis=1</code> rows mein aar-paar. Har AI tensor, image se embeddings ke batch tak, shape wala array hai.</p>
+</div>
+<!--EX:ch22/arrays-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Why it's faster</span><span class="l-hi">Yeh tez kyun hai</span></h2></div>
+<div class="story">
+  <p class="l-en">A Python loop picks up one number, checks its type, does one multiplication, puts it down, and repeats, a million times. NumPy hands the whole block to compiled code that does the same maths in a tight loop, often using special CPU instructions that process several numbers at once. Same answer, many times faster. The rule: if you're looping over numbers, look for the NumPy way.</p>
+  <p class="l-hi">Python loop ek number uthaata hai, uska type jaanchta, ek guna karta, rakhta, aur dohraata hai, das laakh baar. NumPy poora block compiled code ko deta hai jo wahi hisaab kase loop mein karta hai, aksar khaas CPU instructions se jo ek saath kai numbers sambhaalte hain. Wahi jawab, kai guna tez. Niyam: numbers par loop kar rahe ho toh NumPy ka tareeka dhoondho.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch22/speed-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Cosine similarity: how close are two meanings?</span><span class="l-hi">Cosine similarity: do matlab kitne paas?</span></h2></div>
+<div class="story">
+  <p class="l-en">An embedding model turns text into a list of numbers, an arrow pointing somewhere in "meaning space" (Book 1, Ch 13). Texts with similar meanings point in similar directions. <strong>Cosine similarity</strong> measures the angle between two arrows: 1 means the same direction, 0 means unrelated. In NumPy it's one line: the dot product (<code>a @ b</code>) divided by the two lengths. Notice "leave policy" and "holiday rules" score the same: different words, same meaning.</p>
+  <p class="l-hi">Embedding model text ko numbers ki list banata hai, "matlab ki duniya" mein kisi disha ki taraf ek teer (Book 1, Ch 13). Milte-julte matlab wale texts milti-julti disha mein ishaara karte hain. <strong>Cosine similarity</strong> do teeron ke beech ka kon naapti hai: 1 matlab ek hi disha, 0 matlab koi rishta nahi. NumPy mein ek line: dot product (<code>a @ b</code>) bhaag dono lambaaiyan. Dekho "leave policy" aur "holiday rules" ka score barabar: alag shabd, ek matlab.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch22/cosine-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Searching 10,000 documents in one line</span><span class="l-hi">Ek line mein 10,000 documents search</span></h4>
+  <p class="l-en">Stack all your document embeddings into one matrix (10,000 rows × 384 columns), make every row length 1, and <code>docs @ query</code> gives all 10,000 similarities at once. <code>np.argsort</code> finds the best. That's the core of a vector database; real ones add clever indexes to search billions.</p>
+  <p class="l-hi">Apne saare document embeddings ek matrix mein jamaao (10,000 rows × 384 columns), har row ki lambai 1 karo, aur <code>docs @ query</code> ek saath saari 10,000 similarities deta hai. <code>np.argsort</code> sabse achhe dhoondhta hai. Vector database ka dil yahi hai; asli wale arabon ko search karne ke liye chaalaak indexes jodte hain.</p>
+</div>
+<!--EX:ch22/matrix_search-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Shape mismatches</span><span class="l-hi">Shape ka mel na hona</span></h4>
+  <p class="l-en">Most NumPy errors are shapes that don't fit: multiplying a (10000, 384) matrix by a (512,) vector fails with "shapes not aligned". When something breaks, print <code>.shape</code> of everything involved first. It's also why you must embed documents and queries with the <strong>same</strong> model: different models give different lengths and incompatible spaces.</p>
+  <p class="l-hi">Zyaadatar NumPy errors na fit hone wale shapes hain: (10000, 384) matrix ko (512,) vector se guna karna "shapes not aligned" se fail hota hai. Kuch toote toh pehle sabka <code>.shape</code> print karo. Isiliye documents aur queries ko <strong>ek hi</strong> model se embed karna zaroori hai: alag models alag lambaai aur na milne wali duniya dete hain.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>NumPy arrays do maths on every item at once, with no loop.</li><li>Shapes like (rows, columns); <code>axis</code> chooses the direction.</li><li><code>a[a &gt; x]</code> filters by a condition.</li><li>Vectorised code is many times faster than Python loops.</li><li>Cosine similarity <code>a @ b / (|a| |b|)</code> compares embeddings; a matrix product searches many at once.</li></ol>
+  <ol class="l-hi"><li>NumPy arrays har item par ek saath hisaab karte hain, bina loop.</li><li>(rows, columns) jaise shapes; <code>axis</code> disha chunta hai.</li><li><code>a[a &gt; x]</code> condition se filter karta hai.</li><li>Vectorised code Python loops se kai guna tez.</li><li>Cosine similarity <code>a @ b / (|a| |b|)</code> embeddings milaati hai; matrix product kai ek saath search karta hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add a document "annual leave carry forward" with your own 4 numbers to <code>cosine.py</code>. Where does it rank? <span class="level">core</span></p><p class="l-hi"><code>cosine.py</code> mein apne 4 numbers ke saath "annual leave carry forward" document jodo. Uski rank kya aati hai? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">With Ollama and <code>all-minilm</code>, replace the toy vectors with real embeddings (see Chapter 26). <span class="level">stretch</span></p><p class="l-hi">Ollama aur <code>all-minilm</code> ke saath nakli vectors ki jagah asli embeddings lagao (Chapter 26 dekho). <span class="level">stretch</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show;
+  B.bars("scA", [
+    { en: "Python loop, 1M numbers", hi: "Python loop, 10 lakh numbers", v: 111, txt: "111 ms", cls: "box-amb", step: 0 },
+    { en: "NumPy, same maths", hi: "NumPy, wahi hisaab", v: 4.8, txt: "4.8 ms (~23× faster)", cls: "box-sig", step: 1 }
+  ], [
+    ["A plain Python loop squares and adds a million numbers: 111 ms on the author's laptop.", "Saada Python loop das laakh numbers ka square karke jodta hai: author ke laptop par 111 ms."],
+    ["NumPy does the identical maths on the whole array in compiled code: about 23 times faster.", "NumPy poore array par wahi hisaab compiled code mein karta hai: lagbhag 23 guna tez."]
+  ], { max: 115 });
+  (function () {
+    var S = B.stage("scB", "Embedding arrows: leave policy and holiday rules point the same way as the question; cafeteria menu points elsewhere");
+    var s = S.svg; S.height(300);
+    var ox = 140, oy = 260;
+    E(s, "line", { x1: ox, y1: oy, x2: 700, y2: oy, "class": "line" });
+    E(s, "line", { x1: ox, y1: oy, x2: ox, y2: 20, "class": "line" });
+    function arrow(dx, dy, label, cls, k) {
+      var g = E(s, "g", { "class": "anim" });
+      B.arrow(s, g, ox, oy, ox + dx, oy - dy, cls === "line-sig" ? "sig" : cls === "line-amb" ? "amb" : "");
+      E(g, "text", { x: ox + dx + 8, y: oy - dy + 4, "font-size": 13, "font-weight": 600, "class": "mono" }, label);
+      return g;
+    }
+    var q = arrow(420, 140, "question: days off?", "line-sig");
+    var a1 = arrow(440, 120, "leave policy  0.99", "line-sig");
+    var a2 = arrow(400, 185, "holiday rules  0.99", "line-sig");
+    var a3 = arrow(60, 220, "cafeteria menu  0.18", "line-amb");
+    B.scene(S.fig, [
+      ["An embedding is an arrow in meaning space. Here's the question.", "Embedding matlab ki duniya mein teer hai. Yeh raha sawaal."],
+      ["Texts about leave point almost the same way: cosine close to 1.", "Chhutti wale texts lagbhag usi disha mein: cosine 1 ke paas."],
+      ["An unrelated text points somewhere else: cosine near 0. Retrieval keeps the closest arrows.", "Bematlab text kahin aur ishaara karta hai: cosine 0 ke paas. Retrieval sabse paas ke teer rakhta hai."]
+    ], function (i) { show(q, true); show(a1, i >= 1); show(a2, i >= 1); show(a3, i >= 2); });
+  })();
+})();
+</script>

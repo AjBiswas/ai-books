@@ -1,0 +1,9 @@
+always-on catalogue: 54 tokens   vs   every skill in full: 628 tokens
+- gst-invoice: Check Indian GST invoices for required fields and correct tax maths.
+- leave-policy: Answer questions about Acme's employee leave rules.
+- sql-review: Review SQL queries for safety and performance.
+
+task: Is this invoice OK? Seller in Maharashtra, buyer in Karnataka, taxable value 10,000, CGST 900, SGST 900.
+model picks skill: gst-invoice
+loaded gst-invoice/SKILL.md: +287 tokens (only now)
+answer: This invoice is invalid because the seller (Maharashtra) and buyer (Karnataka) are in different states, requiring IGST instead of CGST+SGST. The taxable value of ₹10,000 with CGST ₹900 and SGST ₹900 (totaling ₹1,800) correctly shows 18% GST math but incorrectly applies state taxes for inter-state transactions where IGST should be used.

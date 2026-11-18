@@ -1,0 +1,2 @@
+user message after masking: My card <AADHAAR> 1111 was charged twice for order ORD-9. Call me on <PHONE> or mail <EMAIL>
+retrieved doc flagged as injection: True -> dropped from context

@@ -1,0 +1,3 @@
+200 {'city': 'Pune', 'temp_c': 31}
+200 {'echo': 'HELLO'}
+404 {'error': 'unknown city'}

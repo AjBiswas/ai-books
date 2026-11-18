@@ -1,0 +1,2 @@
+True
+python loop: 131 ms   numpy: 3.9 ms   (~34x faster)

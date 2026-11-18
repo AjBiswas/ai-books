@@ -1,0 +1,65 @@
+  <div class="story">
+    <p class="l-en">After every eval run, Haron's team gets a table: question, model, language, correct or not, time taken. Hundreds of rows. Which model is more accurate? Is Hinglish worse? Which mistakes should we look at first? <strong>pandas</strong> answers these questions in one line each. It's a spreadsheet inside Python: a <strong>DataFrame</strong> of rows and named columns that you can filter, group, sort and summarise.</p>
+    <p class="l-hi">Har eval run ke baad Haron ki team ko ek table milti hai: sawaal, model, bhasha, sahi ya nahi, kitna samay. Saikdon rows. Kaunsa model zyaada sahi hai? Kya Hinglish kamzor hai? Kaunsi galtiyan pehle dekhein? <strong>pandas</strong> har sawaal ka jawab ek line mein deta hai. Yeh Python ke andar spreadsheet hai: rows aur naam wale columns ka <strong>DataFrame</strong> jise filter, group, sort aur saaransh kar sakte ho.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">DataFrames: tables with named columns</span><span class="l-hi">DataFrames: naam wale columns ki tables</span></li>
+    <li><b>2</b><span class="l-en">Filtering rows and picking columns</span><span class="l-hi">Rows filter karna aur columns chunna</span></li>
+    <li><b>3</b><span class="l-en"><code>groupby</code> and pivot tables: comparing slices</span><span class="l-hi"><code>groupby</code> aur pivot tables: slices milaana</span></li>
+    <li><b>4</b><span class="l-en">Reading eval results like an AI engineer</span><span class="l-hi">Eval results AI engineer ki tarah padhna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A table in Python</span><span class="l-hi">Python mein table</span></h2></div>
+<div class="story">
+  <p class="l-en">Make a DataFrame from a dict of columns (or read one with <code>pd.read_csv("results.csv")</code>). <code>df.head()</code> shows the first rows. <code>df["model"]</code> is one column. <code>df[df["correct"] == False]</code> keeps the rows where the condition is true: the failures. <code>df.groupby("model")[["correct", "ms"]].mean()</code> splits the table by model and averages each group: accuracy and speed per model, in one line.</p>
+  <p class="l-hi">Columns ke dict se DataFrame banao (ya <code>pd.read_csv("results.csv")</code> se padho). <code>df.head()</code> pehli rows dikhaata hai. <code>df["model"]</code> ek column hai. <code>df[df["correct"] == False]</code> woh rows rakhta hai jahan condition sach ho: failures. <code>df.groupby("model")[["correct", "ms"]].mean()</code> table ko model se baant kar har group ka ausat nikaalta hai: har model ki sateekta aur speed, ek line mein.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch23/eval_results-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Slices hide the real story</span><span class="l-hi">Slices asli kahani chhupaate hain</span></h4>
+  <p class="l-en">An overall score can look fine while one group of users suffers. A <strong>pivot table</strong> shows accuracy for each model and each language side by side: here the small model is perfect in English but gets only a third of Hinglish questions right. Then divide accuracy by cost to see value for money. This is exactly how AI teams decide which model to ship (Book 1, Ch 26).</p>
+  <p class="l-hi">Kul score theek dikh sakta hai jabki users ka ek group pareshaan ho. <strong>Pivot table</strong> har model aur har bhasha ki sateekta aamne-saamne dikhaati hai: yahan chhota model English mein perfect hai par Hinglish ke sirf ek-tihaai sawaal sahi karta hai. Phir sateekta ko kharch se bhaag do taaki paise ki keemat dikhe. AI teams theek aise hi tay karti hain kaunsa model ship karein (Book 1, Ch 26).</p>
+</div>
+<!--EX:ch23/slices-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">and/or inside a filter</span><span class="l-hi">Filter ke andar and/or</span></h4>
+  <p class="l-en">To combine conditions on columns, use <code>&amp;</code> and <code>|</code> with brackets around each part: <code>df[(df["model"] == "small") &amp; (df["language"] == "hi")]</code>. Plain <code>and</code>/<code>or</code> raise a confusing "truth value of a Series is ambiguous" error.</p>
+  <p class="l-hi">Columns par conditions jodne ke liye <code>&amp;</code> aur <code>|</code> use karo, har hisse ke aas-paas brackets: <code>df[(df["model"] == "small") &amp; (df["language"] == "hi")]</code>. Saade <code>and</code>/<code>or</code> uljhaane wala "truth value of a Series is ambiguous" error uthaate hain.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A DataFrame is a table with named columns; <code>pd.read_csv</code> loads one.</li><li><code>df[col]</code> picks a column; <code>df[condition]</code> filters rows.</li><li><code>groupby(...).mean()</code> summarises each group.</li><li>Pivot tables compare slices side by side: model × language.</li><li>Combine conditions with <code>&amp;</code> and <code>|</code>, each in brackets.</li></ol>
+  <ol class="l-hi"><li>DataFrame naam wale columns ki table hai; <code>pd.read_csv</code> load karta hai.</li><li><code>df[col]</code> column chunta; <code>df[condition]</code> rows filter karta.</li><li><code>groupby(...).mean()</code> har group ka saaransh deta hai.</li><li>Pivot tables slices aamne-saamne milaati hain: model × bhasha.</li><li>Conditions <code>&amp;</code> aur <code>|</code> se jodo, har ek brackets mein.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">In <code>eval_results.py</code>, show only the big model's Hinglish rows, then sort all rows by <code>ms</code>. <span class="level">core</span></p><p class="l-hi"><code>eval_results.py</code> mein sirf bade model ki Hinglish rows dikhao, phir saari rows <code>ms</code> se sort karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Save the summary table to <code>summary.csv</code> with <code>to_csv</code> and open it in a spreadsheet. <span class="level">core</span></p><p class="l-hi">Summary table <code>to_csv</code> se <code>summary.csv</code> mein save karo aur spreadsheet mein kholo. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "results table", hi: "results table", sen: "8 rows: question, model, language, correct, ms", shi: "8 rows: question, model, language, correct, ms" },
+    { en: "groupby('model')", hi: "groupby('model')", sen: "split into a 'small' pile and a 'big' pile", shi: "'small' aur 'big' ke dher mein baanto" },
+    { en: ".mean()", hi: ".mean()", sen: "average each pile's columns", shi: "har dher ke columns ka ausat" },
+    { en: "summary", hi: "saaransh", sen: "big: 100% · 1950 ms   small: 75% · 442 ms", shi: "big: 100% · 1950 ms   small: 75% · 442 ms" }
+  ], [
+    ["Start with every row of eval results.", "Eval results ki har row se shuru."],
+    ["groupby splits the rows into one pile per model.", "groupby rows ko har model ke ek dher mein baant-ta hai."],
+    ["mean averages each pile: True counts as 1, so the average of 'correct' is the accuracy.", "mean har dher ka ausat leta hai: True 1 gina jaata hai, isliye 'correct' ka ausat hi sateekta hai."],
+    ["One line gives the trade-off: the big model is always right but four times slower.", "Ek line samjhauta dikhaati hai: bada model hamesha sahi par chaar guna dheema."]
+  ], { perRow: 4 });
+})();
+</script>

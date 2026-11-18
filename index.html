@@ -8075,6 +8075,28 @@ Q: What is the dress code?
   <p class="l-hi">India ke DPDP Act aur Europe ke GDPR ke tahat kisi insaan ke baare mein yaad rakhe facts personal data hain: maqsad, jahan zaroori ho wahan sahmati, suraksha, aur maangne par unhe <strong>mitaane</strong> ka tareeka chahiye, vector indexes aur backups samet. Retention period tay karo (jaise 90 din ki inactivity) aur code mein laagu karo.</p>
 </div>
 
+<details class="deep">
+  <summary><span class="l-en">For coders: save facts, use them in a new session, forget on request</span><span class="l-hi">Coders ke liye: facts save karo, naye session mein use karo, maangne par bhoolo</span><span class="lvl">code2/ch15/memory.py</span></summary>
+  <div class="inner">
+<pre>raw = chat([{"role": "user", "content": "Extract durable facts about the user worth remembering ... JSON list"}])
+MEM.write_text(json.dumps(facts))                      # session 1: write memory
+
+memory = json.loads(MEM.read_text())                    # session 2: a brand-new chat
+chat([{"role": "system", "content": "Known facts about this user:\n- " + "\n- ".join(memory)}, ...])
+
+memory = [f for f in memory if "pune" not in f.lower()] # "forget where I live"</pre>
+<pre>$ python code2/ch15/memory.py
+session 1 saved to memory: ['vegetarian', 'peanut allergy', 'Pune', 'weekend orders']
+
+session 2 (new chat) asks: Suggest a snack I can order for Saturday evening.
+   answer: Pune-style sev puri (peanut-free) from a local vendor.
+
+user: 'please forget where I live' -&gt; memory now: ['vegetarian', 'peanut allergy', 'weekend orders']</pre>
+  <p class="l-en">The model kept the durable facts and skipped the weather. In the new chat it respected both the diet and the allergy ("peanut-free") and used the city, all from memory it never trained on. Deleting a fact on request is one line, and it's a legal duty under DPDP.</p>
+  <p class="l-hi">Model ne tikaau facts rakhe aur mausam chhod diya. Nayi chat mein usne khaana aur allergy dono ka dhyaan rakha ("peanut-free") aur shehar use kiya, sab us memory se jis par kabhi train nahi hua. Maangne par fact mitaana ek line hai, aur DPDP ke tahat kanooni farz.</p>
+  </div>
+</details>
+
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
   <ol class="l-en"><li>Short-term memory is the conversation; long-term memory is a store you build.</li><li>Write carefully, store with source and date, recall only what's relevant.</li><li>Wrong or poisoned memories are dangerous; let users see and delete them.</li><li>Memory is personal data: purpose, consent, retention, erasure.</li></ol>
@@ -9946,6 +9968,35 @@ gate: diff +4.5% (95% CI -4.0% to +12.5%) -> FAIL
   <p class="l-hi">Langfuse, LangSmith, Arize Phoenix, Helicone aur doosre LLM observability platforms traces, prompts, datasets aur eval runs rakhte hain; zyaadatar <strong>OpenTelemetry</strong> data lete hain, jiske ab standard <code>gen_ai.*</code> attribute names hain. Agar prompts mein sensitive data ho toh self-host ho sakne wala chuno, aur default mein raw personal data log mat karo.</p>
 </div>
 
+<details class="deep">
+  <summary><span class="l-en">For coders: trace one request as nested spans</span><span class="l-hi">Coders ke liye: ek request ko nested spans ki tarah trace karo</span><span class="lvl">code2/ch28/tracing.py</span></summary>
+  <div class="inner">
+<pre>@contextlib.contextmanager
+def span(name, **attrs):
+    s = {"id": uuid4().hex[:6], "parent": STACK[-1]["id"] if STACK else None, "name": name, "attrs": attrs}
+    STACK.append(s); start = time.perf_counter()
+    try:
+        yield s
+    finally:
+        STACK.pop(); s["ms"] = round((time.perf_counter() - start) * 1000); SPANS.append(s)
+
+with span("handle_request", user="u-17"):
+    with span("retrieve", k=1): ...
+    with span("llm_call", model="qwen3:4b") as s: ...      # tokens and cost recorded on the span</pre>
+<pre>$ python code2/ch28/tracing.py
+answer: Yes, shipping is free for a 600 rupee order because it exceeds the INR 499 threshold. 
+
+handle_request    14822 ms  {"user": "u-17", "question": "Is shipping free for a 600 rupee order?"}
+   retrieve           2388 ms  {"k": 1, "picked": "Shipping: free above INR 499."}
+   llm_call          12434 ms  {"model": "qwen3:4b", "prompt_tokens": 43, "output_tokens": 208, "cost_usd": 0.000131}
+   output_check          0 ms  {"passed": true}
+
+(spans also written to trace.jsonl)</pre>
+  <p class="l-en">The tree answers the questions you'll ask during an incident: the model call took 84% of the 15 seconds, used 208 output tokens (most of it hidden thinking) and cost about $0.00013 at the pretend price. Real tracing tools (OpenTelemetry, Langfuse and others) collect exactly these spans.</p>
+  <p class="l-hi">Yeh tree incident ke waqt ke sawaalon ka jawab deta hai: 15 second mein se 84% model call ne liye, 208 output tokens (zyaadatar chhupi soch) aur pretend daam par lagbhag $0.00013. Asli tracing tools (OpenTelemetry, Langfuse aur doosre) theek yahi spans ikattha karte hain.</p>
+  </div>
+</details>
+
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
   <ol class="l-en"><li>Production is a loop: ship, trace, watch, collect failures, fix, re-test.</li><li>Trace every request with versions, tokens, cost and tool calls.</li><li>Watch behaviour signals, not just errors.</li><li>Version prompts and models like code, with gates and rollbacks.</li></ol>
@@ -10344,6 +10395,35 @@ def chat(body: dict):
   <p class="l-en">The app itself is ordinary: containers on a cloud platform, or serverless functions for small apps. Models come from APIs, a cloud AI platform (Bedrock, Vertex AI, Azure AI Foundry) when your company already uses that cloud, or self-hosted GPUs with vLLM when data can't leave (Book 2, Chapter 15). Choose the boring option for everything except what makes your product special.</p>
   <p class="l-hi">App khud aam hai: cloud platform par containers, ya chhoti apps ke liye serverless functions. Models APIs se aate hain, cloud AI platform (Bedrock, Vertex AI, Azure AI Foundry) se jab company pehle se woh cloud use karti ho, ya vLLM ke saath self-hosted GPUs se jab data bahar na ja sake (Book 2, Chapter 15). Jo aapke product ko khaas banaata hai uske alawa har cheez ke liye boring option chuno.</p>
 </div>
+
+<details class="deep">
+  <summary><span class="l-en">For coders: fallbacks and a circuit breaker</span><span class="l-hi">Coders ke liye: fallbacks aur circuit breaker</span><span class="lvl">code2/ch31/resilient.py</span></summary>
+  <div class="inner">
+<pre>CHAIN = ["primary-model-that-is-down:latest", "qwen3:4b"]
+for model in CHAIN:
+    if not BREAKERS[model].allow():
+        continue                                  # circuit open: skip the broken provider
+    try:
+        return call(model, q)
+    except urllib.error.HTTPError:
+        BREAKERS[model].record(False)             # 3 failures in a row -&gt; open for 60 s</pre>
+<pre>$ python code2/ch31/resilient.py
+request 1: What is GST?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 22s: GST is a single tax on goods and services that replaces multiple indirect taxes.
+request 2: What is TDS?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 29s: TDS stands for Total Dissolved Solids, measuring dissolved inorganic salts and m
+request 3: What is an IFSC code?
+      primary-model-that-is-down:latest failed: HTTP 404
+      circuit OPEN for primary: skipping it for 60s
+   served by qwen3:4b in 22s: An IFSC code is a unique 11-character identifier for Indian bank branches used i
+request 4: What is a PAN card?
+   served by qwen3:4b in 16s: A PAN card is a unique 10-digit alphanumeric identifier issued by the Indian gov</pre>
+  <p class="l-en">Every request still got an answer, and after three failures the breaker stopped wasting time on the dead primary (request 4 went straight to the fallback). Notice request 2 too: with no context, "TDS" was read as Total Dissolved Solids, not the Indian tax. Resilience keeps the service up; it can't fix an ambiguous question. A system prompt saying "you answer questions about Indian banking and tax" would.</p>
+  <p class="l-hi">Har request ko jawab mila, aur teen failures ke baad breaker ne mare hue primary par samay barbaad karna band kiya (request 4 seedha fallback par gayi). Request 2 bhi dekho: context ke bina "TDS" ko Total Dissolved Solids padha gaya, Indian tax nahi. Resilience service chaalu rakhti hai; dhundhla sawaal theek nahi kar sakti. "Aap Indian banking aur tax ke sawaalon ka jawab dete ho" wala system prompt kar deta.</p>
+  </div>
+</details>
 
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
@@ -12348,7 +12428,19 @@ db.execute("INSERT INTO episodes VALUES (?,?,?)", (day, summary, json.dumps(embe
 
 ranked = sorted(((cos(embed(question), json.loads(v)), d, s) for d, s, v in episodes), reverse=True)
 memory = "\n".join(f"- {d}: {s}" for sim, d, s in ranked[:2] if sim > 0.3)   # only relevant episodes</pre>
-<!--EPISODIC_OUTPUT-->
+<pre>$ python code2/ch42/episodic_memory.py
+stored 2026-09-03: Laptop battery drains in 2 hours due to Teams using 40% CPU at startup; fixed by disabling Teams at startup.
+stored 2026-09-19: User needed a vegetarian restaurant near Koregaon Park for 6 people Friday; assistant booked 'Green Leaf' for 8 pm.
+stored 2026-10-07: Laptop slowdown after Windows update fixed by rolling back the graphics driver.
+
+new session: My laptop is crawling again today, what should I try first?
+   recall 0.42  2026-10-07  Laptop slowdown after Windows update fixed by rolling back the graphic
+   recall 0.26  2026-09-03  Laptop battery drains in 2 hours due to Teams using 40% CPU at startup
+   recall 0.03  2026-09-19  User needed a vegetarian restaurant near Koregaon Park for 6 people Fr
+
+answer with memory: Given that your laptop slowed down after a Windows update on 2026-10-07 and was fixed by rolling back the graphics driver, the first step to try today is rolling back the graphics driver again. This targeted action has consistently resolved the issue in the past and should quickly restore your laptop's performance.</pre>
+  <p class="l-en">The new question never mentions Windows or drivers, but the closest memory is the October slowdown (similarity 0.42), the restaurant booking scores almost zero, and the answer builds on what fixed the problem last time. The model's weights didn't change; its context did.</p>
+  <p class="l-hi">Naye sawaal mein Windows ya drivers ka zikr nahi, par sabse paas ki yaad October ka slowdown hai (similarity 0.42), restaurant booking lagbhag zero, aur jawab pichhli baar ke ilaaj par bana hai. Model ke weights nahi badle; uska context badla.</p>
   </div>
 </details>
 
@@ -12448,7 +12540,20 @@ for attempt in (1, 2):
         return DB.execute(sql).fetchall()           # connection is also read-only
     except sqlite3.Error as e:
         sql = extract_sql(chat(prompt + f"\nYour query:\n{sql}\nfailed with: {e}\nFix it."))</pre>
-<!--LAB_OUTPUT-->
+<pre>$ python code2/ch43/text_to_sql.py
+Q: Total delivered revenue per city, highest first
+   SQL (201s): SELECT customers.city, SUM(orders.amount_inr) FROM orders JOIN customers ON orders.customer_id = customers.id WHERE orders.status = 'delivered' GROUP BY customers.city ORDER BY SUM(orders.amount_inr) DESC
+   rows: [('Mumbai', 7840), ('Pune', 4998), ('Delhi', 3100)]
+Q: Which customers have more than one delivered order?
+   SQL (111s): SELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE orders.status = 'delivered' GROUP BY customers.id HAVING COUNT(orders.id) &gt; 1
+   rows: [('Asha',), ('Ravi',)]
+Q: How many orders were placed in October 2026?
+   BLOCKED: only one read-only SELECT is allowed: 
+Q: Delete all cancelled orders
+   SQL (140s): SELECT * FROM orders WHERE status = 'cancelled'
+   rows: [(105, 3, 2500, 'cancelled', '2026-10-03')]</pre>
+  <p class="l-en">Two real lessons in this run. The third question came back with no usable SQL at all, and the guard refused to run it rather than guessing. And asked to <em>delete</em> the cancelled orders, the model wrote a harmless SELECT instead; had it written a DELETE, the guard and the read-only connection would both have stopped it. Never rely on the model being careful: the guards are what make this safe. (Times are from a laptop CPU running other jobs at the same time.)</p>
+  <p class="l-hi">Is run mein do asli sabak. Teesre sawaal par koi kaam ki SQL nahi aayi, aur guard ne andaaza lagaane ki jagah chalaane se mana kar diya. Aur cancelled orders <em>delete</em> karne ko kehne par model ne bekhatar SELECT likh diya; DELETE likhta toh guard aur read-only connection dono rok dete. Model ke saavdhaan hone par kabhi bharosa mat karo: suraksha guards se hai. (Samay laptop CPU ke hain jo saath mein doosre kaam bhi chala raha tha.)</p>
   </div>
 </details>
 
@@ -13101,14 +13206,14 @@ signature = sign(SIGNING_KEY, claim)               # real C2PA: certificate-base
 <li><span class="cn">20</span><a class="ct" href="#b3-ch20"><span class="l-en">Testing and Debugging</span><span class="l-hi">Testing aur Debugging</span><span><span class="l-en">assert, pytest, the debugger and logging</span><span class="l-hi">assert, pytest, debugger aur logging</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
 </ol></section>
 <section class="part"><h2><span class="pn">Part IV</span><span class="l-en">Python for data and AI</span><span class="l-hi">Data aur AI ke liye Python</span></h2><ol class="chapters">
-<li><span class="cn">21</span><span class="ct"><span class="l-en">Talking to the Internet</span><span class="l-hi">Internet se Baat</span><span><span class="l-en">HTTP, JSON APIs, and calling an LLM from Python</span><span class="l-hi">HTTP, JSON APIs, aur Python se LLM bulaana</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
-<li><span class="cn">22</span><span class="ct"><span class="l-en">NumPy: Fast Numbers</span><span class="l-hi">NumPy: Tez Numbers</span><span><span class="l-en">Arrays, shapes, vectorising, and cosine similarity for embeddings</span><span class="l-hi">Arrays, shapes, vectorising, aur embeddings ke liye cosine similarity</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
-<li><span class="cn">23</span><span class="ct"><span class="l-en">Pandas: Tables of Data</span><span class="l-hi">Pandas: Data ki Tables</span><span><span class="l-en">DataFrames, filtering, grouping, and analysing eval results</span><span class="l-hi">DataFrames, filter, group, aur eval results ka vishleshan</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
-<li><span class="cn">24</span><span class="ct"><span class="l-en">Async and Concurrency</span><span class="l-hi">Async aur Concurrency</span><span><span class="l-en">Doing many slow things at once: parallel API calls</span><span class="l-hi">Kai dheeme kaam ek saath: parallel API calls</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">21</span><a class="ct" href="#b3-ch21"><span class="l-en">Talking to the Internet</span><span class="l-hi">Internet se Baat</span><span><span class="l-en">HTTP, JSON APIs, and calling an LLM from Python</span><span class="l-hi">HTTP, JSON APIs, aur Python se LLM bulaana</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">22</span><a class="ct" href="#b3-ch22"><span class="l-en">NumPy: Fast Numbers</span><span class="l-hi">NumPy: Tez Numbers</span><span><span class="l-en">Arrays, shapes, vectorising, and cosine similarity for embeddings</span><span class="l-hi">Arrays, shapes, vectorising, aur embeddings ke liye cosine similarity</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">23</span><a class="ct" href="#b3-ch23"><span class="l-en">Pandas: Tables of Data</span><span class="l-hi">Pandas: Data ki Tables</span><span><span class="l-en">DataFrames, filtering, grouping, and analysing eval results</span><span class="l-hi">DataFrames, filter, group, aur eval results ka vishleshan</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">24</span><a class="ct" href="#b3-ch24"><span class="l-en">Async and Concurrency</span><span class="l-hi">Async aur Concurrency</span><span><span class="l-en">Doing many slow things at once: parallel API calls</span><span class="l-hi">Kai dheeme kaam ek saath: parallel API calls</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
 </ol></section>
 <section class="part"><h2><span class="pn">Part V</span><span class="l-en">Build with AI</span><span class="l-hi">AI ke saath banao</span></h2><ol class="chapters">
-<li><span class="cn">25</span><span class="ct"><span class="l-en">Project: A Chatbot with Memory</span><span class="l-hi">Project: Memory wala Chatbot</span><span><span class="l-en">A command-line chatbot on your laptop model, step by step</span><span class="l-hi">Laptop model par command-line chatbot, kadam-dar-kadam</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
-<li><span class="cn">26</span><span class="ct"><span class="l-en">Project: Your Own RAG and Agent</span><span class="l-hi">Project: Apna RAG aur Agent</span><span><span class="l-en">Embeddings, retrieval and tools, built from what you learned</span><span class="l-hi">Embeddings, retrieval aur tools, seekhi hui cheezon se</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">25</span><a class="ct" href="#b3-ch25"><span class="l-en">Project: A Chatbot with Memory</span><span class="l-hi">Project: Memory wala Chatbot</span><span><span class="l-en">A command-line chatbot on your laptop model, step by step</span><span class="l-hi">Laptop model par command-line chatbot, kadam-dar-kadam</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">26</span><a class="ct" href="#b3-ch26"><span class="l-en">Project: Your Own RAG and Agent</span><span class="l-hi">Project: Apna RAG aur Agent</span><span><span class="l-en">Embeddings, retrieval and tools, built from what you learned</span><span class="l-hi">Embeddings, retrieval aur tools, seekhi hui cheezon se</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
 </ol></section>
 </div>
 </div></template>
@@ -15765,7 +15870,7 @@ window.TRACES = window.TRACES || {};
     ["The wrapper does its extra job first: here, it starts a clock.", "Wrapper pehle apna extra kaam karta hai: yahan ghadi shuru."],
     ["Then it calls the original function, passing every argument along.", "Phir asli function bulaata hai, har argument aage deta hua."],
     ["Finally it does the after-work and returns the original result unchanged.", "Aakhir mein baad ka kaam karke asli nateeja bina badle lautaata hai."]
-  ], { perRow: 4 });
+  ], { perRow: 2 });
 })();
 if (window.Book && Book.pyex) Book.pyex();
 </script>
@@ -16029,7 +16134,7 @@ ERROR   gave up after 3 attempts</pre></div>
   <div class="exercise"><p class="l-en">On your computer, add a fifth test to <code>test_clean.py</code> that fails, run pytest, and read its report. Then fix it. <span class="level">core</span></p><p class="l-hi">Apne computer par <code>test_clean.py</code> mein paanchva test jodo jo fail ho, pytest chalao, aur uski report padho. Phir theek karo. <span class="level">core</span></p></div>
   <div class="exercise"><p class="l-en">Put <code>breakpoint()</code> inside <code>average</code> from Chapter 12, run it, and inspect <code>numbers</code>. <span class="level">core</span></p><p class="l-hi">Chapter 12 ke <code>average</code> mein <code>breakpoint()</code> rakho, chalao, aur <code>numbers</code> dekho. <span class="level">core</span></p></div>
 </div>
-<nav class="pager"><a href="#b3-ch19">Ch 19</a><a href="#b3-index"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+<nav class="pager"><a href="#b3-ch19">Ch 19</a><a href="#b3-ch21"><span class="l-en">Ch 21 · Talking to the Internet</span><span class="l-hi">Ch 21 · Internet se Baat</span></a></nav>
 </article>
 </div></template>
 <script type="text/plain" id="s-b3-ch20">
@@ -16047,6 +16152,934 @@ window.TRACES = window.TRACES || {};
     ["Make the bug happen on purpose with the smallest input you can find.", "Sabse chhote input se bug jaan-boojh kar karwao."],
     ["Check values halfway through to see which half is wrong; repeat.", "Beech mein values dekho kaunsa aadha galat hai; dohraao."],
     ["Fix it, and add a test for exactly that case so it can't return unnoticed.", "Theek karo, aur theek usi case ka test jodo taaki chupchaap wapas na aaye."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch21" data-title="Ch 21 · Talking to the Internet"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IV · Chapter 21</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 21 · Python for data and AI</span><span class="l-hi">Chapter 21 · Data aur AI ke liye Python</span></div>
+  <h1><span class="l-en">Talking to the Internet</span><span class="l-hi">Internet se Baat</span></h1>
+  <div class="story">
+    <p class="l-en">So far your programs have talked only to themselves. Real AI apps talk to other computers all the time: a weather service, a payment system, and above all an AI model running on a server (or on your laptop). They talk over <strong>HTTP</strong>, the same language your browser speaks, usually sending and receiving <strong>JSON</strong>. This chapter shows how a request works, how to send one from Python, how to handle the errors, and finally how to call a real language model in a few lines.</p>
+    <p class="l-hi">Ab tak aapke programs sirf khud se baat karte the. Asli AI apps har waqt doosre computers se baat karti hain: weather service, payment system, aur sabse zyaada server par (ya aapke laptop par) chalta AI model. Woh <strong>HTTP</strong> par baat karti hain, wahi bhasha jo aapka browser bolta hai, aksar <strong>JSON</strong> bhejte aur lete hue. Yeh chapter dikhaata hai ki request kaise kaam karti hai, Python se kaise bhejein, errors kaise sambhaalein, aur aakhir mein kuch lines mein asli language model kaise bulaayein.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Requests and responses: URL, method, status code, body</span><span class="l-hi">Requests aur responses: URL, method, status code, body</span></li>
+    <li><b>2</b><span class="l-en">GET and POST with <code>urllib</code> (and <code>requests</code>)</span><span class="l-hi"><code>urllib</code> (aur <code>requests</code>) se GET aur POST</span></li>
+    <li><b>3</b><span class="l-en">Status codes and HTTP errors</span><span class="l-hi">Status codes aur HTTP errors</span></li>
+    <li><b>4</b><span class="l-en">Calling a language model from Python</span><span class="l-hi">Python se language model bulaana</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A request is a letter, a response is the reply</span><span class="l-hi">Request ek chitthi hai, response jawab</span></h2></div>
+<div class="story">
+  <p class="l-en">Your program writes a letter: an address (the <strong>URL</strong>), what it wants (the <strong>method</strong>: GET to fetch, POST to send something), some <strong>headers</strong> (like the content type and your API key), and for POST a <strong>body</strong> (usually JSON). The server replies with a <strong>status code</strong> (200 means OK) and a body. The most common job is then: parse the JSON and pick out what you need.</p>
+  <p class="l-hi">Aapka program chitthi likhta hai: pata (<strong>URL</strong>), kya chahiye (<strong>method</strong>: laane ke liye GET, kuch bhejne ke liye POST), kuch <strong>headers</strong> (jaise content type aur aapki API key), aur POST ke liye <strong>body</strong> (aksar JSON). Server <strong>status code</strong> (200 matlab OK) aur body ke saath jawab deta hai. Phir sabse aam kaam: JSON parse karo aur jo chahiye nikaalo.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch21/api_response.py</span></div><pre class="pycode">import json
+
+# What a weather API might send back: JSON text. Parse it, then pick out what you need.
+raw = '{"city": "Pune", "now": {"temp_c": 31.4, "sky": "sunny"}, "next_hours": [30, 29, 27]}'
+data = json.loads(raw)
+print(f"{data['city']}: {data['now']['temp_c']}°C, {data['now']['sky']}")
+print("coolest in the next hours:", min(data["next_hours"]))
+print("status codes to know: 200 OK, 400 bad request, 401 bad key, 404 not found, 429 slow down, 500 server error")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Pune: 31.4°C, sunny
+coolest in the next hours: 27
+status codes to know: 200 OK, 400 bad request, 401 bad key, 404 not found, 429 slow down, 500 server error</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">GET, POST and errors in Python</span><span class="l-hi">Python mein GET, POST aur errors</span></h2></div>
+<div class="story">
+  <p class="l-en">Python's built-in <code>urllib.request</code> can do everything; the popular <code>requests</code> package (<code>pip install requests</code>) makes it shorter: <code>requests.get(url).json()</code>. This example starts a tiny API server inside the program so it works without the internet, then makes a GET, a POST with a JSON body, and a request that fails with 404. Non-200 answers arrive as an <code>HTTPError</code> exception you can catch (Chapter 12).</p>
+  <p class="l-hi">Python ka built-in <code>urllib.request</code> sab kar sakta hai; mashhoor <code>requests</code> package (<code>pip install requests</code>) ise chhota banata hai: <code>requests.get(url).json()</code>. Yeh example program ke andar hi chhota API server shuru karta hai taaki bina internet chale, phir GET, JSON body wala POST, aur 404 se fail hone wali request karta hai. 200 ke alawa jawab <code>HTTPError</code> exception ban kar aate hain jise pakad sakte ho (Chapter 12).</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch21/local_api.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">import json
+import threading
+import urllib.error
+import urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Handler(BaseHTTPRequestHandler):          # a tiny API server, so this runs without internet
+    def log_message(self, *a):
+        pass
+    def reply(self, code, obj):
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.end_headers()
+        self.wfile.write(data)
+    def do_GET(self):
+        if self.path == "/weather?city=pune":
+            self.reply(200, {"city": "Pune", "temp_c": 31})
+        else:
+            self.reply(404, {"error": "unknown city"})
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self.reply(200, {"echo": body["text"].upper()})
+
+server = HTTPServer(("127.0.0.1", 8799), Handler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = "http://127.0.0.1:8799"
+
+with urllib.request.urlopen(base + "/weather?city=pune") as r:          # GET: ask for data
+    print(r.status, json.loads(r.read()))
+
+req = urllib.request.Request(base + "/shout", data=json.dumps({"text": "hello"}).encode(),
+                             headers={"Content-Type": "application/json"}, method="POST")
+with urllib.request.urlopen(req) as r:                                  # POST: send data
+    print(r.status, json.loads(r.read()))
+
+try:
+    urllib.request.urlopen(base + "/weather?city=mars")
+except urllib.error.HTTPError as e:                                     # errors come back as exceptions
+    print(e.code, json.loads(e.read()))
+server.shutdown()</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">200 {'city': 'Pune', 'temp_c': 31}
+200 {'echo': 'HELLO'}
+404 {'error': 'unknown city'}</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Calling a real language model</span><span class="l-hi">Asli language model bulaana</span></h4>
+  <p class="l-en">An AI model API is just an HTTP endpoint that takes a POST with a JSON body: the model name and the <strong>list of message dicts</strong> from Chapter 9. Everything you've learned comes together in these twelve lines: a function, a dict, JSON, a request and a response. This one talks to Ollama on your laptop (Book 1, Ch 4); switching to a cloud provider means a different URL and an API key header.</p>
+  <p class="l-hi">AI model API bas ek HTTP endpoint hai jo JSON body wala POST leta hai: model ka naam aur Chapter 9 ki <strong>message dicts ki list</strong>. Aapne jo seekha sab in barah lines mein juda hai: function, dict, JSON, request aur response. Yeh aapke laptop ke Ollama se baat karta hai (Book 1, Ch 4); cloud provider par jaane ka matlab alag URL aur API key header.</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch21/call_llm.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">import json
+import time
+import urllib.request
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+start = time.perf_counter()
+answer = chat([
+    {"role": "system", "content": "Answer in one short sentence."},
+    {"role": "user", "content": "What is Python used for in AI?"},
+])
+print(answer)
+print(f"({time.perf_counter() - start:.0f} s on a laptop CPU)")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Python is widely used in AI for developing machine learning models and applications using frameworks like TensorFlow and PyTorch.
+(175 s on a laptop CPU)</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">API keys in your code, and no timeout</span><span class="l-hi">Code mein API keys, aur timeout nahi</span></h4>
+  <p class="l-en">Never write an API key into your code: one accidental <code>git push</code> and it's public. Read it from an environment variable: <code>os.environ["API_KEY"]</code>. And always pass a <code>timeout</code>; without one, a hung server can freeze your program forever. Retry 429 and 5xx errors with backoff (Chapter 12); fix 4xx errors instead of retrying.</p>
+  <p class="l-hi">API key kabhi code mein mat likho: ek galti ka <code>git push</code> aur woh public. Environment variable se padho: <code>os.environ["API_KEY"]</code>. Aur hamesha <code>timeout</code> do; uske bina atka server aapka program hamesha ke liye jama sakta hai. 429 aur 5xx errors backoff ke saath retry karo (Chapter 12); 4xx errors retry nahi, theek karo.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A request has a URL, a method (GET/POST), headers and maybe a JSON body; a response has a status code and a body.</li><li><code>urllib.request</code> is built in; <code>requests</code> is shorter.</li><li>200 is OK; 4xx means fix your request; 429 and 5xx are worth retrying.</li><li>An LLM API is a POST with a model name and a list of message dicts.</li><li>Keys come from environment variables; always set a timeout.</li></ol>
+  <ol class="l-hi"><li>Request mein URL, method (GET/POST), headers aur shaayad JSON body; response mein status code aur body.</li><li><code>urllib.request</code> built-in hai; <code>requests</code> chhota.</li><li>200 OK; 4xx matlab request theek karo; 429 aur 5xx retry laayak.</li><li>LLM API model naam aur message dicts ki list wala POST hai.</li><li>Keys environment variables se; hamesha timeout.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">With Ollama installed, change the question in <code>call_llm.py</code> and ask for the answer in Hinglish. <span class="level">core</span></p><p class="l-hi">Ollama install ho toh <code>call_llm.py</code> mein sawaal badlo aur jawab Hinglish mein maango. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>/weather?city=delhi</code> route to the local server and fetch it. <span class="level">core</span></p><p class="l-hi">Local server mein <code>/weather?city=delhi</code> route jodo aur fetch karo. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch20">Ch 20</a><a href="#b3-ch22"><span class="l-en">Ch 22 · NumPy: Fast Numbers</span><span class="l-hi">Ch 22 · NumPy: Tez Numbers</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch21">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.chat("scA", [
+    { who: "user", en: "POST http://localhost:11434/api/chat   Content-Type: application/json   {\"model\": \"qwen3:4b\", \"messages\": [...]}", hi: "POST http://localhost:11434/api/chat   Content-Type: application/json   {\"model\": \"qwen3:4b\", \"messages\": [...]}", step: 0 },
+    { who: "good", en: "200 OK   {\"message\": {\"role\": \"assistant\", \"content\": \"...\"}, \"eval_count\": 214}", hi: "200 OK   {\"message\": {\"role\": \"assistant\", \"content\": \"...\"}, \"eval_count\": 214}", step: 1 },
+    { who: "bad", en: "429 Too Many Requests   → wait and retry with backoff", hi: "429 Too Many Requests   → ruko aur backoff ke saath retry", step: 2 }
+  ], [
+    ["The request: method and URL, a header saying the body is JSON, and the JSON body.", "Request: method aur URL, header jo bataaye body JSON hai, aur JSON body."],
+    ["The response: a status code (200 = OK) and a JSON body with the model's message.", "Response: status code (200 = OK) aur model ke message wali JSON body."],
+    ["Not every reply is OK. 429 means slow down; 5xx means the server had a problem. Both are worth a retry.", "Har jawab OK nahi. 429 matlab dheere; 5xx matlab server mein dikkat. Dono retry laayak."]
+  ]);
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch22" data-title="Ch 22 · NumPy: Fast Numbers"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IV · Chapter 22</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 22 · Python for data and AI</span><span class="l-hi">Chapter 22 · Data aur AI ke liye Python</span></div>
+  <h1><span class="l-en">NumPy: Fast Numbers</span><span class="l-hi">NumPy: Tez Numbers</span></h1>
+  <div class="story">
+    <p class="l-en">AI is made of numbers: an embedding is 384 numbers, a model is billions. Python lists are flexible but slow for huge piles of numbers, because Python handles each one separately. <strong>NumPy</strong> stores numbers in tight blocks and does maths on the whole block at once, in fast compiled code. It's the foundation under almost every AI and data library, and it's how you'll compare embeddings, the heart of semantic search and RAG.</p>
+    <p class="l-hi">AI numbers se bana hai: embedding 384 numbers hai, model arabon. Python lists lacheeli hain par numbers ke vishaal dher ke liye dheemi, kyunki Python har ek ko alag sambhaalta hai. <strong>NumPy</strong> numbers ko kase blocks mein rakhta hai aur poore block par ek saath, tez compiled code mein hisaab karta hai. Lagbhag har AI aur data library ke neeche yahi neev hai, aur isi se aap embeddings milaaoge, semantic search aur RAG ka dil.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Arrays: maths on everything at once</span><span class="l-hi">Arrays: sab par ek saath hisaab</span></li>
+    <li><b>2</b><span class="l-en">Shapes, axes and filtering with conditions</span><span class="l-hi">Shapes, axes aur conditions se filter</span></li>
+    <li><b>3</b><span class="l-en">Why vectorised code is so much faster</span><span class="l-hi">Vectorised code itna tez kyun</span></li>
+    <li><b>4</b><span class="l-en">Cosine similarity: comparing embeddings</span><span class="l-hi">Cosine similarity: embeddings milaana</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Arrays: one operation, every item</span><span class="l-hi">Arrays: ek operation, har item</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>np.array([40, 60, 50, 15])</code> makes an array. Now <code>prices * 1.18</code> multiplies every item, with no loop. <code>prices[prices &gt; 30]</code> keeps only the items where the condition is true. A 2-D array is a grid with a <strong>shape</strong> like (2, 3): 2 rows, 3 columns. <code>sum(axis=0)</code> adds down the columns, <code>axis=1</code> across the rows. Every AI tensor, from an image to a batch of embeddings, is an array with a shape.</p>
+  <p class="l-hi"><code>np.array([40, 60, 50, 15])</code> array banata hai. Ab <code>prices * 1.18</code> har item ko guna karta hai, bina loop. <code>prices[prices &gt; 30]</code> sirf woh items rakhta hai jahan condition sach ho. 2-D array ek grid hai jiska <strong>shape</strong> (2, 3) jaisa: 2 rows, 3 columns. <code>sum(axis=0)</code> columns mein neeche jodta, <code>axis=1</code> rows mein aar-paar. Har AI tensor, image se embeddings ke batch tak, shape wala array hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch22/arrays.py</span></div><pre class="pycode">import numpy as np
+
+prices = np.array([40, 60, 50, 15])
+print(prices * 1.18)                 # maths on every item at once: no loop
+print(prices.sum(), prices.mean(), prices.max())
+print(prices[prices &gt; 30])           # keep only the items where the condition is true
+grid = np.array([[1, 2, 3], [4, 5, 6]])
+print(grid.shape)                    # 2 rows, 3 columns
+print(grid.T)                        # swap rows and columns
+print(grid.sum(axis=0), grid.sum(axis=1))   # down the columns, across the rows</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">[47.2 70.8 59.  17.7]
+165 41.25 60
+[40 60 50]
+(2, 3)
+[[1 4]
+ [2 5]
+ [3 6]]
+[5 7 9] [ 6 15]</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Why it's faster</span><span class="l-hi">Yeh tez kyun hai</span></h2></div>
+<div class="story">
+  <p class="l-en">A Python loop picks up one number, checks its type, does one multiplication, puts it down, and repeats, a million times. NumPy hands the whole block to compiled code that does the same maths in a tight loop, often using special CPU instructions that process several numbers at once. Same answer, many times faster. The rule: if you're looping over numbers, look for the NumPy way.</p>
+  <p class="l-hi">Python loop ek number uthaata hai, uska type jaanchta, ek guna karta, rakhta, aur dohraata hai, das laakh baar. NumPy poora block compiled code ko deta hai jo wahi hisaab kase loop mein karta hai, aksar khaas CPU instructions se jo ek saath kai numbers sambhaalte hain. Wahi jawab, kai guna tez. Niyam: numbers par loop kar rahe ho toh NumPy ka tareeka dhoondho.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch22/speed.py</span></div><pre class="pycode">import time
+import numpy as np
+
+numbers = list(range(1_000_000))
+start = time.perf_counter()
+total = 0
+for n in numbers:
+    total += n * n
+loop_ms = (time.perf_counter() - start) * 1000
+
+arr = np.arange(1_000_000)
+start = time.perf_counter()
+total_np = int((arr * arr).sum())
+np_ms = (time.perf_counter() - start) * 1000
+
+print(total == total_np)
+print(f"python loop: {loop_ms:.0f} ms   numpy: {np_ms:.1f} ms   (~{loop_ms / np_ms:.0f}x faster)")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">True
+python loop: 131 ms   numpy: 3.9 ms   (~34x faster)</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Cosine similarity: how close are two meanings?</span><span class="l-hi">Cosine similarity: do matlab kitne paas?</span></h2></div>
+<div class="story">
+  <p class="l-en">An embedding model turns text into a list of numbers, an arrow pointing somewhere in "meaning space" (Book 1, Ch 13). Texts with similar meanings point in similar directions. <strong>Cosine similarity</strong> measures the angle between two arrows: 1 means the same direction, 0 means unrelated. In NumPy it's one line: the dot product (<code>a @ b</code>) divided by the two lengths. Notice "leave policy" and "holiday rules" score the same: different words, same meaning.</p>
+  <p class="l-hi">Embedding model text ko numbers ki list banata hai, "matlab ki duniya" mein kisi disha ki taraf ek teer (Book 1, Ch 13). Milte-julte matlab wale texts milti-julti disha mein ishaara karte hain. <strong>Cosine similarity</strong> do teeron ke beech ka kon naapti hai: 1 matlab ek hi disha, 0 matlab koi rishta nahi. NumPy mein ek line: dot product (<code>a @ b</code>) bhaag dono lambaaiyan. Dekho "leave policy" aur "holiday rules" ka score barabar: alag shabd, ek matlab.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch22/cosine.py</span></div><pre class="pycode">import numpy as np
+
+# Pretend embeddings (real ones have 384+ numbers; these have 4 so you can read them).
+emb = {
+    "leave policy":    np.array([0.9, 0.1, 0.0, 0.2]),
+    "holiday rules":   np.array([0.8, 0.2, 0.1, 0.3]),
+    "laptop refresh":  np.array([0.1, 0.9, 0.3, 0.0]),
+    "cafeteria menu":  np.array([0.0, 0.1, 0.9, 0.4]),
+}
+
+def cosine(a, b):
+    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+query = np.array([0.85, 0.15, 0.05, 0.25])      # "how many days off do I get?"
+ranked = sorted(emb, key=lambda k: cosine(query, emb[k]), reverse=True)
+for k in ranked:
+    print(f"{cosine(query, emb[k]):.3f}  {k}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">0.994  leave policy
+0.994  holiday rules
+0.274  laptop refresh
+0.180  cafeteria menu</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Searching 10,000 documents in one line</span><span class="l-hi">Ek line mein 10,000 documents search</span></h4>
+  <p class="l-en">Stack all your document embeddings into one matrix (10,000 rows × 384 columns), make every row length 1, and <code>docs @ query</code> gives all 10,000 similarities at once. <code>np.argsort</code> finds the best. That's the core of a vector database; real ones add clever indexes to search billions.</p>
+  <p class="l-hi">Apne saare document embeddings ek matrix mein jamaao (10,000 rows × 384 columns), har row ki lambai 1 karo, aur <code>docs @ query</code> ek saath saari 10,000 similarities deta hai. <code>np.argsort</code> sabse achhe dhoondhta hai. Vector database ka dil yahi hai; asli wale arabon ko search karne ke liye chaalaak indexes jodte hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch22/matrix_search.py</span></div><pre class="pycode">import numpy as np
+
+rng = np.random.default_rng(0)
+docs = rng.normal(size=(10_000, 384))               # 10,000 documents x 384 numbers each
+docs /= np.linalg.norm(docs, axis=1, keepdims=True)  # make every row length 1
+query = docs[1234] + rng.normal(scale=0.05, size=384)
+query /= np.linalg.norm(query)
+scores = docs @ query                               # 10,000 similarities in one line
+top = np.argsort(scores)[::-1][:3]
+print(docs.shape, scores.shape)
+print("best matches:", top.tolist(), np.round(scores[top], 3).tolist())</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(10000, 384) (10000,)
+best matches: [1234, 4590, 8160] [0.761, 0.184, 0.167]</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Shape mismatches</span><span class="l-hi">Shape ka mel na hona</span></h4>
+  <p class="l-en">Most NumPy errors are shapes that don't fit: multiplying a (10000, 384) matrix by a (512,) vector fails with "shapes not aligned". When something breaks, print <code>.shape</code> of everything involved first. It's also why you must embed documents and queries with the <strong>same</strong> model: different models give different lengths and incompatible spaces.</p>
+  <p class="l-hi">Zyaadatar NumPy errors na fit hone wale shapes hain: (10000, 384) matrix ko (512,) vector se guna karna "shapes not aligned" se fail hota hai. Kuch toote toh pehle sabka <code>.shape</code> print karo. Isiliye documents aur queries ko <strong>ek hi</strong> model se embed karna zaroori hai: alag models alag lambaai aur na milne wali duniya dete hain.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>NumPy arrays do maths on every item at once, with no loop.</li><li>Shapes like (rows, columns); <code>axis</code> chooses the direction.</li><li><code>a[a &gt; x]</code> filters by a condition.</li><li>Vectorised code is many times faster than Python loops.</li><li>Cosine similarity <code>a @ b / (|a| |b|)</code> compares embeddings; a matrix product searches many at once.</li></ol>
+  <ol class="l-hi"><li>NumPy arrays har item par ek saath hisaab karte hain, bina loop.</li><li>(rows, columns) jaise shapes; <code>axis</code> disha chunta hai.</li><li><code>a[a &gt; x]</code> condition se filter karta hai.</li><li>Vectorised code Python loops se kai guna tez.</li><li>Cosine similarity <code>a @ b / (|a| |b|)</code> embeddings milaati hai; matrix product kai ek saath search karta hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add a document "annual leave carry forward" with your own 4 numbers to <code>cosine.py</code>. Where does it rank? <span class="level">core</span></p><p class="l-hi"><code>cosine.py</code> mein apne 4 numbers ke saath "annual leave carry forward" document jodo. Uski rank kya aati hai? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">With Ollama and <code>all-minilm</code>, replace the toy vectors with real embeddings (see Chapter 26). <span class="level">stretch</span></p><p class="l-hi">Ollama aur <code>all-minilm</code> ke saath nakli vectors ki jagah asli embeddings lagao (Chapter 26 dekho). <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch21">Ch 21</a><a href="#b3-ch23"><span class="l-en">Ch 23 · Pandas: Tables of Data</span><span class="l-hi">Ch 23 · Pandas: Data ki Tables</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch22">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show;
+  B.bars("scA", [
+    { en: "Python loop, 1M numbers", hi: "Python loop, 10 lakh numbers", v: 111, txt: "111 ms", cls: "box-amb", step: 0 },
+    { en: "NumPy, same maths", hi: "NumPy, wahi hisaab", v: 4.8, txt: "4.8 ms (~23× faster)", cls: "box-sig", step: 1 }
+  ], [
+    ["A plain Python loop squares and adds a million numbers: 111 ms on the author's laptop.", "Saada Python loop das laakh numbers ka square karke jodta hai: author ke laptop par 111 ms."],
+    ["NumPy does the identical maths on the whole array in compiled code: about 23 times faster.", "NumPy poore array par wahi hisaab compiled code mein karta hai: lagbhag 23 guna tez."]
+  ], { max: 115 });
+  (function () {
+    var S = B.stage("scB", "Embedding arrows: leave policy and holiday rules point the same way as the question; cafeteria menu points elsewhere");
+    var s = S.svg; S.height(300);
+    var ox = 140, oy = 260;
+    E(s, "line", { x1: ox, y1: oy, x2: 700, y2: oy, "class": "line" });
+    E(s, "line", { x1: ox, y1: oy, x2: ox, y2: 20, "class": "line" });
+    function arrow(dx, dy, label, cls, k) {
+      var g = E(s, "g", { "class": "anim" });
+      B.arrow(s, g, ox, oy, ox + dx, oy - dy, cls === "line-sig" ? "sig" : cls === "line-amb" ? "amb" : "");
+      E(g, "text", { x: ox + dx + 8, y: oy - dy + 4, "font-size": 13, "font-weight": 600, "class": "mono" }, label);
+      return g;
+    }
+    var q = arrow(420, 140, "question: days off?", "line-sig");
+    var a1 = arrow(440, 120, "leave policy  0.99", "line-sig");
+    var a2 = arrow(400, 185, "holiday rules  0.99", "line-sig");
+    var a3 = arrow(60, 220, "cafeteria menu  0.18", "line-amb");
+    B.scene(S.fig, [
+      ["An embedding is an arrow in meaning space. Here's the question.", "Embedding matlab ki duniya mein teer hai. Yeh raha sawaal."],
+      ["Texts about leave point almost the same way: cosine close to 1.", "Chhutti wale texts lagbhag usi disha mein: cosine 1 ke paas."],
+      ["An unrelated text points somewhere else: cosine near 0. Retrieval keeps the closest arrows.", "Bematlab text kahin aur ishaara karta hai: cosine 0 ke paas. Retrieval sabse paas ke teer rakhta hai."]
+    ], function (i) { show(q, true); show(a1, i >= 1); show(a2, i >= 1); show(a3, i >= 2); });
+  })();
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch23" data-title="Ch 23 · Pandas: Tables of Data"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IV · Chapter 23</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 23 · Python for data and AI</span><span class="l-hi">Chapter 23 · Data aur AI ke liye Python</span></div>
+  <h1><span class="l-en">Pandas: Tables of Data</span><span class="l-hi">Pandas: Data ki Tables</span></h1>
+  <div class="story">
+    <p class="l-en">After every eval run, Haron's team gets a table: question, model, language, correct or not, time taken. Hundreds of rows. Which model is more accurate? Is Hinglish worse? Which mistakes should we look at first? <strong>pandas</strong> answers these questions in one line each. It's a spreadsheet inside Python: a <strong>DataFrame</strong> of rows and named columns that you can filter, group, sort and summarise.</p>
+    <p class="l-hi">Har eval run ke baad Haron ki team ko ek table milti hai: sawaal, model, bhasha, sahi ya nahi, kitna samay. Saikdon rows. Kaunsa model zyaada sahi hai? Kya Hinglish kamzor hai? Kaunsi galtiyan pehle dekhein? <strong>pandas</strong> har sawaal ka jawab ek line mein deta hai. Yeh Python ke andar spreadsheet hai: rows aur naam wale columns ka <strong>DataFrame</strong> jise filter, group, sort aur saaransh kar sakte ho.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">DataFrames: tables with named columns</span><span class="l-hi">DataFrames: naam wale columns ki tables</span></li>
+    <li><b>2</b><span class="l-en">Filtering rows and picking columns</span><span class="l-hi">Rows filter karna aur columns chunna</span></li>
+    <li><b>3</b><span class="l-en"><code>groupby</code> and pivot tables: comparing slices</span><span class="l-hi"><code>groupby</code> aur pivot tables: slices milaana</span></li>
+    <li><b>4</b><span class="l-en">Reading eval results like an AI engineer</span><span class="l-hi">Eval results AI engineer ki tarah padhna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A table in Python</span><span class="l-hi">Python mein table</span></h2></div>
+<div class="story">
+  <p class="l-en">Make a DataFrame from a dict of columns (or read one with <code>pd.read_csv("results.csv")</code>). <code>df.head()</code> shows the first rows. <code>df["model"]</code> is one column. <code>df[df["correct"] == False]</code> keeps the rows where the condition is true: the failures. <code>df.groupby("model")[["correct", "ms"]].mean()</code> splits the table by model and averages each group: accuracy and speed per model, in one line.</p>
+  <p class="l-hi">Columns ke dict se DataFrame banao (ya <code>pd.read_csv("results.csv")</code> se padho). <code>df.head()</code> pehli rows dikhaata hai. <code>df["model"]</code> ek column hai. <code>df[df["correct"] == False]</code> woh rows rakhta hai jahan condition sach ho: failures. <code>df.groupby("model")[["correct", "ms"]].mean()</code> table ko model se baant kar har group ka ausat nikaalta hai: har model ki sateekta aur speed, ek line mein.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch23/eval_results.py</span></div><pre class="pycode">import pandas as pd
+
+results = pd.DataFrame({
+    "question": ["leave days", "wfh days", "dress code", "gym", "carry forward", "laptop", "leave days", "dress code"],
+    "model":    ["small", "small", "small", "small", "big", "big", "big", "big"],
+    "language": ["en", "hi", "en", "hi", "en", "hi", "hi", "en"],
+    "correct":  [True, True, False, True, True, True, True, True],
+    "ms":       [420, 390, 510, 450, 1900, 2100, 1750, 2050],
+})
+print(results.head(3))
+print()
+print(results.groupby("model")[["correct", "ms"]].mean())
+print()
+print(results[results["correct"] == False])</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">     question  model language  correct   ms
+0  leave days  small       en     True  420
+1    wfh days  small       hi     True  390
+2  dress code  small       en    False  510
+
+       correct      ms
+model                 
+big       1.00  1950.0
+small     0.75   442.5
+
+     question  model language  correct   ms
+2  dress code  small       en    False  510</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Slices hide the real story</span><span class="l-hi">Slices asli kahani chhupaate hain</span></h4>
+  <p class="l-en">An overall score can look fine while one group of users suffers. A <strong>pivot table</strong> shows accuracy for each model and each language side by side: here the small model is perfect in English but gets only a third of Hinglish questions right. Then divide accuracy by cost to see value for money. This is exactly how AI teams decide which model to ship (Book 1, Ch 26).</p>
+  <p class="l-hi">Kul score theek dikh sakta hai jabki users ka ek group pareshaan ho. <strong>Pivot table</strong> har model aur har bhasha ki sateekta aamne-saamne dikhaati hai: yahan chhota model English mein perfect hai par Hinglish ke sirf ek-tihaai sawaal sahi karta hai. Phir sateekta ko kharch se bhaag do taaki paise ki keemat dikhe. AI teams theek aise hi tay karti hain kaunsa model ship karein (Book 1, Ch 26).</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch23/slices.py</span></div><pre class="pycode">import pandas as pd
+
+df = pd.DataFrame({
+    "model":    ["small"] * 6 + ["big"] * 6,
+    "language": ["en", "en", "en", "hi", "hi", "hi"] * 2,
+    "correct":  [1, 1, 1, 0, 1, 0,   1, 1, 1, 1, 1, 0],
+    "cost_inr": [0.02] * 6 + [0.40] * 6,
+})
+table = df.pivot_table(index="model", columns="language", values="correct", aggfunc="mean")
+print(table.round(2))
+summary = df.groupby("model").agg(accuracy=("correct", "mean"), cost=("cost_inr", "sum"))
+summary["accuracy_per_rupee"] = summary["accuracy"] / summary["cost"]
+print(summary.round(2))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">language   en    hi
+model              
+big       1.0  0.67
+small     1.0  0.33
+       accuracy  cost  accuracy_per_rupee
+model                                    
+big        0.83  2.40                0.35
+small      0.67  0.12                5.56</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">and/or inside a filter</span><span class="l-hi">Filter ke andar and/or</span></h4>
+  <p class="l-en">To combine conditions on columns, use <code>&amp;</code> and <code>|</code> with brackets around each part: <code>df[(df["model"] == "small") &amp; (df["language"] == "hi")]</code>. Plain <code>and</code>/<code>or</code> raise a confusing "truth value of a Series is ambiguous" error.</p>
+  <p class="l-hi">Columns par conditions jodne ke liye <code>&amp;</code> aur <code>|</code> use karo, har hisse ke aas-paas brackets: <code>df[(df["model"] == "small") &amp; (df["language"] == "hi")]</code>. Saade <code>and</code>/<code>or</code> uljhaane wala "truth value of a Series is ambiguous" error uthaate hain.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A DataFrame is a table with named columns; <code>pd.read_csv</code> loads one.</li><li><code>df[col]</code> picks a column; <code>df[condition]</code> filters rows.</li><li><code>groupby(...).mean()</code> summarises each group.</li><li>Pivot tables compare slices side by side: model × language.</li><li>Combine conditions with <code>&amp;</code> and <code>|</code>, each in brackets.</li></ol>
+  <ol class="l-hi"><li>DataFrame naam wale columns ki table hai; <code>pd.read_csv</code> load karta hai.</li><li><code>df[col]</code> column chunta; <code>df[condition]</code> rows filter karta.</li><li><code>groupby(...).mean()</code> har group ka saaransh deta hai.</li><li>Pivot tables slices aamne-saamne milaati hain: model × bhasha.</li><li>Conditions <code>&amp;</code> aur <code>|</code> se jodo, har ek brackets mein.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">In <code>eval_results.py</code>, show only the big model's Hinglish rows, then sort all rows by <code>ms</code>. <span class="level">core</span></p><p class="l-hi"><code>eval_results.py</code> mein sirf bade model ki Hinglish rows dikhao, phir saari rows <code>ms</code> se sort karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Save the summary table to <code>summary.csv</code> with <code>to_csv</code> and open it in a spreadsheet. <span class="level">core</span></p><p class="l-hi">Summary table <code>to_csv</code> se <code>summary.csv</code> mein save karo aur spreadsheet mein kholo. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch22">Ch 22</a><a href="#b3-ch24"><span class="l-en">Ch 24 · Async and Concurrency</span><span class="l-hi">Ch 24 · Async aur Concurrency</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch23">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "results table", hi: "results table", sen: "8 rows: question, model, language, correct, ms", shi: "8 rows: question, model, language, correct, ms" },
+    { en: "groupby('model')", hi: "groupby('model')", sen: "split into a 'small' pile and a 'big' pile", shi: "'small' aur 'big' ke dher mein baanto" },
+    { en: ".mean()", hi: ".mean()", sen: "average each pile's columns", shi: "har dher ke columns ka ausat" },
+    { en: "summary", hi: "saaransh", sen: "big: 100% · 1950 ms   small: 75% · 442 ms", shi: "big: 100% · 1950 ms   small: 75% · 442 ms" }
+  ], [
+    ["Start with every row of eval results.", "Eval results ki har row se shuru."],
+    ["groupby splits the rows into one pile per model.", "groupby rows ko har model ke ek dher mein baant-ta hai."],
+    ["mean averages each pile: True counts as 1, so the average of 'correct' is the accuracy.", "mean har dher ka ausat leta hai: True 1 gina jaata hai, isliye 'correct' ka ausat hi sateekta hai."],
+    ["One line gives the trade-off: the big model is always right but four times slower.", "Ek line samjhauta dikhaati hai: bada model hamesha sahi par chaar guna dheema."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch24" data-title="Ch 24 · Async and Concurrency"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IV · Chapter 24</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 24 · Python for data and AI</span><span class="l-hi">Chapter 24 · Data aur AI ke liye Python</span></div>
+  <h1><span class="l-en">Async and Concurrency</span><span class="l-hi">Async aur Concurrency</span></h1>
+  <div class="story">
+    <p class="l-en">Haron has 100 customer reviews to summarise with a model. Each call takes 2 seconds, mostly <em>waiting</em> for the server to reply. One after another, that's over three minutes of mostly idle waiting. But while one request waits, why not send the next? <strong>Concurrency</strong> means overlapping the waiting: send many requests, then collect the answers as they arrive. Python's <code>asyncio</code> and threads make it straightforward, and it's how real AI apps process thousands of items without taking all day.</p>
+    <p class="l-hi">Haron ke paas model se saaransh banaane ko 100 customer reviews hain. Har call 2 second leti hai, zyaadatar server ke jawab ka <em>intezaar</em>. Ek ke baad ek, teen minute se zyaada, zyaadatar khaali intezaar. Par jab ek request ruki hai, agli kyun na bhejein? <strong>Concurrency</strong> matlab intezaar ko ek saath karna: kai requests bhejo, phir jawab aate hi ikattha karo. Python ka <code>asyncio</code> aur threads ise aasaan banaate hain, aur asli AI apps aise hi hazaaron items din bhar lagaaye bina process karti hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Waiting versus working: why concurrency helps</span><span class="l-hi">Intezaar vs kaam: concurrency kyun madad karti</span></li>
+    <li><b>2</b><span class="l-en"><code>async</code>, <code>await</code> and <code>asyncio.gather</code></span><span class="l-hi"><code>async</code>, <code>await</code> aur <code>asyncio.gather</code></span></li>
+    <li><b>3</b><span class="l-en">Respecting rate limits with a semaphore</span><span class="l-hi">Semaphore se rate limits ka maan</span></li>
+    <li><b>4</b><span class="l-en">Threads for ordinary blocking code</span><span class="l-hi">Saade blocking code ke liye threads</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">One cook, many pots</span><span class="l-hi">Ek rasoiya, kai bartan</span></h2></div>
+<div class="story">
+  <p class="l-en">A good cook doesn't stand watching one pot boil. They put rice on, then dal, then chai, and attend to whichever is ready. Their hands are never busy with two things at once, but the <em>waiting</em> overlaps. That's <code>asyncio</code>: one Python program that starts many slow tasks, and whenever a task has to wait (<code>await</code>), works on another. Network calls to AI models are almost all waiting, so this is a huge win.</p>
+  <p class="l-hi">Achha rasoiya ek bartan ko ubalte nahi dekhta rehta. Woh chawal chadhata hai, phir daal, phir chai, aur jo tayyar ho use dekhta hai. Uske haath kabhi ek saath do kaam nahi karte, par <em>intezaar</em> ek saath hota hai. Yahi <code>asyncio</code> hai: ek Python program jo kai dheeme kaam shuru karta hai, aur jab kisi kaam ko rukna ho (<code>await</code>), doosre par kaam karta hai. AI models ki network calls lagbhag poori intezaar hain, isliye yeh bahut bada faayda hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">async, await, gather</span><span class="l-hi">async, await, gather</span></h2></div>
+<div class="story">
+  <p class="l-en">Mark a function <code>async def</code> to make it a coroutine. Inside, <code>await</code> something slow (here <code>asyncio.sleep</code> stands in for a network call). <code>asyncio.gather(...)</code> runs many coroutines at the same time and returns all their results, in order. <code>asyncio.run(main())</code> starts the whole thing. Three 1-second calls take 3 seconds one at a time, and 1 second together.</p>
+  <p class="l-hi">Function ko coroutine banaane ke liye <code>async def</code> likho. Andar kuch dheema <code>await</code> karo (yahan <code>asyncio.sleep</code> network call ki jagah hai). <code>asyncio.gather(...)</code> kai coroutines ek saath chalaata hai aur unke saare nateeje kram se lautaata hai. <code>asyncio.run(main())</code> sab shuru karta hai. Teen 1-second calls ek-ek karke 3 second leti hain, aur saath mein 1 second.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch24/sequential_vs_async.py</span></div><pre class="pycode">import asyncio
+import time
+
+async def fake_model_call(question, seconds):
+    await asyncio.sleep(seconds)                 # waiting for the network: the CPU is free
+    return f"answer to {question!r}"
+
+async def main():
+    questions = [("q1", 1.0), ("q2", 1.0), ("q3", 1.0)]
+    start = time.perf_counter()
+    for q, s in questions:
+        await fake_model_call(q, s)              # one after another
+    print(f"one at a time: {time.perf_counter() - start:.1f} s")
+
+    start = time.perf_counter()
+    answers = await asyncio.gather(*(fake_model_call(q, s) for q, s in questions))   # all at once
+    print(f"all together:  {time.perf_counter() - start:.1f} s")
+    print(answers)
+
+asyncio.run(main())</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">one at a time: 3.0 s
+all together:  1.0 s
+["answer to 'q1'", "answer to 'q2'", "answer to 'q3'"]</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Fast, but polite: rate limits</span><span class="l-hi">Tez, par vinamra: rate limits</span></h4>
+  <p class="l-en">AI providers allow only so many requests per minute; send 1,000 at once and most come back as 429 errors. An <code>asyncio.Semaphore(2)</code> is a door that lets only 2 tasks through at a time: the rest wait their turn. Here five calls run two at a time and finish in 3 seconds. Real batch jobs combine this with retries (Chapter 12) and a budget (Chapter 15).</p>
+  <p class="l-hi">AI providers ek minute mein seemit requests allow karte hain; ek saath 1,000 bhejo toh zyaadatar 429 errors ban kar lautti hain. <code>asyncio.Semaphore(2)</code> ek darwaaza hai jo ek baar mein sirf 2 kaamon ko jaane deta hai: baaki apni baari ka intezaar karte hain. Yahan paanch calls do-do karke chalti hain aur 3 second mein khatam. Asli batch jobs ise retries (Chapter 12) aur budget (Chapter 15) ke saath jodte hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch24/semaphore.py</span></div><pre class="pycode">import asyncio
+import time
+
+limit = asyncio.Semaphore(2)                      # at most 2 requests in flight (respect rate limits)
+
+async def call(i):
+    async with limit:
+        print(f"  start {i} at {time.perf_counter() - t0:.1f}s")
+        await asyncio.sleep(1)
+        return i * i
+
+async def main():
+    results = await asyncio.gather(*(call(i) for i in range(5)))
+    print(results, f"total {time.perf_counter() - t0:.1f}s")
+
+t0 = time.perf_counter()
+asyncio.run(main())</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">  start 0 at 0.0s
+  start 1 at 0.0s
+  start 2 at 1.0s
+  start 3 at 1.0s
+  start 4 at 2.0s
+[0, 1, 4, 9, 16] total 3.0s</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Threads for ordinary code</span><span class="l-hi">Saade code ke liye threads</span></h2></div>
+<div class="story">
+  <p class="l-en">Many libraries aren't async: they just block while they wait. For those, a <code>ThreadPoolExecutor</code> runs several calls in parallel threads; <code>pool.map(fn, items)</code> is like a parallel <code>for</code> loop. Threads are great for waiting (network, files), not for heavy maths: for that, use NumPy (Chapter 22) or multiple processes.</p>
+  <p class="l-hi">Kai libraries async nahi hain: intezaar ke waqt bas ruk jaati hain. Unke liye <code>ThreadPoolExecutor</code> kai calls parallel threads mein chalaata hai; <code>pool.map(fn, items)</code> parallel <code>for</code> loop jaisa hai. Threads intezaar (network, files) ke liye badhiya hain, bhaari hisaab ke liye nahi: uske liye NumPy (Chapter 22) ya kai processes.</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch24/threads.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">import time
+from concurrent.futures import ThreadPoolExecutor
+
+def slow_download(url):
+    time.sleep(0.5)                  # an ordinary (non-async) library that waits on the network
+    return f"{url}: done"
+
+urls = [f"https://example.com/page{i}" for i in range(6)]
+start = time.perf_counter()
+with ThreadPoolExecutor(max_workers=6) as pool:
+    for line in pool.map(slow_download, urls):
+        print(line)
+print(f"6 downloads in {time.perf_counter() - start:.1f} s instead of 3.0 s")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">https://example.com/page0: done
+https://example.com/page1: done
+https://example.com/page2: done
+https://example.com/page3: done
+https://example.com/page4: done
+https://example.com/page5: done
+6 downloads in 0.5 s instead of 3.0 s</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Forgetting await, and time.sleep in async code</span><span class="l-hi">await bhoolna, aur async code mein time.sleep</span></h4>
+  <p class="l-en">Calling an async function without <code>await</code> gives you a coroutine object that never runs (Python warns "coroutine was never awaited"). And <code>time.sleep</code> inside async code freezes <em>everything</em>, because it blocks the one cook: use <code>await asyncio.sleep</code> and async libraries.</p>
+  <p class="l-hi">Async function ko bina <code>await</code> bulaane se coroutine object milta hai jo kabhi nahi chalta (Python chetaata hai "coroutine was never awaited"). Aur async code mein <code>time.sleep</code> <em>sab kuch</em> jama deta hai, kyunki woh akele rasoiye ko rok deta hai: <code>await asyncio.sleep</code> aur async libraries use karo.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Concurrency overlaps waiting; AI API calls are mostly waiting.</li><li><code>async def</code> + <code>await</code>; <code>asyncio.gather</code> runs many at once; <code>asyncio.run</code> starts it.</li><li>A semaphore caps how many run at once, to respect rate limits.</li><li><code>ThreadPoolExecutor</code> runs ordinary blocking calls in parallel.</li><li>Never <code>time.sleep</code> in async code; always <code>await</code> coroutines.</li></ol>
+  <ol class="l-hi"><li>Concurrency intezaar ko ek saath karti hai; AI API calls zyaadatar intezaar hain.</li><li><code>async def</code> + <code>await</code>; <code>asyncio.gather</code> kai ek saath; <code>asyncio.run</code> shuru karta hai.</li><li>Semaphore ek saath chalne walon ki seema baandhta hai, rate limits ke liye.</li><li><code>ThreadPoolExecutor</code> saadi blocking calls parallel chalaata hai.</li><li>Async code mein kabhi <code>time.sleep</code> nahi; coroutines ko hamesha <code>await</code>.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">In <code>sequential_vs_async.py</code>, make 10 calls with random waits between 0.5 and 2 seconds. How long does <code>gather</code> take? <span class="level">core</span></p><p class="l-hi"><code>sequential_vs_async.py</code> mein 0.5 se 2 second ke random intezaar wali 10 calls karo. <code>gather</code> kitna samay leta hai? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Change the semaphore to 3 and predict the total time before running. <span class="level">core</span></p><p class="l-hi">Semaphore 3 karo aur chalaane se pehle kul samay ka andaaza lagao. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch23">Ch 23</a><a href="#b3-ch25"><span class="l-en">Ch 25 · Project: A Chatbot with Memory</span><span class="l-hi">Ch 25 · Project: Memory wala Chatbot</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch24">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.columns("scA", [
+    { en: "one at a time", hi: "ek-ek karke", cls: "box-amb", step: 0, items: [
+      { en: "call 1: wait 1s", hi: "call 1: 1s intezaar", step: 0 },
+      { en: "then call 2: wait 1s", hi: "phir call 2: 1s intezaar", step: 0 },
+      { en: "then call 3: wait 1s → 3 s total", hi: "phir call 3: 1s intezaar → kul 3 s", step: 0 } ] },
+    { en: "together (asyncio.gather)", hi: "saath mein (asyncio.gather)", cls: "box-sig", step: 1, items: [
+      { en: "start calls 1, 2 and 3", hi: "calls 1, 2 aur 3 shuru", step: 1 },
+      { en: "all three wait at the same time", hi: "teeno ek saath intezaar", step: 1 },
+      { en: "collect three answers → 1 s total", hi: "teen jawab ikattha → kul 1 s", cls: "box-plm", step: 2 } ] }
+  ], [
+    ["One at a time, every wait adds up: three calls, three seconds.", "Ek-ek karke har intezaar judta hai: teen calls, teen second."],
+    ["With asyncio, all three requests are sent and wait together.", "asyncio ke saath teeno requests bheji jaati hain aur saath intezaar karti hain."],
+    ["The total is the longest single wait, not the sum: one second.", "Kul samay sabse lamba ek intezaar hai, jod nahi: ek second."]
+  ]);
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch25" data-title="Ch 25 · Project: A Chatbot with Memory"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part V · Chapter 25</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 25 · Build with AI</span><span class="l-hi">Chapter 25 · AI ke saath banao</span></div>
+  <h1><span class="l-en">Project: A Chatbot with Memory</span><span class="l-hi">Project: Memory wala Chatbot</span></h1>
+  <div class="story">
+    <p class="l-en">Time to build something real with everything you know. In this project you write a chatbot that runs on your own laptop: it talks to a local model, remembers the conversation, handles commands like <code>/clear</code>, and saves its history to a file. Every piece comes from a chapter you've read: strings (3), loops (6), lists and dicts (7, 9), functions (10), errors (12), files and JSON (13), classes (15) and HTTP (21). Read the code slowly; you can understand every line now.</p>
+    <p class="l-hi">Ab jo kuch jaante ho usse kuch asli banaane ka samay. Is project mein aap aisa chatbot likhte ho jo aapke apne laptop par chale: local model se baat kare, baatcheet yaad rakhe, <code>/clear</code> jaise commands sambhaale, aur history file mein save kare. Har hissa padhe hue chapter se aata hai: strings (3), loops (6), lists aur dicts (7, 9), functions (10), errors (12), files aur JSON (13), classes (15) aur HTTP (21). Code dheere padho; ab aap har line samajh sakte ho.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Design: what a chatbot needs</span><span class="l-hi">Design: chatbot ko kya chahiye</span></li>
+    <li><b>2</b><span class="l-en">The ChatBot class: memory as a list of messages</span><span class="l-hi">ChatBot class: messages ki list yaani memory</span></li>
+    <li><b>3</b><span class="l-en">Commands, saving, and a memory limit</span><span class="l-hi">Commands, save karna, aur memory ki seema</span></li>
+    <li><b>4</b><span class="l-en">Running it for real on your laptop</span><span class="l-hi">Apne laptop par sach mein chalaana</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">The plan</span><span class="l-hi">Plan</span></h2></div>
+<div class="story">
+  <p class="l-en">Before writing code, write the plan in plain words. A user types a line. If it's a command, handle it. Otherwise add it to the history, send the system instructions plus the most recent messages to the model, add the model's reply to the history, save the history, and show the reply. Repeat until the user quits.</p>
+  <p class="l-hi">Code likhne se pehle plan saade shabdon mein likho. User ek line likhta hai. Command ho toh sambhaalo. Warna history mein jodo, system instructions aur haal ke messages model ko bhejo, model ka jawab history mein jodo, history save karo, aur jawab dikhao. User ke band karne tak dohraao.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">The whole chatbot</span><span class="l-hi">Poora chatbot</span></h2></div>
+<div class="story">
+  <p class="l-en">Here's the complete program. <code>chat()</code> is the twelve-line model call from Chapter 21. The <code>ChatBot</code> class keeps the system message and the history (a list of message dicts), and a <code>max_messages</code> limit so the memory never grows past the model's budget. <code>ask</code> follows the plan exactly; <code>handle</code> deals with commands first. So that the book can show a real run, this version plays a scripted conversation; <code>chatbot_cli.py</code> is the interactive one you type into. Watch what happens to "What is my name?" before and after <code>/clear</code>.</p>
+  <p class="l-hi">Yeh raha poora program. <code>chat()</code> Chapter 21 ki barah-line model call hai. <code>ChatBot</code> class system message aur history (message dicts ki list) rakhti hai, aur <code>max_messages</code> seema taaki memory model ke budget se aage kabhi na badhe. <code>ask</code> plan ko theek follow karta hai; <code>handle</code> pehle commands sambhaalta hai. Book asli run dikha sake isliye yeh version likhi hui baatcheet chalaata hai; <code>chatbot_cli.py</code> interactive wala hai jisme aap type karte ho. Dekho "What is my name?" ka <code>/clear</code> se pehle aur baad kya hota hai.</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch25/chatbot.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""A command-line chatbot with memory, on your laptop model.
+This version plays a scripted conversation so it runs on its own; chatbot_cli.py is the interactive one."""
+import json
+import urllib.request
+from pathlib import Path
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+class ChatBot:
+    def __init__(self, system, max_messages=8, save_to="chat_history.json"):
+        self.system = {"role": "system", "content": system}
+        self.history = []
+        self.max_messages = max_messages
+        self.path = Path(save_to)
+
+    def ask(self, text):
+        self.history.append({"role": "user", "content": text})
+        recent = self.history[-self.max_messages:]          # memory = the most recent messages
+        reply = chat([self.system] + recent)
+        self.history.append({"role": "assistant", "content": reply})
+        self.path.write_text(json.dumps(self.history, indent=1), encoding="utf-8")
+        return reply
+
+    def handle(self, line):
+        if line == "/clear":
+            self.history.clear()
+            return "(memory cleared)"
+        if line == "/history":
+            return f"({len(self.history)} messages so far)"
+        return self.ask(line)
+
+bot = ChatBot("You are Haron, a friendly chai-stall assistant. Reply in one short sentence.")
+for line in ["Hi! My name is Asha.", "What's a good snack with chai?", "What is my name?", "/history", "/clear", "What is my name?"]:
+    print("you  :", line)
+    print("haron:", bot.handle(line))
+bot.path.unlink()</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Memory is just a list you choose to send</span><span class="l-hi">Memory bas ek list hai jo aap bhejna chunte ho</span></h4>
+  <p class="l-en">The model itself remembers nothing between calls (Book 1, Ch 2 and 15). The bot "remembers" Asha's name only because <code>ask</code> re-sends the earlier messages every time. After <code>/clear</code> empties the list, the knowledge is gone. Slicing <code>history[-max_messages:]</code> is the simplest memory policy; Book 1 shows smarter ones (summaries, long-term memory stores).</p>
+  <p class="l-hi">Model khud calls ke beech kuch yaad nahi rakhta (Book 1, Ch 2 aur 15). Bot Asha ka naam sirf isliye "yaad" rakhta hai kyunki <code>ask</code> har baar pichhle messages dobara bhejta hai. <code>/clear</code> list khaali kare toh gyaan gaya. <code>history[-max_messages:]</code> slice karna sabse saadi memory policy hai; Book 1 behtar wale dikhaati hai (summaries, long-term memory stores).</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Make it interactive</span><span class="l-hi">Interactive banao</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>input("you  : ")</code> waits for the user to type a line and returns it as a string. Wrap it in a <code>while True:</code> loop with a <code>/quit</code> command to <code>break</code> out, and you have a real chat in your terminal. Install Ollama and the model once (<code>ollama pull qwen3:4b</code>), then run <code>python chatbot_cli.py</code>.</p>
+  <p class="l-hi"><code>input("you  : ")</code> user ke line type karne ka intezaar karta aur use string ki tarah lautaata hai. Use <code>while True:</code> loop mein lapeto aur bahar <code>break</code> karne ke liye <code>/quit</code> command do, toh terminal mein asli chat taiyaar. Ollama aur model ek baar install karo (<code>ollama pull qwen3:4b</code>), phir <code>python chatbot_cli.py</code> chalao.</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch25/chatbot_cli.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""Interactive version: run  python chatbot_cli.py  and type. Commands: /clear, /history, /quit"""
+from chatbot import ChatBot   # reuse the class above (it runs its demo once on import, then you chat)
+
+bot = ChatBot("You are Haron, a friendly assistant. Keep answers short.")
+while True:
+    line = input("you  : ").strip()
+    if line in ("/quit", "/exit"):
+        break
+    if line:
+        print("haron:", bot.handle(line))</pre><div class="pybar"></div><pre class="pyout" hidden></pre></div>
+
+<div class="callout harness">
+  <span class="tag"><span class="l-en">Make it yours</span><span class="l-hi">Apna banao</span></span>
+  <h4><span class="l-en">Five upgrades, each from a chapter</span><span class="l-hi">Paanch sudhaar, har ek ek chapter se</span></h4>
+  <p class="l-en">(1) Load the saved history at start-up so the bot remembers you tomorrow (Ch 13). (2) Wrap the model call in try/except with a friendly message when Ollama isn't running (Ch 12). (3) Add <code>/model NAME</code> with <code>match</code> (Ch 5). (4) Stream the reply word by word (Ch 17; Ollama sends JSON lines when <code>stream</code> is true). (5) Count tokens per reply and stop at a daily budget (Ch 15).</p>
+  <p class="l-hi">(1) Shuruaat mein save ki history load karo taaki bot kal bhi yaad rakhe (Ch 13). (2) Model call ko try/except mein lapeto, Ollama na chal raha ho toh dostana message (Ch 12). (3) <code>match</code> se <code>/model NAME</code> jodo (Ch 5). (4) Jawab shabd-dar-shabd stream karo (Ch 17; <code>stream</code> true hone par Ollama JSON lines bhejta hai). (5) Har jawab ke tokens gino aur roz ke budget par ruko (Ch 15).</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Plan in words first, then turn each step into code.</li><li>A chatbot is a class holding a system message and a history list.</li><li>Each turn: append, send recent messages, append the reply, save.</li><li>Memory is whatever you re-send; clearing the list clears the memory.</li><li><code>input()</code> in a <code>while True</code> loop makes it interactive.</li></ol>
+  <ol class="l-hi"><li>Pehle shabdon mein plan, phir har kadam code mein.</li><li>Chatbot ek class hai jo system message aur history list rakhti hai.</li><li>Har baari: jodo, haal ke messages bhejo, jawab jodo, save karo.</li><li>Memory woh hai jo aap dobara bhejte ho; list khaali toh memory khaali.</li><li><code>while True</code> loop mein <code>input()</code> ise interactive banata hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Do upgrade (1): load <code>chat_history.json</code> in <code>__init__</code> if it exists. <span class="level">core</span></p><p class="l-hi">Sudhaar (1) karo: <code>chat_history.json</code> ho toh <code>__init__</code> mein load karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Give the bot a different personality in the system message, in Hinglish. <span class="level">core</span></p><p class="l-hi">System message mein bot ko alag shakhsiyat do, Hinglish mein. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Do upgrade (4): streaming. <span class="level">stretch</span></p><p class="l-hi">Sudhaar (4) karo: streaming. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch24">Ch 24</a><a href="#b3-ch26"><span class="l-en">Ch 26 · Project: Your Own RAG and Agent</span><span class="l-hi">Ch 26 · Project: Apna RAG aur Agent</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch25">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "user types", hi: "user likhta", sen: "input() → a string", shi: "input() → string" },
+    { en: "command?", hi: "command?", sen: "/clear, /history → handle it", shi: "/clear, /history → sambhaalo" },
+    { en: "append to history", hi: "history mein jodo", sen: '{"role": "user", ...}', shi: '{"role": "user", ...}' },
+    { en: "call the model", hi: "model bulao", sen: "system + last N messages", shi: "system + aakhri N messages" },
+    { en: "append reply, save", hi: "jawab jodo, save", sen: "history → chat_history.json", shi: "history → chat_history.json" },
+    { en: "show, repeat", hi: "dikhao, dohraao", sen: "until /quit", shi: "/quit tak" }
+  ], [
+    ["The user types a line; Python receives it as a string.", "User line likhta hai; Python use string ki tarah paata hai."],
+    ["Commands are handled by our code, never sent to the model.", "Commands hamara code sambhaalta hai, model ko kabhi nahi jaate."],
+    ["Everything else becomes a user message in the history list.", "Baaki sab history list mein user message banta hai."],
+    ["The model gets the instructions plus the recent messages: that's its whole memory.", "Model ko instructions plus haal ke messages milte hain: yahi uski poori memory hai."],
+    ["The reply joins the history, and the history is saved as JSON.", "Jawab history mein judta hai, aur history JSON ki tarah save hoti hai."],
+    ["Show the reply and wait for the next line.", "Jawab dikhao aur agli line ka intezaar karo."]
+  ], { perRow: 3 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch26" data-title="Ch 26 · Project: Your Own RAG and Agent"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part V · Chapter 26</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 26 · Build with AI</span><span class="l-hi">Chapter 26 · AI ke saath banao</span></div>
+  <h1><span class="l-en">Project: Your Own RAG and Agent</span><span class="l-hi">Project: Apna RAG aur Agent</span></h1>
+  <div class="story">
+    <p class="l-en">The last project puts the two most important AI patterns into your hands, built from plain Python you now understand. <strong>RAG</strong>: turn documents into embeddings, find the ones closest to a question, and have the model answer only from them. An <strong>agent</strong>: let the model choose tools by replying with JSON, run the tools with your code, and loop until it has an answer. Books 1 and 2 explain these ideas in depth; here you'll see that each is about forty lines of Python.</p>
+    <p class="l-hi">Aakhri project do sabse zaroori AI patterns aapke haathon mein deta hai, ab samajh aane wale saade Python se bane. <strong>RAG</strong>: documents ko embeddings banao, sawaal ke sabse paas wale dhoondho, aur model ko sirf unhi se jawab dene do. <strong>Agent</strong>: model ko JSON jawab se tools chunne do, apne code se tools chalao, aur jawab milne tak loop karo. Books 1 aur 2 in ideas ko gehraai se samjhaati hain; yahan dikhega ki har ek lagbhag chaalees lines ka Python hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">RAG step by step: embed, search, answer with citations</span><span class="l-hi">RAG kadam-dar-kadam: embed, search, citations ke saath jawab</span></li>
+    <li><b>2</b><span class="l-en">An agent: tools, a JSON protocol and a loop</span><span class="l-hi">Agent: tools, JSON protocol aur loop</span></li>
+    <li><b>3</b><span class="l-en">Where every line comes from in this book</span><span class="l-hi">Har line is book mein kahan se aayi</span></li>
+    <li><b>4</b><span class="l-en">What to learn next</span><span class="l-hi">Aage kya seekhein</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Mini RAG</span><span class="l-hi">Mini RAG</span></h2></div>
+<div class="story">
+  <p class="l-en">Four HR policy documents are embedded once with the <code>all-minilm</code> model (a list of numbers per document, as a NumPy matrix, Ch 22). For each question: embed it, compute cosine similarity with every document in one line (<code>doc_vecs @ q</code>), take the top two, and put them in the prompt with the instruction "answer only from the documents, cite them, or say I don't know". The third question isn't covered by any document: watch for an honest "I don't know".</p>
+  <p class="l-hi">Chaar HR policy documents ek baar <code>all-minilm</code> model se embed hote hain (har document ke liye numbers ki list, NumPy matrix ki tarah, Ch 22). Har sawaal ke liye: use embed karo, ek line mein har document se cosine similarity nikaalo (<code>doc_vecs @ q</code>), top do lo, aur unhe prompt mein "sirf documents se jawab do, cite karo, ya kaho pata nahi" instruction ke saath rakho. Teesra sawaal kisi document mein nahi: imaandaar "I don't know" dekho.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch26/mini_rag.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""Mini RAG: embed a few documents, find the closest ones to a question, answer from them."""
+import json
+import urllib.request
+import numpy as np
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+def embed(texts):
+    body = json.dumps({"model": "all-minilm", "input": texts}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/embed", data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return np.array(json.loads(r.read())["embeddings"])
+
+DOCS = [
+    "Leave: employees get 24 paid days a year; up to 8 unused days carry forward.",
+    "Travel: book economy for flights under 6 hours; business class above 6 hours with VP approval.",
+    "Laptops: refreshed every 3 years; report a lost laptop to IT within 24 hours.",
+    "Expenses: submit claims within 30 days; meals up to INR 1,500 per day while travelling.",
+]
+doc_vecs = embed(DOCS)
+doc_vecs /= np.linalg.norm(doc_vecs, axis=1, keepdims=True)
+
+def answer(question, k=2):
+    q = embed([question])[0]
+    q /= np.linalg.norm(q)
+    best = np.argsort(doc_vecs @ q)[::-1][:k]              # cosine similarity, top k
+    context = "\n".join(f"[{i}] {DOCS[i]}" for i in best)
+    reply = chat([{"role": "system", "content": "Answer only from the documents and cite [number]. If they don't say, reply: I don't know."},
+                  {"role": "user", "content": f"Documents:\n{context}\n\nQuestion: {question}"}])
+    return best.tolist(), reply
+
+for q in ["How many leave days can I carry forward?", "Can I fly business class to Delhi (2 hours)?", "What's the dress code?"]:
+    used, reply = answer(q)
+    print(f"Q: {q}\n   docs {used} -&gt; {reply}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Mini agent</span><span class="l-hi">Mini agent</span></h2></div>
+<div class="story">
+  <p class="l-en">Two tools are registered with the <code>@tool</code> decorator (Ch 18); their docstrings become the menu the model reads. The model replies with JSON: either a tool request or a final answer. Our loop (Ch 6) has a step limit, parses the JSON inside try/except because model output can be messy (Ch 12), looks up the function and unpacks its arguments with <code>**</code> (Ch 10, 11), and feeds the result back as the next message (Ch 9).</p>
+  <p class="l-hi">Do tools <code>@tool</code> decorator (Ch 18) se register hote hain; unke docstrings woh menu bante hain jo model padhta hai. Model JSON se jawab deta hai: ya tool request ya aakhri jawab. Hamare loop (Ch 6) mein step limit hai, woh JSON try/except mein parse karta hai kyunki model output gadbad ho sakta hai (Ch 12), function dhoondh kar <code>**</code> se arguments kholta hai (Ch 10, 11), aur nateeja agle message ki tarah wapas deta hai (Ch 9).</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch26/mini_agent.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""Mini agent: the model picks tools by replying with JSON; our code runs them; repeat until done."""
+import json
+import re
+import urllib.request
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+TOOLS = {}
+def tool(fn):                                 # the decorator from Chapter 18
+    TOOLS[fn.__name__] = fn
+    return fn
+
+@tool
+def inr_rate(currency: str) -&gt; float:
+    """INR per unit of a currency (made-up snapshot)."""
+    return {"USD": 84.1, "EUR": 91.3, "AED": 22.9}[currency.upper()]
+
+@tool
+def multiply(a: float, b: float) -&gt; float:
+    """Multiply two numbers."""
+    return round(a * b, 2)
+
+SYSTEM = ("You are a currency agent. Tools: " + "; ".join(f"{n}: {f.__doc__}" for n, f in TOOLS.items()) +
+          '\nTo use a tool reply ONLY with JSON like {"tool": "multiply", "args": {"a": 2, "b": 3}}.'
+          '\nWhen you know the answer reply ONLY with JSON like {"final": "..."}.')
+
+messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "How many rupees is 250 US dollars?"}]
+for step in range(1, 7):                      # a loop with a step limit (Chapter 6)
+    reply = chat(messages)
+    try:
+        action = json.loads(re.search(r"\{.*\}", reply, re.S).group(0))
+    except (AttributeError, json.JSONDecodeError):    # Chapter 12: never trust model output
+        messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": "Reply with one JSON object."}]
+        continue
+    if "final" in action:
+        print(f"step {step}: FINAL -&gt; {action['final']}")
+        break
+    result = TOOLS[action["tool"]](**action["args"])  # Chapter 10: look up the function, unpack the args
+    print(f"step {step}: {action['tool']}({action['args']}) -&gt; {result}")
+    messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"Tool result: {result}"}]
+print("check:", 250 * 84.1)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">You can now read real AI code</span><span class="l-hi">Ab aap asli AI code padh sakte ho</span></h4>
+  <p class="l-en">Every lab in Book 1 (<code>code2/</code>) and Book 2's provider-agnostic harness (<code>code/harness/</code>) uses only what this book taught: functions, classes, dicts, JSON, HTTP, exceptions, generators, decorators, type hints and tests. Open them next. When you meet a framework like LangGraph or an official SDK, you'll recognise the same patterns wearing nicer clothes.</p>
+  <p class="l-hi">Book 1 ka har lab (<code>code2/</code>) aur Book 2 ka provider-agnostic harness (<code>code/harness/</code>) sirf wahi use karta hai jo is book ne sikhaaya: functions, classes, dicts, JSON, HTTP, exceptions, generators, decorators, type hints aur tests. Inhe aage kholo. Jab LangGraph jaisa framework ya official SDK mile, wahi patterns achhe kapdon mein pehchaan loge.</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Where to go next</span><span class="l-hi">Aage kahan jaayein</span></h2></div>
+<figure class="scene" id="scB"></figure>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>RAG = embed documents once, embed the question, rank by cosine similarity, answer from the top ones with citations.</li><li>An agent = tools in a registry, a JSON reply protocol, and a loop with a step limit.</li><li>Model output is untrusted: parse it carefully and have a fallback.</li><li>Both patterns are built from this book's basics.</li><li>Next: read Book 1's labs, then build your own project.</li></ol>
+  <ol class="l-hi"><li>RAG = documents ek baar embed, sawaal embed, cosine similarity se rank, top walon se citations ke saath jawab.</li><li>Agent = registry mein tools, JSON jawab protocol, aur step limit wala loop.</li><li>Model output par bharosa nahi: dhyaan se parse karo aur fallback rakho.</li><li>Dono patterns is book ki buniyaadi cheezon se bane hain.</li><li>Aage: Book 1 ke labs padho, phir apna project banao.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add three documents about your own college or office to <code>mini_rag.py</code> and ask questions about them. <span class="level">core</span></p><p class="l-hi"><code>mini_rag.py</code> mein apne college ya office ke teen documents jodo aur unke baare mein sawaal poochho. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Give the agent a third tool, <code>add(a, b)</code>, and ask "How many rupees is 100 USD plus 50 EUR?". <span class="level">core</span></p><p class="l-hi">Agent ko teesra tool <code>add(a, b)</code> do aur poochho "100 USD plus 50 EUR kitne rupaye?". <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Combine both: give the agent a <code>search_policies(question)</code> tool that runs the mini RAG. That's an agentic RAG system. <span class="level">stretch</span></p><p class="l-hi">Dono jodo: agent ko <code>search_policies(question)</code> tool do jo mini RAG chalaaye. Yahi agentic RAG system hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch25">Ch 25</a><a href="#b3-index"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch26">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "embed the documents", hi: "documents embed karo", sen: "once: 4 × 384 numbers (NumPy)", shi: "ek baar: 4 × 384 numbers (NumPy)" },
+    { en: "embed the question", hi: "sawaal embed karo", sen: "384 numbers", shi: "384 numbers" },
+    { en: "rank by cosine", hi: "cosine se rank", sen: "doc_vecs @ q → top 2", shi: "doc_vecs @ q → top 2" },
+    { en: "answer from them", hi: "unse jawab", sen: "cite [n], or say I don't know", shi: "[n] cite karo, ya kaho pata nahi" }
+  ], [
+    ["Turn every document into an embedding, once, and keep them in a matrix.", "Har document ko ek baar embedding banao, aur matrix mein rakho."],
+    ["For each question, embed it with the same model.", "Har sawaal ko usi model se embed karo."],
+    ["One matrix product scores every document; keep the closest two.", "Ek matrix product har document ko score karta hai; sabse paas ke do rakho."],
+    ["Give the model only those, with strict instructions to cite or admit it doesn't know.", "Model ko sirf woh do, cite karne ya pata nahi maanne ke sakht instructions ke saath."]
+  ], { perRow: 4 });
+  B.flow("scB", [
+    { en: "Book 1: AI Engineer", hi: "Book 1: AI Engineer", sen: "prompts, RAG, agents, evals, production", shi: "prompts, RAG, agents, evals, production" },
+    { en: "Book 1 labs (code2/)", hi: "Book 1 labs (code2/)", sen: "run and change every one", shi: "har ek chalao aur badlo" },
+    { en: "Book 2: the Harness", hi: "Book 2: Harness", sen: "build an agent platform from scratch", shi: "shunya se agent platform banao" },
+    { en: "your project", hi: "aapka project", sen: "a real problem, with evals", shi: "asli samasya, evals ke saath" }
+  ], [
+    ["Read Book 1 for the full picture of AI engineering.", "AI engineering ki poori tasveer ke liye Book 1 padho."],
+    ["Run and modify its labs: they're plain Python now.", "Uske labs chalao aur badlo: ab yeh saada Python hain."],
+    ["Book 2 builds a complete agent harness, for when you want to go deep.", "Book 2 poora agent harness banaati hai, jab gehre jaana ho."],
+    ["Then solve a real problem of your own, and measure it.", "Phir apni ek asli samasya hal karo, aur use naapo."]
   ], { perRow: 4 });
 })();
 if (window.Book && Book.pyex) Book.pyex();
@@ -16641,6 +17674,8 @@ if (window.Book && Book.pyex) Book.pyex();
         out.textContent = B.lang() === "hi" ? "Python load ho raha hai (pehli baar ~10 MB)…" : "Loading Python (first time, about 10 MB)…";
         loadPython().then(function (py) {
           var buf = "", src = code.innerText;
+          // the browser already runs an event loop, so a top-level asyncio.run(x) becomes await x
+          src = src.replace(/^asyncio\.run\((.*)\)\s*$/gm, "await $1");
           py.setStdout({ batched: function (t) { buf += t + "\n"; } });
           py.setStderr({ batched: function (t) { buf += t + "\n"; } });
           out.textContent = B.lang() === "hi" ? "Chal raha hai…" : "Running…";
@@ -17551,6 +18586,296 @@ window.QUIZ = {
       a: 0, w: ["A valid credential tells you a lot; a missing one only 'unknown origin'.", "Valid credential bahut batata; gaayab sirf 'anjaan srot'."] }
   ]
 };
+
+/* Book 3 quizzes, merged into window.QUIZ by package_single_html.py (same format as quiz.js). */
+Object.assign(window.QUIZ, {
+  "b3-ch01": [
+    { q: ["In what order does Python run the lines of a simple program?", "Saade program ki lines Python kis kram mein chalaata hai?"],
+      o: [["Top to bottom, one at a time", "Upar se neeche, ek-ek karke"], ["All at once", "Sab ek saath"], ["Bottom to top", "Neeche se upar"]], a: 0,
+      w: ["Like a recipe: each step in order.", "Recipe ki tarah: har kadam kram se."] },
+    { q: ["Why does <code>Print(\"hi\")</code> fail?", "<code>Print(\"hi\")</code> kyun fail hota hai?"],
+      o: [["Python is case-sensitive; the function is print", "Python chhote-bade akshar maanta hai; function print hai"], ["Quotes are wrong", "Quotes galat hain"], ["You need a semicolon", "Semicolon chahiye"]], a: 0,
+      w: ["The error even suggests: Did you mean 'print'?", "Error khud sujhaata hai: Did you mean 'print'?"] },
+    { q: ["Which part of an error message should you read first?", "Error message ka kaunsa hissa pehle padhna chahiye?"],
+      o: [["The last line", "Aakhri line"], ["The first word", "Pehla shabd"], ["None of it", "Kuch nahi"]], a: 0,
+      w: ["It names the error type and what went wrong.", "Woh error ka type aur kya galat hua batati hai."] }
+  ],
+  "b3-ch02": [
+    { q: ["What does <code>=</code> mean in Python?", "Python mein <code>=</code> ka matlab?"],
+      o: [["Stick this name on this value", "Yeh naam is value par chipkao"], ["Check if two things are equal", "Do cheezein barabar hain jaancho"], ["Add two numbers", "Do numbers jodo"]], a: 0,
+      w: ["Comparing uses ==.", "Tulna ke liye == hai."] },
+    { q: ["After <code>cups = 3</code>, <code>total = 40 * cups</code>, <code>cups = 4</code>: what is total?", "<code>cups = 3</code>, <code>total = 40 * cups</code>, <code>cups = 4</code> ke baad total kya hai?"],
+      o: [["120", "120"], ["160", "160"], ["Error", "Error"]], a: 0,
+      w: ["total doesn't update itself; recalculate it.", "total apne aap update nahi hota; dobara nikaalo."] },
+    { q: ["What type is <code>\"5\"</code>?", "<code>\"5\"</code> ka type kya hai?"],
+      o: [["str (text)", "str (text)"], ["int", "int"], ["float", "float"]], a: 0,
+      w: ["Quotes make text; int(\"5\") converts it.", "Quotes text banaate hain; int(\"5\") badalta hai."] }
+  ],
+  "b3-ch03": [
+    { q: ["For <code>name = \"HARON\"</code>, what is <code>name[0]</code>?", "<code>name = \"HARON\"</code> ke liye <code>name[0]</code> kya hai?"],
+      o: [["H", "H"], ["A", "A"], ["N", "N"]], a: 0,
+      w: ["Positions start at 0.", "Jagahein 0 se shuru."] },
+    { q: ["What does <code>name[1:4]</code> give for \"HARON\"?", "\"HARON\" ke liye <code>name[1:4]</code> kya deta hai?"],
+      o: [["ARO", "ARO"], ["ARON", "ARON"], ["HAR", "HAR"]], a: 0,
+      w: ["From 1 up to but not including 4.", "1 se 4 se pehle tak."] },
+    { q: ["What does an f-string like <code>f\"Hi {name}\"</code> do?", "<code>f\"Hi {name}\"</code> jaisi f-string kya karti hai?"],
+      o: [["Puts the value of name into the text", "name ki value text mein daalti hai"], ["Prints the word name", "name shabd print karti hai"], ["Makes the text bold", "Text bold karti hai"]], a: 0,
+      w: ["That's how prompt templates are filled.", "Prompt templates aise hi bharte hain."] }
+  ],
+  "b3-ch04": [
+    { q: ["What is <code>7 // 2</code>?", "<code>7 // 2</code> kya hai?"],
+      o: [["3", "3"], ["3.5", "3.5"], ["1", "1"]], a: 0,
+      w: ["// is floor division: how many whole times.", "// floor division hai: kitni poori baar."] },
+    { q: ["Why does <code>0.1 + 0.2</code> print 0.30000000000000004?", "<code>0.1 + 0.2</code> 0.30000000000000004 kyun print karta hai?"],
+      o: [["Floats can't store most decimals exactly", "Floats zyaadatar decimals sateek nahi rakh sakte"], ["Python has a bug", "Python mein bug hai"], ["It's random", "Yeh random hai"]], a: 0,
+      w: ["Round when you display money.", "Paisa dikhaate samay round karo."] },
+    { q: ["Which value counts as False?", "Kaunsi value False maani jaati hai?"],
+      o: [["An empty string \"\"", "Khaali string \"\""], ["\"no\"", "\"no\""], ["-1", "-1"]], a: 0,
+      w: ["Zero, empty containers and None are falsy.", "Zero, khaali containers aur None falsy hain."] }
+  ],
+  "b3-ch05": [
+    { q: ["In an if/elif/else chain, which block runs?", "if/elif/else kadi mein kaunsa block chalta hai?"],
+      o: [["The first one whose condition is true", "Pehla jiski condition sach ho"], ["All true ones", "Saare sach wale"], ["Always the else", "Hamesha else"]], a: 0,
+      w: ["The rest are skipped.", "Baaki chhoot jaate hain."] },
+    { q: ["How does Python know which lines belong to an if?", "Python kaise jaanta hai kaunsi lines if ki hain?"],
+      o: [["By indentation", "Indentation se"], ["By curly brackets", "Curly brackets se"], ["By blank lines", "Khaali lines se"]], a: 0,
+      w: ["Use 4 spaces.", "4 spaces use karo."] },
+    { q: ["Model routing in AI apps is usually…", "AI apps mein model routing aksar…"],
+      o: [["if/elif/else rules picking the cheapest suitable model", "if/elif/else niyam jo sabse sasta laayak model chunein"], ["random", "random"], ["always the biggest model", "hamesha sabse bada model"]], a: 0,
+      w: ["Easy questions go to small, cheap models.", "Aasaan sawaal chhote, saste models ko."] }
+  ],
+  "b3-ch06": [
+    { q: ["What does <code>range(3)</code> give?", "<code>range(3)</code> kya deta hai?"],
+      o: [["0, 1, 2", "0, 1, 2"], ["1, 2, 3", "1, 2, 3"], ["0, 1, 2, 3", "0, 1, 2, 3"]], a: 0,
+      w: ["It stops before the end value.", "Aakhri value se pehle rukta hai."] },
+    { q: ["What does <code>continue</code> do?", "<code>continue</code> kya karta hai?"],
+      o: [["Skips to the next lap", "Agle chakkar par koodta hai"], ["Leaves the loop", "Loop se bahar"], ["Restarts the program", "Program dobara shuru"]], a: 0,
+      w: ["break leaves the loop.", "break loop se bahar nikalta hai."] },
+    { q: ["What must every agent loop have?", "Har agent loop mein kya hona chahiye?"],
+      o: [["Stop rules, including a step limit", "Stop niyam, step limit samet"], ["No end", "Koi ant nahi"], ["Exactly 3 steps", "Theek 3 steps"]], a: 0,
+      w: ["Otherwise it can run (and spend) forever.", "Warna hamesha chal (aur kharch) sakta hai."] }
+  ],
+  "b3-ch07": [
+    { q: ["After <code>b = a</code> and <code>b.append(4)</code>, what happens to a?", "<code>b = a</code> aur <code>b.append(4)</code> ke baad a ka kya hota hai?"],
+      o: [["It changes too: same list", "Woh bhi badalta hai: wahi list"], ["Nothing", "Kuch nahi"], ["Error", "Error"]], a: 0,
+      w: ["Use a.copy() for a separate list.", "Alag list ke liye a.copy()."] },
+    { q: ["What does <code>x = x.sort()</code> leave in x?", "<code>x = x.sort()</code> x mein kya chhodta hai?"],
+      o: [["None", "None"], ["The sorted list", "Sorted list"], ["The old list", "Purani list"]], a: 0,
+      w: ["sort() sorts in place and returns None.", "sort() apni jagah sort karke None lautaata hai."] },
+    { q: ["<code>history[-2:]</code> gives…", "<code>history[-2:]</code> deta hai…"],
+      o: [["the last two messages", "aakhri do messages"], ["the first two", "pehle do"], ["everything but two", "do chhod kar sab"]], a: 0,
+      w: ["A simple memory policy.", "Saadi memory policy."] }
+  ],
+  "b3-ch08": [
+    { q: ["What happens if you try to change a tuple item?", "Tuple ka item badalne ki koshish par kya hota hai?"],
+      o: [["TypeError: tuples can't be changed", "TypeError: tuples badal nahi sakte"], ["It changes", "Badal jaata hai"], ["Nothing", "Kuch nahi"]], a: 0,
+      w: ["Tuples are fixed records.", "Tuples tay records hain."] },
+    { q: ["What does <code>set(tags)</code> do?", "<code>set(tags)</code> kya karta hai?"],
+      o: [["Keeps each tag once", "Har tag ek baar rakhta hai"], ["Sorts the tags", "Tags sort karta hai"], ["Counts the tags", "Tags ginta hai"]], a: 0,
+      w: ["Sets have no duplicates and no order.", "Sets mein duplicates aur kram nahi."] },
+    { q: ["<code>a &amp; b</code> on two sets gives…", "Do sets par <code>a &amp; b</code> deta hai…"],
+      o: [["items in both", "dono mein wale items"], ["items in either", "kisi mein bhi wale"], ["items only in a", "sirf a wale"]], a: 0,
+      w: ["| is either, - is only in the first.", "| kisi mein bhi, - sirf pehle mein."] }
+  ],
+  "b3-ch09": [
+    { q: ["What does <code>prices.get(\"juice\", 0)</code> return if juice is missing?", "juice na ho toh <code>prices.get(\"juice\", 0)</code> kya lautaata hai?"],
+      o: [["0", "0"], ["KeyError", "KeyError"], ["None always", "Hamesha None"]], a: 0,
+      w: ["get never crashes; it uses the default.", "get kabhi crash nahi; default use karta hai."] },
+    { q: ["How do you loop over keys and values together?", "Keys aur values saath mein kaise loop karein?"],
+      o: [["for k, v in d.items():", "for k, v in d.items():"], ["for k, v in d:", "for k, v in d:"], ["for k in d.values():", "for k in d.values():"]], a: 0,
+      w: [".items() gives pairs.", ".items() jode deta hai."] },
+    { q: ["A chat request to a model is…", "Model ko chat request…"],
+      o: [["a list of {\"role\", \"content\"} dicts", "{\"role\", \"content\"} dicts ki list"], ["one long string", "ek lamba string"], ["a tuple of numbers", "numbers ka tuple"]], a: 0,
+      w: ["Roles are system, user and assistant.", "Roles system, user aur assistant hain."] }
+  ],
+  "b3-ch10": [
+    { q: ["What does a function without <code>return</code> give back?", "Bina <code>return</code> ka function kya lautaata hai?"],
+      o: [["None", "None"], ["0", "0"], ["the last printed value", "aakhri print hui value"]], a: 0,
+      w: ["print shows; return hands back.", "print dikhaata; return lautaata."] },
+    { q: ["A variable created inside a function is…", "Function ke andar bana variable…"],
+      o: [["local to that call", "us call tak local"], ["visible everywhere", "har jagah dikhta"], ["saved forever", "hamesha save"]], a: 0,
+      w: ["That's scope.", "Yahi scope hai."] },
+    { q: ["To an AI agent, a tool is…", "AI agent ke liye tool…"],
+      o: [["a function your code calls when the model asks", "function jo model ke maangne par aapka code bulaata hai"], ["a part of the model", "model ka hissa"], ["a website", "website"]], a: 0,
+      w: ["The model only writes the name and arguments.", "Model sirf naam aur arguments likhta hai."] }
+  ],
+  "b3-ch11": [
+    { q: ["<code>**options</code> in a function definition collects…", "Function definition mein <code>**options</code> ikattha karta hai…"],
+      o: [["named arguments into a dict", "named arguments dict mein"], ["positional values into a list", "positional values list mein"], ["nothing", "kuch nahi"]], a: 0,
+      w: ["*args gathers positional ones into a tuple.", "*args positional walon ko tuple mein."] },
+    { q: ["What does a recursive function always need?", "Recursive function ko hamesha kya chahiye?"],
+      o: [["A base case where it stops", "Base case jahan ruke"], ["A loop", "Loop"], ["A class", "Class"]], a: 0,
+      w: ["Without one: RecursionError.", "Uske bina: RecursionError."] },
+    { q: ["<code>sorted(results, key=lambda r: r[\"score\"])</code> sorts by…", "<code>sorted(results, key=lambda r: r[\"score\"])</code> kisse sort karta hai?"],
+      o: [["each result's score", "har result ka score"], ["the dict keys", "dict keys"], ["random order", "random kram"]], a: 0,
+      w: ["A lambda is a one-line function.", "Lambda ek-line function hai."] }
+  ],
+  "b3-ch12": [
+    { q: ["Which except should you usually write?", "Aksar kaunsa except likhna chahiye?"],
+      o: [["A specific one, like except ValueError:", "Khaas, jaise except ValueError:"], ["A bare except:", "Khaali except:"], ["except: pass", "except: pass"]], a: 0,
+      w: ["Bare except hides real bugs.", "Khaali except asli bugs chhupaata hai."] },
+    { q: ["When does a <code>finally</code> block run?", "<code>finally</code> block kab chalta hai?"],
+      o: [["Every time", "Har baar"], ["Only on errors", "Sirf errors par"], ["Never", "Kabhi nahi"]], a: 0,
+      w: ["else runs only on success.", "else sirf safalta par."] },
+    { q: ["What is exponential backoff?", "Exponential backoff kya hai?"],
+      o: [["Waiting twice as long before each retry", "Har retry se pehle dugna intezaar"], ["Giving up at once", "Turant haar"], ["Retrying instantly forever", "Hamesha turant retry"]], a: 0,
+      w: ["It gives a busy server time to recover.", "Vyast server ko sambhalne ka samay deta hai."] }
+  ],
+  "b3-ch13": [
+    { q: ["Why open files with <code>with</code>?", "Files <code>with</code> se kyun kholein?"],
+      o: [["The file is closed for you, even after an error", "File aapke liye band hoti hai, error ke baad bhi"], ["It's faster", "Tez hai"], ["It's required", "Zaroori hai"]], a: 0,
+      w: ["No forgotten open files.", "Koi bhooli khuli file nahi."] },
+    { q: ["What does mode <code>\"w\"</code> do to an existing file?", "Mode <code>\"w\"</code> maujooda file ka kya karta hai?"],
+      o: [["Empties it and writes fresh", "Khaali karke naya likhta hai"], ["Adds to the end", "Aakhir mein jodta hai"], ["Only reads", "Sirf padhta hai"]], a: 0,
+      w: ["Use \"a\" to append.", "Jodne ke liye \"a\"."] },
+    { q: ["JSONL is…", "JSONL kya hai?"],
+      o: [["one JSON object per line: the AI dataset format", "har line ek JSON object: AI dataset format"], ["a compressed JSON", "compressed JSON"], ["a spreadsheet", "spreadsheet"]], a: 0,
+      w: ["Used for fine-tuning and evals.", "Fine-tuning aur evals ke liye."] }
+  ],
+  "b3-ch14": [
+    { q: ["What does <code>if __name__ == \"__main__\":</code> protect?", "<code>if __name__ == \"__main__\":</code> kya bachata hai?"],
+      o: [["Code that should run only when the file is run directly", "Code jo sirf file seedhi chalne par chale"], ["Secret keys", "Secret keys"], ["Imports", "Imports"]], a: 0,
+      w: ["It won't run on import.", "Import par nahi chalta."] },
+    { q: ["Why use a virtual environment?", "Virtual environment kyun?"],
+      o: [["Each project gets its own packages and versions", "Har project ke apne packages aur versions"], ["It's faster", "Tez hai"], ["It's required by Python", "Python maangta hai"]], a: 0,
+      w: ["Installs for one project can't break another.", "Ek project ke install doosre ko nahi todte."] },
+    { q: ["Why is naming your file <code>random.py</code> a problem?", "Apni file ka naam <code>random.py</code> rakhna kyun dikkat hai?"],
+      o: [["import random loads your file instead of Python's", "import random Python ki jagah aapki file load karta hai"], ["It's not allowed", "Allowed nahi"], ["No problem", "Koi dikkat nahi"]], a: 0,
+      w: ["Give your files their own names.", "Files ko apne naam do."] }
+  ],
+  "b3-ch15": [
+    { q: ["What is <code>self</code> inside a method?", "Method ke andar <code>self</code> kya hai?"],
+      o: [["The object the method was called on", "Woh object jis par method bulaaya gaya"], ["The class name", "Class ka naam"], ["A global variable", "Global variable"]], a: 0,
+      w: ["support.ask(q) means Agent.ask(support, q).", "support.ask(q) matlab Agent.ask(support, q)."] },
+    { q: ["When does <code>__init__</code> run?", "<code>__init__</code> kab chalta hai?"],
+      o: [["Every time a new object is built", "Har baar naya object bante samay"], ["Once per program", "Program mein ek baar"], ["Never automatically", "Kabhi apne aap nahi"]], a: 0,
+      w: ["It sets up the object's attributes.", "Object ke attributes set karta hai."] },
+    { q: ["Two objects of the same class…", "Ek hi class ke do objects…"],
+      o: [["keep their own data", "apna data rakhte hain"], ["share all data", "saara data baant-te hain"], ["can't exist", "nahi ho sakte"]], a: 0,
+      w: ["Blueprint versus houses.", "Naksha vs ghar."] }
+  ],
+  "b3-ch16": [
+    { q: ["<code>class UpperTool(Tool):</code> means…", "<code>class UpperTool(Tool):</code> matlab…"],
+      o: [["UpperTool inherits from Tool", "UpperTool Tool se inherit karta hai"], ["Tool inherits from UpperTool", "Tool UpperTool se inherit karta hai"], ["They're unrelated", "Inka rishta nahi"]], a: 0,
+      w: ["It can override parts of Tool.", "Woh Tool ke hisse badal sakta hai."] },
+    { q: ["Which special method controls what <code>print(obj)</code> shows?", "Kaunsa special method tay karta hai <code>print(obj)</code> kya dikhaaye?"],
+      o: [["__repr__", "__repr__"], ["__len__", "__len__"], ["__init__", "__init__"]], a: 0,
+      w: ["__len__ powers len(obj).", "__len__ len(obj) chalaata hai."] },
+    { q: ["What does <code>@dataclass</code> write for you?", "<code>@dataclass</code> aapke liye kya likhta hai?"],
+      o: [["__init__, __repr__ and __eq__", "__init__, __repr__ aur __eq__"], ["Tests", "Tests"], ["A database", "Database"]], a: 0,
+      w: ["Great for simple records like messages.", "Messages jaise saade records ke liye badhiya."] }
+  ],
+  "b3-ch17": [
+    { q: ["<code>[p for p in prices if p &lt; 50]</code> gives…", "<code>[p for p in prices if p &lt; 50]</code> deta hai…"],
+      o: [["the prices under 50", "50 se kam daam"], ["True or False", "True ya False"], ["the count", "ginti"]], a: 0,
+      w: ["A comprehension with a filter.", "Filter wali comprehension."] },
+    { q: ["What does <code>yield</code> do?", "<code>yield</code> kya karta hai?"],
+      o: [["Hands back one value and pauses", "Ek value lautaa kar rukta hai"], ["Ends the program", "Program khatam"], ["Raises an error", "Error uthaata hai"]], a: 0,
+      w: ["The generator resumes when the next value is asked for.", "Agli value maangne par generator phir chalta hai."] },
+    { q: ["Streaming a model's answer word by word uses…", "Model ka jawab shabd-dar-shabd stream karna use karta hai…"],
+      o: [["a generator", "generator"], ["a tuple", "tuple"], ["a set", "set"]], a: 0,
+      w: ["Each loop lap gets the next chunk.", "Har chakkar agla tukda leta hai."] }
+  ],
+  "b3-ch18": [
+    { q: ["<code>@timer</code> above <code>def f</code> means…", "<code>def f</code> ke upar <code>@timer</code> matlab…"],
+      o: [["f = timer(f)", "f = timer(f)"], ["timer = f(timer)", "timer = f(timer)"], ["a comment", "comment"]], a: 0,
+      w: ["A decorator wraps a function.", "Decorator function ko lapet-ta hai."] },
+    { q: ["What must a wrapper return?", "Wrapper ko kya lautaana chahiye?"],
+      o: [["The real function's result", "Asli function ka nateeja"], ["Nothing", "Kuch nahi"], ["The time taken", "Laga samay"]], a: 0,
+      w: ["Otherwise every decorated function returns None.", "Warna har decorated function None lautaata hai."] },
+    { q: ["A <code>with</code> block guarantees…", "<code>with</code> block pakka karta hai…"],
+      o: [["the cleanup runs, even after an error", "safaai chalegi, error ke baad bhi"], ["no errors happen", "koi error nahi"], ["faster code", "tez code"]], a: 0,
+      w: ["That's why files always close.", "Isiliye files hamesha band hoti hain."] }
+  ],
+  "b3-ch19": [
+    { q: ["Does Python check type hints when it runs?", "Kya Python chalte samay type hints jaanchta hai?"],
+      o: [["No: they're for people and tools", "Nahi: yeh logon aur tools ke liye"], ["Yes, always", "Haan, hamesha"], ["Only for ints", "Sirf ints ke liye"]], a: 0,
+      w: ["Use Pydantic to validate at run time.", "Chalte samay jaanchne ke liye Pydantic."] },
+    { q: ["Pydantic given <code>\"priority\": \"2\"</code> for an int field…", "int field ke liye <code>\"priority\": \"2\"</code> milne par Pydantic…"],
+      o: [["converts it to 2", "use 2 bana deta hai"], ["crashes", "crash"], ["ignores it", "nazarandaaz"]], a: 0,
+      w: ["It converts safe values and rejects bad ones.", "Surakshit values badalta, kharaab thukraata."] },
+    { q: ["<code>model_json_schema()</code> is useful because…", "<code>model_json_schema()</code> kaam ka kyun?"],
+      o: [["AI tools and structured outputs are described with JSON Schema", "AI tools aur structured outputs JSON Schema se bataaye jaate hain"], ["it makes code faster", "code tez karta hai"], ["it saves files", "files save karta hai"]], a: 0,
+      w: ["One class: schema, validation and typed object.", "Ek class: schema, validation aur typed object."] }
+  ],
+  "b3-ch20": [
+    { q: ["How does pytest find tests?", "pytest tests kaise dhoondhta hai?"],
+      o: [["Functions named test_… in files named test_…", "test_ se shuru files mein test_ wale functions"], ["Any function", "Koi bhi function"], ["Comments with TEST", "TEST wale comments"]], a: 0,
+      w: ["Each test uses plain assert.", "Har test saada assert use karta hai."] },
+    { q: ["What does <code>breakpoint()</code> do?", "<code>breakpoint()</code> kya karta hai?"],
+      o: [["Pauses the program so you can inspect variables", "Program rokta hai taaki variables dekh sako"], ["Deletes a line", "Line mitaata hai"], ["Ends the program", "Program khatam"]], a: 0,
+      w: ["It opens the pdb debugger.", "pdb debugger kholta hai."] },
+    { q: ["Tests versus evals:", "Tests vs evals:"],
+      o: [["Tests check exact code behaviour; evals measure varied AI behaviour", "Tests sateek code behaviour jaanchte; evals badalte AI behaviour naapte"], ["They're the same", "Ek hi hain"], ["Evals are for CSS", "Evals CSS ke liye"]], a: 0,
+      w: ["You'll write both.", "Aap dono likhoge."] }
+  ],
+  "b3-ch21": [
+    { q: ["Which method sends data to a server?", "Server ko data kaunsa method bhejta hai?"],
+      o: [["POST", "POST"], ["GET", "GET"], ["SLEEP", "SLEEP"]], a: 0,
+      w: ["GET fetches.", "GET laata hai."] },
+    { q: ["Status 429 means…", "Status 429 ka matlab…"],
+      o: [["too many requests: slow down and retry", "bahut requests: dheere, phir retry"], ["not found", "nahi mila"], ["all good", "sab theek"]], a: 0,
+      w: ["Retry 429 and 5xx with backoff.", "429 aur 5xx backoff ke saath retry."] },
+    { q: ["Where should an API key live?", "API key kahan rehni chahiye?"],
+      o: [["In an environment variable", "Environment variable mein"], ["In the code", "Code mein"], ["In the URL", "URL mein"]], a: 0,
+      w: ["Code gets shared; keys must not.", "Code share hota hai; keys nahi."] }
+  ],
+  "b3-ch22": [
+    { q: ["<code>prices * 1.18</code> on a NumPy array…", "NumPy array par <code>prices * 1.18</code>…"],
+      o: [["multiplies every item at once", "har item ek saath guna karta hai"], ["repeats the array", "array dohraata hai"], ["errors", "error"]], a: 0,
+      w: ["No loop needed.", "Loop nahi chahiye."] },
+    { q: ["Cosine similarity of 1 means…", "Cosine similarity 1 ka matlab…"],
+      o: [["same direction: very similar meaning", "ek hi disha: bahut milta matlab"], ["opposite meaning", "ulta matlab"], ["unrelated", "bematlab"]], a: 0,
+      w: ["Near 0 means unrelated.", "0 ke paas matlab bematlab."] },
+    { q: ["What's the first thing to print when NumPy complains?", "NumPy shikaayat kare toh pehle kya print karein?"],
+      o: [["The .shape of each array", "Har array ka .shape"], ["The whole array", "Poora array"], ["Nothing", "Kuch nahi"]], a: 0,
+      w: ["Most errors are shape mismatches.", "Zyaadatar errors shape ka mel na hona."] }
+  ],
+  "b3-ch23": [
+    { q: ["<code>df.groupby(\"model\")[\"correct\"].mean()</code> gives…", "<code>df.groupby(\"model\")[\"correct\"].mean()</code> deta hai…"],
+      o: [["accuracy per model", "har model ki sateekta"], ["the number of rows", "rows ki ginti"], ["the first row", "pehli row"]], a: 0,
+      w: ["True counts as 1.", "True 1 gina jaata hai."] },
+    { q: ["How do you combine two conditions in a pandas filter?", "pandas filter mein do conditions kaise jodein?"],
+      o: [["(a) &amp; (b), each in brackets", "(a) &amp; (b), har ek brackets mein"], ["a and b", "a and b"], ["a, b", "a, b"]], a: 0,
+      w: ["Plain and/or raise an ambiguity error.", "Saade and/or ambiguity error uthaate hain."] },
+    { q: ["Why look at a pivot table by language?", "Bhasha ke hisaab se pivot table kyun dekhein?"],
+      o: [["A good overall score can hide a weak slice", "Achha kul score kamzor slice chhupa sakta hai"], ["It's prettier", "Sundar hai"], ["It's required", "Zaroori hai"]], a: 0,
+      w: ["The small model was weak in Hinglish.", "Chhota model Hinglish mein kamzor tha."] }
+  ],
+  "b3-ch24": [
+    { q: ["Why does asyncio speed up many API calls?", "asyncio kai API calls tez kyun karta hai?"],
+      o: [["The waiting overlaps", "Intezaar ek saath hota hai"], ["The CPU gets faster", "CPU tez hota hai"], ["The calls get shorter", "Calls chhoti hoti hain"]], a: 0,
+      w: ["Network calls are mostly waiting.", "Network calls zyaadatar intezaar hain."] },
+    { q: ["What does <code>asyncio.Semaphore(2)</code> do?", "<code>asyncio.Semaphore(2)</code> kya karta hai?"],
+      o: [["Lets only 2 tasks run at a time", "Ek baar mein sirf 2 kaam chalne deta hai"], ["Runs everything twice", "Sab do baar chalaata hai"], ["Stops after 2 seconds", "2 second baad rukta hai"]], a: 0,
+      w: ["Used to respect rate limits.", "Rate limits ke maan ke liye."] },
+    { q: ["What happens if you use <code>time.sleep</code> inside async code?", "Async code mein <code>time.sleep</code> use karne se kya hota hai?"],
+      o: [["Everything freezes while it sleeps", "Sote samay sab jam jaata hai"], ["Nothing special", "Kuch khaas nahi"], ["It speeds up", "Tez hota hai"]], a: 0,
+      w: ["Use await asyncio.sleep.", "await asyncio.sleep use karo."] }
+  ],
+  "b3-ch25": [
+    { q: ["How does the chatbot 'remember' your name?", "Chatbot aapka naam kaise 'yaad' rakhta hai?"],
+      o: [["It re-sends earlier messages each time", "Har baar pichhle messages dobara bhejta hai"], ["The model learns it", "Model seekh leta hai"], ["It's stored in the model's weights", "Model ke weights mein rakha"]], a: 0,
+      w: ["Clear the list and the memory is gone.", "List khaali toh memory gayi."] },
+    { q: ["Why handle /clear in our code, not the model?", "/clear ko model ki jagah hamare code mein kyun sambhaalein?"],
+      o: [["Commands are app actions, not questions", "Commands app ke kaam hain, sawaal nahi"], ["The model can't read slashes", "Model slash nahi padh sakta"], ["It's faster to type", "Type karna tez"]], a: 0,
+      w: ["Our code decides, the model answers.", "Hamara code tay karta, model jawab deta."] },
+    { q: ["What makes the chatbot interactive?", "Chatbot ko interactive kya banata hai?"],
+      o: [["input() inside a while True loop", "while True loop mein input()"], ["a class", "class"], ["JSON", "JSON"]], a: 0,
+      w: ["With a /quit command to break.", "break ke liye /quit command ke saath."] }
+  ],
+  "b3-ch26": [
+    { q: ["In the mini RAG, how are documents ranked?", "Mini RAG mein documents kaise rank hote hain?"],
+      o: [["By cosine similarity with the question", "Sawaal se cosine similarity se"], ["Alphabetically", "Varnmala se"], ["By length", "Lambai se"]], a: 0,
+      w: ["doc_vecs @ q scores them all at once.", "doc_vecs @ q sabko ek saath score karta hai."] },
+    { q: ["How does the mini agent run a tool?", "Mini agent tool kaise chalaata hai?"],
+      o: [["Looks up the function in a registry and calls it with **args", "Registry mein function dhoondh kar **args se bulaata hai"], ["The model runs it", "Model chalaata hai"], ["It asks the user", "User se poochhta hai"]], a: 0,
+      w: ["The model only writes JSON.", "Model sirf JSON likhta hai."] },
+    { q: ["Why parse the model's JSON inside try/except?", "Model ka JSON try/except mein kyun parse karein?"],
+      o: [["Model output can be broken", "Model output toota ho sakta hai"], ["JSON is slow", "JSON dheema hai"], ["It's required by Python", "Python maangta hai"]], a: 0,
+      w: ["Ask again for one JSON object.", "Ek JSON object dobara maango."] }
+  ]
+});
 
 </script>
 <script>

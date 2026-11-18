@@ -93,7 +93,10 @@ def example(key):
     src = open(path, encoding="utf-8").read()
     shown = "\n".join(l for l in src.rstrip("\n").split("\n") if not l.startswith("# book:")).strip("\n")
     outp = os.path.join(CODE, key + ".out.txt")
-    out = open(outp, encoding="utf-8").read().rstrip("\n") if os.path.exists(outp) else "(run python book3/make_examples.py)"
+    if os.path.exists(outp):
+        out = open(outp, encoding="utf-8").read().rstrip("\n")
+    else:                                   # interactive programs ("skip") have no recorded output to show
+        out = "" if "# book: skip" in src else "(run python book3/make_examples.py)"
     runnable = "0" if ("# book: no-run" in src or "# book: skip" in src) else "1"
     where = "" if runnable == "1" else ('<span><span class="l-en">run this one on your computer</span>'
                                         '<span class="l-hi">ise apne computer par chalao</span></span>')

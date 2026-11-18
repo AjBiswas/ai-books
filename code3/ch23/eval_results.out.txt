@@ -1,0 +1,12 @@
+     question  model language  correct   ms
+0  leave days  small       en     True  420
+1    wfh days  small       hi     True  390
+2  dress code  small       en    False  510
+
+       correct      ms
+model                 
+big       1.00  1950.0
+small     0.75   442.5
+
+     question  model language  correct   ms
+2  dress code  small       en    False  510

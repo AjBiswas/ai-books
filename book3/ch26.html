@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 26 · Project: Your Own RAG and Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part V · Chapter 26</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 26 · Build with AI</span><span class="l-hi">Chapter 26 · AI ke saath banao</span></div>
+  <h1><span class="l-en">Project: Your Own RAG and Agent</span><span class="l-hi">Project: Apna RAG aur Agent</span></h1>
+  <div class="story">
+    <p class="l-en">The last project puts the two most important AI patterns into your hands, built from plain Python you now understand. <strong>RAG</strong>: turn documents into embeddings, find the ones closest to a question, and have the model answer only from them. An <strong>agent</strong>: let the model choose tools by replying with JSON, run the tools with your code, and loop until it has an answer. Books 1 and 2 explain these ideas in depth; here you'll see that each is about forty lines of Python.</p>
+    <p class="l-hi">Aakhri project do sabse zaroori AI patterns aapke haathon mein deta hai, ab samajh aane wale saade Python se bane. <strong>RAG</strong>: documents ko embeddings banao, sawaal ke sabse paas wale dhoondho, aur model ko sirf unhi se jawab dene do. <strong>Agent</strong>: model ko JSON jawab se tools chunne do, apne code se tools chalao, aur jawab milne tak loop karo. Books 1 aur 2 in ideas ko gehraai se samjhaati hain; yahan dikhega ki har ek lagbhag chaalees lines ka Python hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">RAG step by step: embed, search, answer with citations</span><span class="l-hi">RAG kadam-dar-kadam: embed, search, citations ke saath jawab</span></li>
+    <li><b>2</b><span class="l-en">An agent: tools, a JSON protocol and a loop</span><span class="l-hi">Agent: tools, JSON protocol aur loop</span></li>
+    <li><b>3</b><span class="l-en">Where every line comes from in this book</span><span class="l-hi">Har line is book mein kahan se aayi</span></li>
+    <li><b>4</b><span class="l-en">What to learn next</span><span class="l-hi">Aage kya seekhein</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Mini RAG</span><span class="l-hi">Mini RAG</span></h2></div>
+<div class="story">
+  <p class="l-en">Four HR policy documents are embedded once with the <code>all-minilm</code> model (a list of numbers per document, as a NumPy matrix, Ch 22). For each question: embed it, compute cosine similarity with every document in one line (<code>doc_vecs @ q</code>), take the top two, and put them in the prompt with the instruction "answer only from the documents, cite them, or say I don't know". The third question isn't covered by any document: watch for an honest "I don't know".</p>
+  <p class="l-hi">Chaar HR policy documents ek baar <code>all-minilm</code> model se embed hote hain (har document ke liye numbers ki list, NumPy matrix ki tarah, Ch 22). Har sawaal ke liye: use embed karo, ek line mein har document se cosine similarity nikaalo (<code>doc_vecs @ q</code>), top do lo, aur unhe prompt mein "sirf documents se jawab do, cite karo, ya kaho pata nahi" instruction ke saath rakho. Teesra sawaal kisi document mein nahi: imaandaar "I don't know" dekho.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch26/mini_rag.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""Mini RAG: embed a few documents, find the closest ones to a question, answer from them."""
+import json
+import urllib.request
+import numpy as np
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+def embed(texts):
+    body = json.dumps({"model": "all-minilm", "input": texts}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/embed", data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return np.array(json.loads(r.read())["embeddings"])
+
+DOCS = [
+    "Leave: employees get 24 paid days a year; up to 8 unused days carry forward.",
+    "Travel: book economy for flights under 6 hours; business class above 6 hours with VP approval.",
+    "Laptops: refreshed every 3 years; report a lost laptop to IT within 24 hours.",
+    "Expenses: submit claims within 30 days; meals up to INR 1,500 per day while travelling.",
+]
+doc_vecs = embed(DOCS)
+doc_vecs /= np.linalg.norm(doc_vecs, axis=1, keepdims=True)
+
+def answer(question, k=2):
+    q = embed([question])[0]
+    q /= np.linalg.norm(q)
+    best = np.argsort(doc_vecs @ q)[::-1][:k]              # cosine similarity, top k
+    context = "\n".join(f"[{i}] {DOCS[i]}" for i in best)
+    reply = chat([{"role": "system", "content": "Answer only from the documents and cite [number]. If they don't say, reply: I don't know."},
+                  {"role": "user", "content": f"Documents:\n{context}\n\nQuestion: {question}"}])
+    return best.tolist(), reply
+
+for q in ["How many leave days can I carry forward?", "Can I fly business class to Delhi (2 hours)?", "What's the dress code?"]:
+    used, reply = answer(q)
+    print(f"Q: {q}\n   docs {used} -&gt; {reply}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Mini agent</span><span class="l-hi">Mini agent</span></h2></div>
+<div class="story">
+  <p class="l-en">Two tools are registered with the <code>@tool</code> decorator (Ch 18); their docstrings become the menu the model reads. The model replies with JSON: either a tool request or a final answer. Our loop (Ch 6) has a step limit, parses the JSON inside try/except because model output can be messy (Ch 12), looks up the function and unpacks its arguments with <code>**</code> (Ch 10, 11), and feeds the result back as the next message (Ch 9).</p>
+  <p class="l-hi">Do tools <code>@tool</code> decorator (Ch 18) se register hote hain; unke docstrings woh menu bante hain jo model padhta hai. Model JSON se jawab deta hai: ya tool request ya aakhri jawab. Hamare loop (Ch 6) mein step limit hai, woh JSON try/except mein parse karta hai kyunki model output gadbad ho sakta hai (Ch 12), function dhoondh kar <code>**</code> se arguments kholta hai (Ch 10, 11), aur nateeja agle message ki tarah wapas deta hai (Ch 9).</p>
+</div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch26/mini_agent.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">"""Mini agent: the model picks tools by replying with JSON; our code runs them; repeat until done."""
+import json
+import re
+import urllib.request
+
+def chat(messages, model="qwen3:4b"):
+    """Send a conversation to the local model (Ollama) and return its reply text."""
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": True,
+                       "options": {"temperature": 0, "num_predict": 4096}}).encode()
+    req = urllib.request.Request("http://localhost:11434/api/chat", data=body,
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=900) as r:
+        return json.loads(r.read())["message"]["content"].strip()
+
+TOOLS = {}
+def tool(fn):                                 # the decorator from Chapter 18
+    TOOLS[fn.__name__] = fn
+    return fn
+
+@tool
+def inr_rate(currency: str) -&gt; float:
+    """INR per unit of a currency (made-up snapshot)."""
+    return {"USD": 84.1, "EUR": 91.3, "AED": 22.9}[currency.upper()]
+
+@tool
+def multiply(a: float, b: float) -&gt; float:
+    """Multiply two numbers."""
+    return round(a * b, 2)
+
+SYSTEM = ("You are a currency agent. Tools: " + "; ".join(f"{n}: {f.__doc__}" for n, f in TOOLS.items()) +
+          '\nTo use a tool reply ONLY with JSON like {"tool": "multiply", "args": {"a": 2, "b": 3}}.'
+          '\nWhen you know the answer reply ONLY with JSON like {"final": "..."}.')
+
+messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": "How many rupees is 250 US dollars?"}]
+for step in range(1, 7):                      # a loop with a step limit (Chapter 6)
+    reply = chat(messages)
+    try:
+        action = json.loads(re.search(r"\{.*\}", reply, re.S).group(0))
+    except (AttributeError, json.JSONDecodeError):    # Chapter 12: never trust model output
+        messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": "Reply with one JSON object."}]
+        continue
+    if "final" in action:
+        print(f"step {step}: FINAL -&gt; {action['final']}")
+        break
+    result = TOOLS[action["tool"]](**action["args"])  # Chapter 10: look up the function, unpack the args
+    print(f"step {step}: {action['tool']}({action['args']}) -&gt; {result}")
+    messages += [{"role": "assistant", "content": reply}, {"role": "user", "content": f"Tool result: {result}"}]
+print("check:", 250 * 84.1)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">(run python book3/make_examples.py)</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">You can now read real AI code</span><span class="l-hi">Ab aap asli AI code padh sakte ho</span></h4>
+  <p class="l-en">Every lab in Book 1 (<code>code2/</code>) and Book 2's provider-agnostic harness (<code>code/harness/</code>) uses only what this book taught: functions, classes, dicts, JSON, HTTP, exceptions, generators, decorators, type hints and tests. Open them next. When you meet a framework like LangGraph or an official SDK, you'll recognise the same patterns wearing nicer clothes.</p>
+  <p class="l-hi">Book 1 ka har lab (<code>code2/</code>) aur Book 2 ka provider-agnostic harness (<code>code/harness/</code>) sirf wahi use karta hai jo is book ne sikhaaya: functions, classes, dicts, JSON, HTTP, exceptions, generators, decorators, type hints aur tests. Inhe aage kholo. Jab LangGraph jaisa framework ya official SDK mile, wahi patterns achhe kapdon mein pehchaan loge.</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Where to go next</span><span class="l-hi">Aage kahan jaayein</span></h2></div>
+<figure class="scene" id="scB"></figure>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>RAG = embed documents once, embed the question, rank by cosine similarity, answer from the top ones with citations.</li><li>An agent = tools in a registry, a JSON reply protocol, and a loop with a step limit.</li><li>Model output is untrusted: parse it carefully and have a fallback.</li><li>Both patterns are built from this book's basics.</li><li>Next: read Book 1's labs, then build your own project.</li></ol>
+  <ol class="l-hi"><li>RAG = documents ek baar embed, sawaal embed, cosine similarity se rank, top walon se citations ke saath jawab.</li><li>Agent = registry mein tools, JSON jawab protocol, aur step limit wala loop.</li><li>Model output par bharosa nahi: dhyaan se parse karo aur fallback rakho.</li><li>Dono patterns is book ki buniyaadi cheezon se bane hain.</li><li>Aage: Book 1 ke labs padho, phir apna project banao.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add three documents about your own college or office to <code>mini_rag.py</code> and ask questions about them. <span class="level">core</span></p><p class="l-hi"><code>mini_rag.py</code> mein apne college ya office ke teen documents jodo aur unke baare mein sawaal poochho. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Give the agent a third tool, <code>add(a, b)</code>, and ask "How many rupees is 100 USD plus 50 EUR?". <span class="level">core</span></p><p class="l-hi">Agent ko teesra tool <code>add(a, b)</code> do aur poochho "100 USD plus 50 EUR kitne rupaye?". <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Combine both: give the agent a <code>search_policies(question)</code> tool that runs the mini RAG. That's an agentic RAG system. <span class="level">stretch</span></p><p class="l-hi">Dono jodo: agent ko <code>search_policies(question)</code> tool do jo mini RAG chalaaye. Yahi agentic RAG system hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="ch25.html">Ch 25</a><a href="index.html"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "embed the documents", hi: "documents embed karo", sen: "once: 4 × 384 numbers (NumPy)", shi: "ek baar: 4 × 384 numbers (NumPy)" },
+    { en: "embed the question", hi: "sawaal embed karo", sen: "384 numbers", shi: "384 numbers" },
+    { en: "rank by cosine", hi: "cosine se rank", sen: "doc_vecs @ q → top 2", shi: "doc_vecs @ q → top 2" },
+    { en: "answer from them", hi: "unse jawab", sen: "cite [n], or say I don't know", shi: "[n] cite karo, ya kaho pata nahi" }
+  ], [
+    ["Turn every document into an embedding, once, and keep them in a matrix.", "Har document ko ek baar embedding banao, aur matrix mein rakho."],
+    ["For each question, embed it with the same model.", "Har sawaal ko usi model se embed karo."],
+    ["One matrix product scores every document; keep the closest two.", "Ek matrix product har document ko score karta hai; sabse paas ke do rakho."],
+    ["Give the model only those, with strict instructions to cite or admit it doesn't know.", "Model ko sirf woh do, cite karne ya pata nahi maanne ke sakht instructions ke saath."]
+  ], { perRow: 4 });
+  B.flow("scB", [
+    { en: "Book 1: AI Engineer", hi: "Book 1: AI Engineer", sen: "prompts, RAG, agents, evals, production", shi: "prompts, RAG, agents, evals, production" },
+    { en: "Book 1 labs (code2/)", hi: "Book 1 labs (code2/)", sen: "run and change every one", shi: "har ek chalao aur badlo" },
+    { en: "Book 2: the Harness", hi: "Book 2: Harness", sen: "build an agent platform from scratch", shi: "shunya se agent platform banao" },
+    { en: "your project", hi: "aapka project", sen: "a real problem, with evals", shi: "asli samasya, evals ke saath" }
+  ], [
+    ["Read Book 1 for the full picture of AI engineering.", "AI engineering ki poori tasveer ke liye Book 1 padho."],
+    ["Run and modify its labs: they're plain Python now.", "Uske labs chalao aur badlo: ab yeh saada Python hain."],
+    ["Book 2 builds a complete agent harness, for when you want to go deep.", "Book 2 poora agent harness banaati hai, jab gehre jaana ho."],
+    ["Then solve a real problem of your own, and measure it.", "Phir apni ek asli samasya hal karo, aur use naapo."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

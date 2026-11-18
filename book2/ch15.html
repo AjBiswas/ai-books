@@ -63,6 +63,28 @@
   <p class="l-hi">India ke DPDP Act aur Europe ke GDPR ke tahat kisi insaan ke baare mein yaad rakhe facts personal data hain: maqsad, jahan zaroori ho wahan sahmati, suraksha, aur maangne par unhe <strong>mitaane</strong> ka tareeka chahiye, vector indexes aur backups samet. Retention period tay karo (jaise 90 din ki inactivity) aur code mein laagu karo.</p>
 </div>
 
+<details class="deep">
+  <summary><span class="l-en">For coders: save facts, use them in a new session, forget on request</span><span class="l-hi">Coders ke liye: facts save karo, naye session mein use karo, maangne par bhoolo</span><span class="lvl">code2/ch15/memory.py</span></summary>
+  <div class="inner">
+<pre>raw = chat([{"role": "user", "content": "Extract durable facts about the user worth remembering ... JSON list"}])
+MEM.write_text(json.dumps(facts))                      # session 1: write memory
+
+memory = json.loads(MEM.read_text())                    # session 2: a brand-new chat
+chat([{"role": "system", "content": "Known facts about this user:\n- " + "\n- ".join(memory)}, ...])
+
+memory = [f for f in memory if "pune" not in f.lower()] # "forget where I live"</pre>
+<pre>$ python code2/ch15/memory.py
+session 1 saved to memory: ['vegetarian', 'peanut allergy', 'Pune', 'weekend orders']
+
+session 2 (new chat) asks: Suggest a snack I can order for Saturday evening.
+   answer: Pune-style sev puri (peanut-free) from a local vendor.
+
+user: 'please forget where I live' -&gt; memory now: ['vegetarian', 'peanut allergy', 'weekend orders']</pre>
+  <p class="l-en">The model kept the durable facts and skipped the weather. In the new chat it respected both the diet and the allergy ("peanut-free") and used the city, all from memory it never trained on. Deleting a fact on request is one line, and it's a legal duty under DPDP.</p>
+  <p class="l-hi">Model ne tikaau facts rakhe aur mausam chhod diya. Nayi chat mein usne khaana aur allergy dono ka dhyaan rakha ("peanut-free") aur shehar use kiya, sab us memory se jis par kabhi train nahi hua. Maangne par fact mitaana ek line hai, aur DPDP ke tahat kanooni farz.</p>
+  </div>
+</details>
+
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
   <ol class="l-en"><li>Short-term memory is the conversation; long-term memory is a store you build.</li><li>Write carefully, store with source and date, recall only what's relevant.</li><li>Wrong or poisoned memories are dangerous; let users see and delete them.</li><li>Memory is personal data: purpose, consent, retention, erasure.</li></ol>

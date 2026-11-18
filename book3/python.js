@@ -100,6 +100,8 @@
         out.textContent = B.lang() === "hi" ? "Python load ho raha hai (pehli baar ~10 MB)…" : "Loading Python (first time, about 10 MB)…";
         loadPython().then(function (py) {
           var buf = "", src = code.innerText;
+          // the browser already runs an event loop, so a top-level asyncio.run(x) becomes await x
+          src = src.replace(/^asyncio\.run\((.*)\)\s*$/gm, "await $1");
           py.setStdout({ batched: function (t) { buf += t + "\n"; } });
           py.setStderr({ batched: function (t) { buf += t + "\n"; } });
           out.textContent = B.lang() === "hi" ? "Chal raha hai…" : "Running…";

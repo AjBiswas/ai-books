@@ -45,6 +45,35 @@
   <p class="l-hi">App khud aam hai: cloud platform par containers, ya chhoti apps ke liye serverless functions. Models APIs se aate hain, cloud AI platform (Bedrock, Vertex AI, Azure AI Foundry) se jab company pehle se woh cloud use karti ho, ya vLLM ke saath self-hosted GPUs se jab data bahar na ja sake (Book 2, Chapter 15). Jo aapke product ko khaas banaata hai uske alawa har cheez ke liye boring option chuno.</p>
 </div>
 
+<details class="deep">
+  <summary><span class="l-en">For coders: fallbacks and a circuit breaker</span><span class="l-hi">Coders ke liye: fallbacks aur circuit breaker</span><span class="lvl">code2/ch31/resilient.py</span></summary>
+  <div class="inner">
+<pre>CHAIN = ["primary-model-that-is-down:latest", "qwen3:4b"]
+for model in CHAIN:
+    if not BREAKERS[model].allow():
+        continue                                  # circuit open: skip the broken provider
+    try:
+        return call(model, q)
+    except urllib.error.HTTPError:
+        BREAKERS[model].record(False)             # 3 failures in a row -&gt; open for 60 s</pre>
+<pre>$ python code2/ch31/resilient.py
+request 1: What is GST?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 22s: GST is a single tax on goods and services that replaces multiple indirect taxes.
+request 2: What is TDS?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 29s: TDS stands for Total Dissolved Solids, measuring dissolved inorganic salts and m
+request 3: What is an IFSC code?
+      primary-model-that-is-down:latest failed: HTTP 404
+      circuit OPEN for primary: skipping it for 60s
+   served by qwen3:4b in 22s: An IFSC code is a unique 11-character identifier for Indian bank branches used i
+request 4: What is a PAN card?
+   served by qwen3:4b in 16s: A PAN card is a unique 10-digit alphanumeric identifier issued by the Indian gov</pre>
+  <p class="l-en">Every request still got an answer, and after three failures the breaker stopped wasting time on the dead primary (request 4 went straight to the fallback). Notice request 2 too: with no context, "TDS" was read as Total Dissolved Solids, not the Indian tax. Resilience keeps the service up; it can't fix an ambiguous question. A system prompt saying "you answer questions about Indian banking and tax" would.</p>
+  <p class="l-hi">Har request ko jawab mila, aur teen failures ke baad breaker ne mare hue primary par samay barbaad karna band kiya (request 4 seedha fallback par gayi). Request 2 bhi dekho: context ke bina "TDS" ko Total Dissolved Solids padha gaya, Indian tax nahi. Resilience service chaalu rakhti hai; dhundhla sawaal theek nahi kar sakti. "Aap Indian banking aur tax ke sawaalon ka jawab dete ho" wala system prompt kar deta.</p>
+  </div>
+</details>
+
 <div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
 <div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
   <ol class="l-en"><li>A production AI app = front-end, backend, gateway, models, knowledge store, queue, workers and observability.</li><li>Stream quick replies; queue slow work.</li><li>Timeouts, retries, fallbacks, idempotency and budgets on every model call.</li><li>Launch only after evals, red-team, load tests and a rollback plan.</li></ol>

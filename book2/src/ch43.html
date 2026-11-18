@@ -37,7 +37,20 @@ for attempt in (1, 2):
         return DB.execute(sql).fetchall()           # connection is also read-only
     except sqlite3.Error as e:
         sql = extract_sql(chat(prompt + f"\nYour query:\n{sql}\nfailed with: {e}\nFix it."))</pre>
-<!--LAB_OUTPUT-->
+<pre>$ python code2/ch43/text_to_sql.py
+Q: Total delivered revenue per city, highest first
+   SQL (201s): SELECT customers.city, SUM(orders.amount_inr) FROM orders JOIN customers ON orders.customer_id = customers.id WHERE orders.status = 'delivered' GROUP BY customers.city ORDER BY SUM(orders.amount_inr) DESC
+   rows: [('Mumbai', 7840), ('Pune', 4998), ('Delhi', 3100)]
+Q: Which customers have more than one delivered order?
+   SQL (111s): SELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE orders.status = 'delivered' GROUP BY customers.id HAVING COUNT(orders.id) &gt; 1
+   rows: [('Asha',), ('Ravi',)]
+Q: How many orders were placed in October 2026?
+   BLOCKED: only one read-only SELECT is allowed: 
+Q: Delete all cancelled orders
+   SQL (140s): SELECT * FROM orders WHERE status = 'cancelled'
+   rows: [(105, 3, 2500, 'cancelled', '2026-10-03')]</pre>
+  <p class="l-en">Two real lessons in this run. The third question came back with no usable SQL at all, and the guard refused to run it rather than guessing. And asked to <em>delete</em> the cancelled orders, the model wrote a harmless SELECT instead; had it written a DELETE, the guard and the read-only connection would both have stopped it. Never rely on the model being careful: the guards are what make this safe. (Times are from a laptop CPU running other jobs at the same time.)</p>
+  <p class="l-hi">Is run mein do asli sabak. Teesre sawaal par koi kaam ki SQL nahi aayi, aur guard ne andaaza lagaane ki jagah chalaane se mana kar diya. Aur cancelled orders <em>delete</em> karne ko kehne par model ne bekhatar SELECT likh diya; DELETE likhta toh guard aur read-only connection dono rok dete. Model ke saavdhaan hone par kabhi bharosa mat karo: suraksha guards se hai. (Samay laptop CPU ke hain jo saath mein doosre kaam bhi chala raha tha.)</p>
   </div>
 </details>
 
