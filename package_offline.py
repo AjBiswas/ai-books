@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
-BOOKS = [("book", "book1"), ("book2", "book2")]
+BOOKS = [("book", "book1"), ("book2", "book2"), ("book3", "book3")]
 
 HEAD = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n')
@@ -35,13 +35,14 @@ HOME = HEAD + """<title>AI Books</title>
 <body>
 <div class="page wide">
 <header class="cover">
-  <div class="eyebrow">Two storybooks · English / Hinglish · animated</div>
+  <div class="eyebrow">Three storybooks · English / Hinglish · animated</div>
   <h1>AI Books</h1>
   <p class="lede">Open a book. Everything works offline; only the fonts need internet (without it, system fonts are used).</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">
   <li><span class="cn">1</span><a class="ct" href="book2/index.html">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="book1/index.html">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
+  <li><span class="cn">3</span><a class="ct" href="book3/index.html">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
 </ol>
 </div>
 <script src="book1/book.js"></script>
@@ -55,7 +56,7 @@ if __name__ == "__main__":
         out = os.path.join(DIST, dst)
         os.makedirs(out)
         for name in os.listdir(os.path.join(ROOT, src)):
-            if name.endswith((".html", ".css", ".js")):
+            if name.endswith((".html", ".css", ".js")) and name != "traces.json":
                 shutil.copy2(os.path.join(ROOT, src, name), os.path.join(out, name))
                 if name.endswith(".html"):
                     p = os.path.join(out, name)

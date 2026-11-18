@@ -1,0 +1,901 @@
+{
+"ch02/variables": {
+"code": [
+"price = 40            # a chai costs 40 rupees",
+"cups = 3",
+"total = price * cups",
+"print(\"Total:\", total)",
+"cups = cups + 1       # one more friend joins",
+"total = price * cups",
+"print(\"New total:\", total)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "3"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "3",
+"total": "120"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "3",
+"total": "120"
+}
+}
+],
+"out": "Total: 120\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "4",
+"total": "120"
+}
+}
+],
+"out": "Total: 120\n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "4",
+"total": "160"
+}
+}
+],
+"out": "Total: 120\n",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"price": "40",
+"cups": "4",
+"total": "160"
+}
+}
+],
+"out": "Total: 120\nNew total: 160\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch01/recipe": {
+"code": [
+"# Python reads your program from top to bottom, one line at a time,",
+"# exactly like following a recipe.",
+"print(\"1. Boil water\")",
+"print(\"2. Add tea leaves\")",
+"print(\"3. Add milk and sugar\")",
+"print(\"4. Pour into a cup\")"
+],
+"steps": [
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+}
+],
+"out": "1. Boil water\n",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+}
+],
+"out": "1. Boil water\n2. Add tea leaves\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+}
+],
+"out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+}
+],
+"out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n4. Pour into a cup\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch02/swap": {
+"code": [
+"left = \"chai\"",
+"right = \"coffee\"",
+"left, right = right, left     # swap in one line",
+"print(left, right)",
+"a = b = 0                     # two names, same value",
+"a = a + 1",
+"print(a, b)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'chai'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'chai'",
+"right": "'coffee'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'coffee'",
+"right": "'chai'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'coffee'",
+"right": "'chai'"
+}
+}
+],
+"out": "coffee chai\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'coffee'",
+"right": "'chai'",
+"a": "0",
+"b": "0"
+}
+}
+],
+"out": "coffee chai\n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'coffee'",
+"right": "'chai'",
+"a": "1",
+"b": "0"
+}
+}
+],
+"out": "coffee chai\n",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"left": "'coffee'",
+"right": "'chai'",
+"a": "1",
+"b": "0"
+}
+}
+],
+"out": "coffee chai\n1 0\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch04/token_cost": {
+"code": [
+"input_tokens = 1200",
+"output_tokens = 300",
+"price_in = 0.15 / 1_000_000      # dollars per input token",
+"price_out = 0.60 / 1_000_000     # dollars per output token",
+"cost = input_tokens * price_in + output_tokens * price_out",
+"monthly = cost * 50_000          # 50,000 requests a month",
+"print(f\"one request: ${cost:.6f}\")",
+"print(f\"per month:   ${monthly:.2f}\")"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07",
+"price_out": "6e-07"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07",
+"price_out": "6e-07",
+"cost": "0.00035999999999999997"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07",
+"price_out": "6e-07",
+"cost": "0.00035999999999999997",
+"monthly": "18.0"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07",
+"price_out": "6e-07",
+"cost": "0.00035999999999999997",
+"monthly": "18.0"
+}
+}
+],
+"out": "one request: $0.000360\n",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"input_tokens": "1200",
+"output_tokens": "300",
+"price_in": "1.5e-07",
+"price_out": "6e-07",
+"cost": "0.00035999999999999997",
+"monthly": "18.0"
+}
+}
+],
+"out": "one request: $0.000360\nper month:   $18.00\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch05/chai": {
+"code": [
+"temperature = 34",
+"if temperature > 30:",
+"    drink = \"cold coffee\"",
+"elif temperature > 20:",
+"    drink = \"chai\"",
+"else:",
+"    drink = \"hot chocolate\"",
+"print(\"Today's drink:\", drink)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"temperature": "34"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"temperature": "34"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"temperature": "34",
+"drink": "'cold coffee'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"temperature": "34",
+"drink": "'cold coffee'"
+}
+}
+],
+"out": "Today's drink: cold coffee\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch06/for_loop": {
+"code": [
+"orders = [120, 80, 250]",
+"total = 0",
+"for amount in orders:",
+"    total = total + amount",
+"print(\"Total:\", total)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "0"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "0",
+"amount": "120"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "120",
+"amount": "120"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "120",
+"amount": "80"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "200",
+"amount": "80"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "200",
+"amount": "250"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "450",
+"amount": "250"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "450",
+"amount": "250"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"orders": "[120, 80, 250]",
+"total": "450",
+"amount": "250"
+}
+}
+],
+"out": "Total: 450\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch06/retry_loop": {
+"code": [
+"attempt = 0",
+"ok = False",
+"while not ok and attempt < 5:",
+"    attempt = attempt + 1",
+"    ok = attempt == 3        # pretend the API answers on the 3rd try",
+"    print(\"attempt\", attempt, \"ok\" if ok else \"failed\")",
+"print(\"done after\", attempt, \"attempts\")"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "0"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "0",
+"ok": "False"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "0",
+"ok": "False"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "1",
+"ok": "False"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "1",
+"ok": "False"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "1",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "1",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\n",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "2",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "2",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "2",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "2",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\n",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "3",
+"ok": "False"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "3",
+"ok": "True"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "3",
+"ok": "True"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "3",
+"ok": "True"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"attempt": "3",
+"ok": "True"
+}
+}
+],
+"out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\ndone after 3 attempts\n",
+"ret": null
+}
+],
+"error": null
+}
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 6 · Loops</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 06</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 06 · First steps</span><span class="l-hi">Chapter 06 · Pehle kadam</span></div>
+  <h1><span class="l-en">Loops</span><span class="l-hi">Loops</span></h1>
+  <div class="story">
+    <p class="l-en">At closing time Haron adds up every order of the day. Ten orders or ten thousand, the job is the same: take the next order, add it to the total, repeat. Writing the same line ten thousand times would be silly; a <strong>loop</strong> repeats it for you. Loops are where programs get their power, and they're the heartbeat of AI: a training loop repeats "guess, measure, improve" millions of times, and an agent loop repeats "think, act, check" until the job is done.</p>
+    <p class="l-hi">Dukaan band karte waqt Haron din ke saare orders jodta hai. Das orders hon ya das hazaar, kaam wahi: agla order lo, total mein jodo, dohraao. Wahi line das hazaar baar likhna bewakoofi hogi; <strong>loop</strong> aapke liye dohraata hai. Programs ki taakat loops se aati hai, aur yeh AI ki dhadkan hain: training loop "andaaza, naap, sudhaar" laakhon baar dohraata hai, aur agent loop kaam hone tak "socho, karo, jaancho" dohraata hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>for</code>: do something for each item</span><span class="l-hi"><code>for</code>: har item ke liye kuch karo</span></li>
+    <li><b>2</b><span class="l-en"><code>range</code> and <code>enumerate</code>: counting and numbering</span><span class="l-hi"><code>range</code> aur <code>enumerate</code>: ginti aur numbering</span></li>
+    <li><b>3</b><span class="l-en"><code>while</code>: repeat until something changes</span><span class="l-hi"><code>while</code>: kuch badalne tak dohraao</span></li>
+    <li><b>4</b><span class="l-en"><code>break</code> and <code>continue</code>, and the agent loop</span><span class="l-hi"><code>break</code> aur <code>continue</code>, aur agent loop</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">for: one item at a time</span><span class="l-hi">for: ek baar mein ek item</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>for amount in orders:</code> means "take each item from <code>orders</code>, call it <code>amount</code>, and run the indented block". When the items run out, Python moves on. The classic pattern is the <strong>accumulator</strong>: start a total at 0 before the loop, add to it inside. Watch <code>amount</code> take each value in turn while <code>total</code> grows.</p>
+  <p class="l-hi"><code>for amount in orders:</code> ka matlab "<code>orders</code> se har item lo, use <code>amount</code> kaho, aur andar khiska block chalao". Items khatam hone par Python aage badhta hai. Classic pattern hai <strong>accumulator</strong>: loop se pehle total 0 rakho, andar usme jodo. Dekho <code>amount</code> baari-baari har value leta hai aur <code>total</code> badhta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/for_loop.py</span></div><pre class="pycode">orders = [120, 80, 250]
+total = 0
+for amount in orders:
+    total = total + amount
+print("Total:", total)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Total: 450</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">range and enumerate</span><span class="l-hi">range aur enumerate</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>range(3)</code> gives 0, 1, 2: three numbers, starting at 0 and stopping <em>before</em> 3 (just like slicing). <code>range(start, stop, step)</code> lets you choose all three. When you need both the position and the item, use <code>enumerate</code>: it hands you pairs, and <code>start=1</code> makes it count like a person.</p>
+  <p class="l-hi"><code>range(3)</code> 0, 1, 2 deta hai: teen numbers, 0 se shuru aur 3 se <em>pehle</em> ruk kar (bilkul slicing jaisa). <code>range(start, stop, step)</code> teeno chunne deta hai. Jab jagah aur item dono chahiye, <code>enumerate</code> use karo: yeh jode deta hai, aur <code>start=1</code> insaan ki tarah ginwaata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/range_loop.py</span></div><pre class="pycode">for i in range(3):            # 0, 1, 2
+    print("lap", i)
+for n in range(2, 11, 4):     # start 2, stop before 11, step 4
+    print(n, end=" ")
+print()
+for i, word in enumerate(["chai", "samosa", "jalebi"], start=1):
+    print(i, word)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">lap 0
+lap 1
+lap 2
+2 6 10 
+1 chai
+2 samosa
+3 jalebi</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">while: keep going until...</span><span class="l-hi">while: jab tak...</span></h2></div>
+<div class="story">
+  <p class="l-en">A <code>for</code> loop knows its items in advance. A <code>while</code> loop repeats <strong>as long as a condition is true</strong>, checking it before every lap. It's perfect when you don't know how many tries you'll need, like calling a busy API until it answers. Always make sure something inside changes the condition, and add a limit, or the loop may run forever.</p>
+  <p class="l-hi"><code>for</code> loop apne items pehle se jaanta hai. <code>while</code> loop <strong>jab tak condition sach hai</strong> dohraata hai, har chakkar se pehle jaanch kar. Yeh tab perfect hai jab pata na ho kitni koshishein lagengi, jaise vyast API ko jawab milne tak bulaana. Hamesha dekho ki andar kuch condition badle, aur limit jodo, warna loop hamesha chal sakta hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/retry_loop.py</span></div><pre class="pycode">attempt = 0
+ok = False
+while not ok and attempt &lt; 5:
+    attempt = attempt + 1
+    ok = attempt == 3        # pretend the API answers on the 3rd try
+    print("attempt", attempt, "ok" if ok else "failed")
+print("done after", attempt, "attempts")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">attempt 1 failed
+attempt 2 failed
+attempt 3 ok
+done after 3 attempts</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">break and continue</span><span class="l-hi">break aur continue</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this lap and jumps to the next item. Use <code>continue</code> to skip bad input, like empty messages, and <code>break</code> when you've found what you need or a stop rule fires.</p>
+  <p class="l-hi"><code>break</code> turant loop se bahar nikalta hai. <code>continue</code> is chakkar ka baaki hissa chhod kar agle item par koodta hai. Kharaab input, jaise khaali messages, chhodne ke liye <code>continue</code>, aur jab jo chahiye mil jaaye ya stop niyam laage tab <code>break</code>.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/continue_skip.py</span></div><pre class="pycode">messages = ["hello", "", "need refund", "   ", "thanks"]
+for m in messages:
+    if not m.strip():
+        continue            # skip empty messages, go to the next one
+    print("process:", m)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">process: hello
+process: need refund
+process: thanks</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every AI agent is a loop with stop rules</span><span class="l-hi">Har AI agent stop niyamon wala loop hai</span></h4>
+  <p class="l-en">An agent asks the model what to do next, runs that tool, and repeats, until the model says it's finished or a safety limit is hit. Strip away the AI and that's this loop: <code>enumerate</code> numbers the steps, one <code>break</code> for "done", another for the step limit. Book 1, Chapter 17 builds the real one with a local model.</p>
+  <p class="l-hi">Agent model se poochhta hai aage kya karna, woh tool chalaata hai, aur dohraata hai, jab tak model na kahe ki khatam ya suraksha ki limit na aaye. AI hata do toh yahi loop bachta hai: <code>enumerate</code> steps ginta hai, ek <code>break</code> "ho gaya" ke liye, doosra step limit ke liye. Book 1, Chapter 17 local model ke saath asli wala banata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/agent_loop.py</span></div><pre class="pycode"># The shape of every AI agent: think, act, check, repeat, with a step limit.
+plan = ["search flights", "pick cheapest", "book it", "DONE", "never reached"]
+for step, action in enumerate(plan, start=1):
+    if action == "DONE":
+        print(f"step {step}: model says it's finished -&gt; stop")
+        break
+    if step &gt; 10:
+        print("step limit reached -&gt; stop")
+        break
+    print(f"step {step}: run tool '{action}'")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">step 1: run tool 'search flights'
+step 2: run tool 'pick cheapest'
+step 3: run tool 'book it'
+step 4: model says it's finished -&gt; stop</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">The loop that never ends</span><span class="l-hi">Kabhi na khatam hone wala loop</span></h4>
+  <p class="l-en"><code>while attempt &lt; 5:</code> with no <code>attempt = attempt + 1</code> inside runs forever, because nothing changes the condition. If a program seems frozen, press <strong>Ctrl+C</strong> in the terminal to stop it. In AI agents, a missing step limit means a missing budget: the bill keeps growing.</p>
+  <p class="l-hi">Andar <code>attempt = attempt + 1</code> ke bina <code>while attempt &lt; 5:</code> hamesha chalta hai, kyunki kuch condition nahi badalta. Program jama hua lage toh terminal mein <strong>Ctrl+C</strong> dabao. AI agents mein step limit na hona matlab budget na hona: bill badhta rehta hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>for x in items:</code> runs the block once per item.</li><li>The accumulator pattern: start at 0, add inside the loop.</li><li><code>range(start, stop, step)</code> stops before <code>stop</code>; <code>enumerate</code> gives position and item.</li><li><code>while condition:</code> repeats while true; always change the condition and set a limit.</li><li><code>break</code> leaves; <code>continue</code> skips to the next lap. Agents are loops with stop rules.</li></ol>
+  <ol class="l-hi"><li><code>for x in items:</code> har item ke liye block ek baar chalaata hai.</li><li>Accumulator pattern: 0 se shuru, loop ke andar jodo.</li><li><code>range(start, stop, step)</code> <code>stop</code> se pehle rukta hai; <code>enumerate</code> jagah aur item deta hai.</li><li><code>while condition:</code> sach rehne tak dohraata hai; condition hamesha badlo aur limit rakho.</li><li><code>break</code> bahar; <code>continue</code> agle chakkar par. Agents stop niyamon wale loops hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Print the 7 times table from 7 × 1 to 7 × 10 with a <code>for</code> loop and an f-string. <span class="level">core</span></p><p class="l-hi"><code>for</code> loop aur f-string se 7 ka pahaada 7 × 1 se 7 × 10 tak print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>for_loop.py</code>, also count how many orders are above 100. <span class="level">core</span></p><p class="l-hi"><code>for_loop.py</code> mein yeh bhi gino ki kitne orders 100 se upar hain. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Change <code>retry_loop.py</code> so the wait doubles each time (1, 2, 4...) and print the wait. That's exponential backoff, used for every real API. <span class="level">stretch</span></p><p class="l-hi"><code>retry_loop.py</code> badlo taaki intezaar har baar dugna ho (1, 2, 4...) aur intezaar print karo. Yahi exponential backoff hai, har asli API ke liye use hota hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="ch05.html">Ch 5</a><a href="index.html"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+window.TRACES["ch06/for_loop"] = {"code": ["orders = [120, 80, 250]", "total = 0", "for amount in orders:", "    total = total + amount", "print(\"Total:\", total)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "0"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "0", "amount": "120"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "120", "amount": "120"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "120", "amount": "80"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "200", "amount": "80"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "200", "amount": "250"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "Total: 450\n", "ret": null}], "error": null};
+window.TRACES["ch06/retry_loop"] = {"code": ["attempt = 0", "ok = False", "while not ok and attempt < 5:", "    attempt = attempt + 1", "    ok = attempt == 3        # pretend the API answers on the 3rd try", "    print(\"attempt\", attempt, \"ok\" if ok else \"failed\")", "print(\"done after\", attempt, \"attempts\")"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"attempt": "0"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"attempt": "0", "ok": "False"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "0", "ok": "False"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\ndone after 3 attempts\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch06/for_loop");
+  B.trace("scB", "ch06/retry_loop");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

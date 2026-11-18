@@ -1,0 +1,4 @@
+step 1: run tool 'search flights'
+step 2: run tool 'pick cheapest'
+step 3: run tool 'book it'
+step 4: model says it's finished -> stop

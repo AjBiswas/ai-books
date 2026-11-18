@@ -1,0 +1,120 @@
+  <div class="story">
+    <p class="l-en">Haron runs a little chai stall. A cup costs 40 rupees. Three friends come; then a fourth. To keep track, Haron writes the numbers on sticky notes: "price", "cups", "total". That's all a <strong>variable</strong> is: a name you stick on a value so you can use it later. This chapter is about values (numbers, text, true/false) and the names we give them. It's the most-used idea in all of programming.</p>
+    <p class="l-hi">Haron ki ek chhoti chai ki dukaan hai. Ek cup 40 rupaye ka. Teen dost aate hain; phir chautha. Hisaab rakhne ke liye Haron numbers sticky notes par likhta hai: "price", "cups", "total". <strong>Variable</strong> bas itna hi hai: ek naam jo aap kisi value par chipkaate ho taaki baad mein use kar sako. Yeh chapter values (numbers, text, sach/jhooth) aur unhe diye naamon ke baare mein hai. Poori programming mein sabse zyaada use hone wala idea yahi hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Variables: names stuck on values with <code>=</code></span><span class="l-hi">Variables: <code>=</code> se values par chipke naam</span></li>
+    <li><b>2</b><span class="l-en">The basic types: int, float, str, bool, None</span><span class="l-hi">Buniyaadi types: int, float, str, bool, None</span></li>
+    <li><b>3</b><span class="l-en">Changing values, and converting between types</span><span class="l-hi">Values badalna, aur types ke beech badalna</span></li>
+    <li><b>4</b><span class="l-en">Good names, and the most common type error</span><span class="l-hi">Achhe naam, aur sabse aam type error</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A variable is a label on a value</span><span class="l-hi">Variable ek value par label hai</span></h2></div>
+<div class="story">
+  <p class="l-en">In Python, <code>=</code> doesn't mean "equals" like in maths. It means <strong>"stick this name on this value"</strong>. Read <code>price = 40</code> as "price is now 40". The right side is worked out first, then the name is attached. So <code>total = price * cups</code> first calculates 40 × 3 = 120, then sticks the label <code>total</code> on 120.</p>
+  <p class="l-hi">Python mein <code>=</code> ka matlab maths wala "barabar" nahi hai. Iska matlab hai <strong>"yeh naam is value par chipkao"</strong>. <code>price = 40</code> ko padho "price ab 40 hai". Daayein taraf pehle hal hoti hai, phir naam chipkaaya jaata hai. Toh <code>total = price * cups</code> pehle 40 × 3 = 120 nikaalta hai, phir <code>total</code> label 120 par chipkaata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="story">
+  <p class="l-en">Now watch the real program run, line by line. On the right you see every name Python knows and the value it points to. Notice line 5: <code>cups = cups + 1</code> looks impossible in maths, but in Python it's normal: work out the right side (3 + 1 = 4), then move the label <code>cups</code> to 4. Also notice that <code>total</code> does <em>not</em> update by itself when <code>cups</code> changes: you have to recalculate it (line 6).</p>
+  <p class="l-hi">Ab asli program ko line-dar-line chalte dekho. Daayein taraf Python ke jaane har naam aur uski value dikhti hai. Line 5 dekho: <code>cups = cups + 1</code> maths mein namumkin lagta hai, par Python mein aam hai: daayein taraf hal karo (3 + 1 = 4), phir <code>cups</code> label ko 4 par le jao. Yeh bhi dekho ki <code>cups</code> badalne par <code>total</code> apne aap <em>nahi</em> badalta: use dobara nikaalna padta hai (line 6).</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch02/variables-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Five kinds of value</span><span class="l-hi">Paanch tarah ki value</span></h2></div>
+<div class="story">
+  <p class="l-en">Every value has a <strong>type</strong>, which decides what you can do with it. <code>int</code>: whole numbers like 3 or -10. <code>float</code>: numbers with a decimal point like 40.5. <code>str</code> (string): text, always in quotes, like <code>"Haron"</code>. <code>bool</code>: just <code>True</code> or <code>False</code>, the answer to a yes/no question. And <code>None</code>: Python's way of saying "no value yet". The built-in <code>type()</code> tells you what type something is.</p>
+  <p class="l-hi">Har value ka ek <strong>type</strong> hota hai, jo tay karta hai uske saath kya kar sakte ho. <code>int</code>: poore numbers jaise 3 ya -10. <code>float</code>: decimal wale numbers jaise 40.5. <code>str</code> (string): text, hamesha quotes mein, jaise <code>"Haron"</code>. <code>bool</code>: bas <code>True</code> ya <code>False</code>, haan/na sawaal ka jawab. Aur <code>None</code>: Python ka "abhi koi value nahi" kehne ka tareeka. Built-in <code>type()</code> batata hai kisi cheez ka type kya hai.</p>
+</div>
+<!--EX:ch02/types-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every AI setting is one of these types</span><span class="l-hi">Har AI setting inhi mein se ek type hai</span></h4>
+  <p class="l-en">Look at any call to an AI model and you'll see exactly these five types: <code>model = "qwen3:4b"</code> (str), <code>max_tokens = 300</code> (int), <code>temperature = 0.7</code> (float), <code>stream = True</code> (bool), and <code>stop = None</code> (no stop word). Getting a type wrong, such as sending <code>"0.7"</code> as text instead of <code>0.7</code>, is one of the most common reasons an API call fails.</p>
+  <p class="l-hi">AI model ki koi bhi call dekho, theek yahi paanch types dikhenge: <code>model = "qwen3:4b"</code> (str), <code>max_tokens = 300</code> (int), <code>temperature = 0.7</code> (float), <code>stream = True</code> (bool), aur <code>stop = None</code> (koi stop word nahi). Type galat hona, jaise <code>0.7</code> ki jagah text <code>"0.7"</code> bhejna, API call fail hone ke sabse aam kaaranon mein se hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Converting between types</span><span class="l-hi">Types ke beech badalna</span></h2></div>
+<div class="story">
+  <p class="l-en">Anything a person types, or anything read from a file or a website, arrives as <strong>text</strong>, even if it looks like a number. <code>"5" * 3</code> repeats the text: <code>555</code>. To do maths, convert it first: <code>int("5")</code> gives the number 5, <code>float("2.5")</code> gives 2.5, and <code>str(42)</code> turns a number back into text. <code>round()</code> tidies decimals.</p>
+  <p class="l-hi">Insaan jo bhi type karta hai, ya file ya website se jo padha jaata hai, woh <strong>text</strong> ban kar aata hai, chahe number jaisa dikhe. <code>"5" * 3</code> text dohraata hai: <code>555</code>. Hisaab ke liye pehle badlo: <code>int("5")</code> number 5 deta hai, <code>float("2.5")</code> 2.5 deta hai, aur <code>str(42)</code> number ko wapas text banata hai. <code>round()</code> decimals saaf karta hai.</p>
+</div>
+<!--EX:ch02/convert-->
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Two handy tricks: swap and share</span><span class="l-hi">Do kaam ki chaalein: swap aur share</span></h2></div>
+<div class="story">
+  <p class="l-en">Python lets you set several names at once. <code>left, right = right, left</code> swaps two values in one line: Python reads the whole right side first (coffee, chai), then sticks the labels on. <code>a = b = 0</code> sticks two labels on the same 0. Changing <code>a</code> later moves only <code>a</code>'s label.</p>
+  <p class="l-hi">Python ek saath kai naam set karne deta hai. <code>left, right = right, left</code> ek line mein do values badal deta hai: Python pehle poori daayein taraf padhta hai (coffee, chai), phir labels chipkaata hai. <code>a = b = 0</code> ek hi 0 par do labels chipkaata hai. Baad mein <code>a</code> badalne se sirf <code>a</code> ka label hilta hai.</p>
+</div>
+<figure class="scene" id="scC"></figure>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Text plus a number</span><span class="l-hi">Text plus number</span></h4>
+  <p class="l-en">Python won't guess whether <code>"I want " + 3</code> should be text or maths, so it stops with a <code>TypeError</code>. Fix it by converting (<code>str(cups)</code>) or, better, with an f-string, which you'll meet in the next chapter: <code>f"I want {cups} cups"</code>.</p>
+  <p class="l-hi">Python andaaza nahi lagaata ki <code>"I want " + 3</code> text hona chahiye ya hisaab, isliye <code>TypeError</code> ke saath ruk jaata hai. Badal kar theek karo (<code>str(cups)</code>) ya, behtar, f-string se, jo agle chapter mein milegi: <code>f"I want {cups} cups"</code>.</p>
+</div>
+<!--EX:ch02/type_error-->
+
+<div class="callout harness">
+  <span class="tag"><span class="l-en">Good habit</span><span class="l-hi">Achhi aadat</span></span>
+  <h4><span class="l-en">Name things so the code explains itself</span><span class="l-hi">Naam aise rakho ki code khud samjhaaye</span></h4>
+  <p class="l-en">Names may use letters, digits and underscores, can't start with a digit, and are case-sensitive (<code>Price</code> and <code>price</code> are different). Python's style is <code>snake_case</code>: <code>max_tokens</code>, <code>user_name</code>. Prefer <code>price_per_cup</code> over <code>p</code>; future you will thank you.</p>
+  <p class="l-hi">Naamon mein akshar, ank aur underscore ho sakte hain, ank se shuru nahi ho sakte, aur chhote-bade akshar alag maane jaate hain (<code>Price</code> aur <code>price</code> alag). Python ka andaaz hai <code>snake_case</code>: <code>max_tokens</code>, <code>user_name</code>. <code>p</code> ki jagah <code>price_per_cup</code> likho; aage ke aap shukriya kahoge.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>=</code> means "stick this name on this value"; the right side is worked out first.</li><li>Types: int, float, str, bool, None; <code>type()</code> tells you which.</li><li>Names don't update themselves: recalculate after a change.</li><li>Input from people and files is text; convert with <code>int()</code>, <code>float()</code>, <code>str()</code>.</li><li>Use clear <code>snake_case</code> names.</li></ol>
+  <ol class="l-hi"><li><code>=</code> ka matlab "yeh naam is value par chipkao"; daayein taraf pehle hal hoti hai.</li><li>Types: int, float, str, bool, None; <code>type()</code> batata hai kaunsa.</li><li>Naam apne aap update nahi hote: badlaav ke baad dobara nikaalo.</li><li>Logon aur files se aaya input text hota hai; <code>int()</code>, <code>float()</code>, <code>str()</code> se badlo.</li><li>Saaf <code>snake_case</code> naam rakho.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add <code>samosa_price = 15</code> to <code>variables.py</code> and print the total for 4 chai and 4 samosas. <span class="level">core</span></p><p class="l-hi"><code>variables.py</code> mein <code>samosa_price = 15</code> jodo aur 4 chai aur 4 samose ka total print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">What is <code>type(3 / 1)</code>? Guess, then run it. Why isn't it int? <span class="level">core</span></p><p class="l-hi"><code>type(3 / 1)</code> kya hai? Andaaza lagao, phir chalao. int kyun nahi? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Fix <code>type_error.py</code> in two different ways. <span class="level">core</span></p><p class="l-hi"><code>type_error.py</code> ko do alag tareekon se theek karo. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show, move = B.move;
+  var S = B.stage("scA", "Variables as labels: price, cups and total point at value boxes; cups moves from 3 to 4");
+  var s = S.svg; S.height(250);
+  var vals = [[110, "40"], [290, "3"], [470, "120"], [650, "4"]];
+  var boxes = vals.map(function (v) {
+    var g = E(s, "g", { "class": "anim" });
+    E(g, "rect", { x: v[0] - 50, y: 140, width: 100, height: 70, rx: 14, "class": "box" });
+    E(g, "text", { x: v[0], y: 186, "text-anchor": "middle", "font-size": 28, "font-weight": 700, "class": "mono" }, v[1]);
+    return g;
+  });
+  function label(text, x, cls) {
+    var g = E(s, "g", { "class": "anim" });
+    E(g, "rect", { x: x - 50, y: 40, width: 100, height: 36, rx: 18, "class": cls });
+    E(g, "text", { x: x, y: 64, "text-anchor": "middle", "font-size": 15, "font-weight": 700, "class": "mono" }, text);
+    E(g, "line", { x1: x, y1: 78, x2: x, y2: 136, "class": "line", "stroke-width": 2 });
+    return g;
+  }
+  var price = label("price", 110, "box-sig"), cups = label("cups", 290, "box-amb"), total = label("total", 470, "box-plm");
+  B.scene(S.fig, [
+    ["<code>price = 40</code>: make the value 40 and stick the label <code>price</code> on it.", "<code>price = 40</code>: value 40 banao aur us par <code>price</code> label chipkao."],
+    ["<code>cups = 3</code>: another value, another label.", "<code>cups = 3</code>: ek aur value, ek aur label."],
+    ["<code>total = price * cups</code>: first work out 40 × 3 = 120, then stick <code>total</code> on it.", "<code>total = price * cups</code>: pehle 40 × 3 = 120 nikaalo, phir us par <code>total</code> chipkao."],
+    ["<code>cups = cups + 1</code>: work out 3 + 1 = 4, then <em>move</em> the label. <code>total</code> still says 120 until you recalculate.", "<code>cups = cups + 1</code>: 3 + 1 = 4 nikaalo, phir label <em>hilao</em>. Dobara nikaalne tak <code>total</code> 120 hi kehta hai."]
+  ], function (i) {
+    show(boxes[0], true); show(price, true);
+    show(boxes[1], i >= 1); show(cups, i >= 1);
+    show(boxes[2], i >= 2); show(total, i >= 2);
+    show(boxes[3], i >= 3);
+    move(cups, i >= 3 ? 360 : 0, 0);
+  });
+  B.trace("scB", "ch02/variables");
+  B.trace("scC", "ch02/swap");
+})();
+</script>

@@ -1,0 +1,5 @@
+You are a support assistant for Acme.
+Answer in Hinglish, in at most 40 words.
+Customer: Mera order kab aayega?
+---
+The model admitted it doesn't know: send the question to a human.

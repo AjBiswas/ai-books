@@ -1,0 +1,8 @@
+'Yes, the store opens at 10 AM.'
+YES, THE STORE OPENS AT 10 AM.
+yes, the store opens at 10 am.
+Yes, the store opens at 11 AM.
+True
+['Yes,', 'the', 'store', 'opens', 'at', '10', 'AM.']
+Yes,-the-store-opens-at-10-AM.
+True False

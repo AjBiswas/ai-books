@@ -1,0 +1,7 @@
+lap 0
+lap 1
+lap 2
+2 6 10 
+1 chai
+2 samosa
+3 jalebi

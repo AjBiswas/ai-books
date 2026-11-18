@@ -1,0 +1,14 @@
+True
+False
+True False
+False
+True
+True
+True
+0 -> False
+7 -> True
+'' -> False
+'hi' -> True
+[] -> False
+[1] -> True
+None -> False

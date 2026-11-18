@@ -1,0 +1,3 @@
+'hi'                               -> small-fast-model
+'Write SQL to find late orders'    -> big-coding-model
+'Explain why why why why why wh'   -> large-model

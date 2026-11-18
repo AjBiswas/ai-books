@@ -6,7 +6,7 @@
   var app = document.getElementById("app");
   var TOTAL = {};
   document.querySelectorAll("template[id^='t-b']").forEach(function (t) {
-    var m = t.id.match(/^t-(b[12])-ch\d\d$/);
+    var m = t.id.match(/^t-(b[123])-ch\d\d$/);
     if (m) TOTAL[m[1]] = (TOTAL[m[1]] || 0) + 1;
   });
 
@@ -89,7 +89,7 @@
     var d = load(), done = count(book, d), total = TOTAL[book] || 0;
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[12]-ch\d\d)$/);
+      var m = a && a.getAttribute("href").match(/^#(b[123]-ch\d\d)$/);
       if (m && d[m[1]]) li.classList.add("is-done");
     });
     var parts = app.querySelector(".parts");
@@ -113,7 +113,7 @@
     var d = load();
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[12])-index$/);
+      var m = a && a.getAttribute("href").match(/^#(b[123])-index$/);
       if (!m) return;
       var done = count(m[1], d);
       if (!done) return;
@@ -126,18 +126,19 @@
 
   function onRoute() {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    if (/^b[12]-ch\d\d$/.test(id)) chapterPage(id);
-    else if (/^b[12]-index$/.test(id)) contentsPage(id.slice(0, 2));
+    if (/^b[123]-ch\d\d$/.test(id)) chapterPage(id);
+    else if (/^b[123]-index$/.test(id)) contentsPage(id.slice(0, 2));
     else if (id === "home" || !document.getElementById("t-" + id)) homePage();
   }
   // what the menu drawer shows: where to go, and this book's chapters with done marks
-  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"] };
+  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"] };
   window.BookNav = function () {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    var book = (id.match(/^(b[12])-/) || [])[1];
+    var book = (id.match(/^(b[123])-/) || [])[1];
     var links = [{ href: "#home", en: "All books", hi: "Saari books" }];
     if (!book) return { links: links.concat([{ href: "#b2-index", en: "Book 1 · AI Engineer", hi: "Book 1 · AI Engineer" },
-                                           { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" }]) };
+                                           { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" },
+                                           { href: "#b3-index", en: "Book 3 · Python", hi: "Book 3 · Python" }]) };
     links.push({ href: "#" + book + "-index", en: "Contents", hi: "Vishay-suchi" });
     var d = load(), items = [];
     document.querySelectorAll("template[id^='t-" + book + "-ch']").forEach(function (t) {

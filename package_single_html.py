@@ -53,6 +53,7 @@ def rewrite_links(html, book):
     # cross-book links first: ../book/ is the Harness book (b1), ../book2/ is the AI Engineer book (b2)
     html = re.sub(r'href="\.\./book2/(ch\d\d)\.html"', lambda m: f'href="#b2-{m.group(1)}"', html)
     html = re.sub(r'href="\.\./book/(ch\d\d)\.html"', lambda m: f'href="#b1-{m.group(1)}"', html)
+    html = re.sub(r'href="\.\./book3/(ch\d\d)\.html"', lambda m: f'href="#b3-{m.group(1)}"', html)
     html = re.sub(r'href="(ch\d\d)\.html"', lambda m: f'href="#{book}-{m.group(1)}"', html)
     return html.replace('href="index.html"', f'href="#{book}-index"')
 
@@ -76,7 +77,8 @@ def split_index(html):
 
 
 pages = {}   # id -> (title, html, script)
-for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2", "Becoming an AI Engineer")]:
+for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2", "Becoming an AI Engineer"),
+                           ("book3", "b3", "Python, from Zero to AI")]:
     base = os.path.join(ROOT, folder)
     st, body, _ = split_index(read(os.path.join(base, "index.html")))
     body = body.replace('<div class="crumbs">', '<div class="crumbs"><a href="#home">All books</a>', 1)
@@ -93,19 +95,20 @@ for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2
 HOME = """<div class="page wide">
 <div class="topbar"><div class="crumbs"><span>AI Books</span></div></div>
 <header class="cover">
-  <div class="eyebrow">Two storybooks · English / Hinglish · animated · works offline</div>
+  <div class="eyebrow">Three storybooks · English / Hinglish · animated · works offline</div>
   <h1>AI Books</h1>
   <p class="lede">Pick a book. Everything is inside this one file: open it on a phone or laptop, even without internet.</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
+  <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
 pages["home"] = ("AI Books", HOME, "")
 
-css = read(os.path.join(ROOT, "book2", "book.css"))
-js = read(os.path.join(ROOT, "book2", "book.js"))   # superset of the Harness book's runtime
+css = read(os.path.join(ROOT, "book2", "book.css")) + read(os.path.join(ROOT, "book3", "python.css"))
+js = read(os.path.join(ROOT, "book2", "book.js")) + "\n" + read(os.path.join(ROOT, "book3", "python.js"))   # shared runtime + Book 3 tracer/runner
 fonts = inline_fonts()
 
 parts = ["""<!doctype html>

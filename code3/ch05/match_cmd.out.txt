@@ -1,0 +1,4 @@
+Commands: /help, /clear, /model NAME
+Conversation cleared
+Switching model to qwen3
+Sending to the model: hello

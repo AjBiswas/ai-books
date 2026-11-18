@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 1 · Meet Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 01</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 01 · First steps</span><span class="l-hi">Chapter 01 · Pehle kadam</span></div>
+  <h1><span class="l-en">Meet Python</span><span class="l-hi">Python se Milo</span></h1>
+  <div class="story">
+    <p class="l-en">Haron the robot is brilliant at words, but he can't press a single button by himself. Somebody has to tell the computer around him exactly what to do: fetch this file, call that model, check the answer, try again. That somebody is a programmer, and the language almost every AI programmer uses is <strong>Python</strong>. This book teaches it from the very first line. You don't need any maths, any computer science, or any previous coding. If you can follow a recipe, you can learn Python.</p>
+    <p class="l-hi">Haron robot shabdon mein kamaal hai, par khud ek bhi button nahi daba sakta. Kisi ko uske aas-paas ke computer ko theek-theek batana padta hai ki kya karna hai: yeh file laao, woh model bulao, jawab jaancho, phir koshish karo. Woh koi programmer hai, aur lagbhag har AI programmer jo bhasha use karta hai woh hai <strong>Python</strong>. Yeh book use bilkul pehli line se sikhaati hai. Koi maths, computer science ya pehle ki coding nahi chahiye. Agar aap recipe follow kar sakte ho, toh Python seekh sakte ho.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">What a program is: a recipe for a computer</span><span class="l-hi">Program kya hai: computer ke liye recipe</span></li>
+    <li><b>2</b><span class="l-en">Why AI engineers use Python</span><span class="l-hi">AI engineers Python kyun use karte hain</span></li>
+    <li><b>3</b><span class="l-en">Running Python: on this page, in the REPL, and as a file</span><span class="l-hi">Python chalaana: is page par, REPL mein, aur file ki tarah</span></li>
+    <li><b>4</b><span class="l-en">Your first programs, and your first error message</span><span class="l-hi">Aapke pehle programs, aur pehla error message</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A program is a recipe</span><span class="l-hi">Program ek recipe hai</span></h2></div>
+<div class="story">
+  <p class="l-en">A recipe for chai is a list of small, exact steps in order: boil water, add tea leaves, add milk and sugar, pour. A <strong>program</strong> is the same thing for a computer. The computer is very fast and very obedient, but it has no common sense: it does exactly what each line says, in order, from top to bottom. Watch Python follow a four-step recipe. The highlighted line is the one that just ran.</p>
+  <p class="l-hi">Chai ki recipe chhote, sateek kadamon ki kram wali list hai: paani ubaalo, patti daalo, doodh aur cheeni daalo, cup mein daalo. <strong>Program</strong> computer ke liye bilkul yahi hai. Computer bahut tez aur bahut aagyakaari hai, par usme samajh nahi: har line jo kehti hai woh theek wahi karta hai, kram se, upar se neeche. Python ko chaar kadam ki recipe follow karte dekho. Highlight wali line woh hai jo abhi chali.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your first program</span><span class="l-hi">Aapka pehla program</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>print</code> tells Python to show something on the screen. Whatever you put inside the brackets gets shown. Text goes inside quotes, so Python knows it's text and not an instruction. Numbers don't need quotes, and Python can do maths with them. Press <strong>▶ Run</strong> below: the code really runs, right here on this page. Then change the words and run it again. You can't break anything.</p>
+  <p class="l-hi"><code>print</code> Python ko screen par kuch dikhaane ko kehta hai. Brackets ke andar jo bhi rakho, woh dikhta hai. Text quotes ke andar jaata hai, taaki Python jaane ki yeh text hai, hukm nahi. Numbers ko quotes nahi chahiye, aur Python unse hisaab kar sakta hai. Neeche <strong>▶ Chalao</strong> dabao: code sach mein chalta hai, isi page par. Phir shabd badlo aur dobara chalao. Aap kuch tod nahi sakte.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/hello.py</span></div><pre class="pycode">print("Hello, I am Haron!")
+print("I can do sums:", 2 + 3)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Hello, I am Haron!
+I can do sums: 5</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Why AI speaks Python</span><span class="l-hi">AI Python kyun bolta hai</span></h2></div>
+<div class="story">
+  <p class="l-en">There are hundreds of programming languages. AI chose Python for three reasons. It reads almost like English, so researchers can focus on ideas instead of syntax. It has a giant toolbox of free libraries: NumPy for numbers, PyTorch for training models, and the official client libraries of every AI company. And it's the glue: Python can talk to files, websites, databases and models in a few lines. Every lab in this book's sister books is written in Python, and by the end of this book you'll be able to read and write all of them.</p>
+  <p class="l-hi">Saikdon programming bhashayein hain. AI ne Python teen kaaranon se chuna. Yeh lagbhag English jaisi padhi jaati hai, isliye researchers syntax ki jagah ideas par dhyaan de sakte hain. Iske paas muft libraries ka vishaal toolbox hai: numbers ke liye NumPy, models train karne ke liye PyTorch, aur har AI company ki official client libraries. Aur yeh jodne wala gond hai: Python kuch lines mein files, websites, databases aur models se baat kar leta hai. Is book ki saathi books ka har lab Python mein hai, aur is book ke ant tak aap sab padh aur likh paoge.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">A prompt is just text that Python builds</span><span class="l-hi">Prompt bas text hai jo Python banata hai</span></h4>
+  <p class="l-en">When an app talks to an AI model, the message it sends (the prompt) is ordinary text. Python glues it together from pieces, like the user's name and question. This tiny program does exactly what real chat apps do before every model call.</p>
+  <p class="l-hi">Jab app kisi AI model se baat karti hai, toh jo message bhejti hai (prompt) woh saadharan text hai. Python use tukdon se jodta hai, jaise user ka naam aur sawaal. Yeh chhota program theek wahi karta hai jo asli chat apps har model call se pehle karti hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/first_prompt.py</span></div><pre class="pycode"># A prompt is just text. Python is how AI engineers build it.
+name = "Asha"
+question = "What is the weather in Pune?"
+prompt = "You are a helpful assistant. The user " + name + " asks: " + question
+print(prompt)
+print("Characters in the prompt:", len(prompt))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">You are a helpful assistant. The user Asha asks: What is the weather in Pune?
+Characters in the prompt: 77</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Three ways to run Python</span><span class="l-hi">Python chalaane ke teen tareeke</span></h2></div>
+<div class="story">
+  <p class="l-en"><strong>On this page</strong>: every example in this book has a Run button. Perfect for learning; nothing to install. <strong>The REPL</strong> (read, evaluate, print, loop): install Python from <code>python.org</code> (on Windows, tick "Add Python to PATH"), open a terminal, type <code>python</code> (or <code>py</code> on Windows) and you get a <code>&gt;&gt;&gt;</code> prompt. Type a line, press Enter, see the answer at once: a calculator that speaks Python. <strong>A file</strong>: write your program in an editor like VS Code, save it as <code>hello.py</code>, and run <code>python hello.py</code>. Real projects are files. You'll use all three.</p>
+  <p class="l-hi"><strong>Is page par</strong>: is book ke har example mein Run button hai. Seekhne ke liye perfect; kuch install nahi. <strong>REPL</strong> (read, evaluate, print, loop): <code>python.org</code> se Python install karo (Windows par "Add Python to PATH" tick karo), terminal kholo, <code>python</code> (Windows par <code>py</code>) likho aur <code>&gt;&gt;&gt;</code> prompt milega. Ek line likho, Enter dabao, turant jawab: Python bolne wala calculator. <strong>File</strong>: VS Code jaise editor mein program likho, <code>hello.py</code> naam se save karo, aur <code>python hello.py</code> chalao. Asli projects files hote hain. Aap teeno use karoge.</p>
+</div>
+<pre>&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; print("Namaste")
+Namaste
+&gt;&gt;&gt; 40 * 3
+120</pre>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Your first error message is a friend</span><span class="l-hi">Pehla error message dost hai</span></h4>
+  <p class="l-en">Python is case-sensitive: <code>print</code> and <code>Print</code> are different words to it. When something is wrong, Python stops and tells you what it didn't understand. Read the <strong>last line</strong> of the message first: here it even suggests the fix. Every programmer sees errors all day; reading them calmly is the real skill.</p>
+  <p class="l-hi">Python chhote-bade aksharon ka farak maanta hai: uske liye <code>print</code> aur <code>Print</code> alag shabd hain. Kuch galat ho toh Python ruk kar batata hai ki use kya samajh nahi aaya. Message ki <strong>aakhri line</strong> pehle padho: yahan toh woh ilaaj bhi sujhaata hai. Har programmer din bhar errors dekhta hai; unhe shaanti se padhna hi asli hunar hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/typo.py</span></div><pre class="pycode"># Python is case-sensitive: print is not the same as Print.
+Print("Hello")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">NameError: name 'Print' is not defined. Did you mean: 'print'?</pre></div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A program is a recipe: exact steps the computer follows from top to bottom.</li><li><code>print(...)</code> shows things; text goes in quotes, numbers don't.</li><li>AI uses Python because it's readable, has huge free libraries, and glues everything together.</li><li>Run Python on this page, in the REPL, or as a <code>.py</code> file.</li><li>Error messages tell you what went wrong: read the last line first.</li></ol>
+  <ol class="l-hi"><li>Program ek recipe hai: sateek kadam jo computer upar se neeche follow karta hai.</li><li><code>print(...)</code> cheezein dikhaata hai; text quotes mein, numbers nahi.</li><li>AI Python use karta hai kyunki yeh padhne mein aasaan hai, iski muft libraries vishaal hain, aur yeh sab jodta hai.</li><li>Python is page par, REPL mein, ya <code>.py</code> file ki tarah chalao.</li><li>Error messages batate hain kya galat hua: aakhri line pehle padho.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Change <code>hello.py</code> so it prints your name and your city on two lines. <span class="level">core</span></p><p class="l-hi"><code>hello.py</code> badlo taaki do lines mein aapka naam aur shehar print ho. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Make <code>print</code> calculate how many minutes are in a week. <span class="level">core</span></p><p class="l-hi"><code>print</code> se hisaab karwao ki ek hafte mein kitne minute hain. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Install Python on your computer, open the REPL and type <code>import this</code>. Read the poem it prints: it's Python's philosophy. <span class="level">stretch</span></p><p class="l-hi">Apne computer par Python install karo, REPL kholo aur <code>import this</code> likho. Jo kavita print ho use padho: yeh Python ka darshan hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><a href="ch02.html"><span class="l-en">Ch 2 · Values and Variables</span><span class="l-hi">Ch 2 · Values aur Variables</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+window.TRACES["ch01/recipe"] = {"code": ["# Python reads your program from top to bottom, one line at a time,", "# exactly like following a recipe.", "print(\"1. Boil water\")", "print(\"2. Add tea leaves\")", "print(\"3. Add milk and sugar\")", "print(\"4. Pour into a cup\")"], "steps": [{"line": 3, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n4. Pour into a cup\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch01/recipe");
+  B.flow("scB", [
+    { en: "Your idea", hi: "Aapka idea", sen: "“ask the model, check the answer”", shi: "“model se poochho, jawab jaancho”" },
+    { en: "Python code", hi: "Python code", sen: "a few readable lines", shi: "kuch padhne laayak lines" },
+    { en: "Libraries", hi: "Libraries", sen: "NumPy, PyTorch, AI clients", shi: "NumPy, PyTorch, AI clients" },
+    { en: "Files, web, models", hi: "Files, web, models", sen: "Python glues them together", shi: "Python sab jodta hai" }
+  ], [
+    ["It starts with an idea in plain words.", "Shuruaat saade shabdon ke ek idea se hoti hai."],
+    ["You write it as a few lines of Python that read almost like English.", "Aap use Python ki kuch lines mein likhte ho jo lagbhag English jaisi padhi jaati hain."],
+    ["Free libraries do the heavy lifting: maths, training, talking to AI services.", "Muft libraries bhaari kaam karti hain: hisaab, training, AI services se baat."],
+    ["Python connects everything: files, websites, databases and AI models.", "Python sab jodta hai: files, websites, databases aur AI models."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

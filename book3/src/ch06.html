@@ -1,0 +1,79 @@
+  <div class="story">
+    <p class="l-en">At closing time Haron adds up every order of the day. Ten orders or ten thousand, the job is the same: take the next order, add it to the total, repeat. Writing the same line ten thousand times would be silly; a <strong>loop</strong> repeats it for you. Loops are where programs get their power, and they're the heartbeat of AI: a training loop repeats "guess, measure, improve" millions of times, and an agent loop repeats "think, act, check" until the job is done.</p>
+    <p class="l-hi">Dukaan band karte waqt Haron din ke saare orders jodta hai. Das orders hon ya das hazaar, kaam wahi: agla order lo, total mein jodo, dohraao. Wahi line das hazaar baar likhna bewakoofi hogi; <strong>loop</strong> aapke liye dohraata hai. Programs ki taakat loops se aati hai, aur yeh AI ki dhadkan hain: training loop "andaaza, naap, sudhaar" laakhon baar dohraata hai, aur agent loop kaam hone tak "socho, karo, jaancho" dohraata hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>for</code>: do something for each item</span><span class="l-hi"><code>for</code>: har item ke liye kuch karo</span></li>
+    <li><b>2</b><span class="l-en"><code>range</code> and <code>enumerate</code>: counting and numbering</span><span class="l-hi"><code>range</code> aur <code>enumerate</code>: ginti aur numbering</span></li>
+    <li><b>3</b><span class="l-en"><code>while</code>: repeat until something changes</span><span class="l-hi"><code>while</code>: kuch badalne tak dohraao</span></li>
+    <li><b>4</b><span class="l-en"><code>break</code> and <code>continue</code>, and the agent loop</span><span class="l-hi"><code>break</code> aur <code>continue</code>, aur agent loop</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">for: one item at a time</span><span class="l-hi">for: ek baar mein ek item</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>for amount in orders:</code> means "take each item from <code>orders</code>, call it <code>amount</code>, and run the indented block". When the items run out, Python moves on. The classic pattern is the <strong>accumulator</strong>: start a total at 0 before the loop, add to it inside. Watch <code>amount</code> take each value in turn while <code>total</code> grows.</p>
+  <p class="l-hi"><code>for amount in orders:</code> ka matlab "<code>orders</code> se har item lo, use <code>amount</code> kaho, aur andar khiska block chalao". Items khatam hone par Python aage badhta hai. Classic pattern hai <strong>accumulator</strong>: loop se pehle total 0 rakho, andar usme jodo. Dekho <code>amount</code> baari-baari har value leta hai aur <code>total</code> badhta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch06/for_loop-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">range and enumerate</span><span class="l-hi">range aur enumerate</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>range(3)</code> gives 0, 1, 2: three numbers, starting at 0 and stopping <em>before</em> 3 (just like slicing). <code>range(start, stop, step)</code> lets you choose all three. When you need both the position and the item, use <code>enumerate</code>: it hands you pairs, and <code>start=1</code> makes it count like a person.</p>
+  <p class="l-hi"><code>range(3)</code> 0, 1, 2 deta hai: teen numbers, 0 se shuru aur 3 se <em>pehle</em> ruk kar (bilkul slicing jaisa). <code>range(start, stop, step)</code> teeno chunne deta hai. Jab jagah aur item dono chahiye, <code>enumerate</code> use karo: yeh jode deta hai, aur <code>start=1</code> insaan ki tarah ginwaata hai.</p>
+</div>
+<!--EX:ch06/range_loop-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">while: keep going until...</span><span class="l-hi">while: jab tak...</span></h2></div>
+<div class="story">
+  <p class="l-en">A <code>for</code> loop knows its items in advance. A <code>while</code> loop repeats <strong>as long as a condition is true</strong>, checking it before every lap. It's perfect when you don't know how many tries you'll need, like calling a busy API until it answers. Always make sure something inside changes the condition, and add a limit, or the loop may run forever.</p>
+  <p class="l-hi"><code>for</code> loop apne items pehle se jaanta hai. <code>while</code> loop <strong>jab tak condition sach hai</strong> dohraata hai, har chakkar se pehle jaanch kar. Yeh tab perfect hai jab pata na ho kitni koshishein lagengi, jaise vyast API ko jawab milne tak bulaana. Hamesha dekho ki andar kuch condition badle, aur limit jodo, warna loop hamesha chal sakta hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch06/retry_loop-->
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">break and continue</span><span class="l-hi">break aur continue</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this lap and jumps to the next item. Use <code>continue</code> to skip bad input, like empty messages, and <code>break</code> when you've found what you need or a stop rule fires.</p>
+  <p class="l-hi"><code>break</code> turant loop se bahar nikalta hai. <code>continue</code> is chakkar ka baaki hissa chhod kar agle item par koodta hai. Kharaab input, jaise khaali messages, chhodne ke liye <code>continue</code>, aur jab jo chahiye mil jaaye ya stop niyam laage tab <code>break</code>.</p>
+</div>
+<!--EX:ch06/continue_skip-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every AI agent is a loop with stop rules</span><span class="l-hi">Har AI agent stop niyamon wala loop hai</span></h4>
+  <p class="l-en">An agent asks the model what to do next, runs that tool, and repeats, until the model says it's finished or a safety limit is hit. Strip away the AI and that's this loop: <code>enumerate</code> numbers the steps, one <code>break</code> for "done", another for the step limit. Book 1, Chapter 17 builds the real one with a local model.</p>
+  <p class="l-hi">Agent model se poochhta hai aage kya karna, woh tool chalaata hai, aur dohraata hai, jab tak model na kahe ki khatam ya suraksha ki limit na aaye. AI hata do toh yahi loop bachta hai: <code>enumerate</code> steps ginta hai, ek <code>break</code> "ho gaya" ke liye, doosra step limit ke liye. Book 1, Chapter 17 local model ke saath asli wala banata hai.</p>
+</div>
+<!--EX:ch06/agent_loop-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">The loop that never ends</span><span class="l-hi">Kabhi na khatam hone wala loop</span></h4>
+  <p class="l-en"><code>while attempt &lt; 5:</code> with no <code>attempt = attempt + 1</code> inside runs forever, because nothing changes the condition. If a program seems frozen, press <strong>Ctrl+C</strong> in the terminal to stop it. In AI agents, a missing step limit means a missing budget: the bill keeps growing.</p>
+  <p class="l-hi">Andar <code>attempt = attempt + 1</code> ke bina <code>while attempt &lt; 5:</code> hamesha chalta hai, kyunki kuch condition nahi badalta. Program jama hua lage toh terminal mein <strong>Ctrl+C</strong> dabao. AI agents mein step limit na hona matlab budget na hona: bill badhta rehta hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>for x in items:</code> runs the block once per item.</li><li>The accumulator pattern: start at 0, add inside the loop.</li><li><code>range(start, stop, step)</code> stops before <code>stop</code>; <code>enumerate</code> gives position and item.</li><li><code>while condition:</code> repeats while true; always change the condition and set a limit.</li><li><code>break</code> leaves; <code>continue</code> skips to the next lap. Agents are loops with stop rules.</li></ol>
+  <ol class="l-hi"><li><code>for x in items:</code> har item ke liye block ek baar chalaata hai.</li><li>Accumulator pattern: 0 se shuru, loop ke andar jodo.</li><li><code>range(start, stop, step)</code> <code>stop</code> se pehle rukta hai; <code>enumerate</code> jagah aur item deta hai.</li><li><code>while condition:</code> sach rehne tak dohraata hai; condition hamesha badlo aur limit rakho.</li><li><code>break</code> bahar; <code>continue</code> agle chakkar par. Agents stop niyamon wale loops hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Print the 7 times table from 7 × 1 to 7 × 10 with a <code>for</code> loop and an f-string. <span class="level">core</span></p><p class="l-hi"><code>for</code> loop aur f-string se 7 ka pahaada 7 × 1 se 7 × 10 tak print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>for_loop.py</code>, also count how many orders are above 100. <span class="level">core</span></p><p class="l-hi"><code>for_loop.py</code> mein yeh bhi gino ki kitne orders 100 se upar hain. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Change <code>retry_loop.py</code> so the wait doubles each time (1, 2, 4...) and print the wait. That's exponential backoff, used for every real API. <span class="level">stretch</span></p><p class="l-hi"><code>retry_loop.py</code> badlo taaki intezaar har baar dugna ho (1, 2, 4...) aur intezaar print karo. Yahi exponential backoff hai, har asli API ke liye use hota hai. <span class="level">stretch</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch06/for_loop");
+  B.trace("scB", "ch06/retry_loop");
+})();
+</script>

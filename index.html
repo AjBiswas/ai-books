@@ -651,6 +651,52 @@ pre { border: 0; border-radius: 16px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 
 .drawer-opts .opt-now { margin-left: auto; font: 500 0.75rem var(--font-mono); color: var(--ink-2); }
 .drawer-opts .opt-label { font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0.4rem 0.9rem 0.4rem; }
 .drawer-opts .seg { margin: 0 0.6rem 0.7rem; }
+/* Book 3: code tracer and runnable examples (inlined into the single-file edition). */
+.tracer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; font-family: var(--font-mono); font-size: 0.86rem; }
+.tr-code { max-height: 22rem; overflow: auto; padding: 0.8rem 0; border-right: 1px solid var(--rule); }
+.tr-line { display: flex; gap: 0.7rem; padding: 0.08rem 0.9rem 0.08rem 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid transparent; }
+.tr-line code { background: none; padding: 0; font-size: inherit; }
+.tr-n { color: var(--ink-2); opacity: 0.6; min-width: 1.6rem; text-align: right; user-select: none; }
+.tr-line.cur { background: var(--signal-soft); border-left-color: var(--signal); }
+.tr-side { padding: 0.8rem 0.9rem; min-width: 0; }
+.tr-h { font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
+.tr-frames { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
+.tr-frame { border-radius: 12px; padding: 0.45rem 0.6rem; background: var(--well, var(--paper-2)); opacity: 0.75; }
+.tr-frame.top { opacity: 1; box-shadow: var(--lift-sm, none); background: var(--pill, var(--paper)); }
+.tr-fn { font-weight: 700; font-size: 0.75rem; color: var(--signal); margin-bottom: 0.2rem; }
+.tr-var { display: flex; gap: 0.6rem; padding: 0.12rem 0.3rem; border-radius: 6px; transition: background .3s; }
+.tr-var.changed { background: var(--amber-soft); }
+.tr-k { font-weight: 700; min-width: 4.5rem; }
+.tr-v { overflow-wrap: anywhere; color: var(--ink); }
+.tr-empty { color: var(--ink-2); }
+.tr-out { margin: 0; min-height: 2.6rem; max-height: 8rem; overflow: auto; font-size: 0.82rem; border-radius: 10px; }
+@media (max-width: 640px) {
+  .tracer { grid-template-columns: 1fr; }
+  .tr-code { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 16rem; }
+}
+
+.pyex { margin: 1.5rem 0; border-radius: 18px; overflow: hidden; background: var(--card, var(--paper)); box-shadow: var(--lift-sm, none); }
+.pyex .pyfile { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1rem;
+  font: 0.75rem var(--font-mono); color: var(--ink-2); background: var(--codehead, var(--paper-2)); }
+.pyex pre { margin: 0; border-radius: 0; box-shadow: none; }
+.pyex .pycode { outline: none; }
+.pyex .pycode[contenteditable="true"]:focus { box-shadow: inset 0 0 0 2px var(--signal); }
+.pybar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.5rem 0.8rem; background: var(--well, var(--paper-2)); }
+.pybar:empty { display: none; }
+.pybar button { border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; font: 600 0.85rem var(--font-display);
+  background: var(--pill, var(--paper)); color: var(--ink); box-shadow: var(--lift-sm, none); }
+.pybar .pyrun { background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); }
+.pybar .pyrun:disabled { opacity: 0.6; cursor: wait; }
+.pyhint { font: 0.75rem var(--font-mono); color: var(--ink-2); margin-left: auto; }
+.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.pyex .pyout { background: transparent; padding-top: 0.3rem; }
+.pyex .pyout.live { color: var(--signal); }
+.pyex .pyout.err { color: var(--amber); }
+
+/* "Connect to AI" box used in every Book 3 chapter */
+.ai-link { border-radius: 20px; padding: 1rem 1.2rem 0.4rem; margin: 1.75rem 0; background: var(--signal-soft); }
+.ai-link .tag { display: inline-block; font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); margin-bottom: 0.6rem; }
 
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 /* Topic search for the single-file edition (inlined by package_single_html.py). */
@@ -13001,16 +13047,941 @@ signature = sign(SIGNING_KEY, claim)               # real C2PA: certificate-base
   ], { max: 100 });
 })();
 </script>
+<template id="t-b3-index" data-title="Python, from Zero to AI"><style>
+  .cover-grid { display: grid; grid-template-columns: 1fr 11rem; gap: 2rem; align-items: center; }
+  .cover-grid svg { width: 11rem; height: auto; }
+  @media (max-width: 640px) { .cover-grid { grid-template-columns: 1fr; } .cover-grid svg { width: 7rem; } }
+</style><div class="page wide">
+<div class="topbar">
+  <div class="crumbs"><a href="#home">All books</a><span><span class="l-en">Book 3 · A storybook course</span><span class="l-hi">Book 3 · Kahani wala course</span></span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<header class="cover">
+  <div class="cover-grid">
+    <div>
+      <div class="eyebrow"><span class="l-en">With Haron as your mentor · 26 chapters · zero to AI</span><span class="l-hi">Haron aapka mentor · 26 chapters · shunya se AI tak</span></div>
+      <h1><span class="l-en">Python, from Zero to AI</span><span class="l-hi">Python, Shunya se AI tak</span></h1>
+      <p class="lede l-en">Learn Python from the very first line, in the simplest words, with a picture and a story for every idea. Watch your code run line by line, edit every example and run it right on this page, and see at each step how the same idea is used to build AI apps: prompts, tools, agents, embeddings, RAG.</p>
+      <p class="lede l-hi">Python bilkul pehli line se seekho, sabse aasaan shabdon mein, har idea ke liye picture aur kahani ke saath. Apna code line-dar-line chalte dekho, har example badal kar isi page par chalao, aur har kadam par dekho ki wahi idea AI apps banaane mein kaise kaam aata hai: prompts, tools, agents, embeddings, RAG.</p>
+    </div>
+    <svg viewBox="0 0 120 140" role="img" aria-label="Haron the robot"><use href="#tokku"/></svg>
+  </div>
+  <div class="legend">
+    <span class="lb"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+    <span class="lh"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+    <span class="le"><span class="l-en">In the real world</span><span class="l-hi">Asli duniya mein</span></span>
+  </div>
+</header>
+<div class="parts">
+
+<section class="part"><h2><span class="pn">Part I</span><span class="l-en">First steps</span><span class="l-hi">Pehle kadam</span></h2><ol class="chapters">
+<li><span class="cn">01</span><a class="ct" href="#b3-ch01"><span class="l-en">Meet Python</span><span class="l-hi">Python se Milo</span><span><span class="l-en">What it is, why AI speaks it, and your first program</span><span class="l-hi">Yeh kya hai, AI ise kyun bolta hai, aur aapka pehla program</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">02</span><a class="ct" href="#b3-ch02"><span class="l-en">Values and Variables</span><span class="l-hi">Values aur Variables</span><span><span class="l-en">Numbers, text, names as labels, and types</span><span class="l-hi">Numbers, text, naam yaani label, aur types</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">03</span><a class="ct" href="#b3-ch03"><span class="l-en">Text: Strings</span><span class="l-hi">Text: Strings</span><span><span class="l-en">Quotes, indexing, slicing, f-strings and string methods</span><span class="l-hi">Quotes, indexing, slicing, f-strings aur string methods</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">04</span><a class="ct" href="#b3-ch04"><span class="l-en">Maths and Logic</span><span class="l-hi">Hisaab aur Tark</span><span><span class="l-en">Operators, comparisons, True and False</span><span class="l-hi">Operators, tulna, True aur False</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">05</span><a class="ct" href="#b3-ch05"><span class="l-en">Making Decisions</span><span class="l-hi">Faisle Lena</span><span><span class="l-en">if, elif, else, and match</span><span class="l-hi">if, elif, else, aur match</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+<li><span class="cn">06</span><a class="ct" href="#b3-ch06"><span class="l-en">Loops</span><span class="l-hi">Loops</span><span><span class="l-en">for, while, range, break and continue</span><span class="l-hi">for, while, range, break aur continue</span></span></a><span class="st ready"><span class="l-en">Ready</span><span class="l-hi">Taiyaar</span></span></li>
+</ol></section>
+<section class="part"><h2><span class="pn">Part II</span><span class="l-en">Organising data</span><span class="l-hi">Data ko sajaana</span></h2><ol class="chapters">
+<li><span class="cn">07</span><span class="ct"><span class="l-en">Lists</span><span class="l-hi">Lists</span><span><span class="l-en">Ordered collections you can change</span><span class="l-hi">Kram wale sangrah jinhe badal sakte ho</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">08</span><span class="ct"><span class="l-en">Tuples and Sets</span><span class="l-hi">Tuples aur Sets</span><span><span class="l-en">Fixed records, unpacking, and unique items</span><span class="l-hi">Tay records, unpacking, aur anokhe items</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">09</span><span class="ct"><span class="l-en">Dictionaries</span><span class="l-hi">Dictionaries</span><span><span class="l-en">Keys and values: the shape of JSON and chat messages</span><span class="l-hi">Keys aur values: JSON aur chat messages ka aakaar</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">10</span><span class="ct"><span class="l-en">Functions</span><span class="l-hi">Functions</span><span><span class="l-en">def, parameters, return values and scope</span><span class="l-hi">def, parameters, return values aur scope</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">11</span><span class="ct"><span class="l-en">More About Functions</span><span class="l-hi">Functions ke Baare Mein Aur</span><span><span class="l-en">*args, **kwargs, recursion, lambdas, functions as values</span><span class="l-hi">*args, **kwargs, recursion, lambdas, functions bhi values</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">12</span><span class="ct"><span class="l-en">Errors and Exceptions</span><span class="l-hi">Errors aur Exceptions</span><span><span class="l-en">Reading tracebacks, try/except, raising your own</span><span class="l-hi">Tracebacks padhna, try/except, apne errors uthaana</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">13</span><span class="ct"><span class="l-en">Files and JSON</span><span class="l-hi">Files aur JSON</span><span><span class="l-en">Reading and writing files, paths, JSON, JSONL and CSV</span><span class="l-hi">Files padhna-likhna, paths, JSON, JSONL aur CSV</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+</ol></section>
+<section class="part"><h2><span class="pn">Part III</span><span class="l-en">Writing real programs</span><span class="l-hi">Asli programs likhna</span></h2><ol class="chapters">
+<li><span class="cn">14</span><span class="ct"><span class="l-en">Modules, Packages and pip</span><span class="l-hi">Modules, Packages aur pip</span><span><span class="l-en">import, the standard library, pip and virtual environments</span><span class="l-hi">import, standard library, pip aur virtual environments</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">15</span><span class="ct"><span class="l-en">Classes and Objects</span><span class="l-hi">Classes aur Objects</span><span><span class="l-en">Bundling data and behaviour: build an Agent class</span><span class="l-hi">Data aur behaviour ek saath: Agent class banao</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">16</span><span class="ct"><span class="l-en">Inheritance and Special Methods</span><span class="l-hi">Inheritance aur Special Methods</span><span><span class="l-en">Subclasses, super(), __repr__, __len__ and dataclasses</span><span class="l-hi">Subclasses, super(), __repr__, __len__ aur dataclasses</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">17</span><span class="ct"><span class="l-en">Comprehensions and Generators</span><span class="l-hi">Comprehensions aur Generators</span><span><span class="l-en">One-line lists, and values made one at a time like streamed tokens</span><span class="l-hi">Ek-line lists, aur streamed tokens jaisi ek-ek value</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">18</span><span class="ct"><span class="l-en">Decorators and Context Managers</span><span class="l-hi">Decorators aur Context Managers</span><span><span class="l-en">Wrapping functions (@tool, @timer) and cleaning up with with</span><span class="l-hi">Functions ko lapetna (@tool, @timer) aur with se safaai</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">19</span><span class="ct"><span class="l-en">Type Hints and Pydantic</span><span class="l-hi">Type Hints aur Pydantic</span><span><span class="l-en">Saying what shape data has, and checking it</span><span class="l-hi">Data ka aakaar batana, aur jaanchna</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">20</span><span class="ct"><span class="l-en">Testing and Debugging</span><span class="l-hi">Testing aur Debugging</span><span><span class="l-en">assert, pytest, the debugger and logging</span><span class="l-hi">assert, pytest, debugger aur logging</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+</ol></section>
+<section class="part"><h2><span class="pn">Part IV</span><span class="l-en">Python for data and AI</span><span class="l-hi">Data aur AI ke liye Python</span></h2><ol class="chapters">
+<li><span class="cn">21</span><span class="ct"><span class="l-en">Talking to the Internet</span><span class="l-hi">Internet se Baat</span><span><span class="l-en">HTTP, JSON APIs, and calling an LLM from Python</span><span class="l-hi">HTTP, JSON APIs, aur Python se LLM bulaana</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">22</span><span class="ct"><span class="l-en">NumPy: Fast Numbers</span><span class="l-hi">NumPy: Tez Numbers</span><span><span class="l-en">Arrays, shapes, vectorising, and cosine similarity for embeddings</span><span class="l-hi">Arrays, shapes, vectorising, aur embeddings ke liye cosine similarity</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">23</span><span class="ct"><span class="l-en">Pandas: Tables of Data</span><span class="l-hi">Pandas: Data ki Tables</span><span><span class="l-en">DataFrames, filtering, grouping, and analysing eval results</span><span class="l-hi">DataFrames, filter, group, aur eval results ka vishleshan</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">24</span><span class="ct"><span class="l-en">Async and Concurrency</span><span class="l-hi">Async aur Concurrency</span><span><span class="l-en">Doing many slow things at once: parallel API calls</span><span class="l-hi">Kai dheeme kaam ek saath: parallel API calls</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+</ol></section>
+<section class="part"><h2><span class="pn">Part V</span><span class="l-en">Build with AI</span><span class="l-hi">AI ke saath banao</span></h2><ol class="chapters">
+<li><span class="cn">25</span><span class="ct"><span class="l-en">Project: A Chatbot with Memory</span><span class="l-hi">Project: Memory wala Chatbot</span><span><span class="l-en">A command-line chatbot on your laptop model, step by step</span><span class="l-hi">Laptop model par command-line chatbot, kadam-dar-kadam</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+<li><span class="cn">26</span><span class="ct"><span class="l-en">Project: Your Own RAG and Agent</span><span class="l-hi">Project: Apna RAG aur Agent</span><span><span class="l-en">Embeddings, retrieval and tools, built from what you learned</span><span class="l-hi">Embeddings, retrieval aur tools, seekhi hui cheezon se</span></span></span><span class="st planned"><span class="l-en">Planned</span><span class="l-hi">Aane wala</span></span></li>
+</ol></section>
+</div>
+</div></template>
+<template id="t-b3-ch01" data-title="Ch 1 · Meet Python"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 01</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 01 · First steps</span><span class="l-hi">Chapter 01 · Pehle kadam</span></div>
+  <h1><span class="l-en">Meet Python</span><span class="l-hi">Python se Milo</span></h1>
+  <div class="story">
+    <p class="l-en">Haron the robot is brilliant at words, but he can't press a single button by himself. Somebody has to tell the computer around him exactly what to do: fetch this file, call that model, check the answer, try again. That somebody is a programmer, and the language almost every AI programmer uses is <strong>Python</strong>. This book teaches it from the very first line. You don't need any maths, any computer science, or any previous coding. If you can follow a recipe, you can learn Python.</p>
+    <p class="l-hi">Haron robot shabdon mein kamaal hai, par khud ek bhi button nahi daba sakta. Kisi ko uske aas-paas ke computer ko theek-theek batana padta hai ki kya karna hai: yeh file laao, woh model bulao, jawab jaancho, phir koshish karo. Woh koi programmer hai, aur lagbhag har AI programmer jo bhasha use karta hai woh hai <strong>Python</strong>. Yeh book use bilkul pehli line se sikhaati hai. Koi maths, computer science ya pehle ki coding nahi chahiye. Agar aap recipe follow kar sakte ho, toh Python seekh sakte ho.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">What a program is: a recipe for a computer</span><span class="l-hi">Program kya hai: computer ke liye recipe</span></li>
+    <li><b>2</b><span class="l-en">Why AI engineers use Python</span><span class="l-hi">AI engineers Python kyun use karte hain</span></li>
+    <li><b>3</b><span class="l-en">Running Python: on this page, in the REPL, and as a file</span><span class="l-hi">Python chalaana: is page par, REPL mein, aur file ki tarah</span></li>
+    <li><b>4</b><span class="l-en">Your first programs, and your first error message</span><span class="l-hi">Aapke pehle programs, aur pehla error message</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A program is a recipe</span><span class="l-hi">Program ek recipe hai</span></h2></div>
+<div class="story">
+  <p class="l-en">A recipe for chai is a list of small, exact steps in order: boil water, add tea leaves, add milk and sugar, pour. A <strong>program</strong> is the same thing for a computer. The computer is very fast and very obedient, but it has no common sense: it does exactly what each line says, in order, from top to bottom. Watch Python follow a four-step recipe. The highlighted line is the one that just ran.</p>
+  <p class="l-hi">Chai ki recipe chhote, sateek kadamon ki kram wali list hai: paani ubaalo, patti daalo, doodh aur cheeni daalo, cup mein daalo. <strong>Program</strong> computer ke liye bilkul yahi hai. Computer bahut tez aur bahut aagyakaari hai, par usme samajh nahi: har line jo kehti hai woh theek wahi karta hai, kram se, upar se neeche. Python ko chaar kadam ki recipe follow karte dekho. Highlight wali line woh hai jo abhi chali.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your first program</span><span class="l-hi">Aapka pehla program</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>print</code> tells Python to show something on the screen. Whatever you put inside the brackets gets shown. Text goes inside quotes, so Python knows it's text and not an instruction. Numbers don't need quotes, and Python can do maths with them. Press <strong>▶ Run</strong> below: the code really runs, right here on this page. Then change the words and run it again. You can't break anything.</p>
+  <p class="l-hi"><code>print</code> Python ko screen par kuch dikhaane ko kehta hai. Brackets ke andar jo bhi rakho, woh dikhta hai. Text quotes ke andar jaata hai, taaki Python jaane ki yeh text hai, hukm nahi. Numbers ko quotes nahi chahiye, aur Python unse hisaab kar sakta hai. Neeche <strong>▶ Chalao</strong> dabao: code sach mein chalta hai, isi page par. Phir shabd badlo aur dobara chalao. Aap kuch tod nahi sakte.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/hello.py</span></div><pre class="pycode">print("Hello, I am Haron!")
+print("I can do sums:", 2 + 3)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Hello, I am Haron!
+I can do sums: 5</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Why AI speaks Python</span><span class="l-hi">AI Python kyun bolta hai</span></h2></div>
+<div class="story">
+  <p class="l-en">There are hundreds of programming languages. AI chose Python for three reasons. It reads almost like English, so researchers can focus on ideas instead of syntax. It has a giant toolbox of free libraries: NumPy for numbers, PyTorch for training models, and the official client libraries of every AI company. And it's the glue: Python can talk to files, websites, databases and models in a few lines. Every lab in this book's sister books is written in Python, and by the end of this book you'll be able to read and write all of them.</p>
+  <p class="l-hi">Saikdon programming bhashayein hain. AI ne Python teen kaaranon se chuna. Yeh lagbhag English jaisi padhi jaati hai, isliye researchers syntax ki jagah ideas par dhyaan de sakte hain. Iske paas muft libraries ka vishaal toolbox hai: numbers ke liye NumPy, models train karne ke liye PyTorch, aur har AI company ki official client libraries. Aur yeh jodne wala gond hai: Python kuch lines mein files, websites, databases aur models se baat kar leta hai. Is book ki saathi books ka har lab Python mein hai, aur is book ke ant tak aap sab padh aur likh paoge.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">A prompt is just text that Python builds</span><span class="l-hi">Prompt bas text hai jo Python banata hai</span></h4>
+  <p class="l-en">When an app talks to an AI model, the message it sends (the prompt) is ordinary text. Python glues it together from pieces, like the user's name and question. This tiny program does exactly what real chat apps do before every model call.</p>
+  <p class="l-hi">Jab app kisi AI model se baat karti hai, toh jo message bhejti hai (prompt) woh saadharan text hai. Python use tukdon se jodta hai, jaise user ka naam aur sawaal. Yeh chhota program theek wahi karta hai jo asli chat apps har model call se pehle karti hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/first_prompt.py</span></div><pre class="pycode"># A prompt is just text. Python is how AI engineers build it.
+name = "Asha"
+question = "What is the weather in Pune?"
+prompt = "You are a helpful assistant. The user " + name + " asks: " + question
+print(prompt)
+print("Characters in the prompt:", len(prompt))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">You are a helpful assistant. The user Asha asks: What is the weather in Pune?
+Characters in the prompt: 77</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Three ways to run Python</span><span class="l-hi">Python chalaane ke teen tareeke</span></h2></div>
+<div class="story">
+  <p class="l-en"><strong>On this page</strong>: every example in this book has a Run button. Perfect for learning; nothing to install. <strong>The REPL</strong> (read, evaluate, print, loop): install Python from <code>python.org</code> (on Windows, tick "Add Python to PATH"), open a terminal, type <code>python</code> (or <code>py</code> on Windows) and you get a <code>&gt;&gt;&gt;</code> prompt. Type a line, press Enter, see the answer at once: a calculator that speaks Python. <strong>A file</strong>: write your program in an editor like VS Code, save it as <code>hello.py</code>, and run <code>python hello.py</code>. Real projects are files. You'll use all three.</p>
+  <p class="l-hi"><strong>Is page par</strong>: is book ke har example mein Run button hai. Seekhne ke liye perfect; kuch install nahi. <strong>REPL</strong> (read, evaluate, print, loop): <code>python.org</code> se Python install karo (Windows par "Add Python to PATH" tick karo), terminal kholo, <code>python</code> (Windows par <code>py</code>) likho aur <code>&gt;&gt;&gt;</code> prompt milega. Ek line likho, Enter dabao, turant jawab: Python bolne wala calculator. <strong>File</strong>: VS Code jaise editor mein program likho, <code>hello.py</code> naam se save karo, aur <code>python hello.py</code> chalao. Asli projects files hote hain. Aap teeno use karoge.</p>
+</div>
+<pre>&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; print("Namaste")
+Namaste
+&gt;&gt;&gt; 40 * 3
+120</pre>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Your first error message is a friend</span><span class="l-hi">Pehla error message dost hai</span></h4>
+  <p class="l-en">Python is case-sensitive: <code>print</code> and <code>Print</code> are different words to it. When something is wrong, Python stops and tells you what it didn't understand. Read the <strong>last line</strong> of the message first: here it even suggests the fix. Every programmer sees errors all day; reading them calmly is the real skill.</p>
+  <p class="l-hi">Python chhote-bade aksharon ka farak maanta hai: uske liye <code>print</code> aur <code>Print</code> alag shabd hain. Kuch galat ho toh Python ruk kar batata hai ki use kya samajh nahi aaya. Message ki <strong>aakhri line</strong> pehle padho: yahan toh woh ilaaj bhi sujhaata hai. Har programmer din bhar errors dekhta hai; unhe shaanti se padhna hi asli hunar hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch01/typo.py</span></div><pre class="pycode"># Python is case-sensitive: print is not the same as Print.
+Print("Hello")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">NameError: name 'Print' is not defined. Did you mean: 'print'?</pre></div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A program is a recipe: exact steps the computer follows from top to bottom.</li><li><code>print(...)</code> shows things; text goes in quotes, numbers don't.</li><li>AI uses Python because it's readable, has huge free libraries, and glues everything together.</li><li>Run Python on this page, in the REPL, or as a <code>.py</code> file.</li><li>Error messages tell you what went wrong: read the last line first.</li></ol>
+  <ol class="l-hi"><li>Program ek recipe hai: sateek kadam jo computer upar se neeche follow karta hai.</li><li><code>print(...)</code> cheezein dikhaata hai; text quotes mein, numbers nahi.</li><li>AI Python use karta hai kyunki yeh padhne mein aasaan hai, iski muft libraries vishaal hain, aur yeh sab jodta hai.</li><li>Python is page par, REPL mein, ya <code>.py</code> file ki tarah chalao.</li><li>Error messages batate hain kya galat hua: aakhri line pehle padho.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Change <code>hello.py</code> so it prints your name and your city on two lines. <span class="level">core</span></p><p class="l-hi"><code>hello.py</code> badlo taaki do lines mein aapka naam aur shehar print ho. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Make <code>print</code> calculate how many minutes are in a week. <span class="level">core</span></p><p class="l-hi"><code>print</code> se hisaab karwao ki ek hafte mein kitne minute hain. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Install Python on your computer, open the REPL and type <code>import this</code>. Read the poem it prints: it's Python's philosophy. <span class="level">stretch</span></p><p class="l-hi">Apne computer par Python install karo, REPL kholo aur <code>import this</code> likho. Jo kavita print ho use padho: yeh Python ka darshan hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><a href="#b3-ch02"><span class="l-en">Ch 2 · Values and Variables</span><span class="l-hi">Ch 2 · Values aur Variables</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch01">
+window.TRACES = window.TRACES || {};
+window.TRACES["ch01/recipe"] = {"code": ["# Python reads your program from top to bottom, one line at a time,", "# exactly like following a recipe.", "print(\"1. Boil water\")", "print(\"2. Add tea leaves\")", "print(\"3. Add milk and sugar\")", "print(\"4. Pour into a cup\")"], "steps": [{"line": 3, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {}}], "out": "1. Boil water\n2. Add tea leaves\n3. Add milk and sugar\n4. Pour into a cup\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch01/recipe");
+  B.flow("scB", [
+    { en: "Your idea", hi: "Aapka idea", sen: "“ask the model, check the answer”", shi: "“model se poochho, jawab jaancho”" },
+    { en: "Python code", hi: "Python code", sen: "a few readable lines", shi: "kuch padhne laayak lines" },
+    { en: "Libraries", hi: "Libraries", sen: "NumPy, PyTorch, AI clients", shi: "NumPy, PyTorch, AI clients" },
+    { en: "Files, web, models", hi: "Files, web, models", sen: "Python glues them together", shi: "Python sab jodta hai" }
+  ], [
+    ["It starts with an idea in plain words.", "Shuruaat saade shabdon ke ek idea se hoti hai."],
+    ["You write it as a few lines of Python that read almost like English.", "Aap use Python ki kuch lines mein likhte ho jo lagbhag English jaisi padhi jaati hain."],
+    ["Free libraries do the heavy lifting: maths, training, talking to AI services.", "Muft libraries bhaari kaam karti hain: hisaab, training, AI services se baat."],
+    ["Python connects everything: files, websites, databases and AI models.", "Python sab jodta hai: files, websites, databases aur AI models."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch02" data-title="Ch 2 · Values and Variables"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 02</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 02 · First steps</span><span class="l-hi">Chapter 02 · Pehle kadam</span></div>
+  <h1><span class="l-en">Values and Variables</span><span class="l-hi">Values aur Variables</span></h1>
+  <div class="story">
+    <p class="l-en">Haron runs a little chai stall. A cup costs 40 rupees. Three friends come; then a fourth. To keep track, Haron writes the numbers on sticky notes: "price", "cups", "total". That's all a <strong>variable</strong> is: a name you stick on a value so you can use it later. This chapter is about values (numbers, text, true/false) and the names we give them. It's the most-used idea in all of programming.</p>
+    <p class="l-hi">Haron ki ek chhoti chai ki dukaan hai. Ek cup 40 rupaye ka. Teen dost aate hain; phir chautha. Hisaab rakhne ke liye Haron numbers sticky notes par likhta hai: "price", "cups", "total". <strong>Variable</strong> bas itna hi hai: ek naam jo aap kisi value par chipkaate ho taaki baad mein use kar sako. Yeh chapter values (numbers, text, sach/jhooth) aur unhe diye naamon ke baare mein hai. Poori programming mein sabse zyaada use hone wala idea yahi hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Variables: names stuck on values with <code>=</code></span><span class="l-hi">Variables: <code>=</code> se values par chipke naam</span></li>
+    <li><b>2</b><span class="l-en">The basic types: int, float, str, bool, None</span><span class="l-hi">Buniyaadi types: int, float, str, bool, None</span></li>
+    <li><b>3</b><span class="l-en">Changing values, and converting between types</span><span class="l-hi">Values badalna, aur types ke beech badalna</span></li>
+    <li><b>4</b><span class="l-en">Good names, and the most common type error</span><span class="l-hi">Achhe naam, aur sabse aam type error</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A variable is a label on a value</span><span class="l-hi">Variable ek value par label hai</span></h2></div>
+<div class="story">
+  <p class="l-en">In Python, <code>=</code> doesn't mean "equals" like in maths. It means <strong>"stick this name on this value"</strong>. Read <code>price = 40</code> as "price is now 40". The right side is worked out first, then the name is attached. So <code>total = price * cups</code> first calculates 40 × 3 = 120, then sticks the label <code>total</code> on 120.</p>
+  <p class="l-hi">Python mein <code>=</code> ka matlab maths wala "barabar" nahi hai. Iska matlab hai <strong>"yeh naam is value par chipkao"</strong>. <code>price = 40</code> ko padho "price ab 40 hai". Daayein taraf pehle hal hoti hai, phir naam chipkaaya jaata hai. Toh <code>total = price * cups</code> pehle 40 × 3 = 120 nikaalta hai, phir <code>total</code> label 120 par chipkaata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="story">
+  <p class="l-en">Now watch the real program run, line by line. On the right you see every name Python knows and the value it points to. Notice line 5: <code>cups = cups + 1</code> looks impossible in maths, but in Python it's normal: work out the right side (3 + 1 = 4), then move the label <code>cups</code> to 4. Also notice that <code>total</code> does <em>not</em> update by itself when <code>cups</code> changes: you have to recalculate it (line 6).</p>
+  <p class="l-hi">Ab asli program ko line-dar-line chalte dekho. Daayein taraf Python ke jaane har naam aur uski value dikhti hai. Line 5 dekho: <code>cups = cups + 1</code> maths mein namumkin lagta hai, par Python mein aam hai: daayein taraf hal karo (3 + 1 = 4), phir <code>cups</code> label ko 4 par le jao. Yeh bhi dekho ki <code>cups</code> badalne par <code>total</code> apne aap <em>nahi</em> badalta: use dobara nikaalna padta hai (line 6).</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch02/variables.py</span></div><pre class="pycode">price = 40            # a chai costs 40 rupees
+cups = 3
+total = price * cups
+print("Total:", total)
+cups = cups + 1       # one more friend joins
+total = price * cups
+print("New total:", total)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Total: 120
+New total: 160</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Five kinds of value</span><span class="l-hi">Paanch tarah ki value</span></h2></div>
+<div class="story">
+  <p class="l-en">Every value has a <strong>type</strong>, which decides what you can do with it. <code>int</code>: whole numbers like 3 or -10. <code>float</code>: numbers with a decimal point like 40.5. <code>str</code> (string): text, always in quotes, like <code>"Haron"</code>. <code>bool</code>: just <code>True</code> or <code>False</code>, the answer to a yes/no question. And <code>None</code>: Python's way of saying "no value yet". The built-in <code>type()</code> tells you what type something is.</p>
+  <p class="l-hi">Har value ka ek <strong>type</strong> hota hai, jo tay karta hai uske saath kya kar sakte ho. <code>int</code>: poore numbers jaise 3 ya -10. <code>float</code>: decimal wale numbers jaise 40.5. <code>str</code> (string): text, hamesha quotes mein, jaise <code>"Haron"</code>. <code>bool</code>: bas <code>True</code> ya <code>False</code>, haan/na sawaal ka jawab. Aur <code>None</code>: Python ka "abhi koi value nahi" kehne ka tareeka. Built-in <code>type()</code> batata hai kisi cheez ka type kya hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch02/types.py</span></div><pre class="pycode">cups = 3              # int: a whole number
+price = 40.5          # float: a number with a decimal point
+name = "Haron"        # str: text, inside quotes
+is_hot = True         # bool: True or False
+nothing = None        # None: "no value yet"
+for value in (cups, price, name, is_hot, nothing):
+    print(repr(value), "is a", type(value).__name__)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">3 is a int
+40.5 is a float
+'Haron' is a str
+True is a bool
+None is a NoneType</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every AI setting is one of these types</span><span class="l-hi">Har AI setting inhi mein se ek type hai</span></h4>
+  <p class="l-en">Look at any call to an AI model and you'll see exactly these five types: <code>model = "qwen3:4b"</code> (str), <code>max_tokens = 300</code> (int), <code>temperature = 0.7</code> (float), <code>stream = True</code> (bool), and <code>stop = None</code> (no stop word). Getting a type wrong, such as sending <code>"0.7"</code> as text instead of <code>0.7</code>, is one of the most common reasons an API call fails.</p>
+  <p class="l-hi">AI model ki koi bhi call dekho, theek yahi paanch types dikhenge: <code>model = "qwen3:4b"</code> (str), <code>max_tokens = 300</code> (int), <code>temperature = 0.7</code> (float), <code>stream = True</code> (bool), aur <code>stop = None</code> (koi stop word nahi). Type galat hona, jaise <code>0.7</code> ki jagah text <code>"0.7"</code> bhejna, API call fail hone ke sabse aam kaaranon mein se hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Converting between types</span><span class="l-hi">Types ke beech badalna</span></h2></div>
+<div class="story">
+  <p class="l-en">Anything a person types, or anything read from a file or a website, arrives as <strong>text</strong>, even if it looks like a number. <code>"5" * 3</code> repeats the text: <code>555</code>. To do maths, convert it first: <code>int("5")</code> gives the number 5, <code>float("2.5")</code> gives 2.5, and <code>str(42)</code> turns a number back into text. <code>round()</code> tidies decimals.</p>
+  <p class="l-hi">Insaan jo bhi type karta hai, ya file ya website se jo padha jaata hai, woh <strong>text</strong> ban kar aata hai, chahe number jaisa dikhe. <code>"5" * 3</code> text dohraata hai: <code>555</code>. Hisaab ke liye pehle badlo: <code>int("5")</code> number 5 deta hai, <code>float("2.5")</code> 2.5 deta hai, aur <code>str(42)</code> number ko wapas text banata hai. <code>round()</code> decimals saaf karta hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch02/convert.py</span></div><pre class="pycode">typed = "5"                 # whatever a user types arrives as text
+print(typed * 3)            # text repeated: 555
+number = int(typed)         # turn text into a whole number
+print(number * 3)           # real maths: 15
+print(float("2.5") + 1)     # 3.5
+print(str(42) + " cups")    # numbers back to text
+print(round(3.14159, 2))    # 3.14</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">555
+15
+3.5
+42 cups
+3.14</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Two handy tricks: swap and share</span><span class="l-hi">Do kaam ki chaalein: swap aur share</span></h2></div>
+<div class="story">
+  <p class="l-en">Python lets you set several names at once. <code>left, right = right, left</code> swaps two values in one line: Python reads the whole right side first (coffee, chai), then sticks the labels on. <code>a = b = 0</code> sticks two labels on the same 0. Changing <code>a</code> later moves only <code>a</code>'s label.</p>
+  <p class="l-hi">Python ek saath kai naam set karne deta hai. <code>left, right = right, left</code> ek line mein do values badal deta hai: Python pehle poori daayein taraf padhta hai (coffee, chai), phir labels chipkaata hai. <code>a = b = 0</code> ek hi 0 par do labels chipkaata hai. Baad mein <code>a</code> badalne se sirf <code>a</code> ka label hilta hai.</p>
+</div>
+<figure class="scene" id="scC"></figure>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Text plus a number</span><span class="l-hi">Text plus number</span></h4>
+  <p class="l-en">Python won't guess whether <code>"I want " + 3</code> should be text or maths, so it stops with a <code>TypeError</code>. Fix it by converting (<code>str(cups)</code>) or, better, with an f-string, which you'll meet in the next chapter: <code>f"I want {cups} cups"</code>.</p>
+  <p class="l-hi">Python andaaza nahi lagaata ki <code>"I want " + 3</code> text hona chahiye ya hisaab, isliye <code>TypeError</code> ke saath ruk jaata hai. Badal kar theek karo (<code>str(cups)</code>) ya, behtar, f-string se, jo agle chapter mein milegi: <code>f"I want {cups} cups"</code>.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch02/type_error.py</span></div><pre class="pycode">cups = 3
+print("I want " + cups + " cups")   # text + number: Python refuses to guess</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">TypeError: can only concatenate str (not "int") to str</pre></div>
+
+<div class="callout harness">
+  <span class="tag"><span class="l-en">Good habit</span><span class="l-hi">Achhi aadat</span></span>
+  <h4><span class="l-en">Name things so the code explains itself</span><span class="l-hi">Naam aise rakho ki code khud samjhaaye</span></h4>
+  <p class="l-en">Names may use letters, digits and underscores, can't start with a digit, and are case-sensitive (<code>Price</code> and <code>price</code> are different). Python's style is <code>snake_case</code>: <code>max_tokens</code>, <code>user_name</code>. Prefer <code>price_per_cup</code> over <code>p</code>; future you will thank you.</p>
+  <p class="l-hi">Naamon mein akshar, ank aur underscore ho sakte hain, ank se shuru nahi ho sakte, aur chhote-bade akshar alag maane jaate hain (<code>Price</code> aur <code>price</code> alag). Python ka andaaz hai <code>snake_case</code>: <code>max_tokens</code>, <code>user_name</code>. <code>p</code> ki jagah <code>price_per_cup</code> likho; aage ke aap shukriya kahoge.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>=</code> means "stick this name on this value"; the right side is worked out first.</li><li>Types: int, float, str, bool, None; <code>type()</code> tells you which.</li><li>Names don't update themselves: recalculate after a change.</li><li>Input from people and files is text; convert with <code>int()</code>, <code>float()</code>, <code>str()</code>.</li><li>Use clear <code>snake_case</code> names.</li></ol>
+  <ol class="l-hi"><li><code>=</code> ka matlab "yeh naam is value par chipkao"; daayein taraf pehle hal hoti hai.</li><li>Types: int, float, str, bool, None; <code>type()</code> batata hai kaunsa.</li><li>Naam apne aap update nahi hote: badlaav ke baad dobara nikaalo.</li><li>Logon aur files se aaya input text hota hai; <code>int()</code>, <code>float()</code>, <code>str()</code> se badlo.</li><li>Saaf <code>snake_case</code> naam rakho.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add <code>samosa_price = 15</code> to <code>variables.py</code> and print the total for 4 chai and 4 samosas. <span class="level">core</span></p><p class="l-hi"><code>variables.py</code> mein <code>samosa_price = 15</code> jodo aur 4 chai aur 4 samose ka total print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">What is <code>type(3 / 1)</code>? Guess, then run it. Why isn't it int? <span class="level">core</span></p><p class="l-hi"><code>type(3 / 1)</code> kya hai? Andaaza lagao, phir chalao. int kyun nahi? <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Fix <code>type_error.py</code> in two different ways. <span class="level">core</span></p><p class="l-hi"><code>type_error.py</code> ko do alag tareekon se theek karo. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch01">Ch 1</a><a href="#b3-ch03"><span class="l-en">Ch 3 · Text: Strings</span><span class="l-hi">Ch 3 · Text: Strings</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch02">
+window.TRACES = window.TRACES || {};
+window.TRACES["ch02/swap"] = {"code": ["left = \"chai\"", "right = \"coffee\"", "left, right = right, left     # swap in one line", "print(left, right)", "a = b = 0                     # two names, same value", "a = a + 1", "print(a, b)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"left": "'chai'"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"left": "'chai'", "right": "'coffee'"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"left": "'coffee'", "right": "'chai'"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"left": "'coffee'", "right": "'chai'"}}], "out": "coffee chai\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"left": "'coffee'", "right": "'chai'", "a": "0", "b": "0"}}], "out": "coffee chai\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"left": "'coffee'", "right": "'chai'", "a": "1", "b": "0"}}], "out": "coffee chai\n", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"left": "'coffee'", "right": "'chai'", "a": "1", "b": "0"}}], "out": "coffee chai\n1 0\n", "ret": null}], "error": null};
+window.TRACES["ch02/variables"] = {"code": ["price = 40            # a chai costs 40 rupees", "cups = 3", "total = price * cups", "print(\"Total:\", total)", "cups = cups + 1       # one more friend joins", "total = price * cups", "print(\"New total:\", total)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"price": "40"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "3"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "3", "total": "120"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "3", "total": "120"}}], "out": "Total: 120\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "4", "total": "120"}}], "out": "Total: 120\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "4", "total": "160"}}], "out": "Total: 120\n", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"price": "40", "cups": "4", "total": "160"}}], "out": "Total: 120\nNew total: 160\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show, move = B.move;
+  var S = B.stage("scA", "Variables as labels: price, cups and total point at value boxes; cups moves from 3 to 4");
+  var s = S.svg; S.height(250);
+  var vals = [[110, "40"], [290, "3"], [470, "120"], [650, "4"]];
+  var boxes = vals.map(function (v) {
+    var g = E(s, "g", { "class": "anim" });
+    E(g, "rect", { x: v[0] - 50, y: 140, width: 100, height: 70, rx: 14, "class": "box" });
+    E(g, "text", { x: v[0], y: 186, "text-anchor": "middle", "font-size": 28, "font-weight": 700, "class": "mono" }, v[1]);
+    return g;
+  });
+  function label(text, x, cls) {
+    var g = E(s, "g", { "class": "anim" });
+    E(g, "rect", { x: x - 50, y: 40, width: 100, height: 36, rx: 18, "class": cls });
+    E(g, "text", { x: x, y: 64, "text-anchor": "middle", "font-size": 15, "font-weight": 700, "class": "mono" }, text);
+    E(g, "line", { x1: x, y1: 78, x2: x, y2: 136, "class": "line", "stroke-width": 2 });
+    return g;
+  }
+  var price = label("price", 110, "box-sig"), cups = label("cups", 290, "box-amb"), total = label("total", 470, "box-plm");
+  B.scene(S.fig, [
+    ["<code>price = 40</code>: make the value 40 and stick the label <code>price</code> on it.", "<code>price = 40</code>: value 40 banao aur us par <code>price</code> label chipkao."],
+    ["<code>cups = 3</code>: another value, another label.", "<code>cups = 3</code>: ek aur value, ek aur label."],
+    ["<code>total = price * cups</code>: first work out 40 × 3 = 120, then stick <code>total</code> on it.", "<code>total = price * cups</code>: pehle 40 × 3 = 120 nikaalo, phir us par <code>total</code> chipkao."],
+    ["<code>cups = cups + 1</code>: work out 3 + 1 = 4, then <em>move</em> the label. <code>total</code> still says 120 until you recalculate.", "<code>cups = cups + 1</code>: 3 + 1 = 4 nikaalo, phir label <em>hilao</em>. Dobara nikaalne tak <code>total</code> 120 hi kehta hai."]
+  ], function (i) {
+    show(boxes[0], true); show(price, true);
+    show(boxes[1], i >= 1); show(cups, i >= 1);
+    show(boxes[2], i >= 2); show(total, i >= 2);
+    show(boxes[3], i >= 3);
+    move(cups, i >= 3 ? 360 : 0, 0);
+  });
+  B.trace("scB", "ch02/variables");
+  B.trace("scC", "ch02/swap");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch03" data-title="Ch 3 · Text: Strings"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 03</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 03 · First steps</span><span class="l-hi">Chapter 03 · Pehle kadam</span></div>
+  <h1><span class="l-en">Text: Strings</span><span class="l-hi">Text: Strings</span></h1>
+  <div class="story">
+    <p class="l-en">Everything an AI model reads and writes is text: your question, its instructions, its answer. In Python, text is a <strong>string</strong>: a row of characters, like beads on a thread. This chapter shows how to pick out single beads, cut out pieces, clean up messy text, and build new text from a template. These are exactly the moves AI engineers use to build prompts and to clean up model answers.</p>
+    <p class="l-hi">AI model jo kuch padhta aur likhta hai sab text hai: aapka sawaal, uske instructions, uska jawab. Python mein text ko <strong>string</strong> kehte hain: characters ki ek pankti, jaise dhaage mein moti. Yeh chapter dikhaata hai ki ek-ek moti kaise chunein, tukde kaise kaatein, gande text ko kaise saaf karein, aur template se naya text kaise banaayein. AI engineers prompts banaane aur model ke jawab saaf karne ke liye theek yahi chaalein chalte hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Quotes, and what a string is</span><span class="l-hi">Quotes, aur string kya hai</span></li>
+    <li><b>2</b><span class="l-en">Indexing and slicing: picking characters by position</span><span class="l-hi">Indexing aur slicing: jagah se characters chunna</span></li>
+    <li><b>3</b><span class="l-en">String methods: strip, split, join, replace and more</span><span class="l-hi">String methods: strip, split, join, replace aur aage</span></li>
+    <li><b>4</b><span class="l-en">f-strings and templates for building prompts</span><span class="l-hi">Prompts banaane ke liye f-strings aur templates</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Making strings</span><span class="l-hi">Strings banana</span></h2></div>
+<div class="story">
+  <p class="l-en">Put text inside quotes: <code>'chai'</code> and <code>"chai"</code> are the same. Use double quotes when the text has an apostrophe: <code>"I don't know"</code>. For text over several lines, use three quotes: <code>"""..."""</code>. Inside a string, <code>\n</code> means "new line" and <code>\t</code> means a tab. <code>len(text)</code> counts characters, spaces included.</p>
+  <p class="l-hi">Text ko quotes mein rakho: <code>'chai'</code> aur <code>"chai"</code> ek hi hain. Agar text mein apostrophe ho toh double quotes: <code>"I don't know"</code>. Kai lines ke text ke liye teen quotes: <code>"""..."""</code>. String ke andar <code>\n</code> ka matlab "nayi line" aur <code>\t</code> ka matlab tab. <code>len(text)</code> characters ginta hai, spaces samet.</p>
+</div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Every character has a seat number</span><span class="l-hi">Har character ki ek seat number hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Think of a string as a row of cinema seats. Python numbers the seats starting from <strong>0</strong>, not 1. So in <code>"HARON"</code>, <code>name[0]</code> is H and <code>name[4]</code> is N. Python also numbers backwards from the end: <code>name[-1]</code> is the last seat, handy when you don't know how long the text is. A <strong>slice</strong> <code>name[1:4]</code> takes seats 1, 2 and 3: it starts at the first number and stops <em>before</em> the second.</p>
+  <p class="l-hi">String ko cinema ki seaton ki pankti socho. Python seatein <strong>0</strong> se ginta hai, 1 se nahi. Toh <code>"HARON"</code> mein <code>name[0]</code> H hai aur <code>name[4]</code> N. Python aakhir se ulta bhi ginta hai: <code>name[-1]</code> aakhri seat hai, kaam ka jab text ki lambai na pata ho. <strong>Slice</strong> <code>name[1:4]</code> seat 1, 2 aur 3 leta hai: pehle number se shuru, doosre se <em>pehle</em> ruk jaata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch03/indexing.py</span></div><pre class="pycode">name = "HARON"
+print(name[0])      # first letter: H
+print(name[4])      # fifth letter: N
+print(name[-1])     # last letter: N
+print(name[1:4])    # letters 1, 2, 3: ARO
+print(name[:2])     # from the start up to 2: HA
+print(name[::-1])   # reversed: NORAH
+print(len(name))    # 5 letters</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">H
+N
+N
+ARO
+HA
+NORAH
+5</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">String methods: built-in tools</span><span class="l-hi">String methods: andar bane tools</span></h2></div>
+<div class="story">
+  <p class="l-en">A <strong>method</strong> is a tool that belongs to a value; you call it with a dot: <code>text.upper()</code>. Strings come with dozens. The ones you'll use every day: <code>strip()</code> removes spaces from both ends, <code>lower()</code> and <code>upper()</code> change case, <code>replace(a, b)</code> swaps words, <code>split()</code> cuts text into a list of words, <code>"-".join(words)</code> glues them back, and <code>"x" in text</code> checks if something appears. Strings never change in place: each method gives you a <em>new</em> string.</p>
+  <p class="l-hi"><strong>Method</strong> ek tool hai jo kisi value ka hota hai; use dot se bulaate ho: <code>text.upper()</code>. Strings ke saath darjanon aate hain. Roz kaam aane wale: <code>strip()</code> dono kinaaron se spaces hataata hai, <code>lower()</code> aur <code>upper()</code> case badalte hain, <code>replace(a, b)</code> shabd badalta hai, <code>split()</code> text ko shabdon ki list mein kaatta hai, <code>"-".join(words)</code> wapas jodta hai, aur <code>"x" in text</code> check karta hai ki kuch hai ya nahi. Strings apni jagah kabhi nahi badalti: har method aapko <em>nayi</em> string deta hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch03/methods.py</span></div><pre class="pycode">reply = "   Yes, the store opens at 10 AM.   "
+clean = reply.strip()                    # remove spaces at both ends
+print(repr(clean))
+print(clean.upper())
+print(clean.lower())
+print(clean.replace("10 AM", "11 AM"))
+print(clean.startswith("Yes"))
+words = clean.split()                    # cut into a list of words
+print(words)
+print("-".join(words))                   # glue a list back together
+print("store" in clean, "closed" in clean)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">'Yes, the store opens at 10 AM.'
+YES, THE STORE OPENS AT 10 AM.
+yes, the store opens at 10 am.
+Yes, the store opens at 11 AM.
+True
+['Yes,', 'the', 'store', 'opens', 'at', '10', 'AM.']
+Yes,-the-store-opens-at-10-AM.
+True False</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">f-strings: fill in the blanks</span><span class="l-hi">f-strings: khaali jagah bharo</span></h2></div>
+<div class="story">
+  <p class="l-en">Gluing text with <code>+</code> gets messy fast. An <strong>f-string</strong> (put <code>f</code> before the quotes) lets you drop any value or calculation straight into the text inside curly brackets: <code>f"Hello {user}"</code>. Add a format after a colon to control how it looks: <code>{temp:.1f}</code> shows one decimal place.</p>
+  <p class="l-hi"><code>+</code> se text jodna jaldi gadbad ho jaata hai. <strong>f-string</strong> (quotes se pehle <code>f</code> lagao) kisi bhi value ya hisaab ko curly brackets mein seedha text mein daalne deti hai: <code>f"Hello {user}"</code>. Colon ke baad format jodo toh dikhne ka tareeka tay hota hai: <code>{temp:.1f}</code> ek decimal tak dikhaata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch03/fstrings.py</span></div><pre class="pycode">user = "Ravi"
+city = "Mumbai"
+temp = 31.456
+print(f"Hello {user}! It is {temp:.1f} degrees in {city}.")
+print(f"{user.upper()} has {len(user)} letters")
+print(f"Total for 3 cups: {3 * 40} rupees")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Hello Ravi! It is 31.5 degrees in Mumbai.
+RAVI has 4 letters
+Total for 3 cups: 120 rupees</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Prompt templates, and cleaning model output</span><span class="l-hi">Prompt templates, aur model output saaf karna</span></h4>
+  <p class="l-en">Real AI apps keep their prompt as a <strong>template</strong> with blanks, and fill it for every user with <code>.format()</code> or an f-string. And they never trust a model's answer as-is: they <code>strip()</code> spaces, compare in lower case, and check for phrases like "don't know" to decide what happens next. You just learned all of it.</p>
+  <p class="l-hi">Asli AI apps apna prompt khaali jagahon wale <strong>template</strong> ki tarah rakhti hain, aur har user ke liye <code>.format()</code> ya f-string se bharti hain. Aur woh model ke jawab par jaise ka taisa bharosa nahi karti: spaces <code>strip()</code> karti hain, lower case mein milaati hain, aur aage kya ho yeh tay karne ke liye "don't know" jaise phrases dhoondhti hain. Aapne abhi yeh sab seekh liya.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch03/prompt_template.py</span></div><pre class="pycode">TEMPLATE = """You are a support assistant for {shop}.
+Answer in {language}, in at most {limit} words.
+Customer: {question}"""
+
+prompt = TEMPLATE.format(shop="Acme", language="Hinglish", limit=40,
+                         question="Mera order kab aayega?")
+print(prompt)
+print("---")
+answer = "  I don't know.  "
+if "don't know" in answer.lower():
+    print("The model admitted it doesn't know: send the question to a human.")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">You are a support assistant for Acme.
+Answer in Hinglish, in at most 40 words.
+Customer: Mera order kab aayega?
+---
+The model admitted it doesn't know: send the question to a human.</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Counting from 1, and forgetting strings don't change</span><span class="l-hi">1 se ginna, aur bhoolna ki strings nahi badalti</span></h4>
+  <p class="l-en"><code>name[5]</code> on a 5-letter word is an <code>IndexError</code>: the last seat is 4. And <code>text.strip()</code> on its own line does nothing useful: it returns a new string that you then throw away. Write <code>text = text.strip()</code>.</p>
+  <p class="l-hi">5 akshar ke shabd par <code>name[5]</code> <code>IndexError</code> hai: aakhri seat 4 hai. Aur alag line mein <code>text.strip()</code> kuch kaam ka nahi karta: woh nayi string lautaata hai jo aap phenk dete ho. <code>text = text.strip()</code> likho.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A string is a row of characters in quotes; <code>len()</code> counts them.</li><li>Positions start at 0; negative positions count from the end; <code>[a:b]</code> slices up to but not including b.</li><li>Methods like <code>strip</code>, <code>split</code>, <code>join</code>, <code>replace</code> return new strings.</li><li>f-strings put values into text: <code>f"{name} owes {amount:.2f}"</code>.</li><li>Prompts are templates; model answers need cleaning and checking.</li></ol>
+  <ol class="l-hi"><li>String quotes mein characters ki pankti hai; <code>len()</code> unhe ginta hai.</li><li>Jagahein 0 se shuru; negative jagahein aakhir se; <code>[a:b]</code> b se pehle tak kaatta hai.</li><li><code>strip</code>, <code>split</code>, <code>join</code>, <code>replace</code> jaise methods nayi strings lautaate hain.</li><li>f-strings values ko text mein daalti hain: <code>f"{name} owes {amount:.2f}"</code>.</li><li>Prompts templates hain; model ke jawab saaf aur jaanchne padte hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Print the first three letters of your name, then your name reversed. <span class="level">core</span></p><p class="l-hi">Apne naam ke pehle teen akshar print karo, phir naam ulta. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Given <code>"  ORDER-4411 delayed  "</code>, print just the order number in lower case: <code>order-4411</code>. <span class="level">core</span></p><p class="l-hi"><code>"  ORDER-4411 delayed  "</code> se sirf order number lower case mein print karo: <code>order-4411</code>. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>{tone}</code> blank to the prompt template and fill it with "friendly". <span class="level">core</span></p><p class="l-hi">Prompt template mein <code>{tone}</code> khaali jagah jodo aur "friendly" se bharo. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch02">Ch 2</a><a href="#b3-ch04"><span class="l-en">Ch 4 · Maths and Logic</span><span class="l-hi">Ch 4 · Hisaab aur Tark</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch03">
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show;
+  var S = B.stage("scA", "The string HARON in numbered boxes, with forward and backward positions and a slice");
+  var s = S.svg; S.height(260);
+  var letters = "HARON".split(""), x0 = 180, w = 80;
+  var cells = letters.map(function (c, k) {
+    var g = E(s, "g", { "class": "anim" });
+    var r = E(g, "rect", { x: x0 + k * w, y: 90, width: w - 8, height: 72, rx: 12, "class": "box" });
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 138, "text-anchor": "middle", "font-size": 30, "font-weight": 700, "class": "mono" }, c);
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 78, "text-anchor": "middle", "font-size": 14, "class": "mono sig" }, String(k));
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 188, "text-anchor": "middle", "font-size": 14, "class": "mono amb" }, String(k - 5));
+    return { g: g, r: r };
+  });
+  var lab = E(s, "g", { "class": "anim" });
+  BI(lab, { x: 160, y: 78, "text-anchor": "end", "font-size": 12, "class": "muted" }, "position", "jagah");
+  BI(lab, { x: 160, y: 188, "text-anchor": "end", "font-size": 12, "class": "muted" }, "from the end", "aakhir se");
+  var res = E(s, "g", { "class": "anim" });
+  var resText = E(res, "text", { x: 380, y: 236, "text-anchor": "middle", "font-size": 18, "font-weight": 700, "class": "mono" }, "");
+  var picks = [[0], [4], [4], [1, 2, 3]];
+  var results = ['name[0]  →  "H"', 'name[4]  →  "N"', 'name[-1]  →  "N"', 'name[1:4]  →  "ARO"'];
+  B.scene(S.fig, [
+    ["Each character sits in a numbered seat. Counting starts at 0.", "Har character ek numbered seat par baitha hai. Ginti 0 se shuru."],
+    ["<code>name[0]</code> is the first seat: H. <code>name[4]</code> is the fifth: N.", "<code>name[0]</code> pehli seat: H. <code>name[4]</code> paanchvi: N."],
+    ["Negative numbers count from the end: <code>name[-1]</code> is always the last character.", "Negative numbers aakhir se ginte hain: <code>name[-1]</code> hamesha aakhri character."],
+    ["A slice <code>name[1:4]</code> starts at seat 1 and stops before seat 4: A, R, O.", "Slice <code>name[1:4]</code> seat 1 se shuru, seat 4 se pehle ruko: A, R, O."]
+  ], function (i) {
+    show(lab, true);
+    cells.forEach(function (c, k) {
+      show(c.g, true);
+      var on = i === 0 ? false : (i === 1 ? (k === 0 || k === 4) : picks[i].indexOf(k) >= 0);
+      c.r.setAttribute("class", on ? "box-sig" : "box");
+    });
+    resText.textContent = i === 0 ? "" : (i === 1 ? 'name[0] → "H"     name[4] → "N"' : results[i]);
+    show(res, i >= 1);
+  });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch04" data-title="Ch 4 · Maths and Logic"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 04</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 04 · First steps</span><span class="l-hi">Chapter 04 · Pehle kadam</span></div>
+  <h1><span class="l-en">Maths and Logic</span><span class="l-hi">Hisaab aur Tark</span></h1>
+  <div class="story">
+    <p class="l-en">Haron's chai stall needs sums every day: how much to charge, how much change to give, whether today's spending is under budget. Python is a superb calculator, and it's also a judge: it can compare two values and answer <code>True</code> or <code>False</code>. Those true/false answers are what let programs make decisions in the next chapter. And yes, this is exactly how an AI app works out what each request costs.</p>
+    <p class="l-hi">Haron ki chai ki dukaan ko roz hisaab chahiye: kitna lena hai, kitna chhutta dena hai, kya aaj ka kharch budget ke andar hai. Python shaandaar calculator hai, aur ek judge bhi: woh do values milaakar <code>True</code> ya <code>False</code> jawab de sakta hai. Yahi sach/jhooth jawab agle chapter mein programs ko faisle lene dete hain. Aur haan, AI app bilkul aise hi har request ka kharch nikaalti hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Arithmetic: + - * / // % ** and the order they run in</span><span class="l-hi">Hisaab: + - * / // % ** aur unka kram</span></li>
+    <li><b>2</b><span class="l-en">Why 0.1 + 0.2 isn't exactly 0.3</span><span class="l-hi">0.1 + 0.2 theek 0.3 kyun nahi</span></li>
+    <li><b>3</b><span class="l-en">Comparisons and True/False</span><span class="l-hi">Tulna aur True/False</span></li>
+    <li><b>4</b><span class="l-en">and, or, not, and "truthy" values</span><span class="l-hi">and, or, not, aur "truthy" values</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Python as a calculator</span><span class="l-hi">Python ek calculator</span></h2></div>
+<div class="story">
+  <p class="l-en">The usual four: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Plus three you'll love. <code>//</code> is floor division: "how many whole times does it fit?" (7 // 2 = 3, three full boxes of 2). <code>%</code> is the remainder: "what's left over?" (7 % 2 = 1). <code>**</code> is power: 2 ** 10 = 1024. Python follows the school order: brackets, then powers, then × and ÷, then + and −. When in doubt, add brackets; they cost nothing and make your intention clear.</p>
+  <p class="l-hi">Aam chaar: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Plus teen jo pasand aayenge. <code>//</code> floor division hai: "kitni poori baar fit hota hai?" (7 // 2 = 3, 2 ke teen poore dibbe). <code>%</code> bachat hai: "kya bacha?" (7 % 2 = 1). <code>**</code> power hai: 2 ** 10 = 1024. Python school wala kram maanta hai: pehle brackets, phir powers, phir × aur ÷, phir + aur −. Shak ho toh brackets lagao; muft hain aur iraada saaf karte hain.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch04/operators.py</span></div><pre class="pycode">print(7 + 2, 7 - 2, 7 * 2)   # 9 5 14
+print(7 / 2)                 # 3.5  (true division always gives a float)
+print(7 // 2)                # 3    (floor division: how many whole times)
+print(7 % 2)                 # 1    (remainder: what's left over)
+print(2 ** 10)               # 1024 (power)
+print(2 + 3 * 4)             # 14   (* before +)
+print((2 + 3) * 4)           # 20   (brackets first)
+print(0.1 + 0.2)             # floats are very close, not exact
+print(round(0.1 + 0.2, 2))   # 0.3</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">9 5 14
+3.5
+3
+1
+1024
+14
+20
+0.30000000000000004
+0.3</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">0.1 + 0.2 = 0.30000000000000004</span><span class="l-hi">0.1 + 0.2 = 0.30000000000000004</span></h4>
+  <p class="l-en">Computers store decimals in binary, and most decimals (like 0.1) can't be stored exactly, the same way 1/3 can't be written exactly in decimal. So float maths is very close but not perfect. Round when you show money (<code>round(x, 2)</code> or <code>f"{x:.2f}"</code>), and never compare floats with <code>==</code>. For real accounting, Python's <code>decimal</code> module is exact.</p>
+  <p class="l-hi">Computer decimals ko binary mein rakhte hain, aur zyaadatar decimals (jaise 0.1) theek-theek nahi rakhe ja sakte, waise hi jaise 1/3 decimal mein theek nahi likha jaata. Isliye float hisaab bahut paas hai par perfect nahi. Paisa dikhaate samay round karo (<code>round(x, 2)</code> ya <code>f"{x:.2f}"</code>), aur floats ko <code>==</code> se kabhi mat milao. Asli accounting ke liye Python ka <code>decimal</code> module sateek hai.</p>
+</div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">What does one AI request cost?</span><span class="l-hi">Ek AI request ka kharch kitna?</span></h4>
+  <p class="l-en">AI providers charge per token, separately for input and output, usually quoted "per million tokens". Watch Python work out the cost of one request and of 50,000 requests a month. The underscores in <code>1_000_000</code> are just for your eyes; Python ignores them.</p>
+  <p class="l-hi">AI providers per token paisa lete hain, input aur output alag, aksar "per million tokens" mein bataaya hua. Python ko ek request aur mahine ki 50,000 requests ka kharch nikaalte dekho. <code>1_000_000</code> mein underscores sirf aapki aankhon ke liye hain; Python unhe nazarandaaz karta hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch04/token_cost.py</span></div><pre class="pycode">input_tokens = 1200
+output_tokens = 300
+price_in = 0.15 / 1_000_000      # dollars per input token
+price_out = 0.60 / 1_000_000     # dollars per output token
+cost = input_tokens * price_in + output_tokens * price_out
+monthly = cost * 50_000          # 50,000 requests a month
+print(f"one request: ${cost:.6f}")
+print(f"per month:   ${monthly:.2f}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">one request: $0.000360
+per month:   $18.00</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Comparisons give True or False</span><span class="l-hi">Tulna se True ya False milta hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Comparisons ask a yes/no question: <code>&lt;</code> less than, <code>&gt;</code> greater than, <code>&lt;=</code> and <code>&gt;=</code>, <code>==</code> equal (two equals signs: one sticks labels, two compare), and <code>!=</code> not equal. Combine answers with <code>and</code> (both must be true), <code>or</code> (at least one), and <code>not</code> (flip it). Python even reads <code>18 &lt;= age &lt; 60</code> like a person would.</p>
+  <p class="l-hi">Tulna haan/na sawaal poochhti hai: <code>&lt;</code> se kam, <code>&gt;</code> se zyaada, <code>&lt;=</code> aur <code>&gt;=</code>, <code>==</code> barabar (do barabar ke nishaan: ek label chipkaata hai, do milaate hain), aur <code>!=</code> barabar nahi. Jawabon ko <code>and</code> (dono sach), <code>or</code> (kam se kam ek), aur <code>not</code> (ulta karo) se jodo. Python <code>18 &lt;= age &lt; 60</code> ko insaan ki tarah padhta hai.</p>
+  <p class="l-en">Every value also has a hidden yes/no: zero, empty text <code>""</code>, empty lists and <code>None</code> count as False ("falsy"); everything else counts as True ("truthy"). That's why <code>if answer:</code> means "if there is an answer".</p>
+  <p class="l-hi">Har value ka ek chhupa haan/na bhi hota hai: zero, khaali text <code>""</code>, khaali lists aur <code>None</code> False maane jaate hain ("falsy"); baaki sab True ("truthy"). Isiliye <code>if answer:</code> ka matlab "agar jawab hai".</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch04/logic.py</span></div><pre class="pycode">budget = 500
+spent = 420
+print(spent &lt; budget)                    # True
+print(spent &gt;= budget)                   # False
+print(spent == 420, spent != 420)        # True False
+is_vip = True
+has_coupon = False
+print(is_vip and has_coupon)             # both? False
+print(is_vip or has_coupon)              # at least one? True
+print(not has_coupon)                    # flip it: True
+print(18 &lt;= 25 &lt; 60)                     # chained comparison: True
+for value in (0, 7, "", "hi", [], [1], None):
+    print(repr(value), "-&gt;", bool(value))   # empty or zero counts as False</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">True
+False
+True False
+False
+True
+True
+True
+0 -&gt; False
+7 -&gt; True
+'' -&gt; False
+'hi' -&gt; True
+[] -&gt; False
+[1] -&gt; True
+None -&gt; False</pre></div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>/</code> always gives a float; <code>//</code> whole times; <code>%</code> remainder; <code>**</code> power.</li><li>Brackets first, then powers, then × ÷, then + −.</li><li>Floats are close, not exact: round for display, don't compare with <code>==</code>.</li><li>Comparisons give True/False; combine with <code>and</code>, <code>or</code>, <code>not</code>.</li><li>Zero, empty and None are falsy; everything else is truthy.</li></ol>
+  <ol class="l-hi"><li><code>/</code> hamesha float deta hai; <code>//</code> poori baar; <code>%</code> bachat; <code>**</code> power.</li><li>Pehle brackets, phir powers, phir × ÷, phir + −.</li><li>Floats paas hain, sateek nahi: dikhaane ke liye round karo, <code>==</code> se mat milao.</li><li>Tulna se True/False; <code>and</code>, <code>or</code>, <code>not</code> se jodo.</li><li>Zero, khaali aur None falsy; baaki sab truthy.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">A bill of 437 rupees is paid with a 500 note. Use <code>//</code> and <code>%</code> to print how many 20-rupee notes and how many 1-rupee coins make the 63 change. <span class="level">core</span></p><p class="l-hi">437 ka bill 500 ke note se diya. <code>//</code> aur <code>%</code> se print karo ki 63 ke chhutte mein kitne 20 ke note aur kitne 1 ke sikke. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>token_cost.py</code>, how many requests can you make before you spend $100? <span class="level">core</span></p><p class="l-hi"><code>token_cost.py</code> mein $100 kharch hone se pehle kitni requests kar sakte ho? <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch03">Ch 3</a><a href="#b3-ch05"><span class="l-en">Ch 5 · Making Decisions</span><span class="l-hi">Ch 5 · Faisle Lena</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch04">
+window.TRACES = window.TRACES || {};
+window.TRACES["ch04/token_cost"] = {"code": ["input_tokens = 1200", "output_tokens = 300", "price_in = 0.15 / 1_000_000      # dollars per input token", "price_out = 0.60 / 1_000_000     # dollars per output token", "cost = input_tokens * price_in + output_tokens * price_out", "monthly = cost * 50_000          # 50,000 requests a month", "print(f\"one request: ${cost:.6f}\")", "print(f\"per month:   ${monthly:.2f}\")"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"input_tokens": "1200"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07", "price_out": "6e-07"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07", "price_out": "6e-07", "cost": "0.00035999999999999997"}}], "out": "", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07", "price_out": "6e-07", "cost": "0.00035999999999999997", "monthly": "18.0"}}], "out": "", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07", "price_out": "6e-07", "cost": "0.00035999999999999997", "monthly": "18.0"}}], "out": "one request: $0.000360\n", "ret": null}, {"line": 8, "frames": [{"fn": "main", "vars": {"input_tokens": "1200", "output_tokens": "300", "price_in": "1.5e-07", "price_out": "6e-07", "cost": "0.00035999999999999997", "monthly": "18.0"}}], "out": "one request: $0.000360\nper month:   $18.00\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.stack("scA", [
+    { en: "( )  brackets", hi: "( )  brackets", sen: "(2 + 3) * 4 → 5 * 4 = 20", shi: "(2 + 3) * 4 → 5 * 4 = 20", cls: "box-sig" },
+    { en: "**  powers", hi: "**  powers", sen: "2 * 3 ** 2 → 2 * 9 = 18", shi: "2 * 3 ** 2 → 2 * 9 = 18", cls: "box-amb" },
+    { en: "*  /  //  %  multiply and divide, left to right", hi: "*  /  //  %  guna aur bhaag, baayein se daayein", sen: "2 + 3 * 4 → 2 + 12 = 14", shi: "2 + 3 * 4 → 2 + 12 = 14", cls: "box-plm" },
+    { en: "+  −  add and subtract, left to right", hi: "+  −  jod aur ghata, baayein se daayein", sen: "10 - 4 + 1 → 6 + 1 = 7", shi: "10 - 4 + 1 → 6 + 1 = 7", cls: "box" }
+  ], [
+    ["Brackets are always worked out first.", "Brackets hamesha sabse pehle."],
+    ["Then powers.", "Phir powers."],
+    ["Then multiply and divide, from left to right.", "Phir guna aur bhaag, baayein se daayein."],
+    ["Last, add and subtract, from left to right. When unsure, just add brackets.", "Aakhir mein jod aur ghata, baayein se daayein. Shak ho toh bas brackets lagao."]
+  ]);
+  B.trace("scB", "ch04/token_cost");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch05" data-title="Ch 5 · Making Decisions"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 05</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 05 · First steps</span><span class="l-hi">Chapter 05 · Pehle kadam</span></div>
+  <h1><span class="l-en">Making Decisions</span><span class="l-hi">Faisle Lena</span></h1>
+  <div class="story">
+    <p class="l-en">On a hot day Haron sells cold coffee; on a pleasant day, chai; on a cold day, hot chocolate. He doesn't need three programs: one program that <strong>decides</strong> is enough. In Python, decisions are written with <code>if</code>, <code>elif</code> and <code>else</code>. This is how every AI app chooses which model to call, whether to trust an answer, and when to ask a human.</p>
+    <p class="l-hi">Garmi ke din Haron cold coffee bechta hai; suhaane din chai; thande din hot chocolate. Use teen programs nahi chahiye: ek program jo <strong>faisla</strong> kare, kaafi hai. Python mein faisle <code>if</code>, <code>elif</code> aur <code>else</code> se likhe jaate hain. Har AI app aise hi chunti hai kaunsa model bulaaye, jawab par bharosa kare ya nahi, aur kab insaan se poochhe.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>if</code>, <code>elif</code>, <code>else</code>: choosing a path</span><span class="l-hi"><code>if</code>, <code>elif</code>, <code>else</code>: raasta chunna</span></li>
+    <li><b>2</b><span class="l-en">Indentation: how Python knows what belongs to the if</span><span class="l-hi">Indentation: Python kaise jaanta hai kya if ka hai</span></li>
+    <li><b>3</b><span class="l-en">Routing AI requests with conditions</span><span class="l-hi">Conditions se AI requests ka routing</span></li>
+    <li><b>4</b><span class="l-en"><code>match</code>: choosing by the shape of the input</span><span class="l-hi"><code>match</code>: input ke aakaar se chunna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">if, elif, else</span><span class="l-hi">if, elif, else</span></h2></div>
+<div class="story">
+  <p class="l-en">Python checks the conditions <strong>from top to bottom</strong> and runs the block under the <em>first</em> one that's true, then skips all the rest. <code>elif</code> means "else, if": only checked when everything above was false. <code>else</code> catches whatever is left. Each condition ends with a colon <code>:</code>, and the lines that belong to it are pushed in by 4 spaces.</p>
+  <p class="l-hi">Python conditions <strong>upar se neeche</strong> jaanchta hai aur <em>pehli</em> sach wali ke neeche ka block chalaata hai, phir baaki sab chhod deta hai. <code>elif</code> matlab "warna, agar": sirf tab jaancha jaata hai jab upar sab jhooth tha. <code>else</code> jo bacha use pakadta hai. Har condition colon <code>:</code> par khatam hoti hai, aur uski lines 4 spaces andar khiski hoti hain.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<p class="l-en">Watch the real run: at 34 degrees the first condition is true, so lines 4 to 7 are skipped completely.</p>
+<p class="l-hi">Asli run dekho: 34 degree par pehli condition sach hai, isliye lines 4 se 7 poori tarah chhod di jaati hain.</p>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch05/chai.py</span></div><pre class="pycode">temperature = 34
+if temperature &gt; 30:
+    drink = "cold coffee"
+elif temperature &gt; 20:
+    drink = "chai"
+else:
+    drink = "hot chocolate"
+print("Today's drink:", drink)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Today's drink: cold coffee</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Indentation is the grammar</span><span class="l-hi">Indentation hi grammar hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Many languages use brackets to show which lines belong together. Python uses <strong>indentation</strong>: the spaces at the start of a line. Everything indented under an <code>if</code> belongs to it; the first line that goes back to the left is outside it. Use 4 spaces (your editor does it when you press Tab). Forget them and Python stops before running anything.</p>
+  <p class="l-hi">Kai bhashayein brackets se dikhaati hain kaunsi lines saath hain. Python <strong>indentation</strong> use karta hai: line ki shuruaat ke spaces. <code>if</code> ke neeche andar khiski har cheez uski hai; jo pehli line wapas baayein aaye woh bahar hai. 4 spaces use karo (Tab dabane par editor yahi karta hai). Bhool gaye toh Python kuch bhi chalaane se pehle ruk jaata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch05/indent_error.py</span></div><pre class="pycode">temperature = 34
+if temperature &gt; 30:
+print("Hot day!")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">IndentationError: expected an indented block after 'if' statement on line 2</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Model routing is an if/elif/else</span><span class="l-hi">Model routing ek if/elif/else hai</span></h4>
+  <p class="l-en">Big models are slow and expensive; small ones are fast and cheap. Real AI platforms send each request to the cheapest model that can handle it, using rules like these. (It's wrapped in a <code>def</code>, a reusable recipe you'll learn in Chapter 10; for now just read the if/elif/else inside.)</p>
+  <p class="l-hi">Bade models dheeme aur mehenge; chhote tez aur saste. Asli AI platforms har request ko us sabse saste model ko bhejte hain jo use sambhaal sake, aise hi niyamon se. (Yeh <code>def</code> mein lipta hai, ek dobara use hone wali recipe jo Chapter 10 mein seekhoge; abhi bas andar ka if/elif/else padho.)</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch05/router.py</span></div><pre class="pycode"># Send each question to the cheapest model that can handle it.
+def pick_model(question):
+    words = len(question.split())
+    if "code" in question.lower() or "sql" in question.lower():
+        return "big-coding-model"
+    elif words &gt; 40:
+        return "large-model"
+    else:
+        return "small-fast-model"
+
+for q in ["hi", "Write SQL to find late orders", "Explain " + "why " * 50]:
+    print(f"{q[:30]!r:34} -&gt; {pick_model(q)}")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">'hi'                               -&gt; small-fast-model
+'Write SQL to find late orders'    -&gt; big-coding-model
+'Explain why why why why why wh'   -&gt; large-model</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">match: decide by shape</span><span class="l-hi">match: aakaar se faisla</span></h2></div>
+<div class="story">
+  <p class="l-en">When you're choosing between many fixed options, <code>match</code> reads more cleanly than a long chain of <code>elif</code>. It can even pull pieces out of the input: <code>case ["/model", name]</code> matches any two-word command starting with <code>/model</code> and puts the second word into <code>name</code>. <code>case _</code> is the "anything else" case. Chat apps handle slash-commands exactly like this.</p>
+  <p class="l-hi">Jab kai tay vikalpon mein se chunna ho, toh <code>elif</code> ki lambi kadi se <code>match</code> zyaada saaf padhta hai. Yeh input se tukde bhi nikaal sakta hai: <code>case ["/model", name]</code> <code>/model</code> se shuru hone wale kisi bhi do-shabd command se milta hai aur doosra shabd <code>name</code> mein rakhta hai. <code>case _</code> "baaki kuch bhi" wala case hai. Chat apps slash-commands bilkul aise hi sambhaalti hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch05/match_cmd.py</span></div><pre class="pycode">for command in ["/help", "/clear", "/model qwen3", "hello"]:
+    match command.split():
+        case ["/help"]:
+            print("Commands: /help, /clear, /model NAME")
+        case ["/clear"]:
+            print("Conversation cleared")
+        case ["/model", name]:
+            print("Switching model to", name)
+        case _:
+            print("Sending to the model:", command)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Commands: /help, /clear, /model NAME
+Conversation cleared
+Switching model to qwen3
+Sending to the model: hello</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Order matters: put the specific case first</span><span class="l-hi">Kram zaroori: khaas case pehle</span></h4>
+  <p class="l-en">If you check <code>temperature &gt; 20</code> before <code>temperature &gt; 30</code>, a 34-degree day stops at the first true condition and gets chai: the hot-day branch is never reached. Write the most specific condition first. Also, <code>if x = 5:</code> is an error: comparison needs <code>==</code>.</p>
+  <p class="l-hi">Agar <code>temperature &gt; 30</code> se pehle <code>temperature &gt; 20</code> jaancho, toh 34 degree ka din pehli sach condition par ruk kar chai paata hai: garmi wali shaakha tak kabhi nahi pahunchte. Sabse khaas condition pehle likho. Aur <code>if x = 5:</code> error hai: tulna ke liye <code>==</code> chahiye.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>if</code> / <code>elif</code> / <code>else</code>: the first true condition wins; the rest are skipped.</li><li>A colon starts a block; 4-space indentation shows what belongs to it.</li><li>Put specific conditions before general ones.</li><li><code>match</code> chooses by the shape of a value and can unpack it.</li><li>AI apps use the same tools to route requests and check answers.</li></ol>
+  <ol class="l-hi"><li><code>if</code> / <code>elif</code> / <code>else</code>: pehli sach condition jeet-ti hai; baaki chhoot jaati hain.</li><li>Colon block shuru karta hai; 4-space indentation batata hai kya uska hai.</li><li>Khaas conditions saamaanya se pehle.</li><li><code>match</code> value ke aakaar se chunta hai aur use khol sakta hai.</li><li>AI apps inhi tools se requests route karti aur jawab jaanchti hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Change <code>temperature</code> in <code>chai.py</code> to 25, then 10, and predict the drink before you run it. <span class="level">core</span></p><p class="l-hi"><code>chai.py</code> mein <code>temperature</code> 25, phir 10 karo, aur chalaane se pehle drink ka andaaza lagao. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a rule to the router: questions containing "image" go to "vision-model". <span class="level">core</span></p><p class="l-hi">Router mein niyam jodo: "image" wale sawaal "vision-model" ko jaayein. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>/lang hi</code> command to <code>match_cmd.py</code>. <span class="level">stretch</span></p><p class="l-hi"><code>match_cmd.py</code> mein <code>/lang hi</code> command jodo. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch04">Ch 4</a><a href="#b3-ch06"><span class="l-en">Ch 6 · Loops</span><span class="l-hi">Ch 6 · Loops</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch05">
+window.TRACES = window.TRACES || {};
+window.TRACES["ch05/chai"] = {"code": ["temperature = 34", "if temperature > 30:", "    drink = \"cold coffee\"", "elif temperature > 20:", "    drink = \"chai\"", "else:", "    drink = \"hot chocolate\"", "print(\"Today's drink:\", drink)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"temperature": "34"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"temperature": "34"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"temperature": "34", "drink": "'cold coffee'"}}], "out": "", "ret": null}, {"line": 8, "frames": [{"fn": "main", "vars": {"temperature": "34", "drink": "'cold coffee'"}}], "out": "Today's drink: cold coffee\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "temperature > 30?", hi: "temperature > 30?", sen: "yes → cold coffee, done", shi: "haan → cold coffee, khatam" },
+    { en: "elif > 20?", hi: "elif > 20?", sen: "only if the first was no → chai", shi: "sirf pehla na ho tab → chai" },
+    { en: "else", hi: "else", sen: "everything left → hot chocolate", shi: "baaki sab → hot chocolate" },
+    { en: "after the if", hi: "if ke baad", sen: "always runs: print the drink", shi: "hamesha chalta: drink print" }
+  ], [
+    ["Python asks the first question. If the answer is yes, it runs that block and jumps past the rest.", "Python pehla sawaal poochhta hai. Haan ho toh woh block chalaata hai aur baaki ke aage kood jaata hai."],
+    ["Only if the first answer was no does it ask the elif question.", "Sirf pehla jawab na ho tab woh elif sawaal poochhta hai."],
+    ["If every question said no, the else block runs.", "Agar har sawaal ne na kaha, else block chalta hai."],
+    ["Whatever happened, the code after the if (back at the left edge) runs next.", "Jo bhi hua, if ke baad ka code (wapas baayein kinaare par) aage chalta hai."]
+  ], { perRow: 4 });
+  B.trace("scB", "ch05/chai");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+<template id="t-b3-ch06" data-title="Ch 6 · Loops"><div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="#b3-index"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part I · Chapter 06</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 06 · First steps</span><span class="l-hi">Chapter 06 · Pehle kadam</span></div>
+  <h1><span class="l-en">Loops</span><span class="l-hi">Loops</span></h1>
+  <div class="story">
+    <p class="l-en">At closing time Haron adds up every order of the day. Ten orders or ten thousand, the job is the same: take the next order, add it to the total, repeat. Writing the same line ten thousand times would be silly; a <strong>loop</strong> repeats it for you. Loops are where programs get their power, and they're the heartbeat of AI: a training loop repeats "guess, measure, improve" millions of times, and an agent loop repeats "think, act, check" until the job is done.</p>
+    <p class="l-hi">Dukaan band karte waqt Haron din ke saare orders jodta hai. Das orders hon ya das hazaar, kaam wahi: agla order lo, total mein jodo, dohraao. Wahi line das hazaar baar likhna bewakoofi hogi; <strong>loop</strong> aapke liye dohraata hai. Programs ki taakat loops se aati hai, aur yeh AI ki dhadkan hain: training loop "andaaza, naap, sudhaar" laakhon baar dohraata hai, aur agent loop kaam hone tak "socho, karo, jaancho" dohraata hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>for</code>: do something for each item</span><span class="l-hi"><code>for</code>: har item ke liye kuch karo</span></li>
+    <li><b>2</b><span class="l-en"><code>range</code> and <code>enumerate</code>: counting and numbering</span><span class="l-hi"><code>range</code> aur <code>enumerate</code>: ginti aur numbering</span></li>
+    <li><b>3</b><span class="l-en"><code>while</code>: repeat until something changes</span><span class="l-hi"><code>while</code>: kuch badalne tak dohraao</span></li>
+    <li><b>4</b><span class="l-en"><code>break</code> and <code>continue</code>, and the agent loop</span><span class="l-hi"><code>break</code> aur <code>continue</code>, aur agent loop</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">for: one item at a time</span><span class="l-hi">for: ek baar mein ek item</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>for amount in orders:</code> means "take each item from <code>orders</code>, call it <code>amount</code>, and run the indented block". When the items run out, Python moves on. The classic pattern is the <strong>accumulator</strong>: start a total at 0 before the loop, add to it inside. Watch <code>amount</code> take each value in turn while <code>total</code> grows.</p>
+  <p class="l-hi"><code>for amount in orders:</code> ka matlab "<code>orders</code> se har item lo, use <code>amount</code> kaho, aur andar khiska block chalao". Items khatam hone par Python aage badhta hai. Classic pattern hai <strong>accumulator</strong>: loop se pehle total 0 rakho, andar usme jodo. Dekho <code>amount</code> baari-baari har value leta hai aur <code>total</code> badhta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/for_loop.py</span></div><pre class="pycode">orders = [120, 80, 250]
+total = 0
+for amount in orders:
+    total = total + amount
+print("Total:", total)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Total: 450</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">range and enumerate</span><span class="l-hi">range aur enumerate</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>range(3)</code> gives 0, 1, 2: three numbers, starting at 0 and stopping <em>before</em> 3 (just like slicing). <code>range(start, stop, step)</code> lets you choose all three. When you need both the position and the item, use <code>enumerate</code>: it hands you pairs, and <code>start=1</code> makes it count like a person.</p>
+  <p class="l-hi"><code>range(3)</code> 0, 1, 2 deta hai: teen numbers, 0 se shuru aur 3 se <em>pehle</em> ruk kar (bilkul slicing jaisa). <code>range(start, stop, step)</code> teeno chunne deta hai. Jab jagah aur item dono chahiye, <code>enumerate</code> use karo: yeh jode deta hai, aur <code>start=1</code> insaan ki tarah ginwaata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/range_loop.py</span></div><pre class="pycode">for i in range(3):            # 0, 1, 2
+    print("lap", i)
+for n in range(2, 11, 4):     # start 2, stop before 11, step 4
+    print(n, end=" ")
+print()
+for i, word in enumerate(["chai", "samosa", "jalebi"], start=1):
+    print(i, word)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">lap 0
+lap 1
+lap 2
+2 6 10 
+1 chai
+2 samosa
+3 jalebi</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">while: keep going until...</span><span class="l-hi">while: jab tak...</span></h2></div>
+<div class="story">
+  <p class="l-en">A <code>for</code> loop knows its items in advance. A <code>while</code> loop repeats <strong>as long as a condition is true</strong>, checking it before every lap. It's perfect when you don't know how many tries you'll need, like calling a busy API until it answers. Always make sure something inside changes the condition, and add a limit, or the loop may run forever.</p>
+  <p class="l-hi"><code>for</code> loop apne items pehle se jaanta hai. <code>while</code> loop <strong>jab tak condition sach hai</strong> dohraata hai, har chakkar se pehle jaanch kar. Yeh tab perfect hai jab pata na ho kitni koshishein lagengi, jaise vyast API ko jawab milne tak bulaana. Hamesha dekho ki andar kuch condition badle, aur limit jodo, warna loop hamesha chal sakta hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/retry_loop.py</span></div><pre class="pycode">attempt = 0
+ok = False
+while not ok and attempt &lt; 5:
+    attempt = attempt + 1
+    ok = attempt == 3        # pretend the API answers on the 3rd try
+    print("attempt", attempt, "ok" if ok else "failed")
+print("done after", attempt, "attempts")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">attempt 1 failed
+attempt 2 failed
+attempt 3 ok
+done after 3 attempts</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">break and continue</span><span class="l-hi">break aur continue</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>break</code> leaves the loop at once. <code>continue</code> skips the rest of this lap and jumps to the next item. Use <code>continue</code> to skip bad input, like empty messages, and <code>break</code> when you've found what you need or a stop rule fires.</p>
+  <p class="l-hi"><code>break</code> turant loop se bahar nikalta hai. <code>continue</code> is chakkar ka baaki hissa chhod kar agle item par koodta hai. Kharaab input, jaise khaali messages, chhodne ke liye <code>continue</code>, aur jab jo chahiye mil jaaye ya stop niyam laage tab <code>break</code>.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/continue_skip.py</span></div><pre class="pycode">messages = ["hello", "", "need refund", "   ", "thanks"]
+for m in messages:
+    if not m.strip():
+        continue            # skip empty messages, go to the next one
+    print("process:", m)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">process: hello
+process: need refund
+process: thanks</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every AI agent is a loop with stop rules</span><span class="l-hi">Har AI agent stop niyamon wala loop hai</span></h4>
+  <p class="l-en">An agent asks the model what to do next, runs that tool, and repeats, until the model says it's finished or a safety limit is hit. Strip away the AI and that's this loop: <code>enumerate</code> numbers the steps, one <code>break</code> for "done", another for the step limit. Book 1, Chapter 17 builds the real one with a local model.</p>
+  <p class="l-hi">Agent model se poochhta hai aage kya karna, woh tool chalaata hai, aur dohraata hai, jab tak model na kahe ki khatam ya suraksha ki limit na aaye. AI hata do toh yahi loop bachta hai: <code>enumerate</code> steps ginta hai, ek <code>break</code> "ho gaya" ke liye, doosra step limit ke liye. Book 1, Chapter 17 local model ke saath asli wala banata hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch06/agent_loop.py</span></div><pre class="pycode"># The shape of every AI agent: think, act, check, repeat, with a step limit.
+plan = ["search flights", "pick cheapest", "book it", "DONE", "never reached"]
+for step, action in enumerate(plan, start=1):
+    if action == "DONE":
+        print(f"step {step}: model says it's finished -&gt; stop")
+        break
+    if step &gt; 10:
+        print("step limit reached -&gt; stop")
+        break
+    print(f"step {step}: run tool '{action}'")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">step 1: run tool 'search flights'
+step 2: run tool 'pick cheapest'
+step 3: run tool 'book it'
+step 4: model says it's finished -&gt; stop</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">The loop that never ends</span><span class="l-hi">Kabhi na khatam hone wala loop</span></h4>
+  <p class="l-en"><code>while attempt &lt; 5:</code> with no <code>attempt = attempt + 1</code> inside runs forever, because nothing changes the condition. If a program seems frozen, press <strong>Ctrl+C</strong> in the terminal to stop it. In AI agents, a missing step limit means a missing budget: the bill keeps growing.</p>
+  <p class="l-hi">Andar <code>attempt = attempt + 1</code> ke bina <code>while attempt &lt; 5:</code> hamesha chalta hai, kyunki kuch condition nahi badalta. Program jama hua lage toh terminal mein <strong>Ctrl+C</strong> dabao. AI agents mein step limit na hona matlab budget na hona: bill badhta rehta hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>for x in items:</code> runs the block once per item.</li><li>The accumulator pattern: start at 0, add inside the loop.</li><li><code>range(start, stop, step)</code> stops before <code>stop</code>; <code>enumerate</code> gives position and item.</li><li><code>while condition:</code> repeats while true; always change the condition and set a limit.</li><li><code>break</code> leaves; <code>continue</code> skips to the next lap. Agents are loops with stop rules.</li></ol>
+  <ol class="l-hi"><li><code>for x in items:</code> har item ke liye block ek baar chalaata hai.</li><li>Accumulator pattern: 0 se shuru, loop ke andar jodo.</li><li><code>range(start, stop, step)</code> <code>stop</code> se pehle rukta hai; <code>enumerate</code> jagah aur item deta hai.</li><li><code>while condition:</code> sach rehne tak dohraata hai; condition hamesha badlo aur limit rakho.</li><li><code>break</code> bahar; <code>continue</code> agle chakkar par. Agents stop niyamon wale loops hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Print the 7 times table from 7 × 1 to 7 × 10 with a <code>for</code> loop and an f-string. <span class="level">core</span></p><p class="l-hi"><code>for</code> loop aur f-string se 7 ka pahaada 7 × 1 se 7 × 10 tak print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>for_loop.py</code>, also count how many orders are above 100. <span class="level">core</span></p><p class="l-hi"><code>for_loop.py</code> mein yeh bhi gino ki kitne orders 100 se upar hain. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Change <code>retry_loop.py</code> so the wait doubles each time (1, 2, 4...) and print the wait. That's exponential backoff, used for every real API. <span class="level">stretch</span></p><p class="l-hi"><code>retry_loop.py</code> badlo taaki intezaar har baar dugna ho (1, 2, 4...) aur intezaar print karo. Yahi exponential backoff hai, har asli API ke liye use hota hai. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="#b3-ch05">Ch 5</a><a href="#b3-index"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+</article>
+</div></template>
+<script type="text/plain" id="s-b3-ch06">
+window.TRACES = window.TRACES || {};
+window.TRACES["ch06/for_loop"] = {"code": ["orders = [120, 80, 250]", "total = 0", "for amount in orders:", "    total = total + amount", "print(\"Total:\", total)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "0"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "0", "amount": "120"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "120", "amount": "120"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "120", "amount": "80"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "200", "amount": "80"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "200", "amount": "250"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"orders": "[120, 80, 250]", "total": "450", "amount": "250"}}], "out": "Total: 450\n", "ret": null}], "error": null};
+window.TRACES["ch06/retry_loop"] = {"code": ["attempt = 0", "ok = False", "while not ok and attempt < 5:", "    attempt = attempt + 1", "    ok = attempt == 3        # pretend the API answers on the 3rd try", "    print(\"attempt\", attempt, \"ok\" if ok else \"failed\")", "print(\"done after\", attempt, \"attempts\")"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"attempt": "0"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"attempt": "0", "ok": "False"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "0", "ok": "False"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "1", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "2", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "False"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\n", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\n", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"attempt": "3", "ok": "True"}}], "out": "attempt 1 failed\nattempt 2 failed\nattempt 3 ok\ndone after 3 attempts\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch06/for_loop");
+  B.trace("scB", "ch06/retry_loop");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
 <template id="t-home" data-title="AI Books"><div class="page wide">
 <div class="topbar"><div class="crumbs"><span>AI Books</span></div></div>
 <header class="cover">
-  <div class="eyebrow">Two storybooks · English / Hinglish · animated · works offline</div>
+  <div class="eyebrow">Three storybooks · English / Hinglish · animated · works offline</div>
   <h1>AI Books</h1>
   <p class="lede">Pick a book. Everything is inside this one file: open it on a phone or laptop, even without internet.</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
+  <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
 </ol>
 </div></template>
 <script>
@@ -13488,6 +14459,131 @@ signature = sign(SIGNING_KEY, claim)               # real C2PA: certificate-base
   B.decorate();
 })();
 
+/* Book 3 runtime additions (loaded after book.js; inlined into the single-file edition).
+   1) Book.trace(figId, key): a Python-Tutor-style animation that replays a real recorded run
+      (window.TRACES[key], made by make_examples.py): current line, variables per function, output.
+   2) Book.pyex(): turns every example block into editable code with Run and Reset buttons.
+      Run uses Pyodide (Python compiled to WebAssembly), loaded from a CDN the first time. */
+(function () {
+  var B = window.Book;
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  /* ---------- code tracer ---------- */
+  function captions(T) {
+    var prev = null;
+    return T.steps.map(function (s) {
+      var code = esc((T.code[s.line - 1] || "").trim());
+      var top = s.frames[s.frames.length - 1] || { fn: "main", vars: {} };
+      var en = [], hi = [];
+      if (prev && s.frames.length > prev.frames.length) {
+        en.push("Python steps into <code>" + top.fn + "()</code>"); hi.push("Python <code>" + top.fn + "()</code> ke andar gaya");
+      }
+      var before = {};
+      if (prev) prev.frames.forEach(function (f) { if (f.fn === top.fn) before = f.vars; });
+      Object.keys(top.vars).forEach(function (k) {
+        if (/^(function|class) /.test(top.vars[k]) && before[k] === top.vars[k]) return;
+        if (before[k] !== top.vars[k]) {
+          if (/^function /.test(top.vars[k])) { en.push("<code>" + k + "</code> is now a function"); hi.push("<code>" + k + "</code> ab ek function hai"); }
+          else { en.push("<code>" + k + "</code> is now <code>" + esc(top.vars[k]) + "</code>"); hi.push("ab <code>" + k + "</code> = <code>" + esc(top.vars[k]) + "</code>"); }
+        }
+      });
+      var newOut = s.out.slice(prev ? prev.out.length : 0).replace(/\n$/, "");
+      if (newOut) { en.push("prints <code>" + esc(newOut.split("\n").join(" / ")) + "</code>"); hi.push("print hua: <code>" + esc(newOut.split("\n").join(" / ")) + "</code>"); }
+      if (s.ret != null) { en.push("returns <code>" + esc(s.ret) + "</code>"); hi.push("<code>" + esc(s.ret) + "</code> lautaaya"); }
+      if (!en.length) { en.push("checks it and moves on"); hi.push("jaanch kar aage badha"); }
+      prev = s;
+      return ["Line " + s.line + ": <code>" + code + "</code> → " + en.join(", "), "Line " + s.line + ": <code>" + code + "</code> → " + hi.join(", ")];
+    });
+  }
+
+  B.trace = function (figId, key, opts) {
+    var T = (window.TRACES || {})[key], fig = document.getElementById(figId);
+    if (!T || !fig) return;
+    var box = document.createElement("div");
+    box.className = "tracer";
+    box.innerHTML = '<div class="tr-code">' + T.code.map(function (l, k) {
+      return '<div class="tr-line" data-n="' + (k + 1) + '"><span class="tr-n">' + (k + 1) + "</span><code>" + (esc(l) || " ") + "</code></div>";
+    }).join("") + '</div><div class="tr-side"><div class="tr-h"><span class="l-en">Variables</span><span class="l-hi">Variables</span></div>' +
+      '<div class="tr-frames"></div><div class="tr-h"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="tr-out"></pre></div>';
+    fig.insertBefore(box, fig.firstChild);
+    var lines = box.querySelectorAll(".tr-line"), framesEl = box.querySelector(".tr-frames"), outEl = box.querySelector(".tr-out");
+    var o = opts || {};
+    if (!o.delay) o.delay = 2200;
+    var caps = captions(T);
+    B.scene(fig, caps, function (i) {
+      var s = T.steps[i], p = T.steps[i - 1];
+      lines.forEach(function (l) { l.classList.toggle("cur", +l.getAttribute("data-n") === s.line); });
+      var cur = box.querySelector(".tr-line.cur");
+      if (cur) { var c = box.querySelector(".tr-code"); c.scrollTop = cur.offsetTop - c.clientHeight / 2; }
+      framesEl.innerHTML = s.frames.map(function (f, k) {
+        var old = {};
+        if (p) p.frames.forEach(function (pf) { if (pf.fn === f.fn) old = pf.vars; });
+        var rows = Object.keys(f.vars).map(function (name) {
+          return '<div class="tr-var' + (p && old[name] !== f.vars[name] ? " changed" : "") + '"><span class="tr-k">' + esc(name) + '</span><span class="tr-v">' + esc(f.vars[name]) + "</span></div>";
+        }).join("") || '<div class="tr-empty">–</div>';
+        return '<div class="tr-frame' + (k === s.frames.length - 1 ? " top" : "") + '"><div class="tr-fn">' + esc(f.fn) + "</div>" + rows + "</div>";
+      }).join("");
+      outEl.textContent = s.out || " ";
+    }, o);
+  };
+
+  /* ---------- runnable examples (Pyodide) ---------- */
+  var PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  var ready = null;
+  function loadPython() {
+    if (ready) return ready;
+    ready = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = PYODIDE + "pyodide.js";
+      s.onload = function () { window.loadPyodide({ indexURL: PYODIDE }).then(res, rej); };
+      s.onerror = function () { ready = null; rej(new Error("offline")); };
+      document.head.appendChild(s);
+    });
+    return ready;
+  }
+
+  B.pyex = function () {
+    document.querySelectorAll(".pyex:not(.ready)").forEach(function (ex) {
+      ex.classList.add("ready");
+      var code = ex.querySelector(".pycode"), out = ex.querySelector(".pyout"), bar = ex.querySelector(".pybar");
+      var original = code.textContent, recorded = out.textContent;
+      if (ex.getAttribute("data-run") !== "1") return;
+      code.setAttribute("contenteditable", "true");
+      code.setAttribute("spellcheck", "false");
+      bar.innerHTML = '<button type="button" class="pyrun">▶ <span class="l-en">Run</span><span class="l-hi">Chalao</span></button>' +
+        '<button type="button" class="pyreset"><span class="l-en">Reset</span><span class="l-hi">Reset</span></button>' +
+        '<span class="pyhint"><span class="l-en">edit the code, then run it</span><span class="l-hi">code badlo, phir chalao</span></span>';
+      bar.querySelector(".pyreset").addEventListener("click", function () { code.textContent = original; out.textContent = recorded; out.classList.remove("live", "err"); });
+      bar.querySelector(".pyrun").addEventListener("click", function () {
+        var btn = this;
+        btn.disabled = true;
+        out.classList.remove("err");
+        out.textContent = B.lang() === "hi" ? "Python load ho raha hai (pehli baar ~10 MB)…" : "Loading Python (first time, about 10 MB)…";
+        loadPython().then(function (py) {
+          var buf = "", src = code.innerText;
+          py.setStdout({ batched: function (t) { buf += t + "\n"; } });
+          py.setStderr({ batched: function (t) { buf += t + "\n"; } });
+          out.textContent = B.lang() === "hi" ? "Chal raha hai…" : "Running…";
+          return py.loadPackagesFromImports(src).then(function () {
+            var ns = py.globals.get("dict")();
+            return py.runPythonAsync(src, { globals: ns });
+          }).then(function () {
+            out.textContent = buf || (B.lang() === "hi" ? "(kuch print nahi hua)" : "(nothing was printed)");
+            out.classList.add("live");
+          }, function (e) {
+            var msg = String(e.message || e).trim().split("\n");
+            out.textContent = buf + msg.slice(-1)[0];       // the last line of the traceback is the useful one
+            out.classList.add("live", "err");
+          });
+        }, function () {
+          out.textContent = B.lang() === "hi" ? "Browser mein Python chalaane ke liye internet chahiye. Ya file ko apne computer par chalao." :
+            "Running Python in the browser needs an internet connection. Or run the file on your computer.";
+        }).then(function () { btn.disabled = false; });
+      });
+    });
+  };
+})();
+
 </script>
 <script>
 (function () {
@@ -13519,7 +14615,7 @@ signature = sign(SIGNING_KEY, claim)               # real C2PA: certificate-base
    The index is built once, on first open, from the chapter <template>s: one entry per chapter
    and one per section (h2), in both languages. A result links to #page~n (the nth h2). */
 (function () {
-  var BOOK = { b2: "Book 1 · AI Engineer", b1: "Book 2 · Harness" };
+  var BOOK = { b2: "Book 1 · AI Engineer", b1: "Book 2 · Harness", b3: "Book 3 · Python" };
   var index = null;
   // Filler words (English and Hinglish) that would otherwise have to match too.
   var STOP = {};
@@ -14386,7 +15482,7 @@ window.QUIZ = {
   var app = document.getElementById("app");
   var TOTAL = {};
   document.querySelectorAll("template[id^='t-b']").forEach(function (t) {
-    var m = t.id.match(/^t-(b[12])-ch\d\d$/);
+    var m = t.id.match(/^t-(b[123])-ch\d\d$/);
     if (m) TOTAL[m[1]] = (TOTAL[m[1]] || 0) + 1;
   });
 
@@ -14469,7 +15565,7 @@ window.QUIZ = {
     var d = load(), done = count(book, d), total = TOTAL[book] || 0;
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[12]-ch\d\d)$/);
+      var m = a && a.getAttribute("href").match(/^#(b[123]-ch\d\d)$/);
       if (m && d[m[1]]) li.classList.add("is-done");
     });
     var parts = app.querySelector(".parts");
@@ -14493,7 +15589,7 @@ window.QUIZ = {
     var d = load();
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[12])-index$/);
+      var m = a && a.getAttribute("href").match(/^#(b[123])-index$/);
       if (!m) return;
       var done = count(m[1], d);
       if (!done) return;
@@ -14506,18 +15602,19 @@ window.QUIZ = {
 
   function onRoute() {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    if (/^b[12]-ch\d\d$/.test(id)) chapterPage(id);
-    else if (/^b[12]-index$/.test(id)) contentsPage(id.slice(0, 2));
+    if (/^b[123]-ch\d\d$/.test(id)) chapterPage(id);
+    else if (/^b[123]-index$/.test(id)) contentsPage(id.slice(0, 2));
     else if (id === "home" || !document.getElementById("t-" + id)) homePage();
   }
   // what the menu drawer shows: where to go, and this book's chapters with done marks
-  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"] };
+  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"] };
   window.BookNav = function () {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    var book = (id.match(/^(b[12])-/) || [])[1];
+    var book = (id.match(/^(b[123])-/) || [])[1];
     var links = [{ href: "#home", en: "All books", hi: "Saari books" }];
     if (!book) return { links: links.concat([{ href: "#b2-index", en: "Book 1 · AI Engineer", hi: "Book 1 · AI Engineer" },
-                                           { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" }]) };
+                                           { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" },
+                                           { href: "#b3-index", en: "Book 3 · Python", hi: "Book 3 · Python" }]) };
     links.push({ href: "#" + book + "-index", en: "Contents", hi: "Vishay-suchi" });
     var d = load(), items = [];
     document.querySelectorAll("template[id^='t-" + book + "-ch']").forEach(function (t) {

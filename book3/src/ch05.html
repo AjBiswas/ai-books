@@ -1,0 +1,84 @@
+  <div class="story">
+    <p class="l-en">On a hot day Haron sells cold coffee; on a pleasant day, chai; on a cold day, hot chocolate. He doesn't need three programs: one program that <strong>decides</strong> is enough. In Python, decisions are written with <code>if</code>, <code>elif</code> and <code>else</code>. This is how every AI app chooses which model to call, whether to trust an answer, and when to ask a human.</p>
+    <p class="l-hi">Garmi ke din Haron cold coffee bechta hai; suhaane din chai; thande din hot chocolate. Use teen programs nahi chahiye: ek program jo <strong>faisla</strong> kare, kaafi hai. Python mein faisle <code>if</code>, <code>elif</code> aur <code>else</code> se likhe jaate hain. Har AI app aise hi chunti hai kaunsa model bulaaye, jawab par bharosa kare ya nahi, aur kab insaan se poochhe.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>if</code>, <code>elif</code>, <code>else</code>: choosing a path</span><span class="l-hi"><code>if</code>, <code>elif</code>, <code>else</code>: raasta chunna</span></li>
+    <li><b>2</b><span class="l-en">Indentation: how Python knows what belongs to the if</span><span class="l-hi">Indentation: Python kaise jaanta hai kya if ka hai</span></li>
+    <li><b>3</b><span class="l-en">Routing AI requests with conditions</span><span class="l-hi">Conditions se AI requests ka routing</span></li>
+    <li><b>4</b><span class="l-en"><code>match</code>: choosing by the shape of the input</span><span class="l-hi"><code>match</code>: input ke aakaar se chunna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">if, elif, else</span><span class="l-hi">if, elif, else</span></h2></div>
+<div class="story">
+  <p class="l-en">Python checks the conditions <strong>from top to bottom</strong> and runs the block under the <em>first</em> one that's true, then skips all the rest. <code>elif</code> means "else, if": only checked when everything above was false. <code>else</code> catches whatever is left. Each condition ends with a colon <code>:</code>, and the lines that belong to it are pushed in by 4 spaces.</p>
+  <p class="l-hi">Python conditions <strong>upar se neeche</strong> jaanchta hai aur <em>pehli</em> sach wali ke neeche ka block chalaata hai, phir baaki sab chhod deta hai. <code>elif</code> matlab "warna, agar": sirf tab jaancha jaata hai jab upar sab jhooth tha. <code>else</code> jo bacha use pakadta hai. Har condition colon <code>:</code> par khatam hoti hai, aur uski lines 4 spaces andar khiski hoti hain.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<p class="l-en">Watch the real run: at 34 degrees the first condition is true, so lines 4 to 7 are skipped completely.</p>
+<p class="l-hi">Asli run dekho: 34 degree par pehli condition sach hai, isliye lines 4 se 7 poori tarah chhod di jaati hain.</p>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch05/chai-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Indentation is the grammar</span><span class="l-hi">Indentation hi grammar hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Many languages use brackets to show which lines belong together. Python uses <strong>indentation</strong>: the spaces at the start of a line. Everything indented under an <code>if</code> belongs to it; the first line that goes back to the left is outside it. Use 4 spaces (your editor does it when you press Tab). Forget them and Python stops before running anything.</p>
+  <p class="l-hi">Kai bhashayein brackets se dikhaati hain kaunsi lines saath hain. Python <strong>indentation</strong> use karta hai: line ki shuruaat ke spaces. <code>if</code> ke neeche andar khiski har cheez uski hai; jo pehli line wapas baayein aaye woh bahar hai. 4 spaces use karo (Tab dabane par editor yahi karta hai). Bhool gaye toh Python kuch bhi chalaane se pehle ruk jaata hai.</p>
+</div>
+<!--EX:ch05/indent_error-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Model routing is an if/elif/else</span><span class="l-hi">Model routing ek if/elif/else hai</span></h4>
+  <p class="l-en">Big models are slow and expensive; small ones are fast and cheap. Real AI platforms send each request to the cheapest model that can handle it, using rules like these. (It's wrapped in a <code>def</code>, a reusable recipe you'll learn in Chapter 10; for now just read the if/elif/else inside.)</p>
+  <p class="l-hi">Bade models dheeme aur mehenge; chhote tez aur saste. Asli AI platforms har request ko us sabse saste model ko bhejte hain jo use sambhaal sake, aise hi niyamon se. (Yeh <code>def</code> mein lipta hai, ek dobara use hone wali recipe jo Chapter 10 mein seekhoge; abhi bas andar ka if/elif/else padho.)</p>
+</div>
+<!--EX:ch05/router-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">match: decide by shape</span><span class="l-hi">match: aakaar se faisla</span></h2></div>
+<div class="story">
+  <p class="l-en">When you're choosing between many fixed options, <code>match</code> reads more cleanly than a long chain of <code>elif</code>. It can even pull pieces out of the input: <code>case ["/model", name]</code> matches any two-word command starting with <code>/model</code> and puts the second word into <code>name</code>. <code>case _</code> is the "anything else" case. Chat apps handle slash-commands exactly like this.</p>
+  <p class="l-hi">Jab kai tay vikalpon mein se chunna ho, toh <code>elif</code> ki lambi kadi se <code>match</code> zyaada saaf padhta hai. Yeh input se tukde bhi nikaal sakta hai: <code>case ["/model", name]</code> <code>/model</code> se shuru hone wale kisi bhi do-shabd command se milta hai aur doosra shabd <code>name</code> mein rakhta hai. <code>case _</code> "baaki kuch bhi" wala case hai. Chat apps slash-commands bilkul aise hi sambhaalti hain.</p>
+</div>
+<!--EX:ch05/match_cmd-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Order matters: put the specific case first</span><span class="l-hi">Kram zaroori: khaas case pehle</span></h4>
+  <p class="l-en">If you check <code>temperature &gt; 20</code> before <code>temperature &gt; 30</code>, a 34-degree day stops at the first true condition and gets chai: the hot-day branch is never reached. Write the most specific condition first. Also, <code>if x = 5:</code> is an error: comparison needs <code>==</code>.</p>
+  <p class="l-hi">Agar <code>temperature &gt; 30</code> se pehle <code>temperature &gt; 20</code> jaancho, toh 34 degree ka din pehli sach condition par ruk kar chai paata hai: garmi wali shaakha tak kabhi nahi pahunchte. Sabse khaas condition pehle likho. Aur <code>if x = 5:</code> error hai: tulna ke liye <code>==</code> chahiye.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>if</code> / <code>elif</code> / <code>else</code>: the first true condition wins; the rest are skipped.</li><li>A colon starts a block; 4-space indentation shows what belongs to it.</li><li>Put specific conditions before general ones.</li><li><code>match</code> chooses by the shape of a value and can unpack it.</li><li>AI apps use the same tools to route requests and check answers.</li></ol>
+  <ol class="l-hi"><li><code>if</code> / <code>elif</code> / <code>else</code>: pehli sach condition jeet-ti hai; baaki chhoot jaati hain.</li><li>Colon block shuru karta hai; 4-space indentation batata hai kya uska hai.</li><li>Khaas conditions saamaanya se pehle.</li><li><code>match</code> value ke aakaar se chunta hai aur use khol sakta hai.</li><li>AI apps inhi tools se requests route karti aur jawab jaanchti hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Change <code>temperature</code> in <code>chai.py</code> to 25, then 10, and predict the drink before you run it. <span class="level">core</span></p><p class="l-hi"><code>chai.py</code> mein <code>temperature</code> 25, phir 10 karo, aur chalaane se pehle drink ka andaaza lagao. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a rule to the router: questions containing "image" go to "vision-model". <span class="level">core</span></p><p class="l-hi">Router mein niyam jodo: "image" wale sawaal "vision-model" ko jaayein. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>/lang hi</code> command to <code>match_cmd.py</code>. <span class="level">stretch</span></p><p class="l-hi"><code>match_cmd.py</code> mein <code>/lang hi</code> command jodo. <span class="level">stretch</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "temperature > 30?", hi: "temperature > 30?", sen: "yes → cold coffee, done", shi: "haan → cold coffee, khatam" },
+    { en: "elif > 20?", hi: "elif > 20?", sen: "only if the first was no → chai", shi: "sirf pehla na ho tab → chai" },
+    { en: "else", hi: "else", sen: "everything left → hot chocolate", shi: "baaki sab → hot chocolate" },
+    { en: "after the if", hi: "if ke baad", sen: "always runs: print the drink", shi: "hamesha chalta: drink print" }
+  ], [
+    ["Python asks the first question. If the answer is yes, it runs that block and jumps past the rest.", "Python pehla sawaal poochhta hai. Haan ho toh woh block chalaata hai aur baaki ke aage kood jaata hai."],
+    ["Only if the first answer was no does it ask the elif question.", "Sirf pehla jawab na ho tab woh elif sawaal poochhta hai."],
+    ["If every question said no, the else block runs.", "Agar har sawaal ne na kaha, else block chalta hai."],
+    ["Whatever happened, the code after the if (back at the left edge) runs next.", "Jo bhi hua, if ke baad ka code (wapas baayein kinaare par) aage chalta hai."]
+  ], { perRow: 4 });
+  B.trace("scB", "ch05/chai");
+})();
+</script>

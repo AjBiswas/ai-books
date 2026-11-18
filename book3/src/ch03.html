@@ -1,0 +1,108 @@
+  <div class="story">
+    <p class="l-en">Everything an AI model reads and writes is text: your question, its instructions, its answer. In Python, text is a <strong>string</strong>: a row of characters, like beads on a thread. This chapter shows how to pick out single beads, cut out pieces, clean up messy text, and build new text from a template. These are exactly the moves AI engineers use to build prompts and to clean up model answers.</p>
+    <p class="l-hi">AI model jo kuch padhta aur likhta hai sab text hai: aapka sawaal, uske instructions, uska jawab. Python mein text ko <strong>string</strong> kehte hain: characters ki ek pankti, jaise dhaage mein moti. Yeh chapter dikhaata hai ki ek-ek moti kaise chunein, tukde kaise kaatein, gande text ko kaise saaf karein, aur template se naya text kaise banaayein. AI engineers prompts banaane aur model ke jawab saaf karne ke liye theek yahi chaalein chalte hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Quotes, and what a string is</span><span class="l-hi">Quotes, aur string kya hai</span></li>
+    <li><b>2</b><span class="l-en">Indexing and slicing: picking characters by position</span><span class="l-hi">Indexing aur slicing: jagah se characters chunna</span></li>
+    <li><b>3</b><span class="l-en">String methods: strip, split, join, replace and more</span><span class="l-hi">String methods: strip, split, join, replace aur aage</span></li>
+    <li><b>4</b><span class="l-en">f-strings and templates for building prompts</span><span class="l-hi">Prompts banaane ke liye f-strings aur templates</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Making strings</span><span class="l-hi">Strings banana</span></h2></div>
+<div class="story">
+  <p class="l-en">Put text inside quotes: <code>'chai'</code> and <code>"chai"</code> are the same. Use double quotes when the text has an apostrophe: <code>"I don't know"</code>. For text over several lines, use three quotes: <code>"""..."""</code>. Inside a string, <code>\n</code> means "new line" and <code>\t</code> means a tab. <code>len(text)</code> counts characters, spaces included.</p>
+  <p class="l-hi">Text ko quotes mein rakho: <code>'chai'</code> aur <code>"chai"</code> ek hi hain. Agar text mein apostrophe ho toh double quotes: <code>"I don't know"</code>. Kai lines ke text ke liye teen quotes: <code>"""..."""</code>. String ke andar <code>\n</code> ka matlab "nayi line" aur <code>\t</code> ka matlab tab. <code>len(text)</code> characters ginta hai, spaces samet.</p>
+</div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Every character has a seat number</span><span class="l-hi">Har character ki ek seat number hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Think of a string as a row of cinema seats. Python numbers the seats starting from <strong>0</strong>, not 1. So in <code>"HARON"</code>, <code>name[0]</code> is H and <code>name[4]</code> is N. Python also numbers backwards from the end: <code>name[-1]</code> is the last seat, handy when you don't know how long the text is. A <strong>slice</strong> <code>name[1:4]</code> takes seats 1, 2 and 3: it starts at the first number and stops <em>before</em> the second.</p>
+  <p class="l-hi">String ko cinema ki seaton ki pankti socho. Python seatein <strong>0</strong> se ginta hai, 1 se nahi. Toh <code>"HARON"</code> mein <code>name[0]</code> H hai aur <code>name[4]</code> N. Python aakhir se ulta bhi ginta hai: <code>name[-1]</code> aakhri seat hai, kaam ka jab text ki lambai na pata ho. <strong>Slice</strong> <code>name[1:4]</code> seat 1, 2 aur 3 leta hai: pehle number se shuru, doosre se <em>pehle</em> ruk jaata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch03/indexing-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">String methods: built-in tools</span><span class="l-hi">String methods: andar bane tools</span></h2></div>
+<div class="story">
+  <p class="l-en">A <strong>method</strong> is a tool that belongs to a value; you call it with a dot: <code>text.upper()</code>. Strings come with dozens. The ones you'll use every day: <code>strip()</code> removes spaces from both ends, <code>lower()</code> and <code>upper()</code> change case, <code>replace(a, b)</code> swaps words, <code>split()</code> cuts text into a list of words, <code>"-".join(words)</code> glues them back, and <code>"x" in text</code> checks if something appears. Strings never change in place: each method gives you a <em>new</em> string.</p>
+  <p class="l-hi"><strong>Method</strong> ek tool hai jo kisi value ka hota hai; use dot se bulaate ho: <code>text.upper()</code>. Strings ke saath darjanon aate hain. Roz kaam aane wale: <code>strip()</code> dono kinaaron se spaces hataata hai, <code>lower()</code> aur <code>upper()</code> case badalte hain, <code>replace(a, b)</code> shabd badalta hai, <code>split()</code> text ko shabdon ki list mein kaatta hai, <code>"-".join(words)</code> wapas jodta hai, aur <code>"x" in text</code> check karta hai ki kuch hai ya nahi. Strings apni jagah kabhi nahi badalti: har method aapko <em>nayi</em> string deta hai.</p>
+</div>
+<!--EX:ch03/methods-->
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">f-strings: fill in the blanks</span><span class="l-hi">f-strings: khaali jagah bharo</span></h2></div>
+<div class="story">
+  <p class="l-en">Gluing text with <code>+</code> gets messy fast. An <strong>f-string</strong> (put <code>f</code> before the quotes) lets you drop any value or calculation straight into the text inside curly brackets: <code>f"Hello {user}"</code>. Add a format after a colon to control how it looks: <code>{temp:.1f}</code> shows one decimal place.</p>
+  <p class="l-hi"><code>+</code> se text jodna jaldi gadbad ho jaata hai. <strong>f-string</strong> (quotes se pehle <code>f</code> lagao) kisi bhi value ya hisaab ko curly brackets mein seedha text mein daalne deti hai: <code>f"Hello {user}"</code>. Colon ke baad format jodo toh dikhne ka tareeka tay hota hai: <code>{temp:.1f}</code> ek decimal tak dikhaata hai.</p>
+</div>
+<!--EX:ch03/fstrings-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Prompt templates, and cleaning model output</span><span class="l-hi">Prompt templates, aur model output saaf karna</span></h4>
+  <p class="l-en">Real AI apps keep their prompt as a <strong>template</strong> with blanks, and fill it for every user with <code>.format()</code> or an f-string. And they never trust a model's answer as-is: they <code>strip()</code> spaces, compare in lower case, and check for phrases like "don't know" to decide what happens next. You just learned all of it.</p>
+  <p class="l-hi">Asli AI apps apna prompt khaali jagahon wale <strong>template</strong> ki tarah rakhti hain, aur har user ke liye <code>.format()</code> ya f-string se bharti hain. Aur woh model ke jawab par jaise ka taisa bharosa nahi karti: spaces <code>strip()</code> karti hain, lower case mein milaati hain, aur aage kya ho yeh tay karne ke liye "don't know" jaise phrases dhoondhti hain. Aapne abhi yeh sab seekh liya.</p>
+</div>
+<!--EX:ch03/prompt_template-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Counting from 1, and forgetting strings don't change</span><span class="l-hi">1 se ginna, aur bhoolna ki strings nahi badalti</span></h4>
+  <p class="l-en"><code>name[5]</code> on a 5-letter word is an <code>IndexError</code>: the last seat is 4. And <code>text.strip()</code> on its own line does nothing useful: it returns a new string that you then throw away. Write <code>text = text.strip()</code>.</p>
+  <p class="l-hi">5 akshar ke shabd par <code>name[5]</code> <code>IndexError</code> hai: aakhri seat 4 hai. Aur alag line mein <code>text.strip()</code> kuch kaam ka nahi karta: woh nayi string lautaata hai jo aap phenk dete ho. <code>text = text.strip()</code> likho.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A string is a row of characters in quotes; <code>len()</code> counts them.</li><li>Positions start at 0; negative positions count from the end; <code>[a:b]</code> slices up to but not including b.</li><li>Methods like <code>strip</code>, <code>split</code>, <code>join</code>, <code>replace</code> return new strings.</li><li>f-strings put values into text: <code>f"{name} owes {amount:.2f}"</code>.</li><li>Prompts are templates; model answers need cleaning and checking.</li></ol>
+  <ol class="l-hi"><li>String quotes mein characters ki pankti hai; <code>len()</code> unhe ginta hai.</li><li>Jagahein 0 se shuru; negative jagahein aakhir se; <code>[a:b]</code> b se pehle tak kaatta hai.</li><li><code>strip</code>, <code>split</code>, <code>join</code>, <code>replace</code> jaise methods nayi strings lautaate hain.</li><li>f-strings values ko text mein daalti hain: <code>f"{name} owes {amount:.2f}"</code>.</li><li>Prompts templates hain; model ke jawab saaf aur jaanchne padte hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Print the first three letters of your name, then your name reversed. <span class="level">core</span></p><p class="l-hi">Apne naam ke pehle teen akshar print karo, phir naam ulta. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Given <code>"  ORDER-4411 delayed  "</code>, print just the order number in lower case: <code>order-4411</code>. <span class="level">core</span></p><p class="l-hi"><code>"  ORDER-4411 delayed  "</code> se sirf order number lower case mein print karo: <code>order-4411</code>. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>{tone}</code> blank to the prompt template and fill it with "friendly". <span class="level">core</span></p><p class="l-hi">Prompt template mein <code>{tone}</code> khaali jagah jodo aur "friendly" se bharo. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book, E = B.E, BI = B.BI, show = B.show;
+  var S = B.stage("scA", "The string HARON in numbered boxes, with forward and backward positions and a slice");
+  var s = S.svg; S.height(260);
+  var letters = "HARON".split(""), x0 = 180, w = 80;
+  var cells = letters.map(function (c, k) {
+    var g = E(s, "g", { "class": "anim" });
+    var r = E(g, "rect", { x: x0 + k * w, y: 90, width: w - 8, height: 72, rx: 12, "class": "box" });
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 138, "text-anchor": "middle", "font-size": 30, "font-weight": 700, "class": "mono" }, c);
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 78, "text-anchor": "middle", "font-size": 14, "class": "mono sig" }, String(k));
+    E(g, "text", { x: x0 + k * w + (w - 8) / 2, y: 188, "text-anchor": "middle", "font-size": 14, "class": "mono amb" }, String(k - 5));
+    return { g: g, r: r };
+  });
+  var lab = E(s, "g", { "class": "anim" });
+  BI(lab, { x: 160, y: 78, "text-anchor": "end", "font-size": 12, "class": "muted" }, "position", "jagah");
+  BI(lab, { x: 160, y: 188, "text-anchor": "end", "font-size": 12, "class": "muted" }, "from the end", "aakhir se");
+  var res = E(s, "g", { "class": "anim" });
+  var resText = E(res, "text", { x: 380, y: 236, "text-anchor": "middle", "font-size": 18, "font-weight": 700, "class": "mono" }, "");
+  var picks = [[0], [4], [4], [1, 2, 3]];
+  var results = ['name[0]  →  "H"', 'name[4]  →  "N"', 'name[-1]  →  "N"', 'name[1:4]  →  "ARO"'];
+  B.scene(S.fig, [
+    ["Each character sits in a numbered seat. Counting starts at 0.", "Har character ek numbered seat par baitha hai. Ginti 0 se shuru."],
+    ["<code>name[0]</code> is the first seat: H. <code>name[4]</code> is the fifth: N.", "<code>name[0]</code> pehli seat: H. <code>name[4]</code> paanchvi: N."],
+    ["Negative numbers count from the end: <code>name[-1]</code> is always the last character.", "Negative numbers aakhir se ginte hain: <code>name[-1]</code> hamesha aakhri character."],
+    ["A slice <code>name[1:4]</code> starts at seat 1 and stops before seat 4: A, R, O.", "Slice <code>name[1:4]</code> seat 1 se shuru, seat 4 se pehle ruko: A, R, O."]
+  ], function (i) {
+    show(lab, true);
+    cells.forEach(function (c, k) {
+      show(c.g, true);
+      var on = i === 0 ? false : (i === 1 ? (k === 0 || k === 4) : picks[i].indexOf(k) >= 0);
+      c.r.setAttribute("class", on ? "box-sig" : "box");
+    });
+    resText.textContent = i === 0 ? "" : (i === 1 ? 'name[0] → "H"     name[4] → "N"' : results[i]);
+    show(res, i >= 1);
+  });
+})();
+</script>

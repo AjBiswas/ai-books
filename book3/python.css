@@ -1,0 +1,46 @@
+/* Book 3: code tracer and runnable examples (inlined into the single-file edition). */
+.tracer { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; font-family: var(--font-mono); font-size: 0.86rem; }
+.tr-code { max-height: 22rem; overflow: auto; padding: 0.8rem 0; border-right: 1px solid var(--rule); }
+.tr-line { display: flex; gap: 0.7rem; padding: 0.08rem 0.9rem 0.08rem 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid transparent; }
+.tr-line code { background: none; padding: 0; font-size: inherit; }
+.tr-n { color: var(--ink-2); opacity: 0.6; min-width: 1.6rem; text-align: right; user-select: none; }
+.tr-line.cur { background: var(--signal-soft); border-left-color: var(--signal); }
+.tr-side { padding: 0.8rem 0.9rem; min-width: 0; }
+.tr-h { font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
+.tr-frames { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
+.tr-frame { border-radius: 12px; padding: 0.45rem 0.6rem; background: var(--well, var(--paper-2)); opacity: 0.75; }
+.tr-frame.top { opacity: 1; box-shadow: var(--lift-sm, none); background: var(--pill, var(--paper)); }
+.tr-fn { font-weight: 700; font-size: 0.75rem; color: var(--signal); margin-bottom: 0.2rem; }
+.tr-var { display: flex; gap: 0.6rem; padding: 0.12rem 0.3rem; border-radius: 6px; transition: background .3s; }
+.tr-var.changed { background: var(--amber-soft); }
+.tr-k { font-weight: 700; min-width: 4.5rem; }
+.tr-v { overflow-wrap: anywhere; color: var(--ink); }
+.tr-empty { color: var(--ink-2); }
+.tr-out { margin: 0; min-height: 2.6rem; max-height: 8rem; overflow: auto; font-size: 0.82rem; border-radius: 10px; }
+@media (max-width: 640px) {
+  .tracer { grid-template-columns: 1fr; }
+  .tr-code { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 16rem; }
+}
+
+.pyex { margin: 1.5rem 0; border-radius: 18px; overflow: hidden; background: var(--card, var(--paper)); box-shadow: var(--lift-sm, none); }
+.pyex .pyfile { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem 1rem;
+  font: 0.75rem var(--font-mono); color: var(--ink-2); background: var(--codehead, var(--paper-2)); }
+.pyex pre { margin: 0; border-radius: 0; box-shadow: none; }
+.pyex .pycode { outline: none; }
+.pyex .pycode[contenteditable="true"]:focus { box-shadow: inset 0 0 0 2px var(--signal); }
+.pybar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.5rem 0.8rem; background: var(--well, var(--paper-2)); }
+.pybar:empty { display: none; }
+.pybar button { border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; font: 600 0.85rem var(--font-display);
+  background: var(--pill, var(--paper)); color: var(--ink); box-shadow: var(--lift-sm, none); }
+.pybar .pyrun { background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); }
+.pybar .pyrun:disabled { opacity: 0.6; cursor: wait; }
+.pyhint { font: 0.75rem var(--font-mono); color: var(--ink-2); margin-left: auto; }
+.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.pyex .pyout { background: transparent; padding-top: 0.3rem; }
+.pyex .pyout.live { color: var(--signal); }
+.pyex .pyout.err { color: var(--amber); }
+
+/* "Connect to AI" box used in every Book 3 chapter */
+.ai-link { border-radius: 20px; padding: 1rem 1.2rem 0.4rem; margin: 1.75rem 0; background: var(--signal-soft); }
+.ai-link .tag { display: inline-block; font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); margin-bottom: 0.6rem; }

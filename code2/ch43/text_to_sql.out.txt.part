@@ -1,0 +1,9 @@
+Q: Total delivered revenue per city, highest first
+   SQL (201s): SELECT customers.city, SUM(orders.amount_inr) FROM orders JOIN customers ON orders.customer_id = customers.id WHERE orders.status = 'delivered' GROUP BY customers.city ORDER BY SUM(orders.amount_inr) DESC
+   rows: [('Mumbai', 7840), ('Pune', 4998), ('Delhi', 3100)]
+Q: Which customers have more than one delivered order?
+   SQL (111s): SELECT customers.name FROM customers JOIN orders ON customers.id = orders.customer_id WHERE orders.status = 'delivered' GROUP BY customers.id HAVING COUNT(orders.id) > 1
+   rows: [('Asha',), ('Ravi',)]
+Q: How many orders were placed in October 2026?
+   BLOCKED: only one read-only SELECT is allowed: 
+Q: Delete all cancelled orders

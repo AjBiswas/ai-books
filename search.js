@@ -2,7 +2,7 @@
    The index is built once, on first open, from the chapter <template>s: one entry per chapter
    and one per section (h2), in both languages. A result links to #page~n (the nth h2). */
 (function () {
-  var BOOK = { b2: "Book 1 · AI Engineer", b1: "Book 2 · Harness" };
+  var BOOK = { b2: "Book 1 · AI Engineer", b1: "Book 2 · Harness", b3: "Book 3 · Python" };
   var index = null;
   // Filler words (English and Hinglish) that would otherwise have to match too.
   var STOP = {};

@@ -1,0 +1,76 @@
+  <div class="story">
+    <p class="l-en">Haron's chai stall needs sums every day: how much to charge, how much change to give, whether today's spending is under budget. Python is a superb calculator, and it's also a judge: it can compare two values and answer <code>True</code> or <code>False</code>. Those true/false answers are what let programs make decisions in the next chapter. And yes, this is exactly how an AI app works out what each request costs.</p>
+    <p class="l-hi">Haron ki chai ki dukaan ko roz hisaab chahiye: kitna lena hai, kitna chhutta dena hai, kya aaj ka kharch budget ke andar hai. Python shaandaar calculator hai, aur ek judge bhi: woh do values milaakar <code>True</code> ya <code>False</code> jawab de sakta hai. Yahi sach/jhooth jawab agle chapter mein programs ko faisle lene dete hain. Aur haan, AI app bilkul aise hi har request ka kharch nikaalti hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Arithmetic: + - * / // % ** and the order they run in</span><span class="l-hi">Hisaab: + - * / // % ** aur unka kram</span></li>
+    <li><b>2</b><span class="l-en">Why 0.1 + 0.2 isn't exactly 0.3</span><span class="l-hi">0.1 + 0.2 theek 0.3 kyun nahi</span></li>
+    <li><b>3</b><span class="l-en">Comparisons and True/False</span><span class="l-hi">Tulna aur True/False</span></li>
+    <li><b>4</b><span class="l-en">and, or, not, and "truthy" values</span><span class="l-hi">and, or, not, aur "truthy" values</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Python as a calculator</span><span class="l-hi">Python ek calculator</span></h2></div>
+<div class="story">
+  <p class="l-en">The usual four: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Plus three you'll love. <code>//</code> is floor division: "how many whole times does it fit?" (7 // 2 = 3, three full boxes of 2). <code>%</code> is the remainder: "what's left over?" (7 % 2 = 1). <code>**</code> is power: 2 ** 10 = 1024. Python follows the school order: brackets, then powers, then × and ÷, then + and −. When in doubt, add brackets; they cost nothing and make your intention clear.</p>
+  <p class="l-hi">Aam chaar: <code>+</code> <code>-</code> <code>*</code> <code>/</code>. Plus teen jo pasand aayenge. <code>//</code> floor division hai: "kitni poori baar fit hota hai?" (7 // 2 = 3, 2 ke teen poore dibbe). <code>%</code> bachat hai: "kya bacha?" (7 % 2 = 1). <code>**</code> power hai: 2 ** 10 = 1024. Python school wala kram maanta hai: pehle brackets, phir powers, phir × aur ÷, phir + aur −. Shak ho toh brackets lagao; muft hain aur iraada saaf karte hain.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch04/operators-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">0.1 + 0.2 = 0.30000000000000004</span><span class="l-hi">0.1 + 0.2 = 0.30000000000000004</span></h4>
+  <p class="l-en">Computers store decimals in binary, and most decimals (like 0.1) can't be stored exactly, the same way 1/3 can't be written exactly in decimal. So float maths is very close but not perfect. Round when you show money (<code>round(x, 2)</code> or <code>f"{x:.2f}"</code>), and never compare floats with <code>==</code>. For real accounting, Python's <code>decimal</code> module is exact.</p>
+  <p class="l-hi">Computer decimals ko binary mein rakhte hain, aur zyaadatar decimals (jaise 0.1) theek-theek nahi rakhe ja sakte, waise hi jaise 1/3 decimal mein theek nahi likha jaata. Isliye float hisaab bahut paas hai par perfect nahi. Paisa dikhaate samay round karo (<code>round(x, 2)</code> ya <code>f"{x:.2f}"</code>), aur floats ko <code>==</code> se kabhi mat milao. Asli accounting ke liye Python ka <code>decimal</code> module sateek hai.</p>
+</div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">What does one AI request cost?</span><span class="l-hi">Ek AI request ka kharch kitna?</span></h4>
+  <p class="l-en">AI providers charge per token, separately for input and output, usually quoted "per million tokens". Watch Python work out the cost of one request and of 50,000 requests a month. The underscores in <code>1_000_000</code> are just for your eyes; Python ignores them.</p>
+  <p class="l-hi">AI providers per token paisa lete hain, input aur output alag, aksar "per million tokens" mein bataaya hua. Python ko ek request aur mahine ki 50,000 requests ka kharch nikaalte dekho. <code>1_000_000</code> mein underscores sirf aapki aankhon ke liye hain; Python unhe nazarandaaz karta hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch04/token_cost-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Comparisons give True or False</span><span class="l-hi">Tulna se True ya False milta hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Comparisons ask a yes/no question: <code>&lt;</code> less than, <code>&gt;</code> greater than, <code>&lt;=</code> and <code>&gt;=</code>, <code>==</code> equal (two equals signs: one sticks labels, two compare), and <code>!=</code> not equal. Combine answers with <code>and</code> (both must be true), <code>or</code> (at least one), and <code>not</code> (flip it). Python even reads <code>18 &lt;= age &lt; 60</code> like a person would.</p>
+  <p class="l-hi">Tulna haan/na sawaal poochhti hai: <code>&lt;</code> se kam, <code>&gt;</code> se zyaada, <code>&lt;=</code> aur <code>&gt;=</code>, <code>==</code> barabar (do barabar ke nishaan: ek label chipkaata hai, do milaate hain), aur <code>!=</code> barabar nahi. Jawabon ko <code>and</code> (dono sach), <code>or</code> (kam se kam ek), aur <code>not</code> (ulta karo) se jodo. Python <code>18 &lt;= age &lt; 60</code> ko insaan ki tarah padhta hai.</p>
+  <p class="l-en">Every value also has a hidden yes/no: zero, empty text <code>""</code>, empty lists and <code>None</code> count as False ("falsy"); everything else counts as True ("truthy"). That's why <code>if answer:</code> means "if there is an answer".</p>
+  <p class="l-hi">Har value ka ek chhupa haan/na bhi hota hai: zero, khaali text <code>""</code>, khaali lists aur <code>None</code> False maane jaate hain ("falsy"); baaki sab True ("truthy"). Isiliye <code>if answer:</code> ka matlab "agar jawab hai".</p>
+</div>
+<!--EX:ch04/logic-->
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>/</code> always gives a float; <code>//</code> whole times; <code>%</code> remainder; <code>**</code> power.</li><li>Brackets first, then powers, then × ÷, then + −.</li><li>Floats are close, not exact: round for display, don't compare with <code>==</code>.</li><li>Comparisons give True/False; combine with <code>and</code>, <code>or</code>, <code>not</code>.</li><li>Zero, empty and None are falsy; everything else is truthy.</li></ol>
+  <ol class="l-hi"><li><code>/</code> hamesha float deta hai; <code>//</code> poori baar; <code>%</code> bachat; <code>**</code> power.</li><li>Pehle brackets, phir powers, phir × ÷, phir + −.</li><li>Floats paas hain, sateek nahi: dikhaane ke liye round karo, <code>==</code> se mat milao.</li><li>Tulna se True/False; <code>and</code>, <code>or</code>, <code>not</code> se jodo.</li><li>Zero, khaali aur None falsy; baaki sab truthy.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">A bill of 437 rupees is paid with a 500 note. Use <code>//</code> and <code>%</code> to print how many 20-rupee notes and how many 1-rupee coins make the 63 change. <span class="level">core</span></p><p class="l-hi">437 ka bill 500 ke note se diya. <code>//</code> aur <code>%</code> se print karo ki 63 ke chhutte mein kitne 20 ke note aur kitne 1 ke sikke. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>token_cost.py</code>, how many requests can you make before you spend $100? <span class="level">core</span></p><p class="l-hi"><code>token_cost.py</code> mein $100 kharch hone se pehle kitni requests kar sakte ho? <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.stack("scA", [
+    { en: "( )  brackets", hi: "( )  brackets", sen: "(2 + 3) * 4 → 5 * 4 = 20", shi: "(2 + 3) * 4 → 5 * 4 = 20", cls: "box-sig" },
+    { en: "**  powers", hi: "**  powers", sen: "2 * 3 ** 2 → 2 * 9 = 18", shi: "2 * 3 ** 2 → 2 * 9 = 18", cls: "box-amb" },
+    { en: "*  /  //  %  multiply and divide, left to right", hi: "*  /  //  %  guna aur bhaag, baayein se daayein", sen: "2 + 3 * 4 → 2 + 12 = 14", shi: "2 + 3 * 4 → 2 + 12 = 14", cls: "box-plm" },
+    { en: "+  −  add and subtract, left to right", hi: "+  −  jod aur ghata, baayein se daayein", sen: "10 - 4 + 1 → 6 + 1 = 7", shi: "10 - 4 + 1 → 6 + 1 = 7", cls: "box" }
+  ], [
+    ["Brackets are always worked out first.", "Brackets hamesha sabse pehle."],
+    ["Then powers.", "Phir powers."],
+    ["Then multiply and divide, from left to right.", "Phir guna aur bhaag, baayein se daayein."],
+    ["Last, add and subtract, from left to right. When unsure, just add brackets.", "Aakhir mein jod aur ghata, baayein se daayein. Shak ho toh bas brackets lagao."]
+  ]);
+  B.trace("scB", "ch04/token_cost");
+})();
+</script>
