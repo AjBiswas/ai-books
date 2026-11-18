@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 9 · Dictionaries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part II · Chapter 09</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 09 · Organising data</span><span class="l-hi">Chapter 09 · Data ko sajaana</span></div>
+  <h1><span class="l-en">Dictionaries</span><span class="l-hi">Dictionaries</span></h1>
+  <div class="story">
+    <p class="l-en">Haron keeps a price board: chai 40, coffee 60, lassi 50. He never asks "what's at position 2?"; he asks "how much is coffee?". A <strong>dictionary</strong> (dict) is that price board: every <strong>key</strong> (the name) points to a <strong>value</strong>. Dicts are the most important container for AI work, because JSON, the language of web APIs, is made of them, and every message you send to a chat model is one.</p>
+    <p class="l-hi">Haron ke paas daam ka board hai: chai 40, coffee 60, lassi 50. Woh kabhi nahi poochhta "jagah 2 par kya hai?"; poochhta hai "coffee kitne ki?". <strong>Dictionary</strong> (dict) wahi daam ka board hai: har <strong>key</strong> (naam) ek <strong>value</strong> ki taraf ishaara karti hai. AI ke kaam ke liye dicts sabse zaroori container hain, kyunki JSON, web APIs ki bhasha, inhi se bana hai, aur chat model ko bheja har message ek dict hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Keys and values: making and reading dicts</span><span class="l-hi">Keys aur values: dicts banana aur padhna</span></li>
+    <li><b>2</b><span class="l-en">Adding, changing, and safe lookups with <code>get</code></span><span class="l-hi">Jodna, badalna, aur <code>get</code> se surakshit dhoondhna</span></li>
+    <li><b>3</b><span class="l-en">Looping over keys, values and items</span><span class="l-hi">Keys, values aur items par loop</span></li>
+    <li><b>4</b><span class="l-en">Nested data, and the shape of a chat request</span><span class="l-hi">Nested data, aur chat request ka aakaar</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Look up by name</span><span class="l-hi">Naam se dhoondho</span></h2></div>
+<div class="story">
+  <p class="l-en">Write a dict with curly brackets and <code>key: value</code> pairs: <code>{"chai": 40, "coffee": 60}</code>. Read a value with its key in square brackets: <code>prices["coffee"]</code>. Assigning to a key that exists changes it; assigning to a new key adds it. <code>prices.get("juice", 0)</code> is the safe version: if the key is missing it gives the default instead of crashing.</p>
+  <p class="l-hi">Dict curly brackets aur <code>key: value</code> jodon se likho: <code>{"chai": 40, "coffee": 60}</code>. Value uski key se square brackets mein padho: <code>prices["coffee"]</code>. Maujooda key par assign karna use badalta hai; nayi key par assign karna jodta hai. <code>prices.get("juice", 0)</code> surakshit roop hai: key na ho toh crash ki jagah default deta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch09/dict_basics.py</span></div><pre class="pycode">prices = {"chai": 40, "coffee": 60}
+prices["lassi"] = 50          # add a new key
+prices["chai"] = 45           # change a value
+cost = prices["coffee"]
+missing = prices.get("juice", 0)   # safe lookup with a default
+print(prices, cost, missing)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">{'chai': 45, 'coffee': 60, 'lassi': 50} 60 0</pre></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch09/key_error.py</span></div><pre class="pycode">prices = {"chai": 40}
+print(prices["juice"])       # asking for a key that isn't there</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">KeyError: 'juice'</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Walking through a dict</span><span class="l-hi">Dict mein ghoomna</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>for key, value in d.items():</code> gives you each pair. <code>d.keys()</code> and <code>d.values()</code> give just one side. <code>"chai" in d</code> checks whether a key exists. Dicts remember the order you added keys in.</p>
+  <p class="l-hi"><code>for key, value in d.items():</code> har joda deta hai. <code>d.keys()</code> aur <code>d.values()</code> sirf ek taraf dete hain. <code>"chai" in d</code> jaanchta hai key hai ya nahi. Dicts yaad rakhte hain ki keys kis kram mein jodi gayin.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch09/loop_dict.py</span></div><pre class="pycode">stock = {"chai": 120, "coffee": 35, "lassi": 0}
+for item, qty in stock.items():
+    status = "out of stock" if qty == 0 else f"{qty} left"
+    print(f"{item:7} {status}")
+print(list(stock.keys()))
+print(sum(stock.values()))
+print("chai" in stock, "juice" in stock)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">chai    120 left
+coffee  35 left
+lassi   out of stock
+['chai', 'coffee', 'lassi']
+155
+True False</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Every chat message is a dict</span><span class="l-hi">Har chat message ek dict hai</span></h4>
+  <p class="l-en">Every major chat model API, from local Ollama to the big cloud providers, takes the conversation as a <strong>list of dicts</strong>, each with a <code>"role"</code> (system, user or assistant) and <code>"content"</code>. When you understand lists and dicts, you understand the exact shape of an AI request. Here's that shape, drawn as a chat, then as code.</p>
+  <p class="l-hi">Har bada chat model API, local Ollama se bade cloud providers tak, baatcheet ko <strong>dicts ki list</strong> ki tarah leta hai, har ek mein <code>"role"</code> (system, user ya assistant) aur <code>"content"</code>. Lists aur dicts samjhe, toh AI request ka theek aakaar samajh gaye. Yeh raha woh aakaar, pehle chat ki tarah, phir code.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch09/messages.py</span></div><pre class="pycode"># This is EXACTLY the shape every chat model API expects.
+messages = [
+    {"role": "system", "content": "You are a helpful assistant for Acme."},
+    {"role": "user", "content": "Is the shop open on Sunday?"},
+]
+reply = {"role": "assistant", "content": "Yes, 10 AM to 6 PM."}
+messages.append(reply)
+for m in messages:
+    print(f"{m['role']:&gt;9}: {m['content']}")
+print("words sent so far:", sum(len(m["content"].split()) for m in messages))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">   system: You are a helpful assistant for Acme.
+     user: Is the shop open on Sunday?
+assistant: Yes, 10 AM to 6 PM.
+words sent so far: 19</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Dicts inside lists inside dicts</span><span class="l-hi">Dicts ke andar lists ke andar dicts</span></h2></div>
+<div class="story">
+  <p class="l-en">Real data is nested: an order has a customer (a dict) and items (a list of dicts). Read it one step at a time from the outside in: <code>order["customer"]["city"]</code> means "the order's customer's city". This is exactly the shape of the JSON that web APIs and AI tools send back.</p>
+  <p class="l-hi">Asli data nested hota hai: order ke paas customer (ek dict) aur items (dicts ki list). Bahar se andar ek-ek kadam padho: <code>order["customer"]["city"]</code> matlab "order ke customer ka shehar". Web APIs aur AI tools jo JSON lautaate hain uska theek yahi aakaar hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch09/nested.py</span></div><pre class="pycode">order = {
+    "id": "ORD-77",
+    "customer": {"name": "Asha", "city": "Pune"},
+    "items": [{"name": "chai", "qty": 2, "price": 40}, {"name": "samosa", "qty": 3, "price": 15}],
+}
+print(order["customer"]["city"])
+total = 0
+for item in order["items"]:
+    total += item["qty"] * item["price"]
+print("total:", total)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Pune
+total: 125</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">KeyError, and keys that only look alike</span><span class="l-hi">KeyError, aur milti-julti dikhne wali keys</span></h4>
+  <p class="l-en"><code>d["juice"]</code> crashes with a <code>KeyError</code> if the key isn't there; use <code>d.get("juice")</code> when a key might be missing, as model output often is. And keys are exact: <code>"Chai"</code>, <code>"chai"</code> and <code>"chai "</code> are three different keys.</p>
+  <p class="l-hi">Key na ho toh <code>d["juice"]</code> <code>KeyError</code> se crash hota hai; jab key gaayab ho sakti ho, jaisa model output mein aksar hota hai, <code>d.get("juice")</code> use karo. Aur keys sateek hoti hain: <code>"Chai"</code>, <code>"chai"</code> aur <code>"chai "</code> teen alag keys hain.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A dict maps keys to values: <code>{"chai": 40}</code>.</li><li><code>d[key]</code> reads or sets; <code>d.get(key, default)</code> never crashes.</li><li><code>.items()</code>, <code>.keys()</code>, <code>.values()</code>, and <code>in</code> for keys.</li><li>Nested data is read from the outside in.</li><li>A chat request is a list of <code>{"role", "content"}</code> dicts.</li></ol>
+  <ol class="l-hi"><li>Dict keys ko values se jodta hai: <code>{"chai": 40}</code>.</li><li><code>d[key]</code> padhta ya set karta hai; <code>d.get(key, default)</code> kabhi crash nahi.</li><li><code>.items()</code>, <code>.keys()</code>, <code>.values()</code>, aur keys ke liye <code>in</code>.</li><li>Nested data bahar se andar padha jaata hai.</li><li>Chat request <code>{"role", "content"}</code> dicts ki list hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Count how many times each word appears in <code>"chai coffee chai lassi chai"</code> using a dict. <span class="level">core</span></p><p class="l-hi"><code>"chai coffee chai lassi chai"</code> mein har shabd kitni baar aaya, dict se gino. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a user message and an assistant reply to <code>messages.py</code>, then print only the user's messages. <span class="level">core</span></p><p class="l-hi"><code>messages.py</code> mein ek user message aur assistant jawab jodo, phir sirf user ke messages print karo. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="ch08.html">Ch 8</a><a href="ch10.html"><span class="l-en">Ch 10 · Functions</span><span class="l-hi">Ch 10 · Functions</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+window.TRACES["ch09/dict_basics"] = {"code": ["prices = {\"chai\": 40, \"coffee\": 60}", "prices[\"lassi\"] = 50          # add a new key", "prices[\"chai\"] = 45           # change a value", "cost = prices[\"coffee\"]", "missing = prices.get(\"juice\", 0)   # safe lookup with a default", "print(prices, cost, missing)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 40, 'coffee': 60}"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 40, 'coffee': 60, 'lassi': 50}"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}", "cost": "60"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}", "cost": "60", "missing": "0"}}], "out": "", "ret": null}, {"line": 6, "frames": [{"fn": "main", "vars": {"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}", "cost": "60", "missing": "0"}}], "out": "{'chai': 45, 'coffee': 60, 'lassi': 50} 60 0\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch09/dict_basics");
+  B.chat("scB", [
+    { who: "sys", en: '{"role": "system", "content": "You are a helpful assistant for Acme."}', hi: '{"role": "system", "content": "You are a helpful assistant for Acme."}', step: 0 },
+    { who: "user", en: '{"role": "user", "content": "Is the shop open on Sunday?"}', hi: '{"role": "user", "content": "Is the shop open on Sunday?"}', step: 1 },
+    { who: "good", en: '{"role": "assistant", "content": "Yes, 10 AM to 6 PM."}', hi: '{"role": "assistant", "content": "Yes, 10 AM to 6 PM."}', step: 2 }
+  ], [
+    ["The system message is a dict: role \"system\", content = the instructions.", "System message ek dict hai: role \"system\", content = instructions."],
+    ["The user's question is another dict in the same list.", "User ka sawaal usi list mein ek aur dict hai."],
+    ["The model's reply comes back as a dict too, and you append it to the list for next time.", "Model ka jawab bhi dict ban kar aata hai, aur agli baar ke liye aap use list mein append karte ho."]
+  ]);
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

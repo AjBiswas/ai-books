@@ -1,0 +1,1 @@
+['Leave: 24 days', 'Travel: economy', 'Laptops: 3 years']

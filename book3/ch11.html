@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 11 · More About Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part II · Chapter 11</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 11 · Organising data</span><span class="l-hi">Chapter 11 · Data ko sajaana</span></div>
+  <h1><span class="l-en">More About Functions</span><span class="l-hi">Functions ke Baare Mein Aur</span></h1>
+  <div class="story">
+    <p class="l-en">Functions can do more than take two inputs and return one answer. They can accept any number of inputs, call themselves to solve a problem in smaller pieces, be written in one line, and even be passed around like any other value. These tricks appear constantly in AI code: API clients take <code>**options</code>, sorting by score uses a lambda, and pipelines are lists of functions.</p>
+    <p class="l-hi">Functions do inputs lekar ek jawab dene se zyaada kar sakte hain. Woh kitne bhi inputs le sakte hain, chhote tukdon mein samasya hal karne ke liye khud ko bula sakte hain, ek line mein likhe ja sakte hain, aur kisi bhi value ki tarah idhar-udhar bheje ja sakte hain. AI code mein yeh chaalein lagaataar dikhti hain: API clients <code>**options</code> lete hain, score se sorting lambda use karti hai, aur pipelines functions ki lists hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>*args</code> and <code>**kwargs</code>: any number of inputs</span><span class="l-hi"><code>*args</code> aur <code>**kwargs</code>: kitne bhi inputs</span></li>
+    <li><b>2</b><span class="l-en">Recursion and the call stack</span><span class="l-hi">Recursion aur call stack</span></li>
+    <li><b>3</b><span class="l-en">Lambdas and sorting with a key</span><span class="l-hi">Lambdas aur key se sorting</span></li>
+    <li><b>4</b><span class="l-en">Functions are values: passing and storing them</span><span class="l-hi">Functions bhi values hain: bhejna aur rakhna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Any number of inputs</span><span class="l-hi">Kitne bhi inputs</span></h2></div>
+<div class="story">
+  <p class="l-en">A star before a parameter, <code>*prices</code>, collects any number of positional values into a tuple. Two stars, <code>**options</code>, collect any number of named values into a dict. The same stars work in reverse when calling: <code>make_request("m", **settings)</code> spreads a dict out into named arguments. That's how AI client libraries accept dozens of optional settings without listing each one.</p>
+  <p class="l-hi">Parameter se pehle ek star, <code>*prices</code>, kitni bhi positional values ko tuple mein ikattha karta hai. Do star, <code>**options</code>, kitni bhi named values ko dict mein ikattha karte hain. Bulaate samay wahi stars ulta kaam karte hain: <code>make_request("m", **settings)</code> dict ko named arguments mein phaila deta hai. AI client libraries aise hi har setting gine bina darjanon optional settings leti hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch11/args_kwargs.py</span></div><pre class="pycode">def total(*prices):              # any number of positional values -&gt; a tuple
+    return sum(prices)
+
+def make_request(model, **options):   # any number of named values -&gt; a dict
+    print("model:", model, "options:", options)
+
+print(total(40, 15, 60))
+make_request("qwen3:4b", temperature=0.2, max_tokens=300)
+settings = {"temperature": 0.7, "stream": True}
+make_request("small-model", **settings)      # unpack a dict into named arguments</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">115
+model: qwen3:4b options: {'temperature': 0.2, 'max_tokens': 300}
+model: small-model options: {'temperature': 0.7, 'stream': True}</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Recursion: a function that calls itself</span><span class="l-hi">Recursion: function jo khud ko bulaata hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Some problems contain a smaller copy of themselves: to count down from 3, say 3, then count down from 2. A <strong>recursive</strong> function calls itself on the smaller problem, and needs a <strong>base case</strong> where it stops (here, <code>n == 0</code>). Watch the tracer stack up one box per call (the <strong>call stack</strong>), then unwind as each call returns. Without a base case, the stack grows until Python stops it with a <code>RecursionError</code>.</p>
+  <p class="l-hi">Kuch samasyaon mein unki chhoti copy hoti hai: 3 se ulti ginti ke liye 3 bolo, phir 2 se ulti ginti. <strong>Recursive</strong> function chhoti samasya par khud ko bulaata hai, aur use <strong>base case</strong> chahiye jahan ruke (yahan <code>n == 0</code>). Tracer mein har call ke liye ek dibba dher hote dekho (<strong>call stack</strong>), phir har call return hote hi khulte dekho. Base case ke bina stack tab tak badhta hai jab tak Python <code>RecursionError</code> se rok na de.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch11/factorial.py</span></div><pre class="pycode">def factorial(n):
+    if n &lt;= 1:               # base case: stop here
+        return 1
+    return n * factorial(n - 1)
+
+for n in range(1, 7):
+    print(n, factorial(n))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">1 1
+2 2
+3 6
+4 24
+5 120
+6 720</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Recursive language models</span><span class="l-hi">Recursive language models</span></h4>
+  <p class="l-en">The RLM idea from Book 1, Chapter 35 is recursion with a model: if a piece of text is too big, split it and call the model on each half, and so on, until each piece fits. The base case is "this piece fits in the context window".</p>
+  <p class="l-hi">Book 1, Chapter 35 ka RLM idea model ke saath recursion hai: text ka tukda bahut bada ho toh baanto aur har aadhe par model bulao, aur aage, jab tak har tukda fit na ho. Base case hai "yeh tukda context window mein fit hai".</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Lambdas and sorting by a key</span><span class="l-hi">Lambdas aur key se sorting</span></h2></div>
+<div class="story">
+  <p class="l-en">A <code>lambda</code> is a tiny, nameless, one-line function: <code>lambda r: r["score"]</code> means "given r, give back its score". Its most common job is telling <code>sorted</code>, <code>max</code> or <code>min</code> what to compare. Sorting model results by score, or by score per rupee, is one line.</p>
+  <p class="l-hi"><code>lambda</code> ek chhota, bina naam ka, ek-line function hai: <code>lambda r: r["score"]</code> matlab "r do, uska score lo". Iska sabse aam kaam <code>sorted</code>, <code>max</code> ya <code>min</code> ko batana hai ki kya milaana hai. Model nateejon ko score se, ya har rupaye ke score se, sort karna ek line hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch11/lambda_sort.py</span></div><pre class="pycode">results = [
+    {"model": "big", "score": 0.91, "cost": 12.0},
+    {"model": "small", "score": 0.84, "cost": 0.8},
+    {"model": "medium", "score": 0.90, "cost": 3.1},
+]
+by_score = sorted(results, key=lambda r: r["score"], reverse=True)
+print([r["model"] for r in by_score])
+by_value = sorted(results, key=lambda r: r["score"] / r["cost"], reverse=True)   # quality per rupee
+print([r["model"] for r in by_value])
+double = lambda x: x * 2
+print(double(21))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">['big', 'medium', 'small']
+['small', 'medium', 'big']
+42</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Functions are values</span><span class="l-hi">Functions bhi values hain</span></h2></div>
+<div class="story">
+  <p class="l-en">In Python a function is a value like any other: you can store it in a variable, a list or a dict, and pass it to another function. A list of functions is a <strong>pipeline</strong>: run each step on the result of the previous one. Text-cleaning pipelines before and after a model call look exactly like this.</p>
+  <p class="l-hi">Python mein function bhi baaki values jaisi value hai: variable, list ya dict mein rakh sakte ho, aur doosre function ko bhej sakte ho. Functions ki list ek <strong>pipeline</strong> hai: har step pichhle ke nateeje par chalao. Model call se pehle aur baad text saaf karne ki pipelines bilkul aisi dikhti hain.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch11/functions_are_values.py</span></div><pre class="pycode">def shout(text):
+    return text.upper() + "!"
+
+def whisper(text):
+    return text.lower() + "..."
+
+def apply(style, text):          # a function that takes a function
+    return style(text)
+
+print(apply(shout, "Hello"))
+print(apply(whisper, "Hello"))
+pipeline = [str.strip, str.lower, shout]
+text = "  Mixed Case Input  "
+for step in pipeline:
+    text = step(text)
+print(text)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">HELLO!
+hello...
+MIXED CASE INPUT!</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en"><code>shout</code> versus <code>shout()</code></span><span class="l-hi"><code>shout</code> vs <code>shout()</code></span></h4>
+  <p class="l-en">Without brackets, <code>shout</code> is the function itself, the recipe card. With brackets, <code>shout("hi")</code> runs it. Pass the card (no brackets) when another function will call it later, like <code>sorted(..., key=len)</code>.</p>
+  <p class="l-hi">Brackets ke bina <code>shout</code> khud function hai, recipe card. Brackets ke saath <code>shout("hi")</code> use chalaata hai. Card (bina brackets) tab bhejo jab doosra function use baad mein bulaayega, jaise <code>sorted(..., key=len)</code>.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>*args</code> gathers extra positional values into a tuple; <code>**kwargs</code> gathers named ones into a dict.</li><li><code>f(**d)</code> spreads a dict into named arguments.</li><li>Recursion needs a base case; each call gets its own box on the call stack.</li><li>A lambda is a one-line function, often a sort key.</li><li>Functions are values: store them, pass them, chain them.</li></ol>
+  <ol class="l-hi"><li><code>*args</code> extra positional values tuple mein; <code>**kwargs</code> named values dict mein.</li><li><code>f(**d)</code> dict ko named arguments mein phailaata hai.</li><li>Recursion ko base case chahiye; har call ko call stack par apna dibba.</li><li>Lambda ek-line function hai, aksar sort key.</li><li>Functions values hain: rakho, bhejo, jodo.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Write a recursive <code>total(numbers)</code> that adds a list without a loop: first item + total of the rest. <span class="level">core</span></p><p class="l-hi">Recursive <code>total(numbers)</code> likho jo bina loop list jode: pehla item + baaki ka total. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Sort a list of words by their length, longest first, with <code>key=len</code>. <span class="level">core</span></p><p class="l-hi">Shabdon ki list ko lambai se sort karo, sabse lamba pehle, <code>key=len</code> se. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="ch10.html">Ch 10</a><a href="ch12.html"><span class="l-en">Ch 12 · Errors and Exceptions</span><span class="l-hi">Ch 12 · Errors aur Exceptions</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+window.TRACES["ch11/recursion"] = {"code": ["def countdown(n):", "    if n == 0:", "        return \"liftoff\"", "    print(n)", "    return countdown(n - 1)", "", "result = countdown(3)", "print(result)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}], "out": "", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}], "out": "3\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}], "out": "3\n", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}], "out": "3\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}], "out": "3\n2\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}], "out": "3\n2\n", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}], "out": "3\n2\n", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}], "out": "3\n2\n1\n", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}, {"fn": "countdown", "vars": {"n": "0"}}], "out": "3\n2\n1\n", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}, {"fn": "countdown", "vars": {"n": "0"}}], "out": "3\n2\n1\n", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"countdown": "function countdown"}}, {"fn": "countdown", "vars": {"n": "3"}}, {"fn": "countdown", "vars": {"n": "2"}}, {"fn": "countdown", "vars": {"n": "1"}}, {"fn": "countdown", "vars": {"n": "0"}}], "out": "3\n2\n1\n", "ret": "'liftoff'"}, {"line": 8, "frames": [{"fn": "main", "vars": {"countdown": "function countdown", "result": "'liftoff'"}}], "out": "3\n2\n1\nliftoff\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch11/recursion");
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

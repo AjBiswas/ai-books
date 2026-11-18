@@ -1,0 +1,2 @@
+{'id': 'ORD-1', 'city': 'Pune', 'amount': '1899'}
+Pune total: 3999

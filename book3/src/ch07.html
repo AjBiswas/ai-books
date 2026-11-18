@@ -1,0 +1,71 @@
+  <div class="story">
+    <p class="l-en">Haron's menu has more than one item, his day has more than one order, and a chat has more than one message. When you have many values that belong together, put them in a <strong>list</strong>: one name for the whole row, in order, that can grow and shrink. Lists are everywhere in AI code: a conversation is a list of messages, a dataset is a list of examples, and a model's answer arrives as a list of tokens.</p>
+    <p class="l-hi">Haron ke menu mein ek se zyaada item hain, din mein ek se zyaada order, aur chat mein ek se zyaada message. Jab kai values saath hon, unhe <strong>list</strong> mein rakho: poori pankti ke liye ek naam, kram mein, jo badh aur ghat sakti hai. AI code mein lists har jagah hain: baatcheet messages ki list hai, dataset examples ki list hai, aur model ka jawab tokens ki list ban kar aata hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Making lists, indexing and slicing them</span><span class="l-hi">Lists banana, indexing aur slicing</span></li>
+    <li><b>2</b><span class="l-en">Changing lists: append, insert, remove, sort</span><span class="l-hi">Lists badalna: append, insert, remove, sort</span></li>
+    <li><b>3</b><span class="l-en">Useful tools: len, sum, max, sorted, in</span><span class="l-hi">Kaam ke tools: len, sum, max, sorted, in</span></li>
+    <li><b>4</b><span class="l-en">Two labels, one list: the surprise every beginner meets</span><span class="l-hi">Do labels, ek list: har naye ka chaunkaane wala anubhav</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A row of values</span><span class="l-hi">Values ki pankti</span></h2></div>
+<div class="story">
+  <p class="l-en">Write a list with square brackets and commas: <code>["chai", "coffee", "lassi"]</code>. Positions work exactly like strings: they start at 0, <code>[-1]</code> is the last, and <code>[1:3]</code> slices. The big difference: a list can be <strong>changed in place</strong>. <code>append</code> adds to the end, <code>insert(i, x)</code> squeezes in at position i, <code>remove(x)</code> takes out the first matching value. Watch the list change line by line.</p>
+  <p class="l-hi">List square brackets aur commas se likho: <code>["chai", "coffee", "lassi"]</code>. Jagahein bilkul strings jaisi: 0 se shuru, <code>[-1]</code> aakhri, aur <code>[1:3]</code> slice karta hai. Bada farak: list <strong>apni jagah badli</strong> ja sakti hai. <code>append</code> aakhir mein jodta hai, <code>insert(i, x)</code> jagah i par ghusaata hai, <code>remove(x)</code> pehli milti value nikaalta hai. List ko line-dar-line badalte dekho.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch07/list_basics-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Tools that work on lists</span><span class="l-hi">Lists par chalne wale tools</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>len</code> counts, <code>sum</code> adds, <code>max</code> and <code>min</code> find the extremes, <code>in</code> checks membership. <code>sorted(x)</code> gives you a <em>new</em> sorted list and leaves the original alone; <code>x.sort()</code> sorts the list <em>itself</em> and returns nothing. Both take <code>reverse=True</code>.</p>
+  <p class="l-hi"><code>len</code> ginta hai, <code>sum</code> jodta hai, <code>max</code> aur <code>min</code> sabse bada-chhota dhoondhte hain, <code>in</code> sadasyata jaanchta hai. <code>sorted(x)</code> <em>nayi</em> sorted list deta hai aur asli ko nahi chhoota; <code>x.sort()</code> list ko <em>khud</em> sort karta hai aur kuch nahi lautaata. Dono <code>reverse=True</code> lete hain.</p>
+</div>
+<!--EX:ch07/list_ops-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Two labels, one list</span><span class="l-hi">Do labels, ek list</span></h2></div>
+<div class="story">
+  <p class="l-en">Remember: a name is a label stuck on a value. <code>b = a</code> doesn't copy the list; it sticks a <strong>second label on the same list</strong>. So changing the list through <code>b</code> changes what <code>a</code> sees too. When you really want a separate list, make one: <code>c = a.copy()</code>. Watch closely at line 3: <code>b.append(4)</code> and <em>a</em> changes.</p>
+  <p class="l-hi">Yaad rakho: naam ek value par chipka label hai. <code>b = a</code> list copy nahi karta; <strong>usi list par doosra label</strong> chipkaata hai. Isliye <code>b</code> ke zariye list badalne se <code>a</code> ko bhi badli dikhti hai. Sach mein alag list chahiye, toh banao: <code>c = a.copy()</code>. Line 3 dhyaan se dekho: <code>b.append(4)</code> aur <em>a</em> badal jaata hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch07/same_list-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">A conversation is a list, and memory is a slice</span><span class="l-hi">Baatcheet ek list hai, aur memory ek slice</span></h4>
+  <p class="l-en">Models remember nothing; the app re-sends the conversation every time (Book 1, Ch 2). The conversation is a list you <code>append</code> to, and when it gets too long for the budget, the simplest memory strategy is a slice of the most recent messages: <code>history[-2:]</code>.</p>
+  <p class="l-hi">Models kuch yaad nahi rakhte; app har baar baatcheet dobara bhejti hai (Book 1, Ch 2). Baatcheet ek list hai jisme aap <code>append</code> karte ho, aur jab budget ke liye bahut lambi ho jaaye, sabse saadi memory strategy haal ke messages ka slice hai: <code>history[-2:]</code>.</p>
+</div>
+<!--EX:ch07/chat_history-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en"><code>x = x.sort()</code> leaves you with None</span><span class="l-hi"><code>x = x.sort()</code> aapko None deta hai</span></h4>
+  <p class="l-en">Methods that change a list in place (<code>sort</code>, <code>append</code>, <code>reverse</code>) return <code>None</code>. Writing <code>x = x.sort()</code> sorts the list and then sticks <code>x</code> on None. Either call <code>x.sort()</code> on its own line, or write <code>x = sorted(x)</code>.</p>
+  <p class="l-hi">Jo methods list ko apni jagah badalte hain (<code>sort</code>, <code>append</code>, <code>reverse</code>) woh <code>None</code> lautaate hain. <code>x = x.sort()</code> list sort karke <code>x</code> ko None par chipka deta hai. Ya toh alag line mein <code>x.sort()</code>, ya <code>x = sorted(x)</code>.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Lists hold many values in order: <code>[a, b, c]</code>; index and slice like strings.</li><li>They change in place: <code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>.</li><li><code>sorted()</code> makes a new list; <code>.sort()</code> changes this one and returns None.</li><li><code>b = a</code> shares one list; <code>a.copy()</code> makes a separate one.</li><li>Chats, datasets and token streams are lists.</li></ol>
+  <ol class="l-hi"><li>Lists kram se kai values rakhti hain: <code>[a, b, c]</code>; strings jaisi indexing aur slicing.</li><li>Yeh apni jagah badalti hain: <code>append</code>, <code>insert</code>, <code>remove</code>, <code>sort</code>.</li><li><code>sorted()</code> nayi list banata hai; <code>.sort()</code> isi ko badalta aur None lautaata hai.</li><li><code>b = a</code> ek list baant-ta hai; <code>a.copy()</code> alag banata hai.</li><li>Chats, datasets aur token streams lists hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">From <code>scores = [72, 95, 64, 88, 95]</code>, print the top 3 scores, highest first. <span class="level">core</span></p><p class="l-hi"><code>scores = [72, 95, 64, 88, 95]</code> se top 3 scores print karo, sabse ooncha pehle. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>chat_history.py</code>, keep the first message (the instructions) <em>plus</em> the last two. <span class="level">core</span></p><p class="l-hi"><code>chat_history.py</code> mein pehla message (instructions) <em>aur</em> aakhri do rakho. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch07/list_basics");
+  B.trace("scB", "ch07/same_list");
+})();
+</script>

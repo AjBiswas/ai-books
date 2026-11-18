@@ -1,0 +1,6 @@
+chai    120 left
+coffee  35 left
+lassi   out of stock
+['chai', 'coffee', 'lassi']
+155
+True False

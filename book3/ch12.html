@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 12 · Errors and Exceptions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part II · Chapter 12</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 12 · Organising data</span><span class="l-hi">Chapter 12 · Data ko sajaana</span></div>
+  <h1><span class="l-en">Errors and Exceptions</span><span class="l-hi">Errors aur Exceptions</span></h1>
+  <div class="story">
+    <p class="l-en">Things go wrong. A user types "forty" instead of 40. A file is missing. The AI server is busy. A model returns half-broken JSON. When Python hits a problem it can't handle, it raises an <strong>exception</strong> and, if nobody catches it, stops with a traceback. This chapter teaches you to read those messages calmly, to catch the errors you expect, and to raise your own. Good AI apps are mostly error handling: the model is the easy part.</p>
+    <p class="l-hi">Cheezein bigadti hain. User 40 ki jagah "forty" likhta hai. File gaayab hai. AI server vyast hai. Model aadha toota JSON lautaata hai. Jab Python ko aisi samasya mile jise woh sambhaal na sake, woh <strong>exception</strong> uthaata hai aur, agar koi na pakde, traceback ke saath ruk jaata hai. Yeh chapter sikhaata hai ki un messages ko shaanti se kaise padhein, jin errors ki ummeed ho unhe kaise pakdein, aur apne kaise uthaayein. Achhi AI apps zyaadatar error handling hain: model aasaan hissa hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Reading a traceback from the bottom up</span><span class="l-hi">Traceback neeche se upar padhna</span></li>
+    <li><b>2</b><span class="l-en"><code>try</code> / <code>except</code> / <code>else</code> / <code>finally</code></span><span class="l-hi"><code>try</code> / <code>except</code> / <code>else</code> / <code>finally</code></span></li>
+    <li><b>3</b><span class="l-en">Raising your own exceptions</span><span class="l-hi">Apne exceptions uthaana</span></li>
+    <li><b>4</b><span class="l-en">Retries with backoff for flaky AI APIs</span><span class="l-hi">Kamzor AI APIs ke liye backoff ke saath retries</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Reading a traceback</span><span class="l-hi">Traceback padhna</span></h2></div>
+<div class="story">
+  <p class="l-en">A traceback is a breadcrumb trail. Read the <strong>last line first</strong>: it names the error type and what happened (<code>ZeroDivisionError: division by zero</code>). Then read upwards: each <code>File ..., line N, in name</code> block is one function call, from the outermost (top) to the exact line that failed (bottom). Here <code>report</code> called <code>average</code>, which divided by the length of an empty list.</p>
+  <p class="l-hi">Traceback ek nishaanon ki lakeer hai. <strong>Aakhri line pehle</strong> padho: woh error ka type aur kya hua batati hai (<code>ZeroDivisionError: division by zero</code>). Phir upar padho: har <code>File ..., line N, in name</code> block ek function call hai, sabse bahar wale (upar) se us sateek line tak jo fail hui (neeche). Yahan <code>report</code> ne <code>average</code> bulaaya, jisne khaali list ki lambai se bhaag diya.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch12/traceback_demo.py</span></div><pre class="pycode">def average(numbers):
+    return sum(numbers) / len(numbers)
+
+def report(name, numbers):
+    print(name, "average:", average(numbers))
+
+report("week 1", [3, 4, 5])
+report("week 2", [])          # empty list -&gt; division by zero</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">week 1 average: 4.0
+Traceback (most recent call last):
+  File "traceback_demo.py", line 8, in &lt;module&gt;
+    report("week 2", [])          # empty list -&gt; division by zero
+    ~~~~~~^^^^^^^^^^^^^^
+  File "traceback_demo.py", line 5, in report
+    print(name, "average:", average(numbers))
+                            ~~~~~~~^^^^^^^^^
+  File "traceback_demo.py", line 2, in average
+    return sum(numbers) / len(numbers)
+           ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+ZeroDivisionError: division by zero</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">try and except: a safety net</span><span class="l-hi">try aur except: suraksha jaal</span></h2></div>
+<div class="story">
+  <p class="l-en">Put the risky code in a <code>try:</code> block and say what to do if a particular error happens in <code>except SomeError:</code>. If no error happens, the <code>except</code> is skipped. Catch the <strong>specific</strong> error you expect (<code>ValueError</code>, <code>KeyError</code>...), never a bare <code>except:</code>, which would also hide real bugs. Watch the tracer: for "42" the try succeeds; for "forty" Python jumps straight to the except.</p>
+  <p class="l-hi">Risky code <code>try:</code> block mein rakho aur <code>except SomeError:</code> mein batao ki khaas error hone par kya karna hai. Error na ho toh <code>except</code> chhoot jaata hai. Jis <strong>khaas</strong> error ki ummeed ho use pakdo (<code>ValueError</code>, <code>KeyError</code>...), kabhi khaali <code>except:</code> nahi, jo asli bugs bhi chhupa deta. Tracer dekho: "42" ke liye try safal; "forty" ke liye Python seedha except par koodta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch12/try_except.py</span></div><pre class="pycode">def to_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+a = to_number("42")
+b = to_number("forty")
+print(a, b)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">42 None</pre></div>
+
+<div class="story">
+  <p class="l-en">Two more pieces complete the net. <code>else:</code> runs only if the <code>try</code> succeeded, a clean place for the "normal" path. <code>finally:</code> runs every time, error or not: the place to close files or log that a step finished.</p>
+  <p class="l-hi">Do aur hisse jaal poora karte hain. <code>else:</code> sirf tab chalta hai jab <code>try</code> safal ho, "aam" raaste ki saaf jagah. <code>finally:</code> har baar chalta hai, error ho ya nahi: files band karne ya step khatam hone ka log likhne ki jagah.</p>
+</div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Never trust model output to be valid</span><span class="l-hi">Model output ke sahi hone par kabhi bharosa mat karo</span></h4>
+  <p class="l-en">Ask a model for JSON and sometimes you get chatter before it, or it stops halfway. <code>json.loads</code> raises <code>JSONDecodeError</code> on broken JSON, so production code always wraps it in try/except and has a plan B: retry with a firmer instruction, or fall back to a safe answer.</p>
+  <p class="l-hi">Model se JSON maango toh kabhi pehle baatein milti hain, ya woh beech mein ruk jaata hai. Toote JSON par <code>json.loads</code> <code>JSONDecodeError</code> uthaata hai, isliye production code use hamesha try/except mein lapet-ta hai aur plan B rakhta hai: sakht instruction ke saath retry, ya surakshit jawab.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch12/full_try.py</span></div><pre class="pycode">import json
+
+raw_replies = ['{"answer": "yes"}', 'Sure! {"answer": "no"', '{"answer": "maybe"}']
+for raw in raw_replies:
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        print("bad JSON from the model:", e.msg)
+    else:
+        print("parsed:", data["answer"])      # runs only if no error happened
+    finally:
+        print("  (checked one reply)")         # runs every time</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">parsed: yes
+  (checked one reply)
+bad JSON from the model: Expecting value
+  (checked one reply)
+parsed: maybe
+  (checked one reply)</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Raising your own</span><span class="l-hi">Apne uthaana</span></h2></div>
+<div class="story">
+  <p class="l-en">You can raise errors too, with <code>raise</code>. Make your own type by writing <code>class BudgetExceeded(Exception):</code> (classes come in Chapter 15; this one-liner is all you need for now). A named error says exactly what went wrong and lets the caller catch just that case.</p>
+  <p class="l-hi">Aap bhi <code>raise</code> se errors utha sakte ho. Apna type <code>class BudgetExceeded(Exception):</code> likh kar banao (classes Chapter 15 mein aayengi; abhi itni ek line kaafi hai). Naam wali error theek batati hai kya galat hua aur bulaane wale ko sirf wahi case pakadne deti hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch12/raise_custom.py</span></div><pre class="pycode">class BudgetExceeded(Exception):
+    """Raised when a request would go over the spending limit."""
+
+def charge(spent, cost, limit=100):
+    if spent + cost &gt; limit:
+        raise BudgetExceeded(f"{spent} + {cost} is over the limit of {limit}")
+    return spent + cost
+
+spent = 0
+for cost in [30, 40, 50]:
+    try:
+        spent = charge(spent, cost)
+        print("ok, spent", spent)
+    except BudgetExceeded as e:
+        print("stopped:", e)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">ok, spent 30
+ok, spent 70
+stopped: 70 + 50 is over the limit of 100</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Retrying a flaky API</span><span class="l-hi">Kamzor API par dobara koshish</span></h2></div>
+<div class="story">
+  <p class="l-en">AI servers get busy and fail now and then. The standard fix combines a loop, try/except and <code>break</code>: try; on a connection error wait and try again, waiting twice as long each time (<strong>exponential backoff</strong>); stop after a few attempts. The <code>else</code> on a <code>for</code> loop runs only if the loop finished without a <code>break</code>: "we never succeeded".</p>
+  <p class="l-hi">AI servers kabhi-kabhi vyast hokar fail hote hain. Maanak ilaaj loop, try/except aur <code>break</code> jodta hai: koshish karo; connection error par ruko aur phir koshish, har baar dugna intezaar (<strong>exponential backoff</strong>); kuch koshishon ke baad ruko. <code>for</code> loop ka <code>else</code> sirf tab chalta hai jab loop bina <code>break</code> khatam ho: "hum kabhi safal nahi hue".</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch12/retry.py</span></div><pre class="pycode">import random
+
+random.seed(3)                         # fixed seed so the run is repeatable
+def flaky_api():
+    if random.random() &lt; 0.6:
+        raise ConnectionError("server busy")
+    return "answer"
+
+for attempt in range(1, 6):
+    try:
+        print("attempt", attempt, "-&gt;", flaky_api())
+        break
+    except ConnectionError as e:
+        wait = 2 ** attempt
+        print(f"attempt {attempt} failed ({e}); would wait {wait}s")
+else:
+    print("gave up after 5 attempts")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">attempt 1 failed (server busy); would wait 2s
+attempt 2 failed (server busy); would wait 4s
+attempt 3 failed (server busy); would wait 8s
+attempt 4 -&gt; answer</pre></div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Swallowing every error</span><span class="l-hi">Har error nigal jaana</span></h4>
+  <p class="l-en"><code>try: ... except: pass</code> makes errors disappear, and with them the information you need to fix the bug. Catch specific errors, handle them, and if you can't handle one, let it rise (or log it and <code>raise</code> again).</p>
+  <p class="l-hi"><code>try: ... except: pass</code> errors gaayab kar deta hai, aur unke saath woh jaankari bhi jo bug theek karne ko chahiye. Khaas errors pakdo, sambhaalo, aur jise sambhaal na sako use upar jaane do (ya log karke dobara <code>raise</code> karo).</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Read a traceback from the last line up.</li><li><code>try</code>/<code>except SpecificError</code> handles expected failures; <code>else</code> for success, <code>finally</code> always.</li><li><code>raise</code> your own named exceptions for rule violations.</li><li>Retry flaky calls with a loop, backoff and a limit.</li><li>Model output can be broken: always parse inside try/except.</li></ol>
+  <ol class="l-hi"><li>Traceback aakhri line se upar padho.</li><li><code>try</code>/<code>except SpecificError</code> ummeed wali failures sambhaalta; safalta ke liye <code>else</code>, hamesha <code>finally</code>.</li><li>Niyam tootne par apne naam wale exceptions <code>raise</code> karo.</li><li>Kamzor calls loop, backoff aur limit ke saath retry karo.</li><li>Model output toota ho sakta hai: hamesha try/except mein parse karo.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Make <code>average</code> safe: return <code>None</code> for an empty list instead of crashing. Do it once with <code>if</code> and once with try/except. <span class="level">core</span></p><p class="l-hi"><code>average</code> ko surakshit banao: khaali list par crash ki jagah <code>None</code> lautaaye. Ek baar <code>if</code> se, ek baar try/except se. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">In <code>full_try.py</code>, when the JSON is broken, try again by cutting the text from the first <code>{</code>. <span class="level">stretch</span></p><p class="l-hi"><code>full_try.py</code> mein JSON toota ho toh pehle <code>{</code> se text kaat kar dobara koshish karo. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="ch11.html">Ch 11</a><a href="ch13.html"><span class="l-en">Ch 13 · Files and JSON</span><span class="l-hi">Ch 13 · Files aur JSON</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+window.TRACES["ch12/try_except"] = {"code": ["def to_number(text):", "    try:", "        return int(text)", "    except ValueError:", "        return None", "", "a = to_number(\"42\")", "b = to_number(\"forty\")", "print(a, b)"], "steps": [{"line": 1, "frames": [{"fn": "main", "vars": {"to_number": "function to_number"}}], "out": "", "ret": null}, {"line": 7, "frames": [{"fn": "main", "vars": {"to_number": "function to_number"}}, {"fn": "to_number", "vars": {"text": "'42'"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"to_number": "function to_number"}}, {"fn": "to_number", "vars": {"text": "'42'"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"to_number": "function to_number"}}, {"fn": "to_number", "vars": {"text": "'42'"}}], "out": "", "ret": "42"}, {"line": 8, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42"}}, {"fn": "to_number", "vars": {"text": "'forty'"}}], "out": "", "ret": null}, {"line": 2, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42"}}, {"fn": "to_number", "vars": {"text": "'forty'"}}], "out": "", "ret": null}, {"line": 3, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42"}}, {"fn": "to_number", "vars": {"text": "'forty'"}}], "out": "", "ret": null}, {"line": 4, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42"}}, {"fn": "to_number", "vars": {"text": "'forty'"}}], "out": "", "ret": null}, {"line": 5, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42"}}, {"fn": "to_number", "vars": {"text": "'forty'"}}], "out": "", "ret": "None"}, {"line": 9, "frames": [{"fn": "main", "vars": {"to_number": "function to_number", "a": "42", "b": "None"}}], "out": "42 None\n", "ret": null}], "error": null};
+
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch12/try_except");
+  B.flow("scB", [
+    { en: "try the call", hi: "call ki koshish", sen: "attempt 1", shi: "koshish 1" },
+    { en: "error?", hi: "error?", sen: "ConnectionError: server busy", shi: "ConnectionError: server vyast" },
+    { en: "wait 2^n s", hi: "2^n s ruko", sen: "2s, 4s, 8s... (backoff)", shi: "2s, 4s, 8s... (backoff)" },
+    { en: "success → break", hi: "safal → break", sen: "or give up after 5", shi: "ya 5 ke baad haar" }
+  ], [
+    ["Try the API call inside a loop with a limit.", "Limit wale loop ke andar API call ki koshish."],
+    ["If it raises a connection error, catch it: don't crash.", "Connection error uthe toh pakdo: crash mat karo."],
+    ["Wait, doubling the wait each time, so a busy server gets room to recover.", "Ruko, har baar intezaar dugna, taaki vyast server ko sambhalne ki jagah mile."],
+    ["Stop at the first success, or give up cleanly after the last attempt.", "Pehli safalta par ruko, ya aakhri koshish ke baad saaf haar maano."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

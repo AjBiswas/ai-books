@@ -897,5 +897,1176 @@
 }
 ],
 "error": null
+},
+"ch07/list_basics": {
+"code": [
+"menu = [\"chai\", \"coffee\", \"lassi\"]",
+"menu.append(\"samosa\")        # add to the end",
+"menu.insert(1, \"green tea\")  # add at position 1",
+"menu.remove(\"coffee\")        # take out by value",
+"first = menu[0]",
+"count = len(menu)",
+"print(menu, first, count)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'coffee', 'lassi']"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'coffee', 'lassi', 'samosa']"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'green tea', 'coffee', 'lassi', 'samosa']"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'green tea', 'lassi', 'samosa']"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'green tea', 'lassi', 'samosa']",
+"first": "'chai'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'green tea', 'lassi', 'samosa']",
+"first": "'chai'",
+"count": "4"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"menu": "['chai', 'green tea', 'lassi', 'samosa']",
+"first": "'chai'",
+"count": "4"
+}
+}
+],
+"out": "['chai', 'green tea', 'lassi', 'samosa'] chai 4\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch07/same_list": {
+"code": [
+"a = [1, 2, 3]",
+"b = a            # b is a second label on the SAME list",
+"b.append(4)",
+"c = a.copy()     # c is a new, separate list",
+"c.append(5)",
+"print(a, b, c)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3]",
+"b": "[1, 2, 3]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3, 4]",
+"b": "[1, 2, 3, 4]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3, 4]",
+"b": "[1, 2, 3, 4]",
+"c": "[1, 2, 3, 4]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3, 4]",
+"b": "[1, 2, 3, 4]",
+"c": "[1, 2, 3, 4, 5]"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"a": "[1, 2, 3, 4]",
+"b": "[1, 2, 3, 4]",
+"c": "[1, 2, 3, 4, 5]"
+}
+}
+],
+"out": "[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3, 4, 5]\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch09/dict_basics": {
+"code": [
+"prices = {\"chai\": 40, \"coffee\": 60}",
+"prices[\"lassi\"] = 50          # add a new key",
+"prices[\"chai\"] = 45           # change a value",
+"cost = prices[\"coffee\"]",
+"missing = prices.get(\"juice\", 0)   # safe lookup with a default",
+"print(prices, cost, missing)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 40, 'coffee': 60}"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 40, 'coffee': 60, 'lassi': 50}"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}",
+"cost": "60"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}",
+"cost": "60",
+"missing": "0"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"prices": "{'chai': 45, 'coffee': 60, 'lassi': 50}",
+"cost": "60",
+"missing": "0"
+}
+}
+],
+"out": "{'chai': 45, 'coffee': 60, 'lassi': 50} 60 0\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch10/define_call": {
+"code": [
+"def chai_bill(cups, price=40):",
+"    total = cups * price",
+"    return total",
+"",
+"asha = chai_bill(3)",
+"ravi = chai_bill(2, price=45)",
+"print(asha, ravi)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "3",
+"price": "40"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "3",
+"price": "40",
+"total": "120"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "3",
+"price": "40",
+"total": "120"
+}
+}
+],
+"out": "",
+"ret": "120"
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill",
+"asha": "120"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "2",
+"price": "45"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill",
+"asha": "120"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "2",
+"price": "45",
+"total": "90"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill",
+"asha": "120"
+}
+},
+{
+"fn": "chai_bill",
+"vars": {
+"cups": "2",
+"price": "45",
+"total": "90"
+}
+}
+],
+"out": "",
+"ret": "90"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"chai_bill": "function chai_bill",
+"asha": "120",
+"ravi": "90"
+}
+}
+],
+"out": "120 90\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch10/scope": {
+"code": [
+"total = 100",
+"def add_tax(amount):",
+"    total = amount * 1.18     # a NEW local name, not the outer total",
+"    return total",
+"",
+"with_tax = add_tax(50)",
+"print(with_tax, total)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100",
+"add_tax": "function add_tax"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100",
+"add_tax": "function add_tax"
+}
+},
+{
+"fn": "add_tax",
+"vars": {
+"amount": "50"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100",
+"add_tax": "function add_tax"
+}
+},
+{
+"fn": "add_tax",
+"vars": {
+"amount": "50",
+"total": "59.0"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100",
+"add_tax": "function add_tax"
+}
+},
+{
+"fn": "add_tax",
+"vars": {
+"amount": "50",
+"total": "59.0"
+}
+}
+],
+"out": "",
+"ret": "59.0"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"total": "100",
+"add_tax": "function add_tax",
+"with_tax": "59.0"
+}
+}
+],
+"out": "59.0 100\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch11/recursion": {
+"code": [
+"def countdown(n):",
+"    if n == 0:",
+"        return \"liftoff\"",
+"    print(n)",
+"    return countdown(n - 1)",
+"",
+"result = countdown(3)",
+"print(result)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+}
+],
+"out": "3\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+}
+],
+"out": "3\n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+}
+],
+"out": "3\n",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+}
+],
+"out": "3\n2\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+}
+],
+"out": "3\n2\n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+}
+],
+"out": "3\n2\n",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+}
+],
+"out": "3\n2\n1\n",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "0"
+}
+}
+],
+"out": "3\n2\n1\n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "0"
+}
+}
+],
+"out": "3\n2\n1\n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "3"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "2"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "1"
+}
+},
+{
+"fn": "countdown",
+"vars": {
+"n": "0"
+}
+}
+],
+"out": "3\n2\n1\n",
+"ret": "'liftoff'"
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"countdown": "function countdown",
+"result": "'liftoff'"
+}
+}
+],
+"out": "3\n2\n1\nliftoff\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch12/try_except": {
+"code": [
+"def to_number(text):",
+"    try:",
+"        return int(text)",
+"    except ValueError:",
+"        return None",
+"",
+"a = to_number(\"42\")",
+"b = to_number(\"forty\")",
+"print(a, b)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'42'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'42'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'42'"
+}
+}
+],
+"out": "",
+"ret": "42"
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'forty'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'forty'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'forty'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'forty'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42"
+}
+},
+{
+"fn": "to_number",
+"vars": {
+"text": "'forty'"
+}
+}
+],
+"out": "",
+"ret": "None"
+},
+{
+"line": 9,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"to_number": "function to_number",
+"a": "42",
+"b": "None"
+}
+}
+],
+"out": "42 None\n",
+"ret": null
+}
+],
+"error": null
 }
 }

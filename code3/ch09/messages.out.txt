@@ -1,0 +1,4 @@
+   system: You are a helpful assistant for Acme.
+     user: Is the shop open on Sunday?
+assistant: Yes, 10 AM to 6 PM.
+words sent so far: 19

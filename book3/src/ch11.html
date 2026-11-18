@@ -1,0 +1,75 @@
+  <div class="story">
+    <p class="l-en">Functions can do more than take two inputs and return one answer. They can accept any number of inputs, call themselves to solve a problem in smaller pieces, be written in one line, and even be passed around like any other value. These tricks appear constantly in AI code: API clients take <code>**options</code>, sorting by score uses a lambda, and pipelines are lists of functions.</p>
+    <p class="l-hi">Functions do inputs lekar ek jawab dene se zyaada kar sakte hain. Woh kitne bhi inputs le sakte hain, chhote tukdon mein samasya hal karne ke liye khud ko bula sakte hain, ek line mein likhe ja sakte hain, aur kisi bhi value ki tarah idhar-udhar bheje ja sakte hain. AI code mein yeh chaalein lagaataar dikhti hain: API clients <code>**options</code> lete hain, score se sorting lambda use karti hai, aur pipelines functions ki lists hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>*args</code> and <code>**kwargs</code>: any number of inputs</span><span class="l-hi"><code>*args</code> aur <code>**kwargs</code>: kitne bhi inputs</span></li>
+    <li><b>2</b><span class="l-en">Recursion and the call stack</span><span class="l-hi">Recursion aur call stack</span></li>
+    <li><b>3</b><span class="l-en">Lambdas and sorting with a key</span><span class="l-hi">Lambdas aur key se sorting</span></li>
+    <li><b>4</b><span class="l-en">Functions are values: passing and storing them</span><span class="l-hi">Functions bhi values hain: bhejna aur rakhna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Any number of inputs</span><span class="l-hi">Kitne bhi inputs</span></h2></div>
+<div class="story">
+  <p class="l-en">A star before a parameter, <code>*prices</code>, collects any number of positional values into a tuple. Two stars, <code>**options</code>, collect any number of named values into a dict. The same stars work in reverse when calling: <code>make_request("m", **settings)</code> spreads a dict out into named arguments. That's how AI client libraries accept dozens of optional settings without listing each one.</p>
+  <p class="l-hi">Parameter se pehle ek star, <code>*prices</code>, kitni bhi positional values ko tuple mein ikattha karta hai. Do star, <code>**options</code>, kitni bhi named values ko dict mein ikattha karte hain. Bulaate samay wahi stars ulta kaam karte hain: <code>make_request("m", **settings)</code> dict ko named arguments mein phaila deta hai. AI client libraries aise hi har setting gine bina darjanon optional settings leti hain.</p>
+</div>
+<!--EX:ch11/args_kwargs-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Recursion: a function that calls itself</span><span class="l-hi">Recursion: function jo khud ko bulaata hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Some problems contain a smaller copy of themselves: to count down from 3, say 3, then count down from 2. A <strong>recursive</strong> function calls itself on the smaller problem, and needs a <strong>base case</strong> where it stops (here, <code>n == 0</code>). Watch the tracer stack up one box per call (the <strong>call stack</strong>), then unwind as each call returns. Without a base case, the stack grows until Python stops it with a <code>RecursionError</code>.</p>
+  <p class="l-hi">Kuch samasyaon mein unki chhoti copy hoti hai: 3 se ulti ginti ke liye 3 bolo, phir 2 se ulti ginti. <strong>Recursive</strong> function chhoti samasya par khud ko bulaata hai, aur use <strong>base case</strong> chahiye jahan ruke (yahan <code>n == 0</code>). Tracer mein har call ke liye ek dibba dher hote dekho (<strong>call stack</strong>), phir har call return hote hi khulte dekho. Base case ke bina stack tab tak badhta hai jab tak Python <code>RecursionError</code> se rok na de.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch11/factorial-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Recursive language models</span><span class="l-hi">Recursive language models</span></h4>
+  <p class="l-en">The RLM idea from Book 1, Chapter 35 is recursion with a model: if a piece of text is too big, split it and call the model on each half, and so on, until each piece fits. The base case is "this piece fits in the context window".</p>
+  <p class="l-hi">Book 1, Chapter 35 ka RLM idea model ke saath recursion hai: text ka tukda bahut bada ho toh baanto aur har aadhe par model bulao, aur aage, jab tak har tukda fit na ho. Base case hai "yeh tukda context window mein fit hai".</p>
+</div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Lambdas and sorting by a key</span><span class="l-hi">Lambdas aur key se sorting</span></h2></div>
+<div class="story">
+  <p class="l-en">A <code>lambda</code> is a tiny, nameless, one-line function: <code>lambda r: r["score"]</code> means "given r, give back its score". Its most common job is telling <code>sorted</code>, <code>max</code> or <code>min</code> what to compare. Sorting model results by score, or by score per rupee, is one line.</p>
+  <p class="l-hi"><code>lambda</code> ek chhota, bina naam ka, ek-line function hai: <code>lambda r: r["score"]</code> matlab "r do, uska score lo". Iska sabse aam kaam <code>sorted</code>, <code>max</code> ya <code>min</code> ko batana hai ki kya milaana hai. Model nateejon ko score se, ya har rupaye ke score se, sort karna ek line hai.</p>
+</div>
+<!--EX:ch11/lambda_sort-->
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Functions are values</span><span class="l-hi">Functions bhi values hain</span></h2></div>
+<div class="story">
+  <p class="l-en">In Python a function is a value like any other: you can store it in a variable, a list or a dict, and pass it to another function. A list of functions is a <strong>pipeline</strong>: run each step on the result of the previous one. Text-cleaning pipelines before and after a model call look exactly like this.</p>
+  <p class="l-hi">Python mein function bhi baaki values jaisi value hai: variable, list ya dict mein rakh sakte ho, aur doosre function ko bhej sakte ho. Functions ki list ek <strong>pipeline</strong> hai: har step pichhle ke nateeje par chalao. Model call se pehle aur baad text saaf karne ki pipelines bilkul aisi dikhti hain.</p>
+</div>
+<!--EX:ch11/functions_are_values-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en"><code>shout</code> versus <code>shout()</code></span><span class="l-hi"><code>shout</code> vs <code>shout()</code></span></h4>
+  <p class="l-en">Without brackets, <code>shout</code> is the function itself, the recipe card. With brackets, <code>shout("hi")</code> runs it. Pass the card (no brackets) when another function will call it later, like <code>sorted(..., key=len)</code>.</p>
+  <p class="l-hi">Brackets ke bina <code>shout</code> khud function hai, recipe card. Brackets ke saath <code>shout("hi")</code> use chalaata hai. Card (bina brackets) tab bhejo jab doosra function use baad mein bulaayega, jaise <code>sorted(..., key=len)</code>.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>*args</code> gathers extra positional values into a tuple; <code>**kwargs</code> gathers named ones into a dict.</li><li><code>f(**d)</code> spreads a dict into named arguments.</li><li>Recursion needs a base case; each call gets its own box on the call stack.</li><li>A lambda is a one-line function, often a sort key.</li><li>Functions are values: store them, pass them, chain them.</li></ol>
+  <ol class="l-hi"><li><code>*args</code> extra positional values tuple mein; <code>**kwargs</code> named values dict mein.</li><li><code>f(**d)</code> dict ko named arguments mein phailaata hai.</li><li>Recursion ko base case chahiye; har call ko call stack par apna dibba.</li><li>Lambda ek-line function hai, aksar sort key.</li><li>Functions values hain: rakho, bhejo, jodo.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Write a recursive <code>total(numbers)</code> that adds a list without a loop: first item + total of the rest. <span class="level">core</span></p><p class="l-hi">Recursive <code>total(numbers)</code> likho jo bina loop list jode: pehla item + baaki ka total. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Sort a list of words by their length, longest first, with <code>key=len</code>. <span class="level">core</span></p><p class="l-hi">Shabdon ki list ko lambai se sort karo, sabse lamba pehle, <code>key=len</code> se. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.trace("scA", "ch11/recursion");
+})();
+</script>

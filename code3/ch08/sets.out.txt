@@ -1,0 +1,5 @@
+{'angry', 'refund', 'late'} 3
+{'coffee'}
+{'lassi', 'juice', 'coffee', 'chai'}
+{'lassi', 'chai'}
+True

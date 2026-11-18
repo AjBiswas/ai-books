@@ -1,0 +1,3 @@
+ok, spent 30
+ok, spent 70
+stopped: 70 + 50 is over the limit of 100

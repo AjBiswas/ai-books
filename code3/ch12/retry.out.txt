@@ -1,0 +1,4 @@
+attempt 1 failed (server busy); would wait 2s
+attempt 2 failed (server busy); would wait 4s
+attempt 3 failed (server busy); would wait 8s
+attempt 4 -> answer

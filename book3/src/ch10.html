@@ -1,0 +1,82 @@
+  <div class="story">
+    <p class="l-en">Every evening Haron works out a bill: cups × price. Instead of writing that sum again and again, he writes it once on a card titled "chai_bill" and uses the card whenever he needs it. A <strong>function</strong> is that card: a named recipe that takes some inputs, does its job, and hands back a result. Functions are how programs stay short and readable, and to an AI agent, a function <em>is</em> a tool.</p>
+    <p class="l-hi">Har shaam Haron bill nikaalta hai: cups × daam. Woh hisaab baar-baar likhne ki jagah ek baar "chai_bill" naam ke card par likhta hai aur zaroorat par card use karta hai. <strong>Function</strong> wahi card hai: naam wali recipe jo kuch inputs leti hai, apna kaam karti hai, aur nateeja lautaati hai. Functions se programs chhote aur padhne laayak rehte hain, aur AI agent ke liye function hi tool <em>hai</em>.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>def</code>, parameters and <code>return</code></span><span class="l-hi"><code>def</code>, parameters aur <code>return</code></span></li>
+    <li><b>2</b><span class="l-en">Default values and keyword arguments</span><span class="l-hi">Default values aur keyword arguments</span></li>
+    <li><b>3</b><span class="l-en">Scope: names inside a function stay inside</span><span class="l-hi">Scope: function ke andar ke naam andar rehte hain</span></li>
+    <li><b>4</b><span class="l-en">Functions as AI tools</span><span class="l-hi">AI tools ki tarah functions</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">A function is a machine</span><span class="l-hi">Function ek machine hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Think of a juice machine: fruit goes in, juice comes out, and you don't care about the gears inside. <code>def chai_bill(cups, price=40):</code> builds the machine: <code>cups</code> and <code>price</code> are its input slots (<strong>parameters</strong>), and <code>return</code> sends the result out. Defining it does nothing yet; <strong>calling</strong> it, <code>chai_bill(3)</code>, runs it. Watch the tracer: when the call happens, Python opens a fresh box for the function's own variables, and closes it when <code>return</code> runs.</p>
+  <p class="l-hi">Juice machine socho: fal andar, juice bahar, aur andar ke gears ki parwaah nahi. <code>def chai_bill(cups, price=40):</code> machine banata hai: <code>cups</code> aur <code>price</code> uske input slots (<strong>parameters</strong>) hain, aur <code>return</code> nateeja bahar bhejta hai. Define karne se abhi kuch nahi hota; <strong>call</strong> karna, <code>chai_bill(3)</code>, use chalaata hai. Tracer dekho: call hote hi Python function ke apne variables ke liye naya dibba kholta hai, aur <code>return</code> chalne par band karta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch10/define_call-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Defaults, keywords and docstrings</span><span class="l-hi">Defaults, keywords aur docstrings</span></h2></div>
+<div class="story">
+  <p class="l-en">A parameter with <code>=</code> has a <strong>default</strong>: if the caller doesn't give it, the default is used. Callers can name arguments (<code>language="hi"</code>), which makes calls readable and lets them come in any order. A string right under the <code>def</code> line is a <strong>docstring</strong>: documentation that <code>help()</code> shows. Write one for every function others will use.</p>
+  <p class="l-hi"><code>=</code> wale parameter ka <strong>default</strong> hota hai: bulaane wala na de toh default use hota hai. Bulaane wale arguments ka naam le sakte hain (<code>language="hi"</code>), jisse calls padhne laayak bante hain aur kisi bhi kram mein aa sakte hain. <code>def</code> line ke theek neeche ki string <strong>docstring</strong> hai: documentation jo <code>help()</code> dikhaata hai. Doosron ke use ke har function ke liye ek likho.</p>
+</div>
+<!--EX:ch10/greet-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Scope: what happens inside stays inside</span><span class="l-hi">Scope: andar jo hota hai andar rehta hai</span></h2></div>
+<div class="story">
+  <p class="l-en">Names created inside a function are <strong>local</strong>: they live in the function's own box and vanish when it returns. Here the function makes its own <code>total</code>, which has nothing to do with the <code>total = 100</code> outside. The tracer shows both boxes side by side. This is a feature: functions can't accidentally break each other's variables. To get a value out, <code>return</code> it.</p>
+  <p class="l-hi">Function ke andar bane naam <strong>local</strong> hote hain: function ke apne dibbe mein rehte hain aur return par gaayab ho jaate hain. Yahan function apna <code>total</code> banata hai, jiska bahar wale <code>total = 100</code> se koi lena-dena nahi. Tracer dono dibbe saath dikhaata hai. Yeh khoobi hai: functions galti se ek doosre ke variables nahi tod sakte. Value bahar chahiye toh <code>return</code> karo.</p>
+</div>
+<figure class="scene" id="scC"></figure>
+<!--EX:ch10/scope-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">An AI tool is a function the model can ask for</span><span class="l-hi">AI tool ek function hai jise model maang sakta hai</span></h4>
+  <p class="l-en">When a model "uses a tool" (Book 1, Ch 16), it doesn't run anything itself. It replies with a name and arguments, like <code>{"tool": "get_weather", "args": {"city": "Pune"}}</code>, and <em>your</em> code looks up the function in a dict and calls it. <code>fn(**args)</code> unpacks the dict into named arguments (more in the next chapter). This is the entire secret of tool calling.</p>
+  <p class="l-hi">Jab model "tool use karta hai" (Book 1, Ch 16), woh khud kuch nahi chalaata. Woh naam aur arguments ke saath jawab deta hai, jaise <code>{"tool": "get_weather", "args": {"city": "Pune"}}</code>, aur <em>aapka</em> code dict mein function dhoondh kar bulaata hai. <code>fn(**args)</code> dict ko named arguments mein kholta hai (agle chapter mein aur). Tool calling ka poora raaz yahi hai.</p>
+</div>
+<!--EX:ch10/tools-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">print is not return</span><span class="l-hi">print, return nahi hai</span></h4>
+  <p class="l-en"><code>print</code> shows a value to a human; <code>return</code> hands it back to the code that called. A function with no <code>return</code> gives back <code>None</code>, so storing its result gives you nothing useful. If other code needs the answer, <code>return</code> it.</p>
+  <p class="l-hi"><code>print</code> value insaan ko dikhaata hai; <code>return</code> use bulaane wale code ko lautaata hai. Bina <code>return</code> ka function <code>None</code> lautaata hai, toh uska nateeja rakhne se kuch kaam ka nahi milta. Doosre code ko jawab chahiye toh <code>return</code> karo.</p>
+</div>
+<!--EX:ch10/no_return-->
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>def name(params):</code> defines; <code>name(args)</code> calls; <code>return</code> hands back the result.</li><li>Defaults (<code>price=40</code>) and keyword arguments (<code>price=45</code>) make calls flexible and clear.</li><li>Names inside a function are local to that call.</li><li>No <code>return</code> means the result is <code>None</code>.</li><li>Tools for AI agents are functions looked up by name.</li></ol>
+  <ol class="l-hi"><li><code>def name(params):</code> define karta; <code>name(args)</code> call karta; <code>return</code> nateeja lautaata.</li><li>Defaults (<code>price=40</code>) aur keyword arguments (<code>price=45</code>) calls ko lacheela aur saaf banaate hain.</li><li>Function ke andar ke naam us call tak local hain.</li><li><code>return</code> nahi toh nateeja <code>None</code>.</li><li>AI agents ke tools naam se dhoondhe gaye functions hain.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Write <code>discount(price, percent=10)</code> that returns the price after the discount. Call it with and without <code>percent</code>. <span class="level">core</span></p><p class="l-hi"><code>discount(price, percent=10)</code> likho jo chhoot ke baad ka daam lautaaye. <code>percent</code> ke saath aur bina bulao. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>convert_currency(amount, rate)</code> tool to <code>tools.py</code> and call it through the <code>TOOLS</code> dict. <span class="level">core</span></p><p class="l-hi"><code>tools.py</code> mein <code>convert_currency(amount, rate)</code> tool jodo aur <code>TOOLS</code> dict se bulao. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "Inputs", hi: "Inputs", sen: "cups = 3 (price uses its default 40)", shi: "cups = 3 (price default 40)" },
+    { en: "def chai_bill(cups, price=40)", hi: "def chai_bill(cups, price=40)", sen: "total = cups * price", shi: "total = cups * price" },
+    { en: "return", hi: "return", sen: "120 goes back to the caller", shi: "120 bulaane wale ko wapas" }
+  ], [
+    ["Values go in through the parameters. Missing ones use their defaults.", "Values parameters se andar jaati hain. Gaayab wale default use karte hain."],
+    ["The body does the work, with its own private variables.", "Body kaam karti hai, apne nijee variables ke saath."],
+    ["<code>return</code> sends one result back out. The caller decides what to do with it.", "<code>return</code> ek nateeja bahar bhejta hai. Bulaane wala tay karta hai uska kya kare."]
+  ], { perRow: 3 });
+  B.trace("scB", "ch10/define_call");
+  B.trace("scC", "ch10/scope");
+})();
+</script>

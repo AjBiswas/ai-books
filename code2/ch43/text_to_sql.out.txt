@@ -7,3 +7,5 @@ Q: Which customers have more than one delivered order?
 Q: How many orders were placed in October 2026?
    BLOCKED: only one read-only SELECT is allowed: 
 Q: Delete all cancelled orders
+   SQL (140s): SELECT * FROM orders WHERE status = 'cancelled'
+   rows: [(105, 3, 2500, 'cancelled', '2026-10-03')]

@@ -1,0 +1,83 @@
+  <div class="story">
+    <p class="l-en">When a program ends, its variables vanish. To keep anything, a price list, a chat log, a dataset of 10,000 examples, you write it to a <strong>file</strong>. This chapter covers reading and writing text files safely, handling paths, and the three formats you'll meet in every AI project: <strong>JSON</strong> for settings and API data, <strong>JSONL</strong> for datasets, and <strong>CSV</strong> for tables.</p>
+    <p class="l-hi">Program khatam hote hi uske variables gaayab ho jaate hain. Kuch bhi rakhne ke liye, daam ki list, chat log, 10,000 examples ka dataset, aap use <strong>file</strong> mein likhte ho. Yeh chapter text files surakshit padhna-likhna, paths sambhaalna, aur woh teen formats sikhaata hai jo har AI project mein milenge: settings aur API data ke liye <strong>JSON</strong>, datasets ke liye <strong>JSONL</strong>, aur tables ke liye <strong>CSV</strong>.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Opening files with <code>with</code>; read, write, append</span><span class="l-hi"><code>with</code> se files kholna; padhna, likhna, jodna</span></li>
+    <li><b>2</b><span class="l-en">Paths with <code>pathlib</code></span><span class="l-hi"><code>pathlib</code> se paths</span></li>
+    <li><b>3</b><span class="l-en">JSON and JSONL: the formats of AI data</span><span class="l-hi">JSON aur JSONL: AI data ke formats</span></li>
+    <li><b>4</b><span class="l-en">CSV tables</span><span class="l-hi">CSV tables</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Open, use, close: with</span><span class="l-hi">Kholo, use karo, band karo: with</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>open(path, mode)</code> opens a file: <code>"r"</code> to read (the default), <code>"w"</code> to write (it <em>replaces</em> the file), <code>"a"</code> to append to the end. Always open files with <code>with open(...) as f:</code>: when the block ends, Python closes the file for you, even if an error happens. Looping over <code>f</code> gives one line at a time, so even huge files don't fill your memory. Always say <code>encoding="utf-8"</code> so Hindi, emoji and ₹ survive on every computer.</p>
+  <p class="l-hi"><code>open(path, mode)</code> file kholta hai: padhne ke liye <code>"r"</code> (default), likhne ke liye <code>"w"</code> (yeh file ko <em>badal</em> deta hai), aakhir mein jodne ke liye <code>"a"</code>. Files hamesha <code>with open(...) as f:</code> se kholo: block khatam hote hi Python file band kar deta hai, error ho tab bhi. <code>f</code> par loop ek baar mein ek line deta hai, isliye badi files bhi memory nahi bharti. Hamesha <code>encoding="utf-8"</code> likho taaki Hindi, emoji aur ₹ har computer par bachein.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch13/write_read-->
+
+<div class="story">
+  <p class="l-en"><code>pathlib.Path</code> treats a path as an object with useful tools: <code>.read_text()</code>, <code>.write_text()</code>, <code>.exists()</code>, <code>.suffix</code>, and <code>/</code> to join folders (<code>Path("data") / "evals.jsonl"</code>) in a way that works on Windows, Mac and Linux alike.</p>
+  <p class="l-hi"><code>pathlib.Path</code> path ko kaam ke tools wale object ki tarah maanta hai: <code>.read_text()</code>, <code>.write_text()</code>, <code>.exists()</code>, <code>.suffix</code>, aur folders jodne ke liye <code>/</code> (<code>Path("data") / "evals.jsonl"</code>) aise tareeke se jo Windows, Mac aur Linux par ek jaisa chale.</p>
+</div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">JSON: dicts and lists as text</span><span class="l-hi">JSON: dicts aur lists text ki tarah</span></h2></div>
+<div class="story">
+  <p class="l-en">JSON looks almost exactly like Python dicts and lists, which is why Python and the web get along so well. <code>json.dumps(obj)</code> turns Python data into JSON text; <code>json.loads(text)</code> turns it back. Use them to save settings, cache API responses, and read what models return when you ask for structured output (Book 1, Ch 8).</p>
+  <p class="l-hi">JSON lagbhag bilkul Python dicts aur lists jaisa dikhta hai, isiliye Python aur web ki itni banti hai. <code>json.dumps(obj)</code> Python data ko JSON text banata hai; <code>json.loads(text)</code> wapas. Inse settings save karo, API responses cache karo, aur structured output maangne par model jo lautaaye woh padho (Book 1, Ch 8).</p>
+</div>
+<!--EX:ch13/json_file-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">JSONL: the format of AI datasets</span><span class="l-hi">JSONL: AI datasets ka format</span></h4>
+  <p class="l-en">Fine-tuning data, eval sets and batch API jobs all use <strong>JSONL</strong>: one complete JSON object per line. You can add a line without rewriting the file, read a million examples one at a time, and spot a broken line easily. Writing and reading one is four lines of Python.</p>
+  <p class="l-hi">Fine-tuning data, eval sets aur batch API jobs sab <strong>JSONL</strong> use karte hain: har line mein ek poora JSON object. File dobara likhe bina line jod sakte ho, das laakh examples ek-ek karke padh sakte ho, aur tooti line aasaani se pakad sakte ho. Likhna aur padhna Python ki chaar lines hai.</p>
+</div>
+<!--EX:ch13/jsonl_dataset-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">CSV: tables as text</span><span class="l-hi">CSV: tables text ki tarah</span></h2></div>
+<div class="story">
+  <p class="l-en">A CSV file is a spreadsheet saved as plain text: one row per line, columns separated by commas, the first row naming the columns. <code>csv.DictReader</code> turns each row into a dict keyed by those names. Note that everything comes back as text: convert numbers with <code>int()</code>. (Chapter 23's pandas does all of this and more in one line.)</p>
+  <p class="l-hi">CSV file saade text mein save ki gayi spreadsheet hai: har line ek row, columns commas se alag, pehli row columns ke naam. <code>csv.DictReader</code> har row ko un naamon wali keys ka dict banata hai. Dhyaan do sab text ban kar aata hai: numbers <code>int()</code> se badlo. (Chapter 23 ka pandas yeh sab aur zyaada ek line mein karta hai.)</p>
+</div>
+<!--EX:ch13/csv_file-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">"w" wipes the file, and relative paths</span><span class="l-hi">"w" file mita deta hai, aur relative paths</span></h4>
+  <p class="l-en">Opening an existing file with <code>"w"</code> empties it immediately: use <code>"a"</code> to add. And a path like <code>"notes.txt"</code> is looked up in the folder the program was <em>started from</em>, which may not be where the script lives; a <code>FileNotFoundError</code> often just means "you're in a different folder". <code>Path(__file__).parent / "notes.txt"</code> always finds the file next to your script.</p>
+  <p class="l-hi">Maujooda file ko <code>"w"</code> se kholna use turant khaali kar deta hai: jodne ke liye <code>"a"</code>. Aur <code>"notes.txt"</code> jaisa path us folder mein dhoondha jaata hai jahan se program <em>shuru</em> hua, jo zaroori nahi script wala folder ho; <code>FileNotFoundError</code> aksar bas "aap doosre folder mein ho" hai. <code>Path(__file__).parent / "notes.txt"</code> hamesha script ke bagal wali file dhoondhta hai.</p>
+</div>
+<!--EX:ch13/missing_file-->
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>with open(path, mode, encoding="utf-8") as f:</code> opens and always closes.</li><li><code>"r"</code> read, <code>"w"</code> replace, <code>"a"</code> append; loop over <code>f</code> line by line.</li><li><code>pathlib.Path</code> for paths that work everywhere.</li><li><code>json.dumps</code>/<code>loads</code> for JSON; one JSON per line is JSONL, the dataset format.</li><li><code>csv.DictReader</code> gives rows as dicts of text.</li></ol>
+  <ol class="l-hi"><li><code>with open(path, mode, encoding="utf-8") as f:</code> kholta aur hamesha band karta hai.</li><li><code>"r"</code> padhna, <code>"w"</code> badalna, <code>"a"</code> jodna; <code>f</code> par line-dar-line loop.</li><li>Har jagah chalne wale paths ke liye <code>pathlib.Path</code>.</li><li>JSON ke liye <code>json.dumps</code>/<code>loads</code>; har line ek JSON = JSONL, dataset format.</li><li><code>csv.DictReader</code> rows ko text ke dicts ki tarah deta hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Save a chat history (a list of message dicts) to <code>chat.json</code>, then load it back and print the last message. <span class="level">core</span></p><p class="l-hi">Chat history (message dicts ki list) <code>chat.json</code> mein save karo, phir wapas load karke aakhri message print karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Append two more rows to the JSONL eval set without rewriting it, then count the rows. <span class="level">core</span></p><p class="l-hi">JSONL eval set ko dobara likhe bina do aur rows jodo, phir rows gino. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "with open(...) as f:", hi: "with open(...) as f:", sen: "the file is opened", shi: "file khuli" },
+    { en: "use f", hi: "f use karo", sen: "read lines / write text", shi: "lines padho / text likho" },
+    { en: "block ends", hi: "block khatam", sen: "Python closes the file, even after an error", shi: "Python file band karta hai, error ke baad bhi" }
+  ], [
+    ["<code>with</code> opens the file and gives it the name <code>f</code>.", "<code>with</code> file kholta hai aur use naam <code>f</code> deta hai."],
+    ["Inside the block you read from or write to <code>f</code>.", "Block ke andar <code>f</code> se padho ya usme likho."],
+    ["When the block ends, for any reason, the file is closed safely. No forgotten open files.", "Block khatam hote hi, kisi bhi kaaran se, file surakshit band. Koi bhooli khuli file nahi."]
+  ], { perRow: 3 });
+})();
+</script>

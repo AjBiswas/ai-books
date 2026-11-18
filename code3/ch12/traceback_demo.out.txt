@@ -1,0 +1,12 @@
+week 1 average: 4.0
+Traceback (most recent call last):
+  File "traceback_demo.py", line 8, in <module>
+    report("week 2", [])          # empty list -> division by zero
+    ~~~~~~^^^^^^^^^^^^^^
+  File "traceback_demo.py", line 5, in report
+    print(name, "average:", average(numbers))
+                            ~~~~~~~^^^^^^^^^
+  File "traceback_demo.py", line 2, in average
+    return sum(numbers) / len(numbers)
+           ~~~~~~~~~~~~~^~~~~~~~~~~~~~
+ZeroDivisionError: division by zero

@@ -1,0 +1,3 @@
+3 messages
+assistant: Hello, how can I help?
+user: Is the shop open on Sunday?

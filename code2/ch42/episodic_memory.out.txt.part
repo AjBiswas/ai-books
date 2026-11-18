@@ -1,0 +1,8 @@
+stored 2026-09-03: Laptop battery drains in 2 hours due to Teams using 40% CPU at startup; fixed by disabling Teams at startup.
+stored 2026-09-19: User needed a vegetarian restaurant near Koregaon Park for 6 people Friday; assistant booked 'Green Leaf' for 8 pm.
+stored 2026-10-07: Laptop slowdown after Windows update fixed by rolling back the graphics driver.
+
+new session: My laptop is crawling again today, what should I try first?
+   recall 0.42  2026-10-07  Laptop slowdown after Windows update fixed by rolling back the graphic
+   recall 0.26  2026-09-03  Laptop battery drains in 2 hours due to Teams using 40% CPU at startup
+   recall 0.03  2026-09-19  User needed a vegetarian restaurant near Koregaon Park for 6 people Fr

@@ -1,0 +1,7 @@
+Hello Asha, how are you?
+Namaste Ravi, kaise ho?
+Namaste Meera, kaise ho?
+Help on function greet in module __main__:
+
+greet(name, language='en')
+    Return a greeting in English or Hinglish.

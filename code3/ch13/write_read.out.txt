@@ -1,0 +1,5 @@
+   chai: 40 rupees
+ coffee: 60 rupees
+  lassi: 50 rupees
+['chai 40', 'coffee 60', 'lassi 50', 'samosa 15']
+True .txt 41 bytes

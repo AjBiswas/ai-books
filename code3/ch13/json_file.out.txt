@@ -1,0 +1,9 @@
+{
+  "model": "qwen3:4b",
+  "temperature": 0.2,
+  "tools": [
+    "search",
+    "calculator"
+  ]
+}
+calculator float

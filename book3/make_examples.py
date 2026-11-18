@@ -111,9 +111,13 @@ def main(chapters):
             src = open(path, encoding="utf-8").read()
             key = f"{ch}/{name[:-3]}"
             if "# book: skip" not in src:
-                r = subprocess.run([sys.executable, "-I", name], cwd=os.path.dirname(path), capture_output=True,
+                r = subprocess.run([sys.executable, "-I", "-X", "utf8", name], cwd=os.path.dirname(path), capture_output=True,
                                    text=True, encoding="utf-8", timeout=600, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-                text = r.stdout + (("\n" if r.stdout and not r.stdout.endswith("\n") else "") + r.stderr.strip().splitlines()[-1] if r.returncode and r.stderr else "")
+                err = ""
+                if r.returncode and r.stderr:        # error demos: the last line, or the whole traceback if asked
+                    err = r.stderr.strip() if "# book: full-error" in src else r.stderr.strip().splitlines()[-1]
+                    err = ("\n" if r.stdout and not r.stdout.endswith("\n") else "") + err
+                text = (r.stdout + err).replace(os.path.dirname(path) + os.sep, "")   # show "file.py", not the full path on this machine
                 open(path[:-3] + ".out.txt", "w", encoding="utf-8", newline="\n").write(text.rstrip("\n") + "\n")
                 n += 1
             if "# book: trace" in src:
