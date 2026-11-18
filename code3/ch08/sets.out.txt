@@ -1,5 +1,5 @@
-{'angry', 'refund', 'late'} 3
+{'refund', 'late', 'angry'} 3
 {'coffee'}
-{'lassi', 'juice', 'coffee', 'chai'}
+{'coffee', 'chai', 'juice', 'lassi'}
 {'lassi', 'chai'}
 True

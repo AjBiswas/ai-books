@@ -1,0 +1,3 @@
+0.00018
+['applications', 'building', 'pleasant']
+{'tokens': <class 'int'>, 'price_per_m': <class 'float'>, 'return': <class 'float'>}

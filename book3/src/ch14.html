@@ -1,0 +1,81 @@
+  <div class="story">
+    <p class="l-en">Nobody builds everything from scratch. Haron doesn't grow his own tea or make his own cups; he buys them. In Python, ready-made code comes in <strong>modules</strong>: files of functions you can <code>import</code>. Python ships with a huge free set (the "standard library"), and over half a million more are one command away with <code>pip</code>. Every AI library you'll ever use, from NumPy to the Ollama client, arrives this way.</p>
+    <p class="l-hi">Koi bhi sab kuch shunya se nahi banata. Haron apni chai nahi ugaata na apne cup banata hai; khareedta hai. Python mein tayyar code <strong>modules</strong> mein aata hai: functions ki files jinhe aap <code>import</code> kar sakte ho. Python ke saath ek vishaal muft set aata hai ("standard library"), aur paanch laakh se zyaada aur <code>pip</code> ki ek command door hain. Aap jo bhi AI library use karoge, NumPy se Ollama client tak, aise hi aati hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>import</code>, <code>from ... import</code>, and the standard library</span><span class="l-hi"><code>import</code>, <code>from ... import</code>, aur standard library</span></li>
+    <li><b>2</b><span class="l-en">Your own modules, and <code>if __name__ == "__main__"</code></span><span class="l-hi">Apne modules, aur <code>if __name__ == "__main__"</code></span></li>
+    <li><b>3</b><span class="l-en">Installing packages with <code>pip</code></span><span class="l-hi"><code>pip</code> se packages install karna</span></li>
+    <li><b>4</b><span class="l-en">Virtual environments: one toolbox per project</span><span class="l-hi">Virtual environments: har project ka apna toolbox</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Batteries included</span><span class="l-hi">Batteries saath mein</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>import math</code> loads the math module; then <code>math.sqrt(144)</code> uses its square-root function. <code>from collections import Counter</code> brings in one name directly. The standard library covers maths, random numbers, dates, statistics, files, JSON, the web, databases and more, with no installation. Before writing something general, check whether Python already has it.</p>
+  <p class="l-hi"><code>import math</code> math module load karta hai; phir <code>math.sqrt(144)</code> uska square-root function use karta hai. <code>from collections import Counter</code> ek naam seedha laata hai. Standard library hisaab, random numbers, dates, statistics, files, JSON, web, databases aur aage sab sambhaalti hai, bina install. Koi saamaanya cheez likhne se pehle dekho ki Python ke paas pehle se hai ya nahi.</p>
+</div>
+<!--EX:ch14/stdlib_tour-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your own modules</span><span class="l-hi">Apne modules</span></h2></div>
+<div class="story">
+  <p class="l-en">Any <code>.py</code> file is a module. Put your GST helper in <code>pricing.py</code>, and any other file in the same folder can <code>import pricing</code>. The line <code>if __name__ == "__main__":</code> means "only when this file is run directly, not when it's imported": the right place for quick self-tests. Real projects split code into modules by job: <code>prompts.py</code>, <code>tools.py</code>, <code>evals.py</code>.</p>
+  <p class="l-hi">Har <code>.py</code> file ek module hai. Apna GST helper <code>pricing.py</code> mein rakho, aur usi folder ki koi bhi file <code>import pricing</code> kar sakti hai. <code>if __name__ == "__main__":</code> line ka matlab "sirf jab yeh file seedhi chalaayi jaaye, import par nahi": jaldi ke self-tests ki sahi jagah. Asli projects code ko kaam ke hisaab se modules mein baant-te hain: <code>prompts.py</code>, <code>tools.py</code>, <code>evals.py</code>.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch14/pricing-->
+<!--EX:ch14/use_module-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">pip and virtual environments</span><span class="l-hi">pip aur virtual environments</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>pip install requests</code> downloads a package from PyPI, Python's public library, and installs it. Because different projects need different versions, create a <strong>virtual environment</strong> per project: a private folder of packages, so installing something for one project can't break another. Write the project's packages in <code>requirements.txt</code> so anyone can recreate it with one command.</p>
+  <p class="l-hi"><code>pip install requests</code> PyPI, Python ki saarvajanik library, se package download karke install karta hai. Kyunki alag projects ko alag versions chahiye, har project ka <strong>virtual environment</strong> banao: packages ka nijee folder, taaki ek project ke liye install karna doosre ko tod na sake. Project ke packages <code>requirements.txt</code> mein likho taaki koi bhi ek command se wapas bana sake.</p>
+</div>
+<pre>$ python -m venv .venv                  # make a private environment in this project
+$ .venv\Scripts\activate                # Windows   (Mac/Linux: source .venv/bin/activate)
+(.venv) $ pip install requests numpy    # install into this project only
+(.venv) $ pip freeze &gt; requirements.txt # record exact versions
+(.venv) $ pip install -r requirements.txt   # anyone else: recreate the same setup</pre>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">The AI toolbox is a pip install away</span><span class="l-hi">AI toolbox ek pip install door hai</span></h4>
+  <p class="l-en">The usual first lines of an AI project: <code>pip install numpy pandas</code> for data, <code>ollama</code> or a provider's SDK for models, <code>pydantic</code> for structured outputs (Ch 19), <code>pytest</code> for tests (Ch 20). Pin versions in <code>requirements.txt</code>: AI libraries change fast, and an unpinned upgrade is a classic "it worked yesterday".</p>
+  <p class="l-hi">AI project ki aam pehli lines: data ke liye <code>pip install numpy pandas</code>, models ke liye <code>ollama</code> ya provider ka SDK, structured outputs ke liye <code>pydantic</code> (Ch 19), tests ke liye <code>pytest</code> (Ch 20). <code>requirements.txt</code> mein versions pin karo: AI libraries tezi se badalti hain, aur bina pin ka upgrade classic "kal toh chal raha tha" hai.</p>
+</div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Naming your file after a module</span><span class="l-hi">Apni file ka naam module jaisa rakhna</span></h4>
+  <p class="l-en">Save your practice file as <code>random.py</code> or <code>json.py</code> and every <code>import random</code> in that folder loads <em>your</em> file instead of Python's, with baffling errors. Give your files their own names. And if <code>import x</code> says <code>ModuleNotFoundError</code>, you probably installed it into a different environment: check which Python is running.</p>
+  <p class="l-hi">Practice file <code>random.py</code> ya <code>json.py</code> naam se save karo toh us folder ka har <code>import random</code> Python ki jagah <em>aapki</em> file load karta hai, ajeeb errors ke saath. Files ko apne naam do. Aur agar <code>import x</code> <code>ModuleNotFoundError</code> kahe, toh shaayad aapne doosre environment mein install kiya: dekho kaunsa Python chal raha hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>import module</code> then <code>module.name</code>; or <code>from module import name</code>.</li><li>The standard library already does a lot: math, random, dates, statistics, collections, json.</li><li>Any <code>.py</code> file is a module; <code>if __name__ == "__main__":</code> guards self-tests.</li><li><code>pip install</code> adds packages; a virtual environment keeps them per project.</li><li>Pin versions in <code>requirements.txt</code>.</li></ol>
+  <ol class="l-hi"><li><code>import module</code> phir <code>module.name</code>; ya <code>from module import name</code>.</li><li>Standard library pehle se bahut karti hai: math, random, dates, statistics, collections, json.</li><li>Har <code>.py</code> file module hai; <code>if __name__ == "__main__":</code> self-tests bachata hai.</li><li><code>pip install</code> packages jodta hai; virtual environment unhe har project ke liye alag rakhta hai.</li><li><code>requirements.txt</code> mein versions pin karo.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Use <code>random.sample</code> to pick 3 different snacks from a list of 6. Run it twice with the same seed. <span class="level">core</span></p><p class="l-hi">6 ki list se <code>random.sample</code> se 3 alag snacks chuno. Same seed ke saath do baar chalao. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Create a virtual environment on your computer, install <code>requests</code>, and save a <code>requirements.txt</code>. <span class="level">core</span></p><p class="l-hi">Apne computer par virtual environment banao, <code>requests</code> install karo, aur <code>requirements.txt</code> save karo. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "pricing.py", hi: "pricing.py", sen: "GST = 0.18; def with_gst(...)", shi: "GST = 0.18; def with_gst(...)" },
+    { en: "import pricing", hi: "import pricing", sen: "Python runs pricing.py once and keeps its names", shi: "Python pricing.py ek baar chalaata aur naam rakhta hai" },
+    { en: "pricing.with_gst(250)", hi: "pricing.with_gst(250)", sen: "use it from any file: 295.0", shi: "kisi bhi file se use: 295.0" }
+  ], [
+    ["Write useful functions once, in their own file.", "Kaam ke functions ek baar, apni file mein likho."],
+    ["<code>import</code> runs that file once and gives you its names, but not its <code>__main__</code> self-test.", "<code>import</code> woh file ek baar chalaata aur uske naam deta hai, par <code>__main__</code> self-test nahi."],
+    ["Use them anywhere with <code>module.name</code>.", "<code>module.name</code> se kahin bhi use karo."]
+  ], { perRow: 3 });
+})();
+</script>

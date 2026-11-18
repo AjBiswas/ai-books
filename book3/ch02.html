@@ -110,7 +110,12 @@ print(round(3.14159, 2))    # 3.14</pre><div class="pybar"></div><div class="pyo
   <p class="l-hi">Python andaaza nahi lagaata ki <code>"I want " + 3</code> text hona chahiye ya hisaab, isliye <code>TypeError</code> ke saath ruk jaata hai. Badal kar theek karo (<code>str(cups)</code>) ya, behtar, f-string se, jo agle chapter mein milegi: <code>f"I want {cups} cups"</code>.</p>
 </div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch02/type_error.py</span></div><pre class="pycode">cups = 3
-print("I want " + cups + " cups")   # text + number: Python refuses to guess</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">TypeError: can only concatenate str (not "int") to str</pre></div>
+print("I want " + cups + " cups")   # text + number: Python refuses to guess</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">3 is a int
+40.5 is a float
+'Haron' is a str
+True is a bool
+None is a NoneType
+TypeError: can only concatenate str (not "int") to str</pre></div>
 
 <div class="callout harness">
   <span class="tag"><span class="l-en">Good habit</span><span class="l-hi">Achhi aadat</span></span>

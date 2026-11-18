@@ -1,1 +1,6 @@
+3 is a int
+40.5 is a float
+'Haron' is a str
+True is a bool
+None is a NoneType
 TypeError: can only concatenate str (not "int") to str

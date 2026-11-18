@@ -1,0 +1,83 @@
+  <div class="story">
+    <p class="l-en">Haron's company now runs three assistants: a support bot, a sales bot and an HR bot. Each has a name, a model and its own conversation history, and each can be asked questions. You could juggle three dicts and a pile of functions, or you could write one <strong>class</strong>: a blueprint that says "an Agent has a name, a model and a history, and can <code>ask</code>". Each bot is then an <strong>object</strong> built from that blueprint. Classes are how big programs, including every AI framework, stay organised.</p>
+    <p class="l-hi">Haron ki company ab teen assistants chalaati hai: support bot, sales bot aur HR bot. Har ek ka naam, model aur apni baatcheet ki history hai, aur har ek se sawaal poochhe ja sakte hain. Aap teen dicts aur functions ka dher sambhaal sakte ho, ya ek <strong>class</strong> likh sakte ho: naksha jo kehta hai "Agent ke paas naam, model aur history hai, aur woh <code>ask</code> kar sakta hai". Phir har bot us naksha se bana <strong>object</strong> hai. Bade programs, har AI framework samet, classes se hi vyavasthit rehte hain.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Class versus object: blueprint and houses</span><span class="l-hi">Class vs object: naksha aur ghar</span></li>
+    <li><b>2</b><span class="l-en"><code>__init__</code>, <code>self</code> and attributes</span><span class="l-hi"><code>__init__</code>, <code>self</code> aur attributes</span></li>
+    <li><b>3</b><span class="l-en">Methods: functions that belong to an object</span><span class="l-hi">Methods: object ke apne functions</span></li>
+    <li><b>4</b><span class="l-en">Keeping rules inside a class: a Budget</span><span class="l-hi">Niyam class ke andar rakhna: Budget</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Blueprint and houses</span><span class="l-hi">Naksha aur ghar</span></h2></div>
+<div class="story">
+  <p class="l-en">An architect draws one blueprint and builders put up many houses from it. Each house has the same rooms, but its own furniture. <code>class Agent:</code> is the blueprint. <code>Agent("support-bot", "small-model")</code> builds one object. <code>__init__</code> is the builder's checklist that runs for every new object, and <code>self</code> means "this particular house": <code>self.name = name</code> stores the name in <em>this</em> object.</p>
+  <p class="l-hi">Architect ek naksha banata hai aur builders usse kai ghar khade karte hain. Har ghar mein wahi kamre, par apna furniture. <code>class Agent:</code> naksha hai. <code>Agent("support-bot", "small-model")</code> ek object banata hai. <code>__init__</code> builder ki checklist hai jo har naye object ke liye chalti hai, aur <code>self</code> ka matlab "yeh khaas ghar": <code>self.name = name</code> naam <em>isi</em> object mein rakhta hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Watch an object being built and used</span><span class="l-hi">Object bante aur use hote dekho</span></h2></div>
+<div class="story">
+  <p class="l-en">Line 11 builds the object; Python steps into <code>__init__</code> and fills in <code>self.name</code>, <code>self.model</code> and an empty <code>self.history</code>. Line 12 calls a <strong>method</strong>: <code>support.ask(...)</code> is really <code>Agent.ask(support, ...)</code>, so inside the method, <code>self</code> is <code>support</code>. The method changes the object's own history and returns a reply.</p>
+  <p class="l-hi">Line 11 object banati hai; Python <code>__init__</code> mein jaata hai aur <code>self.name</code>, <code>self.model</code> aur khaali <code>self.history</code> bharta hai. Line 12 ek <strong>method</strong> bulaati hai: <code>support.ask(...)</code> asal mein <code>Agent.ask(support, ...)</code> hai, isliye method ke andar <code>self</code> <code>support</code> hai. Method object ki apni history badalta aur jawab lautaata hai.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch15/agent_class-->
+
+<div class="story">
+  <p class="l-en">Every object keeps its own data. Two counters built from the same class count separately: that's the whole point.</p>
+  <p class="l-hi">Har object apna data rakhta hai. Ek hi class se bane do counters alag ginte hain: poori baat yahi hai.</p>
+</div>
+<!--EX:ch15/two_objects-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Rules live inside the object</span><span class="l-hi">Niyam object ke andar rehte hain</span></h4>
+  <p class="l-en">A good class guards its own rules. This <code>Budget</code> refuses to go over its limit, so no code anywhere can overspend by forgetting a check. Company AI platforms (Book 2, Ch 13) use exactly this idea: every team, user and project has a budget object that every model call must pass through.</p>
+  <p class="l-hi">Achhi class apne niyamon ki raksha karti hai. Yeh <code>Budget</code> apni limit ke paar nahi jaata, isliye koi bhi code jaanch bhool kar zyaada kharch nahi kar sakta. Company AI platforms (Book 2, Ch 13) bilkul yahi idea use karte hain: har team, user aur project ka budget object hai jisse har model call guzarni chahiye.</p>
+</div>
+<!--EX:ch15/budget_class-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Forgetting <code>self</code></span><span class="l-hi"><code>self</code> bhoolna</span></h4>
+  <p class="l-en">Every method's first parameter is <code>self</code>, and attributes are always written <code>self.something</code>. Writing <code>history.append(q)</code> instead of <code>self.history.append(q)</code> looks for a plain variable called <code>history</code> and fails with a <code>NameError</code>.</p>
+  <p class="l-hi">Har method ka pehla parameter <code>self</code> hai, aur attributes hamesha <code>self.something</code> likhe jaate hain. <code>self.history.append(q)</code> ki jagah <code>history.append(q)</code> likhna <code>history</code> naam ka saada variable dhoondhta hai aur <code>NameError</code> se fail hota hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A class is a blueprint; each object built from it has its own data.</li><li><code>__init__</code> runs for every new object; <code>self</code> is the object itself.</li><li>Attributes: <code>self.name</code>; methods: functions defined in the class, called as <code>obj.method()</code>.</li><li>Put rules inside the class so they can't be skipped.</li><li>AI frameworks are built from classes: agents, tools, budgets, conversations.</li></ol>
+  <ol class="l-hi"><li>Class naksha hai; usse bane har object ka apna data.</li><li><code>__init__</code> har naye object ke liye chalta hai; <code>self</code> khud object hai.</li><li>Attributes: <code>self.name</code>; methods: class mein bane functions, <code>obj.method()</code> se bulaaye.</li><li>Niyam class ke andar rakho taaki chhoot na sakein.</li><li>AI frameworks classes se bane hain: agents, tools, budgets, conversations.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add a <code>reset()</code> method to <code>Agent</code> that empties its history, and a <code>last_question()</code> method. <span class="level">core</span></p><p class="l-hi"><code>Agent</code> mein <code>reset()</code> method jodo jo history khaali kare, aur <code>last_question()</code> method. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Give <code>Budget</code> a <code>warn_at</code> percentage and print a warning when spending crosses it. <span class="level">core</span></p><p class="l-hi"><code>Budget</code> ko <code>warn_at</code> percentage do aur kharch uske paar jaane par chetavni print karo. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.columns("scA", [
+    { en: "class Agent (the blueprint)", hi: "class Agent (naksha)", cls: "box-plm", step: 0, items: [
+      { en: "has: name, model, history", hi: "rakhta hai: name, model, history", step: 0 },
+      { en: "can: ask(question)", hi: "kar sakta: ask(question)", step: 0 } ] },
+    { en: "support (an object)", hi: "support (ek object)", cls: "box-sig", step: 1, items: [
+      { en: "name = 'support-bot', model = 'small-model'", hi: "name = 'support-bot', model = 'small-model'", step: 1 },
+      { en: "history = ['Where is my order?']", hi: "history = ['Where is my order?']", step: 1 } ] },
+    { en: "sales (another object)", hi: "sales (doosra object)", cls: "box-amb", step: 2, items: [
+      { en: "name = 'sales-bot', model = 'big-model'", hi: "name = 'sales-bot', model = 'big-model'", step: 2 },
+      { en: "history = [] (its own, separate)", hi: "history = [] (apni, alag)", step: 2 } ] }
+  ], [
+    ["The class describes what every agent has and can do. It's a blueprint, not a bot.", "Class batati hai har agent ke paas kya hai aur kya kar sakta. Yeh naksha hai, bot nahi."],
+    ["Building an object fills in real values. This one is the support bot.", "Object banana asli values bharta hai. Yeh support bot hai."],
+    ["Another object from the same class has its own values and its own history.", "Usi class ke doosre object ki apni values aur apni history."]
+  ]);
+  B.trace("scB", "ch15/agent_class");
+})();
+</script>

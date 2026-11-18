@@ -1,0 +1,12 @@
+request 1: What is GST?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 22s: GST is a single tax on goods and services that replaces multiple indirect taxes.
+request 2: What is TDS?
+      primary-model-that-is-down:latest failed: HTTP 404
+   served by qwen3:4b in 29s: TDS stands for Total Dissolved Solids, measuring dissolved inorganic salts and m
+request 3: What is an IFSC code?
+      primary-model-that-is-down:latest failed: HTTP 404
+      circuit OPEN for primary: skipping it for 60s
+   served by qwen3:4b in 22s: An IFSC code is a unique 11-character identifier for Indian bank branches used i
+request 4: What is a PAN card?
+   served by qwen3:4b in 16s: A PAN card is a unique 10-digit alphanumeric identifier issued by the Indian gov

@@ -1,0 +1,2 @@
+Leave days? -> 24
+WFH? -> 2

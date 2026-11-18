@@ -1,0 +1,6 @@
+session 1 saved to memory: ['vegetarian', 'peanut allergy', 'Pune', 'weekend orders']
+
+session 2 (new chat) asks: Suggest a snack I can order for Saturday evening.
+   answer: Pune-style sev puri (peanut-free) from a local vendor.
+
+user: 'please forget where I live' -> memory now: ['vegetarian', 'peanut allergy', 'weekend orders']

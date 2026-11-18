@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 16 · Inheritance and Special Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part III · Chapter 16</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 16 · Writing real programs</span><span class="l-hi">Chapter 16 · Asli programs likhna</span></div>
+  <h1><span class="l-en">Inheritance and Special Methods</span><span class="l-hi">Inheritance aur Special Methods</span></h1>
+  <div class="story">
+    <p class="l-en">Haron's agents use many tools: one shouts text in capitals, one counts words, one checks the weather. They're all different, yet they all have a name, a description and a <code>run</code> method. Instead of repeating that shared part, write it once in a parent class, <code>Tool</code>, and let each specific tool <strong>inherit</strong> it. This chapter also shows how to make your objects print nicely and work with <code>len()</code> and <code>for</code>, and how <code>dataclass</code> writes the boring parts for you.</p>
+    <p class="l-hi">Haron ke agents kai tools use karte hain: ek text ko capitals mein chillata hai, ek shabd ginta hai, ek mausam jaanchta hai. Sab alag, phir bhi sabka naam, description aur <code>run</code> method hai. Woh saajha hissa dohraane ki jagah ek baar parent class <code>Tool</code> mein likho, aur har khaas tool use <strong>inherit</strong> kare. Yeh chapter yeh bhi dikhaata hai ki apne objects ko achha print kaise karein, <code>len()</code> aur <code>for</code> ke saath kaise chalaayein, aur <code>dataclass</code> boring hisse kaise khud likhta hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Inheritance: a child class reuses and changes its parent</span><span class="l-hi">Inheritance: child class parent ko dobara use aur badalti hai</span></li>
+    <li><b>2</b><span class="l-en"><code>super()</code>: building on the parent's setup</span><span class="l-hi"><code>super()</code>: parent ke setup par banana</span></li>
+    <li><b>3</b><span class="l-en">Special methods: <code>__repr__</code>, <code>__len__</code>, <code>__iter__</code></span><span class="l-hi">Special methods: <code>__repr__</code>, <code>__len__</code>, <code>__iter__</code></span></li>
+    <li><b>4</b><span class="l-en"><code>@dataclass</code> for simple records</span><span class="l-hi">Saade records ke liye <code>@dataclass</code></span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">One parent, many children</span><span class="l-hi">Ek parent, kai bachche</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>class UpperTool(Tool):</code> means "an UpperTool is a kind of Tool": it gets everything Tool has, and can replace (<strong>override</strong>) any part. Here every tool shares <code>describe()</code> from the parent, but each writes its own <code>run()</code>. The parent's <code>run</code> raises <code>NotImplementedError</code>: a polite way of saying "every child must write this". Now code can loop over any list of tools and call <code>t.run(...)</code> without caring which tool it is.</p>
+  <p class="l-hi"><code>class UpperTool(Tool):</code> ka matlab "UpperTool ek tarah ka Tool hai": use Tool ka sab milta hai, aur woh koi bhi hissa badal (<strong>override</strong>) sakta hai. Yahan har tool parent se <code>describe()</code> baant-ta hai, par har ek apna <code>run()</code> likhta hai. Parent ka <code>run</code> <code>NotImplementedError</code> uthaata hai: "har bachche ko yeh likhna hai" kehne ka vinamra tareeka. Ab code tools ki kisi bhi list par loop karke <code>t.run(...)</code> bula sakta hai, bina parwaah kaunsa tool hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch16/tools_inherit.py</span></div><pre class="pycode">class Tool:
+    name = "tool"
+    description = "does something"
+
+    def run(self, text):
+        raise NotImplementedError
+
+    def describe(self):
+        return f"{self.name}: {self.description}"
+
+class UpperTool(Tool):
+    name = "upper"
+    description = "turns text into capitals"
+
+    def run(self, text):
+        return text.upper()
+
+class WordCountTool(Tool):
+    name = "word_count"
+    description = "counts the words in text"
+
+    def run(self, text):
+        return len(text.split())
+
+tools = [UpperTool(), WordCountTool()]
+for t in tools:
+    print(t.describe(), "-&gt;", t.run("hello from haron"))
+print(isinstance(tools[0], Tool))</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">upper: turns text into capitals -&gt; HELLO FROM HARON
+word_count: counts the words in text -&gt; 3
+True</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">super(): reuse the parent's setup</span><span class="l-hi">super(): parent ka setup dobara use</span></h2></div>
+<div class="story">
+  <p class="l-en">When a child needs its own <code>__init__</code> but still wants the parent's setup, it calls <code>super().__init__(...)</code> first, then adds its extras. A <code>LocalModel</code> is a <code>Model</code> whose price is zero and which runs on your laptop.</p>
+  <p class="l-hi">Jab bachche ko apna <code>__init__</code> chahiye par parent ka setup bhi, toh woh pehle <code>super().__init__(...)</code> bulaata hai, phir apni extra cheezein jodta hai. <code>LocalModel</code> ek <code>Model</code> hai jiska daam zero hai aur jo aapke laptop par chalta hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch16/super_init.py</span></div><pre class="pycode">class Model:
+    def __init__(self, name, price_per_m):
+        self.name = name
+        self.price_per_m = price_per_m
+
+    def cost(self, tokens):
+        return tokens * self.price_per_m / 1_000_000
+
+class LocalModel(Model):
+    def __init__(self, name):
+        super().__init__(name, price_per_m=0.0)   # reuse the parent's setup
+        self.runs_on = "your laptop"
+
+cloud = Model("big-cloud-model", 3.0)
+local = LocalModel("qwen3:4b")
+for m in (cloud, local):
+    print(f"{m.name}: 1M tokens cost ${m.cost(1_000_000):.2f}")
+print(local.runs_on)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">big-cloud-model: 1M tokens cost $3.00
+qwen3:4b: 1M tokens cost $0.00
+your laptop</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Special methods: speak Python's language</span><span class="l-hi">Special methods: Python ki bhasha bolo</span></h2></div>
+<div class="story">
+  <p class="l-en">Methods with double underscores ("dunder" methods) let your objects plug into Python's built-in features. <code>__repr__</code> decides what <code>print(obj)</code> shows. <code>__len__</code> makes <code>len(obj)</code> work. <code>__iter__</code> makes <code>for x in obj</code> work. Here a <code>Conversation</code> behaves like a natural Python container.</p>
+  <p class="l-hi">Double underscore wale methods ("dunder" methods) aapke objects ko Python ki built-in khoobiyon se jodte hain. <code>__repr__</code> tay karta hai <code>print(obj)</code> kya dikhaaye. <code>__len__</code> <code>len(obj)</code> chalaata hai. <code>__iter__</code> <code>for x in obj</code> chalaata hai. Yahan <code>Conversation</code> natural Python container jaisa behave karta hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch16/dunder.py</span></div><pre class="pycode">class Conversation:
+    def __init__(self):
+        self.messages = []
+
+    def add(self, role, content):
+        self.messages.append({"role": role, "content": content})
+        return self                     # returning self lets calls chain
+
+    def __len__(self):                  # makes len(convo) work
+        return len(self.messages)
+
+    def __repr__(self):                 # how the object prints
+        return f"Conversation({len(self)} messages)"
+
+    def __iter__(self):                 # makes "for m in convo" work
+        return iter(self.messages)
+
+convo = Conversation().add("user", "Hi").add("assistant", "Hello!")
+print(convo, len(convo))
+for m in convo:
+    print(m["role"], "-&gt;", m["content"])</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Conversation(2 messages) 2
+user -&gt; Hi
+assistant -&gt; Hello!</pre></div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">dataclass: records without the typing</span><span class="l-hi">dataclass: bina mehnat ke records</span></h2></div>
+<div class="story">
+  <p class="l-en">Many classes are just records: a message has a role, content and a token count. <code>@dataclass</code> reads the field list and writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you. Use <code>field(default_factory=list)</code> for a list default, so each object gets its own list.</p>
+  <p class="l-hi">Kai classes bas records hain: message ke paas role, content aur token count. <code>@dataclass</code> fields ki list padh kar <code>__init__</code>, <code>__repr__</code> aur <code>__eq__</code> aapke liye likh deta hai. List default ke liye <code>field(default_factory=list)</code> use karo, taaki har object ko apni list mile.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch16/dataclass_msg.py</span></div><pre class="pycode">from dataclasses import dataclass, field
+
+@dataclass
+class Message:
+    role: str
+    content: str
+    tokens: int = 0
+
+@dataclass
+class Chat:
+    model: str
+    messages: list = field(default_factory=list)
+
+m = Message("user", "Is the shop open?", tokens=6)
+print(m)                                  # a readable repr for free
+print(m == Message("user", "Is the shop open?", 6))   # and == compares fields
+chat = Chat("qwen3:4b")
+chat.messages.append(m)
+print(chat)</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">Message(role='user', content='Is the shop open?', tokens=6)
+True
+Chat(model='qwen3:4b', messages=[Message(role='user', content='Is the shop open?', tokens=6)])</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">How AI frameworks are built</span><span class="l-hi">AI frameworks kaise bante hain</span></h4>
+  <p class="l-en">Open any agent framework and you'll find this exact pattern: a base <code>Tool</code> (or <code>BaseTool</code>) class with a name, description and run method, and dozens of tools that inherit from it; message and response objects as dataclasses or Pydantic models (next-but-two chapter). Once you know inheritance, framework code stops being mysterious.</p>
+  <p class="l-hi">Koi bhi agent framework kholo, yahi pattern milega: naam, description aur run method wali base <code>Tool</code> (ya <code>BaseTool</code>) class, aur darjanon tools jo usse inherit karte hain; message aur response objects dataclasses ya Pydantic models (do chapter baad) ki tarah. Inheritance samajh gaye toh framework ka code rahasya nahi rehta.</p>
+</div>
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Inheriting when you should combine</span><span class="l-hi">Jodna chahiye tha, inherit kar diya</span></h4>
+  <p class="l-en">Use inheritance only for "is a kind of" (an UpperTool <em>is a</em> Tool). An Agent is not a kind of Budget; it <em>has</em> a budget, so give it a <code>self.budget</code> attribute instead. Deep inheritance chains are hard to follow; most good Python code keeps them one or two levels deep.</p>
+  <p class="l-hi">Inheritance sirf "ek tarah ka" ke liye (UpperTool ek Tool <em>hai</em>). Agent ek tarah ka Budget nahi; uske paas budget <em>hai</em>, toh use <code>self.budget</code> attribute do. Gehri inheritance kadiyan samajhna mushkil; zyaadatar achha Python code inhe ek-do level tak rakhta hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>class Child(Parent):</code> inherits everything and can override parts.</li><li><code>super().__init__(...)</code> reuses the parent's setup.</li><li>Dunder methods connect objects to <code>print</code>, <code>len</code>, <code>for</code> and <code>==</code>.</li><li><code>@dataclass</code> writes record boilerplate for you.</li><li>Inherit for "is a"; use attributes for "has a".</li></ol>
+  <ol class="l-hi"><li><code>class Child(Parent):</code> sab inherit karta aur hisse badal sakta hai.</li><li><code>super().__init__(...)</code> parent ka setup dobara use karta hai.</li><li>Dunder methods objects ko <code>print</code>, <code>len</code>, <code>for</code> aur <code>==</code> se jodte hain.</li><li><code>@dataclass</code> record ka boilerplate khud likhta hai.</li><li>"Hai ek tarah ka" ke liye inherit; "ke paas hai" ke liye attributes.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add a <code>ReverseTool</code> to <code>tools_inherit.py</code> that reverses the text. <span class="level">core</span></p><p class="l-hi"><code>tools_inherit.py</code> mein <code>ReverseTool</code> jodo jo text ulta kare. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Give <code>Conversation</code> a <code>__getitem__</code> method so <code>convo[0]</code> returns the first message. <span class="level">stretch</span></p><p class="l-hi"><code>Conversation</code> ko <code>__getitem__</code> method do taaki <code>convo[0]</code> pehla message lautaaye. <span class="level">stretch</span></p></div>
+</div>
+<nav class="pager"><a href="ch15.html">Ch 15</a><a href="ch17.html"><span class="l-en">Ch 17 · Comprehensions and Generators</span><span class="l-hi">Ch 17 · Comprehensions aur Generators</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.stack("scA", [
+    { en: "class Tool", hi: "class Tool", sen: "name, description, describe(), run() → must be written by children", shi: "name, description, describe(), run() → bachche likhenge", cls: "box-plm" },
+    { en: "class UpperTool(Tool)", hi: "class UpperTool(Tool)", sen: "inherits describe(); writes its own run(): text.upper()", shi: "describe() inherit; apna run(): text.upper()", cls: "box-sig" },
+    { en: "class WordCountTool(Tool)", hi: "class WordCountTool(Tool)", sen: "inherits describe(); writes its own run(): count words", shi: "describe() inherit; apna run(): shabd gino", cls: "box-amb" },
+    { en: "for t in tools: t.run(text)", hi: "for t in tools: t.run(text)", sen: "one loop works with every kind of tool", shi: "ek loop har tarah ke tool ke saath chalta hai", cls: "box" }
+  ], [
+    ["The parent class holds what every tool shares.", "Parent class mein woh jo har tool baant-ta hai."],
+    ["A child inherits the shared parts and writes the part that makes it special.", "Bachcha saajhe hisse inherit karta aur woh hissa likhta hai jo use khaas banaye."],
+    ["Another child does the same, differently.", "Doosra bachcha wahi karta hai, alag tareeke se."],
+    ["Code that uses tools doesn't need to know which tool it has: it just calls <code>run</code>.", "Tools use karne wale code ko nahi pata chahiye kaunsa tool hai: woh bas <code>run</code> bulaata hai."]
+  ]);
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

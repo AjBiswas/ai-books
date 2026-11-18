@@ -1,0 +1,9 @@
+budget 300 tokens
+   KEEP  today           relevance 1.00      7 tokens
+   KEEP  instructions    relevance 1.00     24 tokens
+   KEEP  refund policy   relevance 0.44     35 tokens
+   KEEP  order lookup    relevance 0.42     25 tokens
+   KEEP  shipping policy relevance 0.28     20 tokens
+   drop  old chat        relevance 0.16     19 tokens
+   drop  annual report   relevance -0.03   5606 tokens
+packed: 111 tokens of 5736 available

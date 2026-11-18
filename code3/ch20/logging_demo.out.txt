@@ -1,0 +1,3 @@
+INFO    asking model, 1200 prompt tokens
+WARNING reply was not valid JSON, retrying
+ERROR   gave up after 3 attempts

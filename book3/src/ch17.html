@@ -1,0 +1,83 @@
+  <div class="story">
+    <p class="l-en">Two ideas in this chapter make Python feel magical. <strong>Comprehensions</strong> build a whole list in one readable line: "the price with GST, for each price". <strong>Generators</strong> make values one at a time, only when asked, and pause in between. If you've ever watched a chatbot's answer appear word by word, you've watched a generator: the model streams tokens, and Python hands them to the screen as they arrive.</p>
+    <p class="l-hi">Is chapter ke do ideas Python ko jaadui banaate hain. <strong>Comprehensions</strong> poori list ek padhne laayak line mein banaati hain: "har daam ke liye, GST wala daam". <strong>Generators</strong> values ek-ek karke banaate hain, sirf maangne par, aur beech mein ruk jaate hain. Agar aapne kabhi chatbot ka jawab shabd-dar-shabd aate dekha hai, toh generator dekha hai: model tokens stream karta hai, aur Python unhe aate hi screen ko deta hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">List, dict and set comprehensions</span><span class="l-hi">List, dict aur set comprehensions</span></li>
+    <li><b>2</b><span class="l-en">Filtering inside a comprehension</span><span class="l-hi">Comprehension ke andar filter</span></li>
+    <li><b>3</b><span class="l-en">Generators and <code>yield</code>: one value at a time</span><span class="l-hi">Generators aur <code>yield</code>: ek baar mein ek value</span></li>
+    <li><b>4</b><span class="l-en">Streaming tokens and reading huge datasets</span><span class="l-hi">Tokens stream karna aur bade datasets padhna</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Comprehensions: a loop in one line</span><span class="l-hi">Comprehensions: ek line mein loop</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>[round(p * 1.18) for p in prices]</code> reads almost like English: "round(p × 1.18), for each p in prices". It does exactly what a loop with <code>append</code> would, in one line. Add <code>if</code> at the end to keep only some items: <code>[p for p in prices if p &lt; 50]</code>. Curly brackets make a dict (<code>{k: v for ...}</code>) or a set (<code>{x for ...}</code>).</p>
+  <p class="l-hi"><code>[round(p * 1.18) for p in prices]</code> lagbhag English jaisa padhta hai: "round(p × 1.18), prices ke har p ke liye". Yeh theek wahi karta hai jo <code>append</code> wala loop karta, ek line mein. Kuch hi items rakhne ke liye aakhir mein <code>if</code> jodo: <code>[p for p in prices if p &lt; 50]</code>. Curly brackets dict (<code>{k: v for ...}</code>) ya set (<code>{x for ...}</code>) banaate hain.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch17/comprehensions-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Generators: pause and resume</span><span class="l-hi">Generators: ruko aur phir chalo</span></h2></div>
+<div class="story">
+  <p class="l-en">A function with <code>yield</code> instead of <code>return</code> is a <strong>generator</strong>. Calling it doesn't run it; it gives you a generator you can loop over. Each time the loop asks for the next value, the function runs until the next <code>yield</code>, hands that value over, and <strong>pauses right there</strong>, remembering where it was. Watch the tracer jump back and forth between the loop and the generator.</p>
+  <p class="l-hi"><code>return</code> ki jagah <code>yield</code> wala function <strong>generator</strong> hai. Use bulaane se woh chalta nahi; aapko generator milta hai jis par loop kar sakte ho. Har baar loop agli value maangta hai, function agle <code>yield</code> tak chalta hai, woh value deta hai, aur <strong>wahin ruk jaata hai</strong>, yaad rakhte hue kahan tha. Tracer ko loop aur generator ke beech aage-peeche koodte dekho.</p>
+</div>
+<figure class="scene" id="scB"></figure>
+<!--EX:ch17/stream-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Streaming answers are generators</span><span class="l-hi">Streaming jawab generators hain</span></h4>
+  <p class="l-en">When you call a model with <code>stream=True</code>, the client library gives you a generator: each <code>for chunk in response:</code> lap delivers the next few tokens as the model writes them. That's how chat apps show text appearing live instead of making you stare at a spinner (Book 1, Ch 30). And reading a huge JSONL dataset with a generator means a million examples never sit in memory at once.</p>
+  <p class="l-hi">Jab aap model ko <code>stream=True</code> ke saath bulaate ho, client library aapko generator deti hai: har <code>for chunk in response:</code> chakkar agle kuch tokens deta hai jaise model likhta hai. Chat apps aise hi text live aata dikhaati hain, spinner par ghoorne ki jagah (Book 1, Ch 30). Aur bade JSONL dataset ko generator se padhne ka matlab das laakh examples kabhi ek saath memory mein nahi baithte.</p>
+</div>
+<!--EX:ch17/read_big_jsonl-->
+
+<div class="story">
+  <p class="l-en">A <strong>generator expression</strong> is a comprehension with round brackets: <code>(n * n for n in range(1_000_000))</code>. It doesn't build the list; it makes each value on demand. Below, the list takes over a megabyte; the generator takes a few hundred bytes, and <code>sum</code> works on it just the same.</p>
+  <p class="l-hi"><strong>Generator expression</strong> gol brackets wali comprehension hai: <code>(n * n for n in range(1_000_000))</code>. Yeh list nahi banaati; har value maang par banaati hai. Neeche list ek megabyte se zyaada leti hai; generator kuch sau bytes, aur <code>sum</code> uspar waise hi chalta hai.</p>
+</div>
+<!--EX:ch17/lazy_sum-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">A generator can only be used once</span><span class="l-hi">Generator sirf ek baar use hota hai</span></h4>
+  <p class="l-en">Once a generator has given all its values, it's empty: a second loop over it does nothing. If you need the values twice, turn it into a list (<code>list(gen)</code>) or create a fresh generator. And keep comprehensions short: if one needs two lines to read, a normal loop is clearer.</p>
+  <p class="l-hi">Generator saari values de chuka toh khaali hai: uspar doosra loop kuch nahi karta. Values do baar chahiye toh list banao (<code>list(gen)</code>) ya naya generator banao. Aur comprehensions chhoti rakho: agar padhne mein do lines lagein, toh saada loop zyaada saaf hai.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>[expr for x in items if cond]</code> builds a list in one line; <code>{}</code> for dicts and sets.</li><li><code>yield</code> makes a generator that pauses after each value.</li><li>Generators produce values on demand and save memory.</li><li>Streamed model answers and big dataset readers are generators.</li><li>A generator is used up after one pass.</li></ol>
+  <ol class="l-hi"><li><code>[expr for x in items if cond]</code> ek line mein list banata hai; dicts aur sets ke liye <code>{}</code>.</li><li><code>yield</code> generator banata hai jo har value ke baad rukta hai.</li><li>Generators maang par values banaate aur memory bachaate hain.</li><li>Stream hue model jawab aur bade dataset readers generators hain.</li><li>Generator ek baar mein khatam ho jaata hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">From a list of messages, make a list of only the non-empty ones, stripped and in lower case, with one comprehension. <span class="level">core</span></p><p class="l-hi">Messages ki list se ek comprehension mein sirf khaali-nahi wale, strip aur lower case karke, list banao. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Write a generator <code>chunks(text, size)</code> that yields the text in pieces of <code>size</code> characters, the way RAG splits documents. <span class="level">stretch</span></p><p class="l-hi">Generator <code>chunks(text, size)</code> likho jo text ko <code>size</code> characters ke tukdon mein yield kare, jaise RAG documents baant-ta hai. <span class="level">stretch</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.columns("scA", [
+    { en: "the loop way", hi: "loop ka tareeka", cls: "box-amb", step: 0, items: [
+      { en: "result = []", hi: "result = []", step: 0 },
+      { en: "for p in prices:", hi: "for p in prices:", step: 0 },
+      { en: "    result.append(round(p * 1.18))", hi: "    result.append(round(p * 1.18))", step: 0 } ] },
+    { en: "the comprehension way", hi: "comprehension ka tareeka", cls: "box-sig", step: 1, items: [
+      { en: "result = [round(p * 1.18) for p in prices]", hi: "result = [round(p * 1.18) for p in prices]", step: 1 },
+      { en: "what to keep → for each item → (optional) if", hi: "kya rakhna → har item ke liye → (chaahein toh) if", cls: "box-plm", step: 2 },
+      { en: "same result: [47, 71, 59, 18, 142]", hi: "wahi nateeja: [47, 71, 59, 18, 142]", step: 2 } ] }
+  ], [
+    ["The familiar way: an empty list, a loop, and append.", "Jaana-pehchaana tareeka: khaali list, loop, aur append."],
+    ["The same thing in one line: a list comprehension.", "Wahi cheez ek line mein: list comprehension."],
+    ["Read it left to right: what to put in, then for each item, then an optional filter.", "Baayein se daayein padho: kya daalna, phir har item ke liye, phir chaahein toh filter."]
+  ]);
+  B.trace("scB", "ch17/stream");
+})();
+</script>

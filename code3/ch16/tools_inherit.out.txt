@@ -1,0 +1,3 @@
+upper: turns text into capitals -> HELLO FROM HARON
+word_count: counts the words in text -> 3
+True

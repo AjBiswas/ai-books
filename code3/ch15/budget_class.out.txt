@@ -1,0 +1,4 @@
+spent 120, remaining 380
+spent 200, remaining 180
+spent 150, remaining 30
+refused: marketing: 90 would exceed the 500 limit

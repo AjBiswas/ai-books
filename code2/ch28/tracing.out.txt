@@ -1,0 +1,8 @@
+answer: Yes, shipping is free for a 600 rupee order because it exceeds the INR 499 threshold. 
+
+handle_request    14822 ms  {"user": "u-17", "question": "Is shipping free for a 600 rupee order?"}
+   retrieve           2388 ms  {"k": 1, "picked": "Shipping: free above INR 499."}
+   llm_call          12434 ms  {"model": "qwen3:4b", "prompt_tokens": 43, "output_tokens": 208, "cost_usd": 0.000131}
+   output_check          0 ms  {"passed": true}
+
+(spans also written to trace.jsonl)

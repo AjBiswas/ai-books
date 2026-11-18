@@ -1,0 +1,3 @@
+Conversation(2 messages) 2
+user -> Hi
+assistant -> Hello!

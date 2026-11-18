@@ -99,8 +99,8 @@ def example(key):
                                         '<span class="l-hi">ise apne computer par chalao</span></span>')
     return (f'<div class="pyex" data-run="{runnable}"><div class="pyfile"><span>code3/{key}.py</span>{where}</div>'
             f'<pre class="pycode">{esc(shown)}</pre><div class="pybar"></div>'
-            f'<div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div>'
-            f'<pre class="pyout">{esc(out)}</pre></div>')
+            + (f'<div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div>'
+               f'<pre class="pyout">{esc(out)}</pre>' if out.strip() else '<pre class="pyout" hidden></pre>') + '</div>')
 
 
 def build():

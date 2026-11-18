@@ -2068,5 +2068,731 @@
 }
 ],
 "error": null
+},
+"ch15/agent_class": {
+"code": [
+"class Agent:",
+"    def __init__(self, name, model):",
+"        self.name = name",
+"        self.model = model",
+"        self.history = []",
+"",
+"    def ask(self, question):",
+"        self.history.append(question)",
+"        return f\"[{self.model}] {self.name} got: {question}\"",
+"",
+"support = Agent(\"support-bot\", \"small-model\")",
+"reply = support.ask(\"Where is my order?\")",
+"print(reply)",
+"print(len(support.history))"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+},
+{
+"fn": "Agent",
+"vars": {}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+},
+{
+"fn": "Agent",
+"vars": {}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+},
+{
+"fn": "Agent",
+"vars": {}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {}
+},
+{
+"fn": "Agent",
+"vars": {
+"ask": "function ask"
+}
+}
+],
+"out": "",
+"ret": "None"
+},
+{
+"line": 11,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent"
+}
+},
+{
+"fn": "__init__",
+"vars": {
+"self": "Agent()",
+"name": "'support-bot'",
+"model": "'small-model'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent"
+}
+},
+{
+"fn": "__init__",
+"vars": {
+"self": "Agent(name='support-bot')",
+"name": "'support-bot'",
+"model": "'small-model'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 4,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent"
+}
+},
+{
+"fn": "__init__",
+"vars": {
+"self": "Agent(name='support-bot', model='small-model')",
+"name": "'support-bot'",
+"model": "'small-model'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent"
+}
+},
+{
+"fn": "__init__",
+"vars": {
+"self": "Agent(name='support-bot', model='small-model', history=[])",
+"name": "'support-bot'",
+"model": "'small-model'"
+}
+}
+],
+"out": "",
+"ret": "None"
+},
+{
+"line": 12,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent",
+"support": "Agent(name='support-bot', model='small-model', history=[])"
+}
+},
+{
+"fn": "ask",
+"vars": {
+"self": "Agent(name='support-bot', model='small-model', history=[])",
+"question": "'Where is my order?'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent",
+"support": "Agent(name='support-bot', model='small-model', history=['..."
+}
+},
+{
+"fn": "ask",
+"vars": {
+"self": "Agent(name='support-bot', model='small-model', history=['...",
+"question": "'Where is my order?'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 9,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent",
+"support": "Agent(name='support-bot', model='small-model', history=['..."
+}
+},
+{
+"fn": "ask",
+"vars": {
+"self": "Agent(name='support-bot', model='small-model', history=['...",
+"question": "'Where is my order?'"
+}
+}
+],
+"out": "",
+"ret": "'[small-model] support-bot got: Where is my order?'"
+},
+{
+"line": 13,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent",
+"support": "Agent(name='support-bot', model='small-model', history=['...",
+"reply": "'[small-model] support-bot got: Where is my order?'"
+}
+}
+],
+"out": "[small-model] support-bot got: Where is my order?\n",
+"ret": null
+},
+{
+"line": 14,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"Agent": "class Agent",
+"support": "Agent(name='support-bot', model='small-model', history=['...",
+"reply": "'[small-model] support-bot got: Where is my order?'"
+}
+}
+],
+"out": "[small-model] support-bot got: Where is my order?\n1\n",
+"ret": null
+}
+],
+"error": null
+},
+"ch17/stream": {
+"code": [
+"def stream_reply(text):",
+"    for word in text.split():",
+"        yield word               # hand back one piece, then pause here",
+"",
+"shown = \"\"",
+"for token in stream_reply(\"Yes, open till six\"):",
+"    shown = shown + token + \" \"",
+"    print(shown)"
+],
+"steps": [
+{
+"line": 1,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 5,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "''"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "''"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "''"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'Yes,'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "''"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'Yes,'"
+}
+}
+],
+"out": "",
+"ret": "'Yes,'"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, '",
+"token": "'Yes,'"
+}
+}
+],
+"out": "",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, '",
+"token": "'Yes,'"
+}
+}
+],
+"out": "Yes, \n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, '",
+"token": "'Yes,'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'Yes,'"
+}
+}
+],
+"out": "Yes, \n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, '",
+"token": "'Yes,'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'open'"
+}
+}
+],
+"out": "Yes, \n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, '",
+"token": "'Yes,'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'open'"
+}
+}
+],
+"out": "Yes, \n",
+"ret": "'open'"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open '",
+"token": "'open'"
+}
+}
+],
+"out": "Yes, \n",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open '",
+"token": "'open'"
+}
+}
+],
+"out": "Yes, \nYes, open \n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open '",
+"token": "'open'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'open'"
+}
+}
+],
+"out": "Yes, \nYes, open \n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open '",
+"token": "'open'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'till'"
+}
+}
+],
+"out": "Yes, \nYes, open \n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open '",
+"token": "'open'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'till'"
+}
+}
+],
+"out": "Yes, \nYes, open \n",
+"ret": "'till'"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till '",
+"token": "'till'"
+}
+}
+],
+"out": "Yes, \nYes, open \n",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till '",
+"token": "'till'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till '",
+"token": "'till'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'till'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till '",
+"token": "'till'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \n",
+"ret": null
+},
+{
+"line": 3,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till '",
+"token": "'till'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \n",
+"ret": "'six'"
+},
+{
+"line": 7,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till six '",
+"token": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \n",
+"ret": null
+},
+{
+"line": 8,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till six '",
+"token": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \nYes, open till six \n",
+"ret": null
+},
+{
+"line": 6,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till six '",
+"token": "'six'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \nYes, open till six \n",
+"ret": null
+},
+{
+"line": 2,
+"frames": [
+{
+"fn": "main",
+"vars": {
+"stream_reply": "function stream_reply",
+"shown": "'Yes, open till six '",
+"token": "'six'"
+}
+},
+{
+"fn": "stream_reply",
+"vars": {
+"text": "'Yes, open till six'",
+"word": "'six'"
+}
+}
+],
+"out": "Yes, \nYes, open \nYes, open till \nYes, open till six \n",
+"ret": "None"
+}
+],
+"error": null
 }
 }

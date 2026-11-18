@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 20 · Testing and Debugging</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part III · Chapter 20</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow"><span class="l-en">Chapter 20 · Writing real programs</span><span class="l-hi">Chapter 20 · Asli programs likhna</span></div>
+  <h1><span class="l-en">Testing and Debugging</span><span class="l-hi">Testing aur Debugging</span></h1>
+  <div class="story">
+    <p class="l-en">Haron changed one line in his billing code and, without noticing, broke the discount for VIP customers. Nobody found out for a week. A <strong>test</strong> is a small program that checks your program, so the computer notices instead of your customers. This chapter covers <code>assert</code>, the <code>pytest</code> tool every Python team uses, and how to find bugs calmly with prints, the debugger and logging. In AI, tests have a famous cousin: evals.</p>
+    <p class="l-hi">Haron ne billing code ki ek line badli aur, bina dhyaan diye, VIP customers ki chhoot tod di. Hafte bhar kisi ko pata nahi chala. <strong>Test</strong> ek chhota program hai jo aapke program ko jaanchta hai, taaki customers ki jagah computer pakde. Yeh chapter <code>assert</code>, har Python team ka tool <code>pytest</code>, aur prints, debugger aur logging se shaanti se bugs dhoondhna sikhaata hai. AI mein tests ka mashhoor bhai hai: evals.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en"><code>assert</code>: checks that stop the program when wrong</span><span class="l-hi"><code>assert</code>: galat hone par program rokne wale checks</span></li>
+    <li><b>2</b><span class="l-en">Writing and running tests with pytest</span><span class="l-hi">pytest se tests likhna aur chalaana</span></li>
+    <li><b>3</b><span class="l-en">Debugging: read, reproduce, narrow down</span><span class="l-hi">Debugging: padho, dohraao, chhota karo</span></li>
+    <li><b>4</b><span class="l-en">Logging instead of print, and tests versus evals</span><span class="l-hi">print ki jagah logging, aur tests vs evals</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">assert: say what must be true</span><span class="l-hi">assert: batao kya sach hona chahiye</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>assert condition</code> does nothing if the condition is true, and stops with an <code>AssertionError</code> if it's false. Add a message after a comma to explain what went wrong. Here the last check is deliberately wrong, so you can see what a failure looks like.</p>
+  <p class="l-hi"><code>assert condition</code> condition sach ho toh kuch nahi karta, aur jhooth ho toh <code>AssertionError</code> se rok deta hai. Comma ke baad message jodo taaki pata chale kya galat hua. Yahan aakhri check jaan-boojh kar galat hai, taaki dikhe failure kaisa dikhta hai.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch20/assert_demo.py</span></div><pre class="pycode">def word_count(text):
+    return len(text.split())
+
+assert word_count("hello world") == 2
+assert word_count("") == 0
+assert word_count("  spaced   out  ") == 2
+print("all checks passed")
+assert word_count("one") == 2, "one word should count as 1, so this check is wrong on purpose"</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">all checks passed
+AssertionError: one word should count as 1, so this check is wrong on purpose</pre></div>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">pytest: many small tests, one command</span><span class="l-hi">pytest: kai chhote tests, ek command</span></h2></div>
+<div class="story">
+  <p class="l-en">Put tests in a file whose name starts with <code>test_</code>, and write each test as a function whose name starts with <code>test_</code>, using plain <code>assert</code>. Then run <code>pytest</code>: it finds every test, runs them all, and reports which passed and which failed, with a clear diff. Here's a small cleaning function for model replies, its four tests, and the real pytest result.</p>
+  <p class="l-hi">Tests aisi file mein rakho jiska naam <code>test_</code> se shuru ho, aur har test ko aise function ki tarah likho jiska naam <code>test_</code> se shuru ho, saade <code>assert</code> ke saath. Phir <code>pytest</code> chalao: woh har test dhoondhta, sab chalaata, aur batata hai kaun pass kaun fail, saaf farak ke saath. Yeh raha model jawab saaf karne ka chhota function, uske chaar tests, aur asli pytest nateeja.</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch20/clean.py</span></div><pre class="pycode">def clean_answer(text):
+    """Tidy a model reply: trim spaces, drop a leading 'Answer:', collapse blank lines."""
+    text = text.strip()
+    if text.lower().startswith("answer:"):
+        text = text[len("answer:"):].strip()
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    return "\n".join(lines)</pre><div class="pybar"></div><pre class="pyout" hidden></pre></div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch20/test_clean.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">from clean import clean_answer
+
+def test_trims_spaces():
+    assert clean_answer("  yes  ") == "yes"
+
+def test_drops_answer_prefix():
+    assert clean_answer("Answer: 24 days") == "24 days"
+
+def test_collapses_blank_lines():
+    assert clean_answer("a\n\n\nb") == "a\nb"
+
+def test_keeps_inner_text():
+    assert clean_answer("Answer: I don't know") == "I don't know"</pre><div class="pybar"></div><pre class="pyout" hidden></pre></div>
+<div class="pyex" data-run="0"><div class="pyfile"><span>code3/ch20/run_tests.py</span><span><span class="l-en">run this one on your computer</span><span class="l-hi">ise apne computer par chalao</span></span></div><pre class="pycode">import subprocess
+import sys
+
+r = subprocess.run([sys.executable, "-m", "pytest", "-q", "test_clean.py"], capture_output=True, text=True)
+print(r.stdout.strip().splitlines()[-1])</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">4 passed in 0.03s</pre></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Debugging without panic</span><span class="l-hi">Bina ghabraaye debugging</span></h2></div>
+<figure class="scene" id="scA"></figure>
+<div class="story">
+  <p class="l-en">Three tools help you look inside a running program. <strong>print</strong> the values you're unsure about (<code>print(f"{total=}")</code> shows the name and value). Put <code>breakpoint()</code> on a line to pause there and inspect variables in the <code>pdb</code> debugger (type <code>p total</code>, <code>n</code> for next, <code>c</code> to continue), or click in the margin of VS Code to do the same visually. And the tracer animations in this book are exactly what a debugger shows you, line by line.</p>
+  <p class="l-hi">Teen tools chalte program ke andar dekhne mein madad karte hain. Jin values par shak ho unhe <strong>print</strong> karo (<code>print(f"{total=}")</code> naam aur value dikhaata hai). Kisi line par <code>breakpoint()</code> rakho taaki wahan ruk kar <code>pdb</code> debugger mein variables dekh sako (<code>p total</code> likho, agla ke liye <code>n</code>, aage ke liye <code>c</code>), ya VS Code ke haashiye mein click karke yahi dekh ke karo. Aur is book ke tracer animations theek wahi hain jo debugger dikhaata hai, line-dar-line.</p>
+</div>
+
+<div class="scene-title"><span class="sn">4</span><h2><span class="l-en">Logging: print's grown-up sibling</span><span class="l-hi">Logging: print ka samajhdaar bhai</span></h2></div>
+<div class="story">
+  <p class="l-en">In real programs, use the <code>logging</code> module instead of <code>print</code>. Each message has a level (DEBUG, INFO, WARNING, ERROR), and you choose which levels to show without changing the code. Logs can go to files and monitoring systems, with timestamps. AI apps log every model call, tool call and retry, which is how you find out what went wrong at 3 a.m. (Book 1, Ch 28).</p>
+  <p class="l-hi">Asli programs mein <code>print</code> ki jagah <code>logging</code> module use karo. Har message ka level hota hai (DEBUG, INFO, WARNING, ERROR), aur aap code badle bina chunte ho kaunse levels dikhein. Logs timestamps ke saath files aur monitoring systems mein ja sakte hain. AI apps har model call, tool call aur retry log karti hain, isi se pata chalta hai raat 3 baje kya bigda (Book 1, Ch 28).</p>
+</div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>code3/ch20/logging_demo.py</span></div><pre class="pycode">import logging
+
+logging.basicConfig(level=logging.INFO, format="%(levelname)-7s %(message)s", stream=__import__("sys").stdout)
+log = logging.getLogger("agent")
+
+log.info("asking model, 1200 prompt tokens")
+log.warning("reply was not valid JSON, retrying")
+log.debug("this detail is hidden at INFO level")
+log.error("gave up after 3 attempts")</pre><div class="pybar"></div><div class="pyout-label"><span class="l-en">Output</span><span class="l-hi">Output</span></div><pre class="pyout">INFO    asking model, 1200 prompt tokens
+WARNING reply was not valid JSON, retrying
+ERROR   gave up after 3 attempts</pre></div>
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">Tests check code; evals check AI behaviour</span><span class="l-hi">Tests code jaanchte; evals AI behaviour jaanchte</span></h4>
+  <p class="l-en">A test expects one exact answer: <code>clean_answer("  yes ") == "yes"</code>, every time. A model's answers vary, so AI teams add <strong>evals</strong> (Book 1, Ch 26): many example questions, a scorer, and a pass rate like "92% correct", run on every prompt or model change. You'll write both: tests for your Python code around the model, evals for the model's behaviour.</p>
+  <p class="l-hi">Test ek sateek jawab chahta hai: <code>clean_answer("  yes ") == "yes"</code>, har baar. Model ke jawab badalte hain, isliye AI teams <strong>evals</strong> jodti hain (Book 1, Ch 26): kai example sawaal, ek scorer, aur "92% sahi" jaisa pass rate, har prompt ya model badlaav par. Aap dono likhoge: model ke aas-paas ke Python code ke liye tests, model ke behaviour ke liye evals.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li><code>assert cond, "message"</code> stops when something that must be true isn't.</li><li>pytest runs every <code>test_</code> function in <code>test_</code> files.</li><li>Debug by reading the error, reproducing it, and narrowing it down with prints or <code>breakpoint()</code>.</li><li>Use <code>logging</code> with levels instead of print in real programs.</li><li>Tests check exact code behaviour; evals measure AI behaviour.</li></ol>
+  <ol class="l-hi"><li><code>assert cond, "message"</code> tab rokta hai jab jo sach hona chahiye woh na ho.</li><li>pytest <code>test_</code> files ke har <code>test_</code> function ko chalaata hai.</li><li>Error padh kar, use dohra kar, aur prints ya <code>breakpoint()</code> se chhota karke debug karo.</li><li>Asli programs mein print ki jagah levels wala <code>logging</code>.</li><li>Tests sateek code behaviour jaanchte; evals AI behaviour naapte.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">On your computer, add a fifth test to <code>test_clean.py</code> that fails, run pytest, and read its report. Then fix it. <span class="level">core</span></p><p class="l-hi">Apne computer par <code>test_clean.py</code> mein paanchva test jodo jo fail ho, pytest chalao, aur uski report padho. Phir theek karo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Put <code>breakpoint()</code> inside <code>average</code> from Chapter 12, run it, and inspect <code>numbers</code>. <span class="level">core</span></p><p class="l-hi">Chapter 12 ke <code>average</code> mein <code>breakpoint()</code> rakho, chalao, aur <code>numbers</code> dekho. <span class="level">core</span></p></div>
+</div>
+<nav class="pager"><a href="ch19.html">Ch 19</a><a href="index.html"><span class="l-en">Back to contents</span><span class="l-hi">Vishay-suchi par wapas</span></a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script>
+window.TRACES = window.TRACES || {};
+
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "Read", hi: "Padho", sen: "the last line of the error, then up", shi: "error ki aakhri line, phir upar" },
+    { en: "Reproduce", hi: "Dohraao", sen: "find the smallest input that fails", shi: "sabse chhota fail hone wala input" },
+    { en: "Narrow down", hi: "Chhota karo", sen: "print / breakpoint() halfway", shi: "beech mein print / breakpoint()" },
+    { en: "Fix + test", hi: "Theek + test", sen: "add a test so it never comes back", shi: "test jodo taaki kabhi wapas na aaye" }
+  ], [
+    ["Read the error message calmly, from the last line up.", "Error message shaanti se padho, aakhri line se upar."],
+    ["Make the bug happen on purpose with the smallest input you can find.", "Sabse chhote input se bug jaan-boojh kar karwao."],
+    ["Check values halfway through to see which half is wrong; repeat.", "Beech mein values dekho kaunsa aadha galat hai; dohraao."],
+    ["Fix it, and add a test for exactly that case so it can't return unnoticed.", "Theek karo, aur theek usi case ka test jodo taaki chupchaap wapas na aaye."]
+  ], { perRow: 4 });
+})();
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+category='billing' priority=2 summary='charged twice' refund=False
+{'category': 'billing', 'priority': 2, 'summary': 'charged twice', 'refund': False}
+invalid: priority - Input should be less than or equal to 5
+invalid: summary - Field required

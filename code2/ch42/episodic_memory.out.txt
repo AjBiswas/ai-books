@@ -6,3 +6,5 @@ new session: My laptop is crawling again today, what should I try first?
    recall 0.42  2026-10-07  Laptop slowdown after Windows update fixed by rolling back the graphic
    recall 0.26  2026-09-03  Laptop battery drains in 2 hours due to Teams using 40% CPU at startup
    recall 0.03  2026-09-19  User needed a vegetarian restaurant near Koregaon Park for 6 people Fr
+
+answer with memory: Given that your laptop slowed down after a Windows update on 2026-10-07 and was fixed by rolling back the graphics driver, the first step to try today is rolling back the graphics driver again. This targeted action has consistently resolved the issue in the past and should quickly restore your laptop's performance.

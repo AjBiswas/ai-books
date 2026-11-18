@@ -111,7 +111,7 @@ def main(chapters):
             src = open(path, encoding="utf-8").read()
             key = f"{ch}/{name[:-3]}"
             if "# book: skip" not in src:
-                r = subprocess.run([sys.executable, "-I", "-X", "utf8", name], cwd=os.path.dirname(path), capture_output=True,
+                r = subprocess.run([sys.executable, "-X", "utf8", name], cwd=os.path.dirname(path), capture_output=True,
                                    text=True, encoding="utf-8", timeout=600, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
                 err = ""
                 if r.returncode and r.stderr:        # error demos: the last line, or the whole traceback if asked

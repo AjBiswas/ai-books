@@ -1,0 +1,2 @@
+all checks passed
+AssertionError: one word should count as 1, so this check is wrong on purpose

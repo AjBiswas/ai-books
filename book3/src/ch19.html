@@ -1,0 +1,73 @@
+  <div class="story">
+    <p class="l-en">Python lets any variable hold anything, which makes it quick to write and easy to get wrong. A function that expects a number happily receives text, and the mistake shows up somewhere else, much later. <strong>Type hints</strong> are notes that say what each value should be, so your editor and tools can warn you early. <strong>Pydantic</strong> goes further: it checks data while the program runs, converts what it can, and gives clear errors for what it can't. For AI apps, where a model's output must be checked before you trust it, Pydantic is essential.</p>
+    <p class="l-hi">Python kisi bhi variable ko kuch bhi rakhne deta hai, jisse likhna jaldi aur galti karna aasaan hai. Number chahne wala function khushi se text le leta hai, aur galti kahin aur, bahut baad mein dikhti hai. <strong>Type hints</strong> notes hain jo batate hain har value kya honi chahiye, taaki editor aur tools jaldi chetaayein. <strong>Pydantic</strong> aur aage jaata hai: program chalte samay data jaanchta hai, jo badal sake badalta hai, aur jo na badal sake uske liye saaf errors deta hai. AI apps ke liye, jahan model ke output par bharosa karne se pehle jaanchna zaroori hai, Pydantic zaroori hai.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Writing type hints: <code>int</code>, <code>list[str]</code>, <code>dict[str, float]</code></span><span class="l-hi">Type hints likhna: <code>int</code>, <code>list[str]</code>, <code>dict[str, float]</code></span></li>
+    <li><b>2</b><span class="l-en">Why hints alone don't stop bad data</span><span class="l-hi">Sirf hints kharaab data kyun nahi rokte</span></li>
+    <li><b>3</b><span class="l-en">Pydantic models: validate and convert</span><span class="l-hi">Pydantic models: jaancho aur badlo</span></li>
+    <li><b>4</b><span class="l-en">JSON Schema for tools and structured output</span><span class="l-hi">Tools aur structured output ke liye JSON Schema</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Type hints: labels on the boxes</span><span class="l-hi">Type hints: dibbon par label</span></h2></div>
+<div class="story">
+  <p class="l-en">Add <code>: type</code> after a parameter and <code>-&gt; type</code> before the colon to say what the function returns: <code>def total_cost(tokens: int, price_per_m: float = 0.15) -&gt; float:</code>. For containers, say what's inside: <code>list[str]</code>, <code>dict[str, float]</code>. Hints make code easier to read, power your editor's autocomplete, and let checkers like <code>mypy</code> find mistakes before you run anything.</p>
+  <p class="l-hi">Parameter ke baad <code>: type</code> aur colon se pehle <code>-&gt; type</code> jodo, yeh batane ke liye ki function kya lautaata hai: <code>def total_cost(tokens: int, price_per_m: float = 0.15) -&gt; float:</code>. Containers ke liye batao andar kya hai: <code>list[str]</code>, <code>dict[str, float]</code>. Hints code padhna aasaan banaate, editor ka autocomplete chalaate, aur <code>mypy</code> jaise checkers ko chalaane se pehle galtiyan dhoondhne dete hain.</p>
+</div>
+<!--EX:ch19/type_hints-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">Thinking hints check anything at run time</span><span class="l-hi">Sochna ki hints chalte samay kuch jaanchte hain</span></h4>
+  <p class="l-en">Python ignores hints when it runs: <code>double("ha")</code> happily returns <code>"haha"</code> even though the hint says <code>int</code>. Hints are for people and tools. To actually check data from outside your program, like a model's reply, use validation: Pydantic.</p>
+  <p class="l-hi">Chalte samay Python hints nazarandaaz karta hai: hint <code>int</code> kehta hai phir bhi <code>double("ha")</code> khushi se <code>"haha"</code> lautaata hai. Hints logon aur tools ke liye hain. Program ke bahar se aaye data ko, jaise model ka jawab, sach mein jaanchne ke liye validation use karo: Pydantic.</p>
+</div>
+<!--EX:ch19/hints_dont_check-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Pydantic: a gatekeeper for data</span><span class="l-hi">Pydantic: data ka darbaan</span></h2></div>
+<div class="story">
+  <p class="l-en">A Pydantic model is a class whose fields have types and rules. <code>Ticket.model_validate_json(text)</code> reads JSON and checks every field: it converts safe things (the text <code>"2"</code> becomes the number 2), fills in defaults, and raises a <code>ValidationError</code> that lists exactly what's wrong (priority over 5, summary missing). Bad data stops at the gate instead of travelling into your system.</p>
+  <p class="l-hi">Pydantic model ek class hai jiske fields ke types aur niyam hain. <code>Ticket.model_validate_json(text)</code> JSON padh kar har field jaanchta hai: surakshit cheezein badalta hai (text <code>"2"</code> number 2 ban jaata hai), defaults bharta hai, aur <code>ValidationError</code> uthaata hai jo theek batata hai kya galat hai (priority 5 se upar, summary gaayab). Kharaab data system mein ghusne ki jagah darwaaze par ruk jaata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch19/pydantic_model-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">One class, three jobs: schema, validation, typed object</span><span class="l-hi">Ek class, teen kaam: schema, validation, typed object</span></h4>
+  <p class="l-en">Pydantic can describe a model as <strong>JSON Schema</strong>, the exact format AI providers use for tool definitions and structured outputs (Book 1, Ch 8 and 16). So one class tells the model what shape to reply in, checks the reply when it arrives, and gives you a clean typed object to work with. Most AI frameworks are built on this.</p>
+  <p class="l-hi">Pydantic model ko <strong>JSON Schema</strong> ki tarah bata sakta hai, theek woh format jo AI providers tool definitions aur structured outputs ke liye use karte hain (Book 1, Ch 8 aur 16). Toh ek class model ko batati hai kis aakaar mein jawab de, jawab aane par jaanchti hai, aur aapko kaam ke liye saaf typed object deti hai. Zyaadatar AI frameworks isi par bane hain.</p>
+</div>
+<!--EX:ch19/schema_for_model-->
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>Hints: <code>x: int</code>, <code>-&gt; float</code>, <code>list[str]</code>, <code>dict[str, float]</code>.</li><li>Python doesn't enforce hints; editors and mypy use them.</li><li>Pydantic models validate and convert data at run time, with clear errors.</li><li><code>Field(ge=1, le=5)</code> adds rules; defaults fill missing optional fields.</li><li><code>model_json_schema()</code> gives the schema AI tools and structured outputs need.</li></ol>
+  <ol class="l-hi"><li>Hints: <code>x: int</code>, <code>-&gt; float</code>, <code>list[str]</code>, <code>dict[str, float]</code>.</li><li>Python hints laagu nahi karta; editors aur mypy unhe use karte hain.</li><li>Pydantic models chalte samay data jaanchte aur badalte hain, saaf errors ke saath.</li><li><code>Field(ge=1, le=5)</code> niyam jodta hai; defaults gaayab optional fields bharte hain.</li><li><code>model_json_schema()</code> woh schema deta hai jo AI tools aur structured outputs ko chahiye.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Add hints to <code>chai_bill</code> from Chapter 10. <span class="level">core</span></p><p class="l-hi">Chapter 10 ke <code>chai_bill</code> mein hints jodo. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a <code>language</code> field to <code>Ticket</code> that must be "en" or "hi" (hint: <code>Literal["en", "hi"]</code> from <code>typing</code>). Test it with a bad value. <span class="level">stretch</span></p><p class="l-hi"><code>Ticket</code> mein <code>language</code> field jodo jo "en" ya "hi" hi ho (hint: <code>typing</code> se <code>Literal["en", "hi"]</code>). Galat value se test karo. <span class="level">stretch</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "model reply (text)", hi: "model ka jawab (text)", sen: '{"category": "billing", "priority": "2", ...}', shi: '{"category": "billing", "priority": "2", ...}' },
+    { en: "Ticket.model_validate_json", hi: "Ticket.model_validate_json", sen: "check every field against its type and rules", shi: "har field ko type aur niyamon se jaancho" },
+    { en: "valid → Ticket object", hi: "sahi → Ticket object", sen: "priority converted to 2, refund=False filled in", shi: "priority 2 bana, refund=False bhara" },
+    { en: "invalid → ValidationError", hi: "galat → ValidationError", sen: "priority must be ≤ 5; summary missing", shi: "priority ≤ 5 honi chahiye; summary gaayab" }
+  ], [
+    ["The model replies with text that should be JSON.", "Model text se jawab deta hai jo JSON hona chahiye."],
+    ["Pydantic checks every field against the class's types and rules.", "Pydantic har field ko class ke types aur niyamon se jaanchta hai."],
+    ["Good data becomes a typed object, with safe conversions and defaults.", "Achha data typed object banta hai, surakshit badlaav aur defaults ke saath."],
+    ["Bad data raises a clear error listing every problem, so you can retry or refuse.", "Kharaab data saaf error uthaata hai jo har samasya batata hai, taaki retry ya mana kar sako."]
+  ], { perRow: 4 });
+})();
+</script>

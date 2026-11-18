@@ -1,0 +1,21 @@
+{
+  "description": "Arguments for the get_weather tool.",
+  "properties": {
+    "city": {
+      "description": "City name, e.g. Pune",
+      "title": "City",
+      "type": "string"
+    },
+    "unit": {
+      "default": "celsius",
+      "description": "celsius or fahrenheit",
+      "title": "Unit",
+      "type": "string"
+    }
+  },
+  "required": [
+    "city"
+  ],
+  "title": "WeatherArgs",
+  "type": "object"
+}

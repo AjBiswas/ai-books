@@ -1,0 +1,4 @@
+[start] retrieve documents
+[end]   retrieve documents (50 ms)
+[start] call model
+[end]   call model (100 ms)

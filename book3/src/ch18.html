@@ -1,0 +1,79 @@
+  <div class="story">
+    <p class="l-en">Haron wants to time every model call, log every tool use, and register every tool the agent may use, without stuffing that extra code into each function. Python has two neat tools for "wrapping" code: <strong>decorators</strong> wrap a function in extra behaviour (the <code>@</code> line above a <code>def</code>), and <strong>context managers</strong> wrap a block of code with a setup and a guaranteed cleanup (the <code>with</code> statement). You've already used both: <code>@dataclass</code> and <code>with open(...)</code>.</p>
+    <p class="l-hi">Haron har model call ka samay naapna, har tool use ka log, aur agent ke har tool ka registration chahta hai, bina woh extra code har function mein thoonse. Python ke paas code "lapetne" ke do saaf tools hain: <strong>decorators</strong> function ko extra behaviour mein lapet-te hain (<code>def</code> ke upar <code>@</code> wali line), aur <strong>context managers</strong> code ke block ko setup aur pakki safaai mein lapet-te hain (<code>with</code> statement). Aap dono use kar chuke ho: <code>@dataclass</code> aur <code>with open(...)</code>.</p>
+  </div>
+  <ul class="objectives">
+    <li><b>1</b><span class="l-en">Closures: functions that remember</span><span class="l-hi">Closures: yaad rakhne wale functions</span></li>
+    <li><b>2</b><span class="l-en">Decorators: wrapping a function, <code>@timer</code></span><span class="l-hi">Decorators: function lapetna, <code>@timer</code></span></li>
+    <li><b>3</b><span class="l-en">A <code>@tool</code> registry for an AI agent</span><span class="l-hi">AI agent ke liye <code>@tool</code> registry</span></li>
+    <li><b>4</b><span class="l-en">Context managers with <code>with</code></span><span class="l-hi"><code>with</code> ke saath context managers</span></li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Closures: a function with a memory</span><span class="l-hi">Closures: memory wala function</span></h2></div>
+<div class="story">
+  <p class="l-en">A function defined inside another function can use the outer function's variables, and it keeps them even after the outer function has finished. That bundle of "function plus remembered variables" is a <strong>closure</strong>. <code>nonlocal</code> lets the inner function change the remembered value. Closures are the engine inside every decorator.</p>
+  <p class="l-hi">Doosre function ke andar bana function bahar wale function ke variables use kar sakta hai, aur bahar wala khatam hone ke baad bhi unhe rakhta hai. "Function plus yaad rakhe variables" ka yeh bundle <strong>closure</strong> hai. <code>nonlocal</code> andar wale function ko yaad rakhi value badalne deta hai. Har decorator ke andar ka engine closures hain.</p>
+</div>
+<!--EX:ch18/closure-->
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Decorators: wrap, don't edit</span><span class="l-hi">Decorators: lapeto, badlo mat</span></h2></div>
+<div class="story">
+  <p class="l-en">A decorator is a function that takes a function and returns a new, wrapped one. <code>@timer</code> above <code>def slow_answer</code> means exactly <code>slow_answer = timer(slow_answer)</code>. The wrapper starts a clock, calls the real function with whatever arguments it got (<code>*args, **kwargs</code>), prints the time, and returns the real result. <code>functools.wraps</code> keeps the original name and docstring.</p>
+  <p class="l-hi">Decorator ek function hai jo function leta aur naya, lipta hua lautaata hai. <code>def slow_answer</code> ke upar <code>@timer</code> ka matlab theek <code>slow_answer = timer(slow_answer)</code>. Wrapper ghadi shuru karta hai, asli function ko jo bhi arguments mile (<code>*args, **kwargs</code>) unke saath bulaata hai, samay print karta hai, aur asli nateeja lautaata hai. <code>functools.wraps</code> asli naam aur docstring bachata hai.</p>
+</div>
+<figure class="scene" id="scA"></figure>
+<!--EX:ch18/timer_decorator-->
+
+<div class="ai-link">
+  <span class="tag"><span class="l-en">Connect to AI</span><span class="l-hi">AI se jodo</span></span>
+  <h4><span class="l-en">@tool: registering functions for an agent</span><span class="l-hi">@tool: agent ke liye functions register karna</span></h4>
+  <p class="l-en">Agent libraries let you write <code>@tool("description")</code> above a normal function to make it available to the model. Here's how they do it: the decorator stores the function and its description in a registry dict, then returns the function unchanged. The registry is what gets described to the model; when the model asks for a tool, the harness looks it up and calls it (Ch 10, Book 1 Ch 16).</p>
+  <p class="l-hi">Agent libraries saade function ke upar <code>@tool("description")</code> likh kar use model ke liye uplabdh karne deti hain. Woh aise karti hain: decorator function aur uska description registry dict mein rakhta hai, phir function bina badle lautaata hai. Registry hi model ko batayi jaati hai; jab model tool maange, harness use dhoondh kar bulaata hai (Ch 10, Book 1 Ch 16).</p>
+</div>
+<!--EX:ch18/tool_registry-->
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Context managers: setup and guaranteed cleanup</span><span class="l-hi">Context managers: setup aur pakki safaai</span></h2></div>
+<div class="story">
+  <p class="l-en"><code>with something:</code> runs a setup, then your block, then a cleanup, <strong>even if the block raises an error</strong>. That's why <code>with open(...)</code> always closes the file. The easiest way to write your own is <code>@contextmanager</code> on a generator: code before <code>yield</code> is the setup, code after it (in <code>finally</code>) is the cleanup. Here a <code>step</code> manager times and logs each stage of an AI pipeline.</p>
+  <p class="l-hi"><code>with something:</code> setup chalaata hai, phir aapka block, phir safaai, <strong>chahe block error uthaaye</strong>. Isiliye <code>with open(...)</code> hamesha file band karta hai. Apna likhne ka sabse aasaan tareeka generator par <code>@contextmanager</code> hai: <code>yield</code> se pehle ka code setup, baad ka (<code>finally</code> mein) safaai. Yahan <code>step</code> manager AI pipeline ke har charan ka samay aur log rakhta hai.</p>
+</div>
+<!--EX:ch18/context_manager-->
+
+<div class="callout behaviour">
+  <span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span>
+  <h4><span class="l-en">A wrapper that forgets to return</span><span class="l-hi">Return bhoolne wala wrapper</span></h4>
+  <p class="l-en">If the wrapper calls <code>fn(*args, **kwargs)</code> but doesn't <code>return</code> its result, every decorated function suddenly returns <code>None</code>. Always <code>return</code> the real result, and pass on <code>*args, **kwargs</code> so the wrapper works for any function.</p>
+  <p class="l-hi">Agar wrapper <code>fn(*args, **kwargs)</code> bulaaye par uska nateeja <code>return</code> na kare, toh har decorated function achaanak <code>None</code> lautaane lagta hai. Hamesha asli nateeja <code>return</code> karo, aur <code>*args, **kwargs</code> aage do taaki wrapper har function ke saath chale.</p>
+</div>
+
+<div class="scene-title"><span class="sn">✓</span><h2><span class="l-en">What we learned</span><span class="l-hi">Humne kya seekha</span></h2></div>
+<div class="say"><svg class="av" viewBox="0 0 120 140" aria-hidden="true"><use href="#tokku"/></svg><div class="bubble">
+  <ol class="l-en"><li>A closure is an inner function that remembers outer variables.</li><li><code>@deco</code> above <code>def f</code> means <code>f = deco(f)</code>.</li><li>Wrappers take <code>*args, **kwargs</code>, call the real function, and return its result.</li><li>A decorator can register functions, which is how <code>@tool</code> works.</li><li><code>with</code> guarantees cleanup; <code>@contextmanager</code> makes your own.</li></ol>
+  <ol class="l-hi"><li>Closure andar ka function hai jo bahar ke variables yaad rakhta hai.</li><li><code>def f</code> ke upar <code>@deco</code> matlab <code>f = deco(f)</code>.</li><li>Wrappers <code>*args, **kwargs</code> lete, asli function bulaate, aur nateeja lautaate hain.</li><li>Decorator functions register kar sakta hai, <code>@tool</code> aise hi chalta hai.</li><li><code>with</code> safaai pakki karta hai; <code>@contextmanager</code> apna banata hai.</li></ol>
+</div></div>
+
+<h2><span class="l-en">Try it yourself</span><span class="l-hi">Khud karke dekho</span></h2>
+<div class="exercises">
+  <div class="exercise"><p class="l-en">Write a <code>@log_calls</code> decorator that prints the function name and its arguments before each call. <span class="level">core</span></p><p class="l-hi"><code>@log_calls</code> decorator likho jo har call se pehle function ka naam aur arguments print kare. <span class="level">core</span></p></div>
+  <div class="exercise"><p class="l-en">Add a third tool to <code>tool_registry.py</code> and print the registry as a list of dicts with name and description, ready to send to a model. <span class="level">core</span></p><p class="l-hi"><code>tool_registry.py</code> mein teesra tool jodo aur registry ko naam aur description wale dicts ki list ki tarah print karo, model ko bhejne ke liye tayyar. <span class="level">core</span></p></div>
+</div>
+</article>
+<script>
+(function () {
+  var B = window.Book;
+  B.flow("scA", [
+    { en: "call slow_answer('hi')", hi: "slow_answer('hi') bulao", sen: "you're really calling the wrapper", shi: "asal mein wrapper bula rahe ho" },
+    { en: "wrapper: start clock", hi: "wrapper: ghadi shuru", sen: "extra behaviour before", shi: "pehle ka extra behaviour" },
+    { en: "real slow_answer runs", hi: "asli slow_answer chalta", sen: "with the same arguments", shi: "unhi arguments ke saath" },
+    { en: "wrapper: print time, return result", hi: "wrapper: samay print, nateeja lautao", sen: "extra behaviour after", shi: "baad ka extra behaviour" }
+  ], [
+    ["After <code>@timer</code>, the name <code>slow_answer</code> points to the wrapper.", "<code>@timer</code> ke baad <code>slow_answer</code> naam wrapper ki taraf ishaara karta hai."],
+    ["The wrapper does its extra job first: here, it starts a clock.", "Wrapper pehle apna extra kaam karta hai: yahan ghadi shuru."],
+    ["Then it calls the original function, passing every argument along.", "Phir asli function bulaata hai, har argument aage deta hua."],
+    ["Finally it does the after-work and returns the original result unchanged.", "Aakhir mein baad ka kaam karke asli nateeja bina badle lautaata hai."]
+  ], { perRow: 4 });
+})();
+</script>
