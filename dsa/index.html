@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Khel Khel Mein</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="menu" type="button" aria-controls="side" aria-expanded="false">Topics</button>
+  <a class="brand" href="#home">DSA khel khel mein</a>
+  <span id="progress" role="status"></span>
+  <a href="../index.html">AI Books</a>
+  <button id="theme" type="button">Light / dark</button>
+</header>
+<div class="wrap">
+  <nav id="side" aria-label="Topics">
+    <input id="find" type="search" placeholder="Topic dhundho" aria-label="Topic dhundho">
+    <div id="toc"></div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <noscript>Is course ki animation ke liye JavaScript on karo.</noscript>
+  </main>
+</div>
+<script src="engine.js"></script>
+<script src="l1-basics.js"></script>
+<script src="l2-sorting.js"></script>
+<script src="l3-linear.js"></script>
+<script src="l4-trees.js"></script>
+<script src="l5-graphs.js"></script>
+<script src="l6-dp.js"></script>
+<script>DSA.start();</script>
+</body>
+</html>

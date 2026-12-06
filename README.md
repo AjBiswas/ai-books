@@ -10,6 +10,10 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 | **Book 2 · Building the Harness** (18 chapters) | How LLMs work inside, AI behaviour patterns, building an agent harness, and running an enterprise AI platform with its own rules and token budgets |
 | **Book 3 · Python, from Zero to AI** (26 chapters) | Python from the very first line to building a chatbot, RAG and an agent, every idea tied to AI. Step-through animations of real runs, and every example editable and runnable in the browser (Pyodide) |
 
+## DSA course
+
+[DSA khel khel mein](https://ajbiswas.github.io/ai-books/dsa/): 61 animated Data Structures and Algorithms lessons in Hinglish, written for beginners. Source in `dsa/`; check it with `node dsa/test.js`.
+
 ## Offline
 
 `AI-Books.html` is a single self-contained file (both books, all animations, fonts embedded) with topic search, a light/dark switch, chapter quizzes and reading progress (saved in your browser). Download it and open it in any browser, including on a phone, with no internet.
@@ -25,6 +29,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 | `code2/` | Book 1 labs, run against a local Ollama model (`qwen3:4b`, `all-minilm`); outputs in `*.out.txt` |
 | `book3/` | Book 3 (Python): `src/` chapter sources, `build.py`, `make_examples.py` (runs examples, records traces), `python.js`/`python.css` (tracer + in-browser runner) |
 | `code3/` | Book 3 examples; `*.out.txt` are their real outputs |
+| `dsa/` | The DSA course (static site, no build) |
 | `package_single_html.py` | Rebuilds `AI-Books.html` from `book/` and `book2/`, inlining `search.*`, `progress.*` and `quiz.js` |
 | `book2/make_dictionary.py` | Generates the dictionary chapter (`book2/src/ch36.html`) from its term lists |
 | `package_offline.py` | Builds `dist/` and the zip: `index.html` is the single-file edition, `book1/` and `book2/` the separate pages |
