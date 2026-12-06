@@ -10,6 +10,10 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 | **Book 2 · Building the Harness** (18 chapters) | How LLMs work inside, AI behaviour patterns, building an agent harness, and running an enterprise AI platform with its own rules and token budgets |
 | **Book 3 · Python, from Zero to AI** (26 chapters) | Python from the very first line to building a chatbot, RAG and an agent, every idea tied to AI. Step-through animations of real runs, and every example editable and runnable in the browser (Pyodide) |
 
+## Organic Chemistry Lab
+
+[Organic Chemistry Lab](https://ajbiswas.github.io/ai-books/book4/): the organic units of NCERT Class 11 and 12 for JEE and NEET aspirants, with 36 spoken, animated topics, notes, mechanisms and a virtual mixing lab, in English and Hinglish. **First version: not yet reviewed by a chemistry teacher.** Source in `book4/`; rebuild and check with `python book4/build.py`.
+
 ## DSA course
 
 [DSA khel khel mein](https://ajbiswas.github.io/ai-books/dsa/): 61 animated Data Structures and Algorithms lessons in Hinglish, written for beginners. Source in `dsa/`; check it with `node dsa/test.js`.

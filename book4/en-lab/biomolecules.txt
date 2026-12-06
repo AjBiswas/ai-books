@@ -1,0 +1,173 @@
+0|Do on sugars, starch and proteins the same experiments that revealed their structure.
+1|Find a sugar that gives a silver mirror
+2|Try to get a silver mirror from sucrose
+3|Get a blue colour
+4|Find evidence for the ring structure of glucose
+5|Make a peptide bond
+6|Denature a protein
+7|polymer of α-glucose
+8|polymer of β-glucose
+9|Structure of glucose
+10|Sugar and conc. HI.
+11|Prolonged heating.
+12|Prolonged heating with HI is needed.
+13|All C–O bonds break.
+14|Evidence for a straight chain.
+15|Long heating removes all the oxygen, showing that the six carbons form a straight chain.
+16|No single equation
+17|Several changes happen together.
+18|Fructose is also reduced by HI, but NCERT uses this reaction for the structure of glucose.
+19|Use glucose.
+20|This test is about the structure of monosaccharides.
+21|The group or bond this reagent needs is absent or not free in this biomolecule.
+22|C=N–OH replaces C=O.
+23|Evidence for a carbonyl group.
+24|The carbonyl group reacts with hydroxylamine.
+25|A free carbonyl group is needed.
+26|Compound and HCN (poisonous).
+27|The C=O π bond breaks.
+28|HCN adds to the carbonyl group.
+29|HCN adds to the ketone group.
+30|The aldehyde C–H breaks and C–OH forms.
+31|Evidence that the carbonyl group is an aldehyde.
+32|Bromine water is a mild oxidiser: it turns only –CHO into –COOH.
+33|Bromine water oxidises only an aldehyde group.
+34|Fructose is a ketose and does not change to an aldose in acidic medium.
+35|A mild oxidiser needs a free aldehyde.
+36|Compound and nitric acid.
+37|Oxidation at both ends.
+38|Evidence for a primary alcohol group.
+39|HNO₃ is a strong oxidiser: both –CHO and the 1° –CH₂OH become –COOH.
+40|Oxidation and C–C cleavage.
+41|HNO₃ oxidises this compound to several smaller acids.
+42|Five O–H bonds break.
+43|Evidence for five –OH on different carbons.
+44|Five –OH groups are acetylated.
+45|All free –OH can be acetylated; NCERT gives no equation.
+46|Compound and 2,4-DNP.
+47|This is evidence for the ring structure of glucose. A simple aldehyde would test positive.
+48|Glucose exists mainly as a cyclic hemiacetal with no free –CHO.
+49|The open chain form is very scarce, so the 2,4-DNP test is negative.
+50|The test is not clear.
+51|Sugars have very little free carbonyl.
+52|Compound and sodium hydrogensulphite.
+53|The open chain cannot explain this: evidence for the ring structure.
+54|–CHO is locked in the ring.
+55|So no NaHSO₃ addition product forms.
+56|Use a simple aldehyde.
+57|A free aldehyde is needed.
+58|Silver mirror.
+59|The aldehyde C–H breaks.
+60|Glucose is a reducing sugar: the –CHO of the open form is oxidised.
+61|A silver mirror forms.
+62|In basic medium fructose changes into aldoses (glucose, mannose).
+63|So it is a reducing sugar.
+64|No mirror.
+65|Hydrolyse first; then the Tollens test is positive.
+66|In sucrose C1 of glucose is joined to C2 of fructose.
+67|Both reducing groups are used up, so it is non-reducing.
+68|C1 of one unit is free and can open to –CHO in solution.
+69|There is practically no free reducing end.
+70|Compound, Fehling A and B.
+71|The Fehling test is done with heating.
+72|Red precipitate.
+73|A reducing sugar turns Cu²⁺ into Cu⁺.
+74|Copper(I) oxide, red precipitate
+75|This is also a reducing sugar.
+76|Use glucose, fructose, maltose or lactose.
+77|This compound has no free reducing group (or hardly any).
+78|There is no –CHO to reduce Cu²⁺.
+79|Compound and iodine in KI.
+80|Only the pale brown colour.
+81|Use starch.
+82|The blue colour comes from I₂ trapped in the amylose helix.
+83|This molecule has no such long helix.
+84|Deep blue colour.
+85|I₂ gets trapped in the amylose helix, forming a coloured complex.
+86|Hydrolysis and enzymes
+87|Compound and dilute HCl/H₂SO₄.
+88|Use a disaccharide or starch.
+89|It does not hydrolyse into smaller pieces.
+90|Heat with dilute acid.
+91|Glucose and fructose.
+92|The glycosidic C–O bond breaks and water adds.
+93|On hydrolysis the rotation changes from dextro to laevo: invert sugar.
+94|Dilute HCl, warm.
+95|H⁺ protonates the glycosidic oxygen.
+96|The glycosidic linkage (C1 of α-D-glucose to C2 of β-D-fructose) breaks.
+97|Glucose and glucose.
+98|The glycosidic linkage (C1 of one glucose to C4 of the other) breaks.
+99|Galactose and glucose.
+100|The glycosidic linkage (C1 of β-D-galactose to C4 of β-D-glucose) breaks.
+101|With dilute H₂SO₄ at 393 K under pressure.
+102|Glycosidic bonds break.
+103|The commercial source of glucose.
+104|All glycosidic linkages of starch break.
+105|Needs hot acid, and is still slow.
+106|Glucose, slowly.
+107|Cellulose breaks down only by drastic acid hydrolysis.
+108|A new N–H bond on N.
+109|The amino group takes H⁺.
+110|The protein coagulates.
+111|A change of pH breaks hydrogen bonds: denaturation. The primary structure survives.
+112|Compound and its specific enzyme.
+113|Use a disaccharide.
+114|There is no glycosidic linkage to break here.
+115|Invertase, gently warm (body temperature).
+116|An enzyme is a biocatalyst, specific to its substrate.
+117|Maltase, gently warm (body temperature).
+118|Lactase, gently warm (body temperature).
+119|Maltose first.
+120|Diastase breaks starch into maltose.
+121|Bacteria in the stomach of animals like cows make cellulase.
+122|Humans have no enzyme (cellulase) to break β-glycosidic linkages.
+123|Enzymes are specific: the enzyme for starch does not act on cellulose.
+124|Sugar solution and yeast.
+125|Without air.
+126|CO₂ bubbles, ethanol.
+127|C–C bonds break.
+128|Above 14% alcohol zymase stops working.
+129|Zymase of yeast ferments sugar without air.
+130|Hydrolyse first to make glucose.
+131|Zymase acts directly only on simple hexoses.
+132|Dissolves or disperses.
+133|Add acid or the right enzyme.
+134|Dissolving or dispersing in water is a physical change.
+135|Without acid or enzyme no bond breaks.
+136|Does not dissolve.
+137|It breaks down by drastic acid hydrolysis.
+138|Cellulose chains are held together by strong hydrogen bonds.
+139|Water cannot separate them.
+140|Dissolves.
+141|O–H breaks and N–H forms.
+142|The zwitter ion explains the high melting point.
+143|In water.
+144|H⁺ moves from –COOH to –NH₂ within the molecule.
+145|Heat only
+146|Just the compound and heat.
+147|On strong heating sugars dehydrate and decompose.
+148|Hydrolyse with acid or enzyme.
+149|Boiling does not break the covalent bonds of this molecule.
+150|It only dissolves or swells.
+151|White coagulation.
+152|Denaturation: secondary and tertiary structure are destroyed.
+153|The primary structure (amino acid sequence) survives.
+154|Amino acids and proteins
+155|Compound and NaOH.
+156|The colour may turn yellow-brown.
+157|Hot alkali rearranges and degrades sugars.
+158|The acid group reacts with the base. An amino acid is amphoteric.
+159|A strong base destroys secondary and tertiary structure.
+160|Compound, NaNO₂ and HCl.
+161|Use glycine.
+162|A free 1° amino group is needed.
+163|N₂ bubbles.
+164|The C–N bond breaks.
+165|Amino acids are estimated by measuring N₂.
+166|A 1° aliphatic amino group gives N₂.
+167|Another glycine
+168|Two molecules of an amino acid.
+169|A peptide bond needs –NH₂ and –COOH.
+170|C–OH and N–H break and a C–N (peptide) bond forms.
+171|By enzymes/ribosomes in the body; in the lab with protecting groups.
+172|–COOH of one and –NH₂ of another make a peptide bond.

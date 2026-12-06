@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basics aur Mechanisms: Organic Chemistry Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+<script src="lang.js"></script>
+<script src="progress.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html"><span class="l-en">All topics</span><span class="l-hi">Saare chapters</span></a> <a href="read-basics.html"><span class="l-en">Read NCERT Unit 8</span><span class="l-hi">NCERT Unit 8 padho</span></a></nav>
+<h1><span class="l-en">Basics and mechanisms</span><span class="l-hi">Basics aur Mechanisms</span></h1>
+<p><span class="l-en">Watch where the electrons go, one step at a time. The orange arrow is the path of the electrons.</span><span class="l-hi">Electron kahan se kahan jate hain, ek-ek step karke dekho. Orange teer electron ka raasta hai.</span></p>
+<div id="list"></div>
+<section id="bench" aria-label="Mechanism">
+  <div id="about"></div>
+  <figure id="stagebox"></figure>
+</section>
+</main>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="scenes.js"></script>
+<script src="en-scenes.js"></script>
+<script src="player.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function pick(scene) {
+  const [text, points, sec] = ABOUT[scene.t];
+  const read = scene.t === "DNA base pairing" ? "" : `<p><a href="read-basics.html#s${sec}">${tr(`Read NCERT section ${sec.replace("-", ".")}`, `NCERT section ${sec.replace("-", ".")} poora padho`)}</a></p>`;
+  $("about").innerHTML = `<h2>${scene.label || scene.t}</h2><p>${text}</p><ul>${points.map(p => `<li>${p}</li>`).join("")}</ul>${read}`;
+  $("stagebox").dataset.scene = scene.t;
+  player($("stagebox"));
+  document.querySelectorAll("#list button").forEach(b => b.setAttribute("aria-pressed", b.textContent === (scene.label || scene.t)));
+}
+const groups = {};
+for (const s of SCENES) {
+  if (!groups[s.g]) {
+    const d = document.createElement("div"); d.className = "shelf-group"; d.innerHTML = `<b>${s.g}</b><div class="row"></div>`;
+    $("list").append(d); groups[s.g] = d.lastChild;
+  }
+  const b = document.createElement("button"); b.textContent = s.label || s.t;
+  b.onclick = () => { pick(s); $("bench").scrollIntoView({ behavior: "smooth" }); };
+  groups[s.g].append(b);
+}
+pick(SCENES[0]);
+</script>
+</body>
+</html>

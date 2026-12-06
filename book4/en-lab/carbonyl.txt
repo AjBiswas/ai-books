@@ -1,0 +1,259 @@
+0|Aldehydes, Ketones and Carboxylic Acids
+1|C=O compounds: which gives a silver mirror, which releases CO₂, and why?
+2|Make a silver mirror
+3|Make a reddish brown precipitate
+4|Find a combination that releases CO₂ (NaHCO₃)
+5|Try the Tollens test on a ketone
+6|Make benzene from benzoic acid
+7|Identification tests
+8|Compound and ammoniacal AgNO₃.
+9|A silver mirror on the wall of the test tube.
+10|The aldehyde C–H breaks and C–O⁻ forms.
+11|Fresh Tollens reagent, warm gently (water bath).
+12|An aldehyde is easily oxidised: its carbonyl carbon carries H.
+13|Ag⁺ is itself reduced to Ag metal.
+14|Silver metal (silver mirror)
+15|No silver mirror.
+16|Use an aldehyde. For ketones try iodoform (methyl ketone) or 2,4-DNP.
+17|A ketone has no H on the carbonyl carbon.
+18|Oxidation would require breaking a C–C bond, which a mild oxidiser like Tollens cannot do.
+19|Use an aldehyde. (Methanoic acid is an exception: it has that H.)
+20|A carboxylic acid is already in an oxidised state.
+21|It has no aldehyde H on the carbonyl carbon.
+22|Compound, Fehling A (CuSO₄) and B (Rochelle salt + NaOH).
+23|Heat.
+24|Heating is essential in the Fehling test.
+25|Reddish brown precipitate.
+26|C–H breaks and C–O⁻ forms.
+27|The aldehyde is oxidised and Cu²⁺ becomes Cu⁺.
+28|Cu₂O is insoluble in water.
+29|Copper(I) oxide, reddish brown precipitate
+30|The blue colour stays.
+31|Benzaldehyde gives the Tollens test, not Fehling.
+32|In an aromatic aldehyde ring resonance stabilises C=O.
+33|A weak oxidiser like Fehling cannot oxidise it.
+34|Use an aliphatic aldehyde.
+35|A ketone has no H on the carbonyl carbon.
+36|The mild oxidiser Cu²⁺ cannot oxidise a ketone.
+37|A carboxylic acid is not oxidised further by mild oxidisers.
+38|There is no aldehyde C–H group.
+39|Compound and 2,4-dinitrophenylhydrazine.
+40|Yellow, orange or red precipitate.
+41|C=O is broken completely (O leaves as water) and a C=N double bond forms.
+42|The lone pair on N attacks the carbonyl carbon, then water leaves (addition–elimination).
+43|The aldehyde carbonyl carbon is less crowded and more δ+, so it reacts faster than a ketone.
+44|Two alkyl/aryl groups add crowding and reduce δ+, so ketones react more slowly than aldehydes.
+45|Use an aldehyde or ketone.
+46|In a carboxylic acid the –OH lone pair is in resonance with C=O.
+47|So the carbonyl carbon is less δ+ and does not give the >C=O tests.
+48|Compound, I₂ and NaOH.
+49|No yellow precipitate.
+50|Use ethanal, propanone or acetophenone.
+51|Iodoform needs a CH₃ attached to the carbonyl carbon (CH₃CO–).
+52|Methanal has no CH₃CO– group.
+53|Yellow precipitate.
+54|A C–C bond breaks.
+55|Ethanal is the only aldehyde that gives iodoform.
+56|It has a CH₃CO– group.
+57|The three H of CH₃ are replaced by iodine, then the CI₃ part breaks off as CHI₃.
+58|Benzaldehyde has no CH₃CO– group.
+59|The test for methyl ketones.
+60|Use a methyl ketone.
+61|Although it looks like –COCH₃, the CH₃ next to –COOH does not give iodoform.
+62|In base it becomes carboxylate at once, whose alpha H are hardly acidic.
+63|Compound and NaHCO₃ solution.
+64|Use a carboxylic acid.
+65|Releasing CO₂ needs an acid stronger than carbonic acid.
+66|Aldehydes and ketones have no O–H, and this reagent does not react with C=O in this way.
+67|Brisk effervescence of CO₂.
+68|The O–H bond breaks.
+69|The easiest test to tell a carboxylic acid from phenol and alcohol.
+70|A carboxylic acid is stronger than carbonic acid.
+71|The carboxylate ion is resonance stabilised.
+72|Addition (to C=O)
+73|Compound, HCN and a little base. HCN is highly poisonous.
+74|A cyanohydrin forms.
+75|The π bond of C=O breaks. The nucleophile joins carbon and H joins oxygen (nucleophilic addition).
+76|HCN addition is base catalysed. The product has one more carbon.
+77|CN⁻ is the nucleophile. A little base gives more CN⁻ and speeds the reaction.
+78|Compound and saturated sodium hydrogensulphite.
+79|White crystals.
+80|Dilute acid or alkali gives the carbonyl compound back: used for purification.
+81|The hydrogensulphite ion adds to the carbonyl carbon.
+82|Methanal sodium hydrogensulphite addition product (white crystals)
+83|Ethanal sodium hydrogensulphite addition product (white crystals)
+84|Benzaldehyde sodium hydrogensulphite addition product (white crystals)
+85|Propanone sodium hydrogensulphite addition product (white crystals)
+86|Use an aldehyde or propanone: a white crystalline adduct forms.
+87|Phenyl and CH₃ together crowd the carbonyl carbon.
+88|SO₃Na is large, so the equilibrium lies with the reactants.
+89|CH₃MgBr, then H₂O
+90|Compound, Grignard reagent, then water.
+91|HCHO gives 1°, other aldehydes 2°, ketones 3° alcohols.
+92|Grignard in dry ether first, then H₂O/H⁺.
+93|The CH₃⁻-like carbon attacks the carbonyl carbon.
+94|On adding water O⁻ picks up H.
+95|The acid H is very acidic.
+96|The Grignard reagent first does an acid–base reaction; it does not attack C=O.
+97|An acetal forms.
+98|Two C–O single bonds replace C=O.
+99|Dry HCl protonates oxygen, making carbon more δ+.
+100|First a hemiacetal, then a second alcohol gives the acetal.
+101|Use ethylene glycol + dry HCl: a cyclic ketal forms.
+102|A ketone gives very little ketal with a monohydric alcohol.
+103|Both crowding and equilibrium favour the reactants.
+104|Compound and ammonia.
+105|Urotropine (white solid).
+106|Methanal forms a cage-like ring with ammonia.
+107|An imine, which breaks down easily.
+108|Several routes run together.
+109|NH₃ gives an imine (>C=NH) by addition–elimination.
+110|The simple imine is unstable and reacts further.
+111|Room temperature. On heating, the amide.
+112|At room temperature only an acid–base reaction.
+113|An amide forms.
+114|C–OH breaks and a new group joins the acyl carbon.
+115|First the ammonium salt; strong heating then removes water.
+116|Compound and hydroxylamine.
+117|An oxime forms.
+118|Compound and hydrazine.
+119|A hydrazone forms.
+120|Compound and phenylhydrazine.
+121|A phenylhydrazone forms.
+122|Reduction and oxidation
+123|Compound and NaBH₄.
+124|In methanol or ethanol.
+125|Hydride (H⁻) adds to the carbonyl carbon.
+126|An aldehyde gives a 1° alcohol.
+127|A ketone gives a 2° alcohol.
+128|Use LiAlH₄ or B₂H₆: a 1° alcohol forms.
+129|NaBH₄ is a mild reducing agent.
+130|The acid's carbonyl carbon is less δ+ due to resonance, and NaBH₄ only tangles with the acidic H.
+131|Compound and LiAlH₄.
+132|Dry ether, then H₃O⁺.
+133|C=O breaks and CH₂OH forms.
+134|LiAlH₄ is a strong hydride donor.
+135|Compound, H₂ gas and Ni.
+136|On the Ni surface H₂ adds across C=O.
+137|Use LiAlH₄ or B₂H₆.
+138|The C=O of an acid is resonance stabilised.
+139|No hydrogenation over ordinary Ni.
+140|Compound, zinc amalgam and conc. HCl.
+141|A hydrocarbon forms.
+142|C=O is removed completely and two C–H bonds form.
+143|For acid-sensitive compounds use Wolff-Kishner instead of Clemmensen.
+144|Clemmensen reduction: C=O becomes CH₂ directly.
+145|Clemmensen reduces the C=O of aldehydes and ketones.
+146|The carbonyl of –COOH is not reduced by it.
+147|KOH, ethylene glycol and heat are needed.
+148|N₂ bubbles and a hydrocarbon.
+149|C=O breaks and CH₂ forms.
+150|First a hydrazone; base and heat then release N₂.
+151|In base the acid becomes a carboxylate ion.
+152|Hydrazine does not attack a carboxylate.
+153|Compound and KMnO₄.
+154|Acidic or alkaline, heat if needed.
+155|The colour fades, CO₂.
+156|C–H bonds break.
+157|Methanal is oxidised to methanoic acid and on to CO₂.
+158|C–H breaks and C–OH forms.
+159|An aldehyde is easily oxidised to a carboxylic acid.
+160|The purple colour stays.
+161|Hot strong oxidisers break a C–C bond.
+162|C–C does not break in the cold.
+163|The colour fades slowly.
+164|A C–C bond of the ketone breaks, giving a mixture of acids with fewer carbons.
+165|Vigorous oxidation breaks the side chain C–C bond; the ring survives.
+166|Use an aldehyde or 1° alcohol: an acid forms.
+167|–COOH is already in a high oxidation state.
+168|Under normal conditions KMnO₄ breaks neither the acid nor the benzene ring.
+169|Bases, acids and others
+170|Compound and dilute NaOH.
+171|Cold: aldol. Hot: condensation.
+172|Use conc. NaOH: the Cannizzaro reaction occurs.
+173|Aldol needs an H on the alpha carbon.
+174|Methanal has no alpha H, so no enolate forms.
+175|The alpha C–H and the C=O π bond break and a new C–C bond forms.
+176|Cold dilute NaOH gives aldol; heating gives the condensation product.
+177|The enolate of one molecule attacks the C=O of another.
+178|The alpha C–H breaks, a new C–C and then C=C form.
+179|Aldol condensation: first the aldol, then water is lost on heating.
+180|The alpha H is acidic; the base removes it to give an enolate.
+181|Benzaldehyde has no alpha H, so no enolate forms.
+182|A new C–C bond forms.
+183|Ketones also give aldol, but slowly.
+184|The base removes an alpha H.
+185|A new C=C forms.
+186|The ketol loses water.
+187|Very slow.
+188|Large groups make very little ketol in the cold. Heat it.
+189|The enolate forms from the alpha CH₃.
+190|Salt and water.
+191|The carboxylate ion is stabilised by two equal resonance structures.
+192|Compound and 50% NaOH.
+193|One molecule becomes an alcohol, the other an acid salt.
+194|A C–H breaks in one and a C–H forms in the other.
+195|Aldehydes with alpha H give aldol, not Cannizzaro.
+196|Cannizzaro reaction: there is no alpha H.
+197|Hydride moves from one molecule to the other: one oxidised, one reduced (disproportionation).
+198|Aldol and resin-like mixture.
+199|It has alpha H, so aldol-type reactions occur instead of Cannizzaro.
+200|Use HCHO or benzaldehyde.
+201|Cannizzaro needs an aldehyde that can transfer hydride.
+202|A ketone has no H on its carbonyl carbon.
+203|Compound and sodium.
+204|Use an alcohol or carboxylic acid.
+205|Releasing H₂ with Na needs an acidic H like O–H.
+206|The O–H of the acid gives H⁺.
+207|Compound, ethanol and conc. H₂SO₄.
+208|A fruity-smelling ester.
+209|Reversible. The acid's OH and the alcohol's H make water.
+210|Fischer esterification: H⁺ protonates the carbonyl oxygen.
+211|The alcohol attacks and water leaves.
+212|Compound and PCl₅.
+213|Slow reaction.
+214|PCl₅ may replace the carbonyl oxygen by two Cl (gem-dichloride). NCERT gives no equation in this unit.
+215|Fumes of HCl.
+216|Cl replaces –OH.
+217|Compound and thionyl chloride.
+218|SOCl₂ replaces an –OH group by Cl.
+219|Aldehydes and ketones have no –OH group.
+220|The by-products are gases, so SOCl₂ is best.
+221|Compound and P₂O₅.
+222|An anhydride needs two –COOH groups.
+223|Heat with P₂O₅.
+224|O–H of one and C–OH of the other break.
+225|Two acid molecules lose one water.
+226|Compound, NaOH and CaO (3 : 1).
+227|Strong heat.
+228|Decarboxylation needs –COOH or its salt.
+229|Heat strongly with soda lime.
+230|The C–C bond between ring/CH₃ and –COOH breaks.
+231|The product has one carbon less.
+232|Decarboxylation: CO₂ leaves.
+233|Compound, Br₂ and red phosphorus.
+234|Then water.
+235|Use a carboxylic acid with alpha H (HVZ).
+236|Alpha halogenation needs an alpha H.
+237|Methanal has no alpha H.
+238|The colour of Br₂ disappears.
+239|Alpha H are replaced by bromine; how many depends on conditions. The name HVZ is only for the acid reaction.
+240|Benzaldehyde has no alpha H.
+241|The alpha C–H breaks and C–Br forms.
+242|Halogen goes only to the alpha carbon.
+243|Br₂ and a little red phosphorus, then H₂O.
+244|Red P gives PBr₃, which brominates the alpha position through the acyl bromide.
+245|Use ethanoic or propanoic acid.
+246|HVZ needs an H on the alpha carbon.
+247|In benzoic acid –COOH is directly on the ring; there is no alpha H.
+248|Conc. HNO₃ oxidises an aliphatic carbonyl compound.
+249|The meta C–H of the ring breaks.
+250|The aldehyde group may also be oxidised, so the temperature is kept low.
+251|C=O pulls electrons from the ring: deactivating and meta directing.
+252|The electrophile NO₂⁺ joins at meta.
+253|Use benzoic acid.
+254|Ethanoic acid has no aromatic ring.
+255|It is also very resistant to oxidation.
+256|Benzoic acid does not undergo Friedel-Crafts.
+257|–COOH is meta directing and deactivating.
+258|NO₂⁺ joins at meta.

@@ -1,0 +1,153 @@
+0|Haloalkanes and Haloarenes
+1|Pick a halide and add a reagent: substitution, elimination or nothing?
+2|Make an alkene from bromoethane
+3|Make both a nitrile and an isocyanide from one halide
+4|Find the halide that gives an AgBr precipitate at once
+5|Double the carbon chain
+6|Try nucleophilic substitution on chlorobenzene
+7|Find the route from chlorobenzene to phenol
+8|Nucleophiles
+9|Halide and KOH in water.
+10|Warm (3° halides even at room temperature).
+11|Methyl, 1° and 2° halides must be heated with aqueous KOH.
+12|An alcohol forms.
+13|The C–Br bond breaks and a new bond forms on the same carbon (nucleophilic substitution).
+14|OH⁻ is the nucleophile. A watery solution favours substitution.
+15|Methyl and 1° halides: SN2. The nucleophile attacks from the side opposite Br, in one step.
+16|2° halide: SN2 or SN1 depending on reagent and solvent.
+17|3° halide: SN1. C–Br breaks first to a stable 3° carbocation, then the nucleophile adds.
+18|Not at all under normal conditions. It needs 623 K and 300 atm.
+19|Phenoxide forms; acid then gives phenol.
+20|C–Cl breaks and C–O forms.
+21|623 K and 300 atm. Heating a test tube is not enough.
+22|C–Cl breaks only under very drastic conditions (Dow process).
+23|Halide and water.
+24|Faster on heating.
+25|1° and 2° halides react very slowly with water. Heat it.
+26|Alcohol, slowly.
+27|Water is a weak nucleophile.
+28|2-Bromobutane is chiral: SN2 inverts the configuration, SN1 gives a racemic mixture.
+29|Alcohol forms easily.
+30|A –NO₂ group at o or p makes this easier. Otherwise NaOH needs 623 K, 300 atm.
+31|A lone pair on Cl is in resonance with the ring's π electrons, so C–Cl has double-bond character.
+32|The carbon holding Cl is sp²: the bond is short (169 pm) and strong.
+33|No SN1, because the phenyl cation is unstable.
+34|The electron-rich ring repels the electron-rich nucleophile, so no SN2 either.
+35|Halide and sodium methoxide (in methanol).
+36|An ether forms.
+37|Williamson synthesis: the alkoxide ion attacks by SN2.
+38|C–Br and a beta C–H bond break and a C=C double bond forms.
+39|For Williamson use a 1° halide. A 3° halide gives only alkene.
+40|CH₃O⁻ is a strong base as well as a nucleophile.
+41|With 2° and 3° halides elimination outweighs substitution.
+42|Halide and NaI.
+43|White precipitate of NaBr.
+44|Finkelstein reaction: NaBr is insoluble in acetone, so the equilibrium moves forward.
+45|Very little change.
+46|Both substitution and elimination routes operate.
+47|Finkelstein goes by SN2. A crowded 3° carbon does not undergo SN2.
+48|Halide and AgF (or Hg₂F₂, CoF₂, SbF₃).
+49|The Swarts reaction needs heat.
+50|Swarts reaction: the way to make alkyl fluorides.
+51|Silver bromide (pale yellow precipitate)
+52|Halide and a large excess of NH₃ in ethanol.
+53|A 1° amine forms.
+54|The amine formed is also a nucleophile, so 2°, 3° amines and quaternary salts form too. Excess NH₃ favours the 1° amine.
+55|Ammonolysis: the lone pair of NH₃ attacks.
+56|Mainly alkene (gas).
+57|The 3° carbon is surrounded by three CH₃, so SN2 is impossible.
+58|NH₃ acts as a base and takes a beta H.
+59|Halide and alcoholic KCN.
+60|A nitrile forms.
+61|KCN gives the nitrile (R–CN), AgCN the isocyanide (R–NC). KCN is a way to add one carbon.
+62|KCN is ionic. CN⁻ joins through carbon because the C–C bond is stronger.
+63|CN⁻ acts as a base and gives an alkene.
+64|Halide and AgCN.
+65|Warm in alcohol.
+66|Isocyanide (very foul smell).
+67|AgCN is covalent, so the lone pair on N attacks.
+68|With a 3° halide both carbocation and elimination routes operate.
+69|Halide and KNO₂.
+70|Gently warm in solvent.
+71|NO₂⁻ is an ambident nucleophile. With ionic KNO₂ it joins through O.
+72|With NO₂⁻ the main route is elimination.
+73|Halide and AgNO₂.
+74|AgNO₂ is covalent and joins through N.
+75|A 3° halide gives both nitrite and nitro compound, and also alkene.
+76|Halide and silver ethanoate.
+77|The carboxylate ion is the nucleophile.
+78|Little ester, mostly alkene.
+79|A 3° halide leans towards elimination.
+80|Halide and AgNO₃ in ethanol-water.
+81|Room temperature or gentle warming.
+82|Very slow at room temperature. Heat it.
+83|Pale yellow precipitate on heating.
+84|AgCl white, AgBr pale yellow, AgI yellow: identifies the halogen.
+85|Breaking C–Br releases Br⁻, which gives AgBr with Ag⁺.
+86|Pale yellow precipitate at once.
+87|No precipitate.
+88|Use an alkyl halide: a silver halide precipitate appears.
+89|AgCl precipitates only if Cl⁻ is available.
+90|The C–Cl bond of chlorobenzene does not break, so there is no free Cl⁻.
+91|Bases, metals and reducing agents
+92|Halide and KOH in ethanol.
+93|Use bromoethane or a larger halide.
+94|Elimination needs an H on a beta (neighbouring) carbon.
+95|CH₃Br has only one carbon, so there is no beta carbon.
+96|Heat with alcoholic KOH.
+97|Saytzeff: the alkene with more alkyl groups on the double bond is major.
+98|In alcohol the strong base C₂H₅O⁻ forms and pulls off a beta H.
+99|Saytzeff rule: the more substituted alkene (but-2-ene) is major; but-1-ene forms less.
+100|Use an alkyl halide: alcoholic KOH gives an alkene.
+101|Elimination needs halogen on an sp³ carbon with a neighbouring H.
+102|Removing HCl from chlorobenzene would give a very unstable benzyne-like species.
+103|Halide and LiAlH₄.
+104|The H⁻ nucleophile displaces Br (reduction).
+105|Hydride acts as a base and takes a beta H.
+106|Mg dissolves to give a Grignard reagent.
+107|C–Br breaks; C–Mg and Mg–Br form.
+108|Dry ether. A trace of water turns the Grignard reagent into an alkane.
+109|Mg inserts into the C–Br bond.
+110|Carbon now behaves as if negative (polarity reversed).
+111|Mg dissolves and a Grignard reagent forms.
+112|C–Cl breaks; C–Mg and Mg–Cl form.
+113|Dry THF (better than ether for aryl chlorides), no water.
+114|Mg inserts into the C–Cl bond.
+115|Halide and sodium.
+116|An alkane with twice the carbons.
+117|Both C–Br bonds break and a new C–C bond forms.
+118|Two different halides give a mixture of three alkanes, so Wurtz suits symmetrical alkanes.
+119|Wurtz reaction: two alkyl groups join.
+120|A mixture of alkane and alkene.
+121|With 3° halides side reactions such as elimination dominate over coupling.
+122|Biphenyl forms.
+123|Both C–Cl bonds break and a new C–C bond forms.
+124|Fittig reaction: two aryl groups join.
+125|Halide, chloromethane and sodium.
+126|A mixture of several alkanes.
+127|Two different alkyl halides couple in three ways. No clean product.
+128|Toluene forms.
+129|The C–Cl bonds break and an aryl–CH₃ bond forms.
+130|Wurtz-Fittig reaction: an aryl and an alkyl group join.
+131|Ring reagents (electrophilic)
+132|Compound, Cl₂ and anhydrous FeCl₃.
+133|In the dark.
+134|Use chlorobenzene.
+135|This is electrophilic substitution on a benzene ring.
+136|This haloalkane has no ring or π electrons.
+137|The para C–H of the ring breaks and a new group joins (electrophilic substitution).
+138|Cl is deactivating yet o/p directing: a favourite question.
+139|FeCl₃ generates the Cl⁺ electrophile.
+140|Cl is ortho/para directing (resonance) but slightly deactivating (−I), so it reacts more slowly than benzene.
+141|1,4-Dichlorobenzene (major) and 1,2-isomer
+142|Compound and nitrating mixture.
+143|With temperature control.
+144|H₂SO₄ turns HNO₃ into NO₂⁺.
+145|1-Chloro-4-nitrobenzene (major) and 2-isomer
+146|Compound and conc. H₂SO₄.
+147|Sulphonation needs hot conc. H₂SO₄.
+148|A sulphonic acid forms.
+149|The electrophile is SO₃.
+150|4-Chlorobenzenesulphonic acid (major) and 2-isomer
+151|1-Chloro-4-methylbenzene (major) and 2-isomer
+152|4-Chloroacetophenone (major) and 2-isomer

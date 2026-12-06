@@ -1,0 +1,188 @@
+0|Alkanes, alkenes, alkynes and benzene: which adds, which substitutes, which does nothing.
+1|Decolourise bromine
+2|Make the anti-Markovnikov product
+3|Make benzene from ethyne
+4|Find an alkyne that gives a white precipitate
+5|Make two different carbonyl compounds by ozonolysis
+6|Two different products from benzene: UV and FeCl₃
+7|an alkane with a 3° H
+8|Compound, Cl₂ and light.
+9|The halogen colour fades and HX is given off.
+10|C–H breaks and a new atom or group joins C (substitution).
+11|CH₂Cl₂, CHCl₃ and CCl₄ also form. Ethane is a by-product from two CH₃• joining.
+12|UV light or diffused sunlight, or 573–773 K.
+13|UV light breaks the Cl–Cl bond by homolysis.
+14|Ease of removing H: 3° > 2° > 1°.
+15|The colour fades.
+16|Several bonds break in different ways.
+17|On alkenes and alkynes both addition and allylic substitution can occur.
+18|White solid BHC.
+19|The π bond breaks and each carbon gets a new σ bond (addition).
+20|UV light gives addition (BHC), FeCl₃ substitution (chlorobenzene).
+21|UV light, no FeCl₃.
+22|Free radical addition in UV light; aromaticity is lost.
+23|Compound, Br₂ and light.
+24|Br₂ is slower and more selective: 3° H first.
+25|UV light breaks the Br–Br bond by homolysis.
+26|Both addition and radical routes.
+27|Slow addition.
+28|In UV light Br₂ adds less readily than Cl₂.
+29|Compound and Br₂ in CCl₄.
+30|The reddish brown colour stays.
+31|In the dark Br₂ gives no Br• radicals.
+32|An alkane also has no π bond.
+33|The reddish brown colour disappears.
+34|A test for unsaturation.
+35|Electrophilic addition through a cyclic bromonium ion.
+36|Br⁻ joins from the opposite side.
+37|The colour disappears.
+38|An alkyne has two π bonds, so two molecules of Br₂ add.
+39|The colour stays.
+40|Use FeBr₃ catalyst: bromobenzene forms.
+41|The delocalised π electrons of benzene cannot polarise Br₂ enough.
+42|Addition would destroy aromaticity, so it does not happen.
+43|Use Cl₂ or Br₂ with UV light (free radical substitution), or burn it.
+44|An alkane has only strong C–C and C–H σ bonds.
+45|They are nearly non-polar, so neither electrophiles nor nucleophiles attack.
+46|Cl₂ simply adds to alkenes and alkynes; no catalyst is needed.
+47|Excess Cl₂ gives C₆Cl₆.
+48|The Lewis acid FeCl₃ generates the Cl⁺ electrophile.
+49|An arenium ion forms, then H⁺ leaves and aromaticity returns.
+50|Compound and HBr.
+51|H⁺ adds first, giving the more stable carbocation.
+52|A symmetrical alkene gives the same product either way.
+53|Markovnikov: Br goes to the carbon with fewer H.
+54|First vinyl bromide, then a second HBr by Markovnikov.
+55|Both Br on the same carbon.
+56|Benzene gives electrophilic substitution: Cl₂ with FeCl₃, nitrating mixture, or Friedel-Crafts.
+57|HBr does not add to benzene.
+58|Benzene's π electrons are delocalised; addition would lose that stability.
+59|Compound, HBr and benzoyl peroxide.
+60|With a symmetrical alkene peroxide does not change the product.
+61|The peroxide effect occurs only with HBr, not HCl or HI.
+62|Br• adds first, giving the more stable 2° radical.
+63|With an alkyne and peroxide a mixture may form.
+64|Radical addition does not occur on benzene here.
+65|Compound and HCl.
+66|HCl does not add to benzene.
+67|Use an alkene or alkyne.
+68|This is an addition reaction and needs a π bond.
+69|This compound has no free π bond to add to.
+70|Ni, Pt or Pd catalyst.
+71|The Ni/Pt/Pd surface breaks the H–H bond.
+72|Both H add from the same side.
+73|To stop at the alkene: Lindlar catalyst (cis) or Na/liq. NH₃ (trans).
+74|The alkene forms first, then the alkane.
+75|Benzene needs high temperature and pressure.
+76|Ni, high temperature and pressure.
+77|Under vigorous conditions all three π bonds of benzene are hydrogenated.
+78|Compound, water, a little H₂SO₄.
+79|The acid catalyst gives H⁺ and a carbocation forms.
+80|Water adds by Markovnikov's rule.
+81|Very slow without Hg²⁺.
+82|Adding water to an alkyne needs HgSO₄ catalyst.
+83|Water does not add to benzene.
+84|Compound, water, HgSO₄, dilute H₂SO₄.
+85|A different route with Hg²⁺.
+86|Here alkenes are hydrated with acid; the mercury salt route is not in this NCERT unit.
+87|Warm to 333 K with HgSO₄/H₂SO₄.
+88|Both π bonds of C≡C go and C=O forms.
+89|Only ethyne gives an aldehyde; other alkynes give ketones.
+90|An enol forms first (Markovnikov).
+91|The enol turns at once into the keto form (tautomerism).
+92|This catalyst causes no addition to benzene.
+93|Cold for alkenes.
+94|The alkene dissolves.
+95|Cold conc. H₂SO₄.
+96|Cold conc. H₂SO₄ adds by Markovnikov's rule.
+97|Alkynes react slowly with conc. H₂SO₄ giving several products.
+98|The electrophile SO₃ joins the ring.
+99|Oxidation and polymers
+100|Compound and cold dilute alkaline KMnO₄.
+101|Use an alkene.
+102|Baeyer's reagent acts on the π bond of C=C or C≡C.
+103|An alkane has no π bond.
+104|The purple colour fades, brown MnO₂ appears.
+105|Cold, dilute, alkaline KMnO₄ (Baeyer's reagent).
+106|One –OH joins each carbon (syn addition).
+107|Alkynes also decolourise Baeyer's reagent; the products depend on conditions.
+108|The delocalised π electrons of benzene are not that reactive.
+109|KMnO₄ + H⁺ (hot)
+110|Compound and acidic KMnO₄.
+111|Alkanes and benzene are not oxidised by KMnO₄ under normal conditions.
+112|Their bonds are too stable for this oxidiser.
+113|A 3° alcohol forms.
+114|The 3° C–H breaks and C–OH forms.
+115|Oxidation by KMnO₄ (NCERT: alkane with a 3° H).
+116|Alkanes usually resist oxidation.
+117|Exception: an alkane with a 3° H gives a 3° alcohol with KMnO₄.
+118|Hot acidic KMnO₄ cleaves C=C completely. Heat it.
+119|C=C and C–H break.
+120|Both =CH₂ ends become CO₂.
+121|The colour fades, CO₂ bubbles.
+122|C=C breaks completely.
+123|The =CH– end becomes an acid.
+124|The =CH₂ end becomes CO₂ + H₂O.
+125|The colour fades, acid forms.
+126|Both bonds of C=C break.
+127|C=C breaks completely, giving acid from each side.
+128|C≡C breaks to carboxylic acids or CO₂.
+129|O₃, then Zn/H₂O
+130|Compound, ozone, then Zn and water.
+131|C=C breaks completely and each carbon gets C=O.
+132|The products reveal the position of the double bond.
+133|O₃, then Zn / H₂O.
+134|Ozone adds to C=C forming an ozonide.
+135|Zn/H₂O splits the ozonide; Zn takes the spare O (ZnO).
+136|The ozonide breaks.
+137|Ozonolysis of alkynes gives dicarbonyls or acids.
+138|Benzene triozonide gives three glyoxal (OHC–CHO).
+139|Compound and catalyst.
+140|No clean polymer.
+141|A simple addition polymer of this compound is not taught in NCERT.
+142|Polymerisation needs high temperature, pressure and a catalyst.
+143|A long-chain solid.
+144|High temperature, pressure and catalyst.
+145|Many monomers open their π bonds and join.
+146|A red hot iron tube (873 K) is needed.
+147|Three π bonds open and a ring forms.
+148|Cyclic polymerisation: the route from aliphatic to aromatic.
+149|A red hot iron tube is needed.
+150|Compound and air.
+151|A flame is needed to burn it.
+152|Flame and heat.
+153|All C–C and C–H bonds break.
+154|Complete combustion releases much heat.
+155|With little O₂, carbon (soot) or CO forms.
+156|Acidic H and ring reagents
+157|Use ethyne or propyne (a terminal alkyne).
+158|To be acidic, H must be on an sp carbon (≡C–H).
+159|sp³ and sp² carbons are less electronegative and do not give up H⁺.
+160|The ≡C–H bond breaks.
+161|Terminal alkynes only. But-2-yne does not react.
+162|An sp carbon has 50% s-character and is more electronegative.
+163|So the H of ≡C–H is acidic.
+164|Compound and sodamide.
+165|The amide ion is a strong base.
+166|Compound and ammoniacal silver nitrate.
+167|≡C–H bonds break.
+168|Both acidic H are replaced by Ag.
+169|Disilver acetylide, white precipitate
+170|There is only one acidic H.
+171|For a terminal alkyne use Na or NaNH₂.
+172|The C–H of a hydrocarbon is hardly acidic.
+173|Even a terminal alkyne is weaker than water, so OH⁻ cannot take its H⁺.
+174|Free radical nitration occurs in the vapour phase at high temperature; this NCERT unit does not count it for small alkanes.
+175|Small alkanes do not nitrate under normal conditions.
+176|An ionic electrophile cannot break the C–H bond.
+177|Oxidation and addition.
+178|Alkenes and alkynes give mixtures with concentrated acids.
+179|A yellow oil with an almond-like smell.
+180|Conc. HNO₃ + conc. H₂SO₄, warm (about 323–333 K).
+181|H₂SO₄ acts as acid and HNO₃ as base, giving NO₂⁺.
+182|NO₂⁺ joins the ring, then H⁺ leaves.
+183|This is electrophilic aromatic substitution.
+184|This compound has no benzene ring.
+185|1-Chloropropane also gives isopropylbenzene (carbocation rearrangement).
+186|AlCl₃ generates CH₃⁺.
+187|The acylium ion CH₃CO⁺ is the electrophile.

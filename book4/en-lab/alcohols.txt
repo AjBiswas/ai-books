@@ -1,0 +1,395 @@
+0|Alcohols, Phenols and Ethers
+1|Pick a compound, mix anything, and see which bond breaks.
+2|Make a yellow precipitate
+3|Make a white precipitate
+4|Find the test that gives a violet colour
+5|Try to oxidise the 3° alcohol and see what happens
+6|Make an ether from ethanol
+7|Cleave anisole with HI
+8|Dry alcohol and a small piece of sodium.
+9|Room temperature. No water at all (Na reacts violently with water).
+10|Reacts at once. Bubbles of H₂.
+11|The O–H bond breaks and a new group joins O.
+12|The O–H bond breaks; here the alcohol gives up H like an acid. Rate: methanol > 1° > 2° > 3°, because alkyl groups make O–H less acidic.
+13|Slow reaction. Bubbles of H₂.
+14|Bubbles of H₂.
+15|The O–H bond of phenol breaks.
+16|Phenol is more acidic than an alcohol.
+17|Resonance spreads the negative charge of phenoxide over the ring, so it is stable.
+18|No change.
+19|To cleave an ether use hot conc. HI or HBr.
+20|An ether has no O–H bond: oxygen has carbon on both sides.
+21|So there is no acidic H to give.
+22|The C–O bond is strong and this reagent cannot break it.
+23|Dry alcohol and potassium.
+24|Room temperature, away from water and air.
+25|Even faster than Na. Bubbles of H₂.
+26|Dry alcohol, Mg turnings and a little I₂ (to activate).
+27|Heat (reflux), no water.
+28|Nothing visible yet.
+29|Mg is less reactive than Na. It needs dry alcohol, a little I₂ and heat.
+30|Slow on heating. Bubbles of H₂.
+31|Heat is needed with Mg.
+32|Dry alcohol and Al.
+33|Heat. The oxide layer on Al must be removed.
+34|Al is covered by an oxide layer. Heat is needed.
+35|Heat is needed with Al.
+36|Alcohol and zinc dust.
+37|No reaction at room temperature or on heating.
+38|Use Na or K: H₂ comes off at once. Heating phenol with zinc dust gives benzene, but that is a reaction of phenol.
+39|Zn is less reactive than Na, K and Mg.
+40|An alcohol is a very weak acid (pKa about 16), so O–H gives very little H⁺.
+41|With so little H⁺, Zn cannot release H₂.
+42|It must be heated with zinc dust.
+43|Benzene is formed.
+44|The C–O bond breaks and H takes its place on the ring.
+45|Zn removes the oxygen from phenol (reduction).
+46|Alcohol vapour and hot copper.
+47|The Cu catalyst works at 573 K.
+48|H₂ gas and a sharp smell.
+49|O–H and the alpha C–H bonds break. A C=O double bond forms.
+50|Dehydrogenation: two H leave and C=O forms.
+51|A gas is given off.
+52|C–O and a neighbouring C–H bond break. A C=C double bond forms.
+53|A 3° alcohol has no alpha H, so dehydration happens instead of dehydrogenation. A JEE/NEET favourite.
+54|Water
+55|Use a 1° or 2° alcohol.
+56|Dehydrogenation over Cu at 573 K needs an H on the alpha carbon.
+57|The OH carbon of phenol has no H.
+58|Hot conc. HI or HBr cleaves the C–O bond of an ether.
+59|Ethers are among the least reactive functional groups.
+60|Dehydrogenation needs both an O–H and an alpha C–H.
+61|Alcohol and aqueous NaOH.
+62|To make an alkoxide use Na, K or NaH. Phenol does react with NaOH because phenoxide is resonance stabilised.
+63|If it reacted it would give: alcohol + OH⁻ ⇌ alkoxide + H₂O.
+64|Methanol and water are about equally acidic, so the equilibrium does not go to completion and no product can be isolated.
+65|The alkyl group pushes electrons (+I), making the alkoxide even less stable.
+66|This alcohol is a weaker acid than water. The alkoxide is a stronger base than OH⁻, so the equilibrium stays with the reactants.
+67|Phenol dissolves to a clear solution.
+68|An alcohol does not react with NaOH, phenol does. This is a standard distinction question.
+69|Phenol (pKa 10) is a stronger acid than water (pKa 15.7).
+70|The phenoxide ion is resonance stabilised.
+71|Alcohol and NaHCO₃ solution.
+72|No bubbles.
+73|Use a carboxylic acid: CO₂ bubbles appear. This test separates acids from alcohols.
+74|NaHCO₃ releases CO₂ only with an acid stronger than carbonic acid (pKa 6.4).
+75|The pKa of an alcohol is about 16, far weaker than carbonic acid.
+76|So HCO₃⁻ gets no H⁺.
+77|Use a carboxylic acid or picric acid: CO₂ is released.
+78|Phenol (pKa 10) is a weaker acid than carbonic acid (pKa 6.4).
+79|So it cannot give H⁺ to HCO₃⁻ and release CO₂.
+80|Dry alcohol and NaH.
+81|Dry ether or THF, no water.
+82|H⁻ is a very strong base; it pulls off the H of O–H.
+83|H⁻ is a strong base.
+84|Alcohol and CH₃MgBr (methylmagnesium bromide).
+85|Bubbles of methane.
+86|A Grignard reagent reacts first with the acidic H. So alcohols cannot be solvents for Grignard reactions.
+87|The Grignard reagent reacts with the acidic H of phenol.
+88|Use an alcohol, water or a carbonyl compound: the Grignard reagent will react.
+89|An ether has no acidic H.
+90|The ether oxygen donates a lone pair and stabilises Mg, which is why Grignard reagents are made in ether.
+91|Halogen reagents
+92|Alcohol and Lucas reagent (conc. HCl + anhydrous ZnCl₂).
+93|3° and 2°: room temperature. 1° and methanol: heat. ZnCl₂ is the Lewis acid catalyst.
+94|No turbidity at room temperature. In the Lucas test this identifies a 1° alcohol. Heat it.
+95|Turbidity on heating.
+96|The C–O bond breaks and a new atom or group joins carbon.
+97|The C–O bond breaks. The more stable the carbocation, the faster: 3° > 2° > 1°.
+98|Turbidity in about 5 minutes.
+99|The C–O bond of phenol is removed only by heating with zinc dust (giving benzene).
+100|In phenol, O is joined to an sp² carbon of the ring.
+101|A lone pair on O is in resonance with the ring, so C–O has double-bond character.
+102|This bond does not break easily, and the phenyl cation is very unstable.
+103|Use hot conc. HI instead of HCl.
+104|HCl is much less reactive than HI and HBr (HI > HBr > HCl).
+105|Alcohol and HBr (or NaBr + conc. H₂SO₄).
+106|Methanol, 1° and 2° need heat.
+107|A separate layer forms.
+108|The C–O bond breaks and Br joins.
+109|Cleaving the C–O bond of an ether needs concentrated acid and a high temperature.
+110|Two alkyl halides form a separate layer.
+111|Both C–O bonds break and two C–X bonds form.
+112|O is protonated, then X⁻ attacks carbon (SN2).
+113|With excess HX and heat, the ethanol formed also becomes halide.
+114|Phenol and CH₃Br.
+115|The O–CH₃ bond breaks; the aryl–O bond survives.
+116|C₆H₅Br is never formed here. This is the most commonly set trap.
+117|The aryl–O bond has partial double-bond character, so O–CH₃ breaks.
+118|X⁻ attacks the small CH₃ by SN2.
+119|Alcohol, excess HI and red phosphorus.
+120|This reduction needs heat.
+121|An alkane is formed.
+122|Strong reduction: H replaces OH. Red P turns I₂ back into HI.
+123|Heat is needed.
+124|No single equation: a mixture forms
+125|The ether is cleaved and then reduced.
+126|Bonds break and form in several places, so there is no single product.
+127|HI cleaves C–O, and red P/HI may reduce the iodide further.
+128|Dry alcohol and PCl₅.
+129|Room temperature, no water.
+130|White fumes of HCl.
+131|Cl replaces OH.
+132|Cl replaces OH. A 3° alcohol may also give some alkene (elimination).
+133|To make chlorobenzene use benzene + Cl₂ / FeCl₃, or a diazonium salt + CuCl.
+134|The C–O bond of phenol is partly double; Cl cannot easily replace it.
+135|PCl₅ gives very little chlorobenzene; the main product is triphenyl phosphate.
+136|C–O bonds break and C–Cl bonds form.
+137|Hot PCl₅ cleaves the C–O bond of the ether.
+138|Use hot conc. HI.
+139|The aryl–O bond of anisole is very strong.
+140|PCl₅ does not break it under normal conditions.
+141|Alcohol and PCl₃ (3 : 1 mole).
+142|Gently warm, no water.
+143|A new compound forms.
+144|PCl₃ needs an –OH group to replace.
+145|Alcohol and PBr₃ (3 : 1 mole). PBr₃ is often made in the flask from red P + Br₂.
+146|No water.
+147|Br replaces OH.
+148|Br replaces OH. A 3° alcohol may also give some alkene (elimination).
+149|PBr₃ needs an –OH group.
+150|Alcohol and SOCl₂ (thionyl chloride).
+151|Often with pyridine, reflux.
+152|Two gases are given off.
+153|Best method: both by-products are gases, so the chloride is pure.
+154|Best method: both by-products are gases, so the chloride is pure. A 3° alcohol may also give some alkene (elimination).
+155|SOCl₂ needs an –OH group.
+156|Alcohol and bromine water.
+157|The brown-orange colour of bromine stays.
+158|Use an alkene (such as ethene) or phenol: bromine water is decolourised. Phenol also gives a white precipitate.
+159|Br₂ adds to C=C or C≡C. This alcohol has only single bonds.
+160|It also has no electron-rich benzene ring where substitution could occur.
+161|Bromine water is decolourised and a white precipitate forms.
+162|A ring C–H bond breaks and a new group joins that carbon (electrophilic substitution).
+163|Bromine water gives tribromo; cold CS₂ or CHCl₃ gives monobromo.
+164|–OH strongly activates the ring.
+165|In water the even more reactive phenoxide ion forms. Br enters both ortho positions and the para position.
+166|2,4,6-Tribromophenol, white precipitate
+167|Use anisole or phenol.
+168|The ether has no C=C and no activated ring.
+169|Br₂ has nowhere to attack.
+170|The colour of bromine disappears.
+171|–OCH₃ activates the ring and bromination occurs. For a clean product Br₂ in CH₃COOH is used.
+172|Alcohol, I₂ and NaOH solution (or NaOI).
+173|Gently warm (about 333 K).
+174|No yellow precipitate.
+175|Use ethanol, propan-2-ol, ethanal or propanone: yellow CHI₃ forms.
+176|The iodoform test needs a CH₃–CH(OH)– group (or CH₃CO–).
+177|Methanol has no CH₃ on the alpha carbon. It oxidises to HCHO, which has no CH₃CO–.
+178|Yellow precipitate (iodoform).
+179|A carbon–carbon bond breaks: the CH₃ part becomes CHI₃, the rest a sodium salt.
+180|CH₃–CH(OH)– first becomes CH₃CO–, then the CH₃ part leaves as CHI₃.
+181|Triiodomethane (iodoform), yellow precipitate
+182|This 3° alcohol has CH₃ groups but no H on the alpha carbon, so I₂ + NaOH cannot oxidise it to CH₃CO–.
+183|No yellow CHI₃ forms.
+184|Use ethanol, propan-2-ol, propanone or acetophenone.
+185|Iodoform formation needs a CH₃CO– or CH₃CH(OH)– group.
+186|Phenol has no CH₃ group.
+187|Iodoform needs a CH₃CO– or CH₃CH(OH)– group.
+188|Acids and ester makers
+189|Excess alcohol and conc. H₂SO₄.
+190|Sweet smell of an ether.
+191|The O–H of one molecule and the C–O of another break. A new C–O bond joins them.
+192|Two alcohol molecules join (SN2) and an ether forms.
+193|A gas is given off (alkene).
+194|Conc. H₂SO₄, heat. NCERT: 85% H₃PO₄ at 440 K gives the same alkene.
+195|OH and an H from the neighbouring (beta) carbon leave and C=C forms. Ease: 3° > 2° > 1°, due to carbocation stability. For 2° and 3° the alkene, not the ether, is the main product.
+196|A 3° alcohol dehydrates under mild conditions. NCERT: 20% H₃PO₄, 358 K.
+197|Phenol is sulphonated.
+198|Phenol does not dehydrate: there is no way to remove H₂O from the ring.
+199|Conc. H₂SO₄ sulphonates the ring.
+200|Hydroxybenzenesulphonic acid (o- or p-)
+201|Cleave the C–O bond with hot conc. HI.
+202|The ether dissolves in conc. H₂SO₄ forming an oxonium salt.
+203|Adding water gives the same ether back; no new compound.
+204|Sulphonation occurs.
+205|A mixture of o- and p-sulphonic acids forms on the activated ring.
+206|Alcohol and excess conc. H₂SO₄.
+207|A new compound on heating.
+208|Methanol has no beta carbon, so no alkene is possible.
+209|OH and an H from the neighbouring (beta) carbon leave and C=C forms. Ease: 3° > 2° > 1°, due to carbocation stability.
+210|Alcohol, ethanoic acid and a few drops of conc. H₂SO₄.
+211|Heat. The reaction is reversible (⇌); removing water gives more ester.
+212|Esterification is slow. Heat with conc. H₂SO₄.
+213|A fruity sweet smell.
+214|The H of O–H leaves and the acetyl group CH₃CO joins O. An ester forms.
+215|The H of O–H leaves and the acetyl group CH₃CO joins O. An ester forms. For 3°, crowding makes the yield very low.
+216|Heat with conc. H₂SO₄ is needed.
+217|An ester forms (slowly).
+218|The O of phenol attacks the acyl group. Acid chlorides or anhydrides work better.
+219|Use an alcohol or phenol to make an ester.
+220|Alcohol and ethanoic anhydride.
+221|A little acid or pyridine as catalyst.
+222|Sweet smell.
+223|A sweet-smelling ester.
+224|Acetylation of salicylic acid gives aspirin.
+225|Acetylation: the H of O–H leaves and CH₃CO joins.
+226|Alcohol, ethanoyl chloride and pyridine.
+227|Sweet smell. Pyridine absorbs the HCl.
+228|An ester forms.
+229|Pyridine removes HCl and pushes the reaction forward.
+230|Use an alcohol or phenol for an ester. Ring acylation of anisole needs AlCl₃.
+231|Oxidising and reducing
+232|Alcohol and PCC (pyridinium chlorochromate).
+233|CH₂Cl₂ solvent, no water. That is why the aldehyde is not oxidised further.
+234|Orange PCC turns brown.
+235|The H of O–H and an alpha C–H leave and C=O forms.
+236|A 1° alcohol gives an aldehyde.
+237|A 2° alcohol gives a ketone, which is not easily oxidised further.
+238|The colour does not change.
+239|Use a 1° or 2° alcohol. Over Cu at 573 K a 3° alcohol gives an alkene.
+240|Oxidation removes the H of O–H and an H of the alpha carbon, then C=O forms.
+241|The alpha carbon of this 3° alcohol has no H; all three places hold CH₃.
+242|Making C=O would need a C–C bond to break, which does not happen here.
+243|Oxidise phenol with chromic acid: benzoquinone forms.
+244|PCC oxidises the alpha C–H of 1° and 2° alcohols.
+245|PCC offers an ether no easy route to oxidation.
+246|Alcohol, K₂Cr₂O₇ and dilute H₂SO₄.
+247|Faster on heating. Orange Cr₂O₇²⁻ becomes green Cr³⁺.
+248|Orange turns green. CO₂ is given off.
+249|All C–H, C–C and C–O bonds break. CO₂ and H₂O form.
+250|First HCHO, then HCOOH, and HCOOH is oxidised on to CO₂.
+251|Orange turns green. Vinegar-like smell.
+252|O–H and alpha C–H bonds break and C=O forms. Then another OH joins that carbon: –COOH.
+253|A 1° alcohol first gives the aldehyde, which a strong oxidiser turns into the acid.
+254|Orange turns green.
+255|Note: under very harsh hot acidic conditions an alkene forms first and is then cut into smaller carbonyl compounds.
+256|The orange colour changes to a darker one.
+257|O–H and the para C–H bonds break and two C=O form.
+258|Chromic acid oxidises phenol to the conjugated diketone benzoquinone.
+259|Ethers are not oxidised under normal conditions.
+260|Alcohol, KMnO₄ and dilute H₂SO₄.
+261|Heat. Purple MnO₄⁻ becomes nearly colourless Mn²⁺.
+262|Heat is needed here.
+263|The purple colour disappears. CO₂ is given off.
+264|The purple colour disappears. Vinegar-like smell.
+265|The purple colour disappears.
+266|The purple colour fades.
+267|A strong oxidiser starts to break the ring itself.
+268|LiAlH₄ and an alcohol (a case of accidental mixing).
+269|Room temperature. LiAlH₄ is always kept in dry ether.
+270|Brisk H₂ bubbles.
+271|The alcohol is not reduced, but its acidic H gives H₂ with hydride. That is why LiAlH₄ is used in dry ether.
+272|The acidic O–H gives H₂ with hydride. The ring is not reduced.
+273|Alcohol, H₂ gas and Ni.
+274|Ni catalyst; even heat or pressure does nothing.
+275|Use an aldehyde or ketone: H₂ + Ni gives an alcohol. To turn an alcohol into an alkane use HI + red P.
+276|H₂ + Ni adds H to multiple bonds such as C=C, C≡C and C=O.
+277|An alcohol has only single bonds, so there is no place to add H.
+278|A C–O single bond does not break in this hydrogenation.
+279|Hydrogenating the ring needs heat and pressure.
+280|Cyclohexanol forms.
+281|H adds to the three C=C of the ring.
+282|At high temperature and pressure over Ni even the aromatic ring is hydrogenated.
+283|A C–O single bond does not break in catalytic hydrogenation.
+284|Alcohol and water.
+285|A clear, single-layer mixture.
+286|An alcohol is made from alkene + H₂O (acid catalyst); that runs in the other direction.
+287|Small alcohols mix with water in all proportions because of hydrogen bonding.
+288|Dissolving is a physical change; no new compound forms.
+289|H⁺ is exchanged, but the same molecules result.
+290|Phenol is only slightly soluble in water: the large ring cannot hydrogen bond with water.
+291|It ionises very slightly but no new stable compound forms.
+292|Mostly a separate layer.
+293|With dilute acid, pressure and heat an ether hydrolyses slowly.
+294|An ether forms some hydrogen bonds with water and dissolves a little.
+295|Water does not break the C–O bond under normal conditions.
+296|O₂ (burn)
+297|Alcohol and air (O₂).
+298|Flame. Combustion is complete only with enough O₂.
+299|Burning needs a flame. Press Heat.
+300|Blue flame, CO₂ and water.
+301|Complete combustion: all C–C and C–H bonds break.
+302|Slowly turns pink or brown in air.
+303|O₂ of air slowly oxidises phenol to a mixture of coloured quinones.
+304|Sooty flame.
+305|All bonds break.
+306|Complete combustion. With little air, black smoke of carbon.
+307|Nothing visible, but dangerous.
+308|In air and light an ether slowly forms explosive peroxides. So it is kept closed in dark bottles.
+309|A brisk flame.
+310|Ether is highly flammable.
+311|A sooty flame.
+312|Compound and conc. hydroiodic acid.
+313|Alcohol: room temperature to gentle warming. Ether: high temperature.
+314|A separate layer of alkyl iodide.
+315|The C–O bond breaks and I joins. HI is the most reactive hydrogen halide.
+316|Phenol and CH₃I.
+317|C₆H₅I is never formed here. This is the most commonly set trap.
+318|Phenol and ring reagents
+319|Compound and Br₂ in CS₂ (or CHCl₃).
+320|Low temperature (273 K).
+321|Use phenol or anisole.
+322|This reaction occurs on a benzene ring or a phenoxide ion.
+323|This alcohol has no ring.
+324|A monobromophenol forms.
+325|In a weakly polar solvent no phenoxide forms, so only one Br enters. No Lewis acid is needed.
+326|o-Bromophenol and p-Bromophenol (mostly para)
+327|Br₂ needs a C=C or an activated ring to attack.
+328|Br₂ in ethanoic acid, no FeBr₃.
+329|–OCH₃ activates the ring so much that FeBr₃ is not needed.
+330|Compound and dilute nitric acid.
+331|Use phenol.
+332|An alcohol gives no clean reaction with dilute HNO₃ at this temperature.
+333|Yellow-brown o- and p-nitrophenol.
+334|o-Nitrophenol is steam volatile (intramolecular H-bond); the p isomer is not (intermolecular H-bonds).
+335|–OH increases electron density at ortho and para.
+336|o-Nitrophenol and p-Nitrophenol
+337|Dilute HNO₃ does not react with an ether.
+338|Slow nitration.
+339|For clean nitration of anisole use conc. HNO₃ + H₂SO₄.
+340|Compound, conc. HNO₃ and conc. H₂SO₄.
+341|Nitrating mixture with temperature control.
+342|A violent, dangerous reaction.
+343|Conc. HNO₃ oxidises an alcohol and may form a nitrate ester. This is not done in the lab.
+344|Yellow picric acid.
+345|Conc. HNO₃ nitrates all three activated positions. The yield is poor.
+346|Violent, dangerous oxidation.
+347|The nitrating mixture oxidises the ether.
+348|o- and p-nitroanisole.
+349|–OCH₃ is an ortho/para director.
+350|o-Nitroanisole and p-Nitroanisole
+351|Compound, chloroform and aqueous NaOH; then dilute acid.
+352|About 340 K, then H⁺.
+353|Use phenol: salicylaldehyde forms.
+354|An alcohol has no ring, so there is no place for –CHO.
+355|Salicylaldehyde (after adding acid).
+356|The electrophile is :CCl₂. With CCl₄ salicylic acid is obtained.
+357|CHCl₃ + NaOH make the electrophile :CCl₂ (dichlorocarbene), which attacks ortho.
+358|For Reimer-Tiemann use phenol (a free –OH is needed).
+359|NaOH, CO₂, then H⁺
+360|Compound, NaOH, CO₂ gas and dilute acid.
+361|About 400 K and 4–7 atm, then H⁺.
+362|Use phenol: salicylic acid forms.
+363|An alcohol does not give a phenoxide-like ion with NaOH.
+364|Phenoxide is more reactive than phenol, so even weak CO₂ attacks it.
+365|Use phenol for the Kolbe reaction.
+366|Compound and neutral FeCl₃ solution.
+367|The colour stays pale yellow.
+368|Use phenol: a violet colour appears.
+369|A violet colour needs a phenolic (enol) –OH.
+370|An alkoxide does not give such a stable coloured complex with Fe³⁺.
+371|Violet colour.
+372|Phenol forms a coloured complex with Fe³⁺. This is its identification test.
+373|Iron–phenol complex, violet colour
+374|Phenol gives the FeCl₃ test.
+375|Compound, NaOH and iodomethane.
+376|Gently warm.
+377|First make the alkoxide with Na, then add CH₃I (Williamson synthesis).
+378|An alcohol is not acidic enough for aqueous NaOH to make its alkoxide.
+379|Without the alkoxide the SN2 Williamson step cannot happen.
+380|Anisole forms.
+381|O–H and C–I bonds break and a new O–CH₃ bond forms.
+382|Phenoxide attacks CH₃I by SN2.
+383|Williamson needs an alkoxide or phenoxide.
+384|Compound, chloromethane and anhydrous AlCl₃.
+385|Use anisole or benzene.
+386|Friedel-Crafts needs an aromatic ring. AlCl₃ just complexes with the alcohol.
+387|Little and mixed product.
+388|AlCl₃ coordinates to the O of phenol, so Friedel-Crafts works poorly.
+389|Friedel-Crafts needs an aromatic ring.
+390|Friedel-Crafts alkylation: AlCl₃ generates the CH₃⁺ electrophile.
+391|4-Methylanisole (major) and 2-methylanisole
+392|Compound, ethanoyl chloride and anhydrous AlCl₃.
+393|With AlCl₃ both phenyl ester and ring acylation can occur.
+394|4-Methoxyacetophenone (major) and ortho isomer

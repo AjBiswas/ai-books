@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organic Chemistry topic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+<script src="lang.js"></script>
+<script src="progress.js"></script>
+</head>
+<body class="read">
+<main></main>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="lessons-alcohols.js"></script>
+<script src="lessons-alcohols2.js"></script>
+<script src="topics-u7.js"></script>
+<script src="pack.js"></script>
+<script src="unit-basics.js"></script>
+<script src="unit-hydrocarbons.js"></script>
+<script src="unit-haloalkanes.js"></script>
+<script src="unit-carbonyl.js"></script>
+<script src="unit-amines-bio.js"></script>
+<script src="english.js"></script>
+<script src="en-alcohols.js"></script>
+<script src="en-basics.js"></script>
+<script src="en-hydro-halo.js"></script>
+<script src="en-carbonyl-amine-bio.js"></script>
+<script>if (LANG === "en") applyEnglish();</script>
+<script>
+// pick the topic first, so its lab data and lessons load before drawing
+const id = new URLSearchParams(location.search).get("t");
+const TOPIC_ID = TOPICS[id] ? id : Object.keys(TOPICS)[0];
+const TOPIC = TOPICS[TOPIC_ID];
+document.title = TOPIC.title + ": Organic Chemistry";
+if (TOPIC.lab) document.write(`<script src="ch-${TOPIC.lab.chapter}.js"><\/script>`);
+</script>
+<script src="en-lab.js"></script>
+<script src="pictures.js"></script>
+<script src="teacher.js"></script>
+<script src="topic.js"></script>
+<script>renderTopic();</script>
+</body>
+</html>

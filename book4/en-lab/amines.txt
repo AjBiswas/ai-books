@@ -1,0 +1,163 @@
+0|Amines and Diazonium Salts
+1|What can the lone pair on N do? Tell 1°, 2° and 3° apart by tests.
+2|Do the foul-smell test (isocyanide)
+3|Make a diazonium salt from aniline
+4|Make an orange azo dye
+5|Identify the 3° amine with Hinsberg reagent
+6|Make benzene from the diazonium salt
+7|Acids, bases and alkyl/acyl reagents
+8|Compound and hydrochloric acid.
+9|A water-soluble salt.
+10|A new bond forms using the lone pair on N.
+11|NaOH gives the amine back: used for separation.
+12|An amine is a base: the lone pair on N takes H⁺.
+13|Alkyl groups raise the electron density on N by the +I effect.
+14|Aniline is a weak base (lone pair delocalised into the ring) but still forms a salt with HCl.
+15|For the diazonium salt try Sandmeyer, KI, H₃PO₂ or coupling reagents.
+16|In a diazonium salt N has no H and its lone pair is tied up.
+17|So it no longer behaves as a base or nucleophile like an amine.
+18|Compound and ethanoic acid.
+19|At room temperature an acid–base reaction occurs, not amide formation.
+20|Compound and NaOH solution.
+21|Use HCl: a salt forms.
+22|An amine is itself a base.
+23|NaOH is also a base; two bases do not undergo an acid–base reaction.
+24|The colour changes.
+25|In alkali the diazonium ion forms a diazotate. Coupling needs a mildly alkaline medium.
+26|Compound and water.
+27|The solution is slightly basic (red litmus turns blue).
+28|Add acid: a definite salt forms.
+29|The amine takes H⁺ from water and ionises slightly (equilibrium), making the solution basic.
+30|No new stable compound can be isolated.
+31|At ice temperature the salt is stable. Heat it.
+32|N₂ bubbles, phenol.
+33|C–N breaks, N₂ gas leaves and a new group joins the ring.
+34|Warm above 283 K.
+35|Above 283 K the diazonium salt hydrolyses.
+36|Compound and iodomethane.
+37|N–H breaks and a new group joins N.
+38|Alkylation continues to 2°, 3° and quaternary salts. HI forms a salt with another amine molecule.
+39|The amine is a nucleophile and attacks the alkyl halide by SN2.
+40|The lone pair on N attacks CH₃ by SN2.
+41|N now carries a positive charge.
+42|Acylation: the H of N–H is replaced by acetyl.
+43|Pyridine removes HCl and pushes the reaction forward.
+44|Use a 1° or 2° amine.
+45|A 3° amine has no H on N.
+46|Acylation requires an N–H to be removed.
+47|Compound and ethanoic anhydride.
+48|With pyridine.
+49|Aniline is acetylated first to reduce the activating power of –NH₂.
+50|Compound and benzoyl chloride.
+51|With a base.
+52|Benzoylation also needs N–H.
+53|Compound, benzenesulphonyl chloride and KOH.
+54|The product dissolves in alkali.
+55|1°: alkali soluble. 2°: insoluble. 3°: no reaction.
+56|The remaining H on the sulphonamide N is acidic, so it dissolves in alkali.
+57|N-Ethylbenzenesulphonamide (dissolves in alkali)
+58|The product does not dissolve in alkali.
+59|No H is left on N, so it is not acidic and does not dissolve in alkali.
+60|N,N-Diethylbenzenesulphonamide (insoluble in alkali)
+61|Making a sulphonamide needs N–H.
+62|It must be heated with ethanolic KOH.
+63|A very foul smell (isocyanide).
+64|Two N–H break and N≡C forms.
+65|Only 1° amines (aliphatic and aromatic).
+66|CHCl₃ + KOH give :CCl₂, which attacks N.
+67|Ethyl isocyanide (very foul smell)
+68|No foul smell.
+69|Use a 1° amine.
+70|The carbylamine test needs two H on N.
+71|A 2° amine does not have two H, so no isocyanide can form.
+72|A 3° amine does not have two H, so no isocyanide can form.
+73|Phenyl isocyanide (very foul smell)
+74|Compound, NaNO₂ and dilute HCl (HNO₂ forms in the flask).
+75|Brisk N₂ bubbles.
+76|C–N breaks and C–OH forms.
+77|The volume of N₂ is used to estimate amino acids.
+78|An aliphatic diazonium salt is very unstable.
+79|N₂ is lost at once and an alcohol forms.
+80|A yellow oily nitrosamine.
+81|A 2° amine gives an N-nitroso compound, not N₂.
+82|N-Nitrosodiethylamine (yellow oil)
+83|A salt, no gas.
+84|A 3° amine has no H on N, so only a salt forms.
+85|A solution of diazonium salt.
+86|N–H bonds break and N≡N forms.
+87|The temperature of 273–278 K is the key point.
+88|273–278 K (ice). Above this, phenol forms.
+89|The aromatic diazonium ion is briefly stabilised by resonance.
+90|Ring reagents
+91|Compound and bromine water.
+92|Use aniline: a white precipitate forms.
+93|An aliphatic amine has no aromatic ring or C=C.
+94|Bromine water finds no place to substitute.
+95|White precipitate.
+96|A ring C–H breaks and a new group joins (electrophilic substitution).
+97|For only one Br, acetylate first.
+98|–NH₂ strongly activates the ring.
+99|Br enters two ortho positions and one para position.
+100|2,4,6-Tribromoaniline, white precipitate
+101|Br may enter the ring or replace N₂.
+102|NCERT gives no equation for this pair. For clean bromobenzene use CuBr/HBr.
+103|Low temperature.
+104|Salt and oxidation.
+105|The amine first forms a salt with acid; oxidation may follow.
+106|Black tarry oxidation products along with nitro compounds.
+107|In direct nitration aniline gets oxidised.
+108|In strong acid the anilinium ion forms, which is meta directing, so much meta product appears.
+109|Sulphonation on heating.
+110|A salt forms.
+111|An aliphatic amine gives an ammonium sulphate type salt with H₂SO₄.
+112|A white salt.
+113|In the cold only an acid–base reaction.
+114|First anilinium hydrogensulphate.
+115|At 453–473 K it rearranges to the para-sulphonic acid.
+116|The anion may change.
+117|On heating the diazonium salt decomposes to a phenol-like mixture.
+118|Use benzene.
+119|Friedel-Crafts occurs on an aromatic ring.
+120|This amine has no ring, and N holds on to AlCl₃.
+121|First protect –NH₂ by acetylation.
+122|AlCl₃ is a Lewis acid and aniline a base.
+123|N forms a salt with AlCl₃ and becomes positive.
+124|That group strongly deactivates the ring.
+125|Diazonium reagents
+126|Compound and Cu₂Cl₂ in HCl.
+127|Cold to gently warm.
+128|First make the diazonium salt of aniline with NaNO₂ + HCl (273–278 K), then add this reagent.
+129|This reaction removes or uses a diazonium group (–N₂⁺).
+130|This amine has no diazonium group.
+131|Cu₂Cl₂/HCl: Sandmeyer. Cu powder/HCl: Gattermann. Sandmeyer gives better yield.
+132|Sandmeyer reaction: Cl is introduced with the help of Cu(I).
+133|Compound and Cu₂Br₂ in HBr.
+134|Compound, CuCN and KCN.
+135|Sandmeyer reaction. This cannot be made directly from chlorobenzene.
+136|Compound, copper powder and HCl.
+137|KI
+138|Compound and KI solution.
+139|C₆H₅N₂Cl + KI → C₆H₅I + KCl + N₂
+140|Direct iodination is difficult, hence this route.
+141|I⁻ needs no copper.
+142|HBF₄, then heat
+143|Compound and fluoroboric acid.
+144|The fluoroborate forms first; heat it to get fluorobenzene.
+145|First a precipitate of diazonium fluoroborate.
+146|On heating, the aryl fluoride.
+147|Compound and hypophosphorous acid.
+148|Cold.
+149|H₃PO₂ is a mild reducing agent and becomes H₃PO₃.
+150|Compound and ethanol.
+151|Benzene and ethanal.
+152|Ethanol reduces and is itself oxidised.
+153|Compound and alkaline phenol.
+154|The para C–H of phenol breaks and a new C–N bond forms.
+155|Coupling: the diazonium ion is a weak electrophile.
+156|It joins the para carbon of phenol. N₂ is not lost.
+157|4-Hydroxyazobenzene (orange dye)
+158|Compound and aniline.
+159|A yellow dye.
+160|The para C–H breaks and C–N forms.
+161|Coupling at the para carbon of aniline.
+162|4-Aminoazobenzene (yellow dye)
