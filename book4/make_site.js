@@ -23,7 +23,7 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "point-anim.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
@@ -39,12 +39,12 @@ document.addEventListener("click", e => {
 });
 return { get, make };
 })();
-`;
+${read("ask-ai.js")}`;
 
 // ---------- load the data in both languages ----------
 const quiet = () => {};
 const win = {};
-new Function("window", "document", "addEventListener", "location", bundle)(win, { addEventListener: quiet }, quiet, { hash: "" });
+new Function("window", "document", "addEventListener", "location", "MutationObserver", bundle)(win, { addEventListener: quiet }, quiet, { hash: "" }, class { observe() {} });
 const hi = win.Chem.make("hi"), en = win.Chem.make("en");
 
 // ---------- chapter list: for each NCERT unit its topics, then the notes, then the lab ----------
@@ -64,14 +64,13 @@ UNITS.forEach((u, part) => {
   chapters.push({ kind: "notes", id: u[3], part });
   chapters.push({ kind: u[4] === "mechanisms" ? "mech" : "lab", id: u[4], part });
 });
-chapters.push({ kind: "map", id: "map", part: UNITS.length });
-hi.PAPERS.filter(([id]) => hi.PYQ.some(p => p.year === id)).forEach(([id]) => chapters.push({ kind: "pyq", id, part: UNITS.length + 1 }));
+// polymers and everyday chemistry sit with the unit chapters, right after Biomolecules
+Object.keys(hi.TOPICS).filter(k => hi.TOPICS[k].ncert === "Exam extras").forEach(id => chapters.push({ kind: "topic", id, part: UNITS.length }));
+chapters.push({ kind: "map", id: "map", part: UNITS.length + 1 });
+hi.PAPERS.filter(([id]) => hi.PYQ.some(p => p.year === id)).forEach(([id]) => chapters.push({ kind: "pyq", id, part: UNITS.length + 2 }));
 if (hi.PYQ.some(p => !hi.PAPERS.some(([id]) => id === p.year))) throw new Error("a question belongs to no paper");
 const paperName = id => hi.PAPERS.find(p => p[0] === id)[1];
-const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12 and JEE Main"], ["Asked in exams: extra topics", "Exam mein pooche gaye extra topics", "ISC and JEE"]];
-// the extra topics come last, so that adding a paper never moves a unit chapter or an earlier paper
-const EXTRA = UNITS.length + 2;
-Object.keys(hi.TOPICS).filter(k => hi.TOPICS[k].ncert === "Exam extras").forEach(id => chapters.push({ kind: "topic", id, part: EXTRA }));
+const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Polymers and everyday chemistry", "Polymers aur roz ki chemistry", "Class 12, asked in ISC and JEE"], ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12 and JEE Main"]];
 if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
 
 const nn = i => String(i + 1).padStart(2, "0");
@@ -111,6 +110,16 @@ function head(c) {
 }
 
 let sceneNo = 0;
+// Ask AI: one box per chapter; "Ask AI about this" buttons copy a point or a question into it.
+const ASKTHIS = `<button type="button" class="askthis">${bi("Ask AI about this", "Is par AI se pucho")}</button>`;
+const AIS = [["chatgpt", "ChatGPT"], ["gemini", "Gemini"], ["claude", "Claude"], ["perplexity", "Perplexity"]];
+const askBox = title => `<section class="askai" data-topic="${title.replace(/"/g, "&quot;")}">
+<h2>${bi("Doubt? Ask an AI", "Doubt hai? AI se pucho")}</h2>
+<label>${bi("Write your doubt about this chapter. Leave it empty to get the topic explained.", "Is chapter ka apna doubt likho. Khali chhodo to poora topic samjhayega.")}<textarea rows="3"></textarea></label>
+<div class="row">${AIS.map(([id, name]) => `<button type="button" data-ai="${id}">${name}</button>`).join("")}<button type="button" data-ai="share" hidden>${bi("Other app on this phone", "Phone ka koi aur app")}</button></div>
+<p class="askstate" aria-live="polite"></p>
+<p><small>${bi("What you write is sent to the service you choose, so do not add personal details. An AI can be wrong: check with NCERT or your teacher.", "Jo likhoge woh chuni hui service ko jata hai, isliye personal baatein mat likho. AI galat ho sakta hai: NCERT ya teacher se milao.")}</small></p>
+</section>`;
 const scene = (e, h, body) => `<div class="scene-title"><span class="sn">${++sceneNo}</span><h2>${bi(e, h)}</h2></div>\n${body}\n`;
 const quiz = {};
 
@@ -122,7 +131,7 @@ function topicBody(c, i) {
     `<p>${bi("Press <b>Teach me</b>. When a question appears, predict before you see.", "<b>Samjhao</b> dabao. Beech mein sawaal aaye to pehle andaza lagao.")}</p>` +
     H.lessons.map(k => `<h3>${bi(en.LESSONS[k].title, hi.LESSONS[k].title)}</h3><figure data-lesson="${k}"></figure>`).join(""));
   if (D.widgets.length) out += scene("See it another way", "Ek aur nazar se dekho", D.widgets.map((w, n) => `<figure data-widget="${n}"></figure>`).join(""));
-  out += scene("Go deeper", "Gehrai mein", `<ul class="deep">${D.points.map(p => `<li>${bi(p[0], p[1])}</li>`).join("")}</ul>`);
+  out += scene("Go deeper", "Gehrai mein", `<ul class="deep">${D.points.map((p, n) => `<li><span class="point">${bi(p[0], p[1])}</span><div class="row">${p[2] ? `<button type="button" class="watch" data-key="pt-${c.id}-${n}">${bi("▶ Watch it step by step", "▶ Ek-ek step dekho")}</button>` : ""}${ASKTHIS}</div>${p[2] ? "<figure hidden></figure>" : ""}</li>`).join("")}</ul>`);
   out += scene("Solved examples", "Solved examples", `<p>${bi("Try first, then open one step at a time.", "Pehle khud socho, phir ek-ek step kholo.")}</p>` +
     D.examples.map(x => `<div class="example"><p><b>${bi(x[0], x[1])}</b></p>${steps(x[2], "l-en")}${steps(x[3], "l-hi")}<button type="button" class="nextstep">${bi("Show next step", "Agla step dikhao")}</button></div>`).join(""));
   if (H.lab) out += scene("Try it yourself", "Khud karo", `<p>${bi("Pick a compound, then a reagent.", "Compound chuno, phir reagent.")}</p><div class="row" id="mc"></div><div class="row" id="mr"></div>
@@ -182,6 +191,7 @@ ${attempt(p)}
 <ul class="deep">${p.ans.map(a => `<li>${bi(a[0], a[1])}</li>`).join("")}</ul>
 ${p.note ? `<p class="tip">${bi(p.note[0], p.note[1])}</p>` : ""}
 <figure data-lesson="${p.key}"></figure>
+<div class="row">${ASKTHIS}</div>
 <p><a href="${fileOf("topic", p.topic)}">${bi("Revise this topic: " + en.TOPICS[p.topic].title, "Yeh topic dohrao: " + hi.TOPICS[p.topic].title)}</a></p>
 </div>`).join(""),
     mount: "Chem.get().mountPyq();"
@@ -232,6 +242,7 @@ chapters.forEach((c, i) => {
 </section>
 <article class="col">
 ${p.body}
+${askBox(H.t[0])}
 <nav class="pager">${link(i - 1, contents)}${link(i + 1, "")}</nav>
 </article>
 </div>`;

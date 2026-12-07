@@ -84,3 +84,10 @@
 .chem .attempt .verdict { font-weight: 600; margin: .4rem 0 0; }
 .chem .solve { border-left: 3px solid var(--amber); padding-left: .8rem; margin-top: .8rem; }
 @media (max-width: 640px) { .chem .solve { padding-left: .4rem; } }
+
+/* ask an AI, and the buttons under a point or a solved question */
+.chem .askai { border: 2px solid var(--amber); border-radius: 1rem; padding: .8rem 1rem; margin: 2rem 0 1rem; scroll-margin-top: 4rem; }
+.chem .askai h2 { margin: 0 0 .6rem; }
+.chem .askai textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--fig-bg); border: 2px solid var(--rule); border-radius: .6rem; padding: .6rem .75rem; margin: .4rem 0; resize: vertical; }
+.chem .askstate { font-weight: 600; margin: .3rem 0; }
+.chem button.askthis:not(.bar-btn):not([data-setlang]):not(.quiz button):not(.donebar button) { font-size: .85rem; min-height: 2rem; padding: .2rem .7rem; }

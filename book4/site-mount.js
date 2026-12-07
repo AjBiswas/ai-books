@@ -12,6 +12,11 @@ function mountTopic(id) {
     hidden[0].hidden = false;
     if (hidden.length === 1) b.remove();
   });
+  document.querySelectorAll("#app button.watch").forEach(b => b.onclick = () => {
+    const box = b.closest("li").querySelector("figure");
+    box.hidden = !box.hidden;
+    if (!box.hidden && !box.children.length) { box.dataset.lesson = b.dataset.key; teacher(box); }
+  });
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
 }
 
