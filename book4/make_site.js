@@ -23,7 +23,7 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
@@ -68,7 +68,7 @@ chapters.push({ kind: "map", id: "map", part: UNITS.length });
 hi.PAPERS.filter(([id]) => hi.PYQ.some(p => p.year === id)).forEach(([id]) => chapters.push({ kind: "pyq", id, part: UNITS.length + 1 }));
 if (hi.PYQ.some(p => !hi.PAPERS.some(([id]) => id === p.year))) throw new Error("a question belongs to no paper");
 const paperName = id => hi.PAPERS.find(p => p[0] === id)[1];
-const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12"]];
+const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12 and JEE Main"]];
 if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
 
 const nn = i => String(i + 1).padStart(2, "0");
@@ -170,7 +170,7 @@ function attempt(p) {
 function pyqBody(c) {
   const list = hi.PYQ.filter(p => p.year === c.id);
   return {
-    story: `<p>${bi(`The organic questions of the Chemistry paper ${paperName(c.id)}. Choose an option first; the explanation and the step-by-step animation open after that. Where the paper asks for a written answer, the options are made for this book. Answers and explanations are written for this book; they are not an official marking scheme.`, `Chemistry paper ${paperName(c.id)} ke organic sawaal. Pehle ek option chuno; uske baad explanation aur step-by-step animation khulega. Jahan paper likha hua jawab maangta hai, wahan options is kitab ke liye banaye gaye hain. Jawab aur explanation is kitab ke liye likhe gaye hain; yeh official marking scheme nahi hai.`)}</p>`,
+    story: `<p>${bi(`The organic questions of the Chemistry paper ${paperName(c.id)}. Choose an option first; the explanation and the step-by-step animation open after that. Where the paper asks for a written or numerical answer, the options are made for this book; options drawn as structures in the paper are written as names. Answers and explanations are written for this book; they are not an official marking scheme.`, `Chemistry paper ${paperName(c.id)} ke organic sawaal. Pehle ek option chuno; uske baad explanation aur step-by-step animation khulega. Jahan paper likha hua ya numerical jawab maangta hai, wahan options is kitab ke liye banaye gaye hain; paper ke drawing wale options naam mein likhe hain. Jawab aur explanation is kitab ke liye likhe gaye hain; yeh official marking scheme nahi hai.`)}</p>`,
     body: list.map(p => `
 <h2>${bi("Question", "Sawaal")} ${p.n} <small>[${p.marks} ${bi(p.marks > 1 ? "marks" : "mark", "marks")}]</small></h2>
 ${attempt(p)}

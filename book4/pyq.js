@@ -6,8 +6,15 @@ const PYQ = [];
 // Papers in the order of their chapters. Add new ones at the end, so existing chapter addresses stay the same.
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
-  [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"]];
+  [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"],
+  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"]];
 const paperName = id => PAPERS.find(p => p[0] === id)[1];
+// A multiple choice question (JEE): q = [en, hi], options as strings, right = 0..3, why = [[en, hi]...]
+function mcqQ(paper, no, topic, q, opts, right, why, steps, note, optsHi) {
+  const line = o => o.map((x, i) => `(${"abcd"[i]}) ${x}`).join(" "), hiOpts = optsHi || opts;
+  pyq(paper, no, 4, topic, [`${q[0]}<br>${line(opts)}`, `${q[1]}<br>${line(hiOpts)}`],
+    [[`(${"abcd"[right]}) ${opts[right]}`, `(${"abcd"[right]}) ${hiOpts[right]}`], ...why], steps, note);
+}
 function pyq(year, no, marks, topic, q, ans, steps, note) {
   const key = `pyq-${year}-${no.replace(/\W+/g, "")}`;
   const n = PYQ.filter(p => p.year === year).length + 1;   // shown to the student; `no` is the paper's own number
