@@ -6,7 +6,7 @@
 .tr-n { color: var(--ink-2); opacity: 0.6; min-width: 1.6rem; text-align: right; user-select: none; }
 .tr-line.cur { background: var(--signal-soft); border-left-color: var(--signal); }
 .tr-side { padding: 0.8rem 0.9rem; min-width: 0; }
-.tr-h { font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
+.tr-h { font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
 .tr-frames { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
 .tr-frame { border-radius: 12px; padding: 0.45rem 0.6rem; background: var(--well, var(--paper-2)); opacity: 0.75; }
 .tr-frame.top { opacity: 1; box-shadow: var(--lift-sm, none); background: var(--pill, var(--paper)); }
@@ -35,7 +35,7 @@
 .pybar .pyrun { background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); }
 .pybar .pyrun:disabled { opacity: 0.6; cursor: wait; }
 .pyhint { font: 0.75rem var(--font-mono); color: var(--ink-2); margin-left: auto; }
-.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
 .pyex .pyout { background: transparent; padding-top: 0.3rem; }
 .pyex .pyout.live { color: var(--signal); }
 .pyex .pyout.err { color: var(--amber); }

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "calculus/fonts.css"
+        ],
+        "createdAt": "2026-12-07T23:17:59.503Z",
+        "reason": "user asked calculus layout to match the other books, which use Roboto"
+      }
+    ]
+  }
+}

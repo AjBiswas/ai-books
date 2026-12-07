@@ -182,7 +182,7 @@
   --rule: #d9d9d9;
   --signal: #262626;      /* primary accent: charcoal, the soft mono look */
   --signal-soft: #e3e3e3;
-  --amber: #a86a00;       /* AI behaviour callouts */
+  --amber: #8f5a00;       /* AI behaviour callouts */
   --amber-soft: #f6ead2;
   --plum: #6b3f8f;        /* enterprise callouts */
   --plum-soft: #ece3f3;
@@ -412,7 +412,7 @@ td.n, th.n { text-align: right; font-family: var(--font-mono); }
 .chapters .ct { font-family: var(--font-display); font-weight: 600; min-width: 0; text-decoration: none; color: var(--ink); }
 .chapters .ct:hover { color: var(--signal); }
 .chapters .ct > span:not(.l-en):not(.l-hi) { display: block; font-family: var(--font-body); font-weight: 400; color: var(--ink-2); font-size: 0.92rem; }
-.chapters .st { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.1rem 0.45rem; border-radius: 2px; white-space: nowrap; }
+.chapters .st { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.45rem; border-radius: 2px; white-space: nowrap; }
 .st.ready { background: var(--signal); color: var(--paper); }
 .st.planned { border: 1px solid var(--rule); color: var(--ink-2); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2); }
@@ -535,7 +535,7 @@ h2 { scroll-margin-top: 4.5rem; }
 /* Soft mono theme, both modes: gradient page, heavy headings, pill controls and floating
    cards with soft shadows, round "knob" buttons. Colours come from the tokens below. */
 :root { --bg-top: #fafafa; --bg-mid: #f1f1f1; --bg: #ececec; --bar: #eeeeee; --bar-line: rgba(0, 0, 0, .06);
-  --chip: #7b7b7b; --chip-ink: #fff; --on-bg: #fff; --on-ink: #1c1c1c; --pill: #fff; --card: #fafafa;
+  --chip: #6f6f6f; --chip-ink: #fff; --on-bg: #fff; --on-ink: #1c1c1c; --pill: #fff; --card: #fafafa;
   --well: #efefef; --codehead: #dedede; --knob: #262626; --knob-ink: #fff; --mark: #dcdcdc; --sheet: #f3f3f3;
   --lift: 0 22px 48px -18px rgba(0, 0, 0, .28), 0 3px 10px rgba(0, 0, 0, .05);
   --lift-sm: 0 8px 22px -10px rgba(0, 0, 0, .3); }
@@ -659,7 +659,7 @@ pre { border: 0; border-radius: 16px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 
 .tr-n { color: var(--ink-2); opacity: 0.6; min-width: 1.6rem; text-align: right; user-select: none; }
 .tr-line.cur { background: var(--signal-soft); border-left-color: var(--signal); }
 .tr-side { padding: 0.8rem 0.9rem; min-width: 0; }
-.tr-h { font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
+.tr-h { font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.4rem; }
 .tr-frames { display: grid; gap: 0.5rem; margin-bottom: 0.9rem; }
 .tr-frame { border-radius: 12px; padding: 0.45rem 0.6rem; background: var(--well, var(--paper-2)); opacity: 0.75; }
 .tr-frame.top { opacity: 1; box-shadow: var(--lift-sm, none); background: var(--pill, var(--paper)); }
@@ -688,7 +688,7 @@ pre { border: 0; border-radius: 16px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 
 .pybar .pyrun { background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); }
 .pybar .pyrun:disabled { opacity: 0.6; cursor: wait; }
 .pyhint { font: 0.75rem var(--font-mono); color: var(--ink-2); margin-left: auto; }
-.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.68rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+.pyout-label { padding: 0.35rem 1rem 0; font: 600 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
 .pyex .pyout { background: transparent; padding-top: 0.3rem; }
 .pyex .pyout.live { color: var(--signal); }
 .pyex .pyout.err { color: var(--amber); }
