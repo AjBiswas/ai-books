@@ -1,6 +1,15 @@
 // Step-by-step animation for a "Go deeper" point: [topic, start of the English point, steps].
 // step = [English, Hinglish, molecule, board, arrows?]. Loaded after extras.js.
 // Adds the steps to the point (as p[2]) and makes a lesson named pt-<topic>-<number>.
+// also used by point-anim-*.js
+function animatePoints(A) {
+  for (const [id, start, steps] of A) {
+    const i = DEEP[id].points.findIndex(p => p[0].startsWith(start));
+    if (i < 0) throw new Error(`animation for a missing point: ${id} "${start}"`);
+    DEEP[id].points[i] = [DEEP[id].points[i][0], DEEP[id].points[i][1], steps.length];
+    LESSONS[`pt-${id}-${i}`] = { title: tr("Step by step", "Ek-ek step"), beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+  }
+}
 {
 const A = [
 ["x-polymers", "Low density polythene", [
@@ -92,10 +101,5 @@ const A = [
   ["Dry Ag₂O has no water: its oxygen joins two alkyl groups.", "Sookhe Ag₂O mein paani nahi: uski oxygen do alkyl jodti hai.", row("R O R"), "dry: ether"]]],
 ];
 
-for (const [id, start, steps] of A) {
-  const i = DEEP[id].points.findIndex(p => p[0].startsWith(start));
-  if (i < 0) throw new Error(`animation for a missing point: ${id} "${start}"`);
-  DEEP[id].points[i] = [DEEP[id].points[i][0], DEEP[id].points[i][1], steps.length];
-  LESSONS[`pt-${id}-${i}`] = { title: tr("Step by step", "Ek-ek step"), beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
-}
+animatePoints(A);
 }

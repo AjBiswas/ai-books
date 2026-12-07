@@ -3536,6 +3536,15 @@ more("rx-sn",
 // Step-by-step animation for a "Go deeper" point: [topic, start of the English point, steps].
 // step = [English, Hinglish, molecule, board, arrows?]. Loaded after extras.js.
 // Adds the steps to the point (as p[2]) and makes a lesson named pt-<topic>-<number>.
+// also used by point-anim-*.js
+function animatePoints(A) {
+  for (const [id, start, steps] of A) {
+    const i = DEEP[id].points.findIndex(p => p[0].startsWith(start));
+    if (i < 0) throw new Error(`animation for a missing point: ${id} "${start}"`);
+    DEEP[id].points[i] = [DEEP[id].points[i][0], DEEP[id].points[i][1], steps.length];
+    LESSONS[`pt-${id}-${i}`] = { title: tr("Step by step", "Ek-ek step"), beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+  }
+}
 {
 const A = [
 ["x-polymers", "Low density polythene", [
@@ -3627,13 +3636,485 @@ const A = [
   ["Dry Ag₂O has no water: its oxygen joins two alkyl groups.", "Sookhe Ag₂O mein paani nahi: uski oxygen do alkyl jodti hai.", row("R O R"), "dry: ether"]]],
 ];
 
-for (const [id, start, steps] of A) {
-  const i = DEEP[id].points.findIndex(p => p[0].startsWith(start));
-  if (i < 0) throw new Error(`animation for a missing point: ${id} "${start}"`);
-  DEEP[id].points[i] = [DEEP[id].points[i][0], DEEP[id].points[i][1], steps.length];
-  LESSONS[`pt-${id}-${i}`] = { title: tr("Step by step", "Ek-ek step"), beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+animatePoints(A);
 }
-}
+
+// Step animations for the "Go deeper" points of Class 11, Unit 8. Format and loader: point-anim.js.
+animatePoints([
+["b-structure", "Count σ and π", [
+  ["Take ethane. Every single bond is one σ bond: 6 C–H and 1 C–C.", "Ethane lo. Har single bond ek σ bond: 6 C–H aur 1 C–C.", row("CH₃ CH₃"), "7σ, 0π"],
+  ["In ethene the double bond is 1σ + 1π.", "Ethene mein double bond 1σ + 1π.", row("CH₂ CH₂", "="), "5σ, 1π"],
+  ["In ethyne the triple bond is 1σ + 2π.", "Ethyne mein triple bond 1σ + 2π.", row("CH CH", "#"), "3σ, 2π"]]],
+["b-structure", "Hybridisation shortcut", [
+  ["Carbon in methane has 4 σ bonds and no lone pair: total 4, so sp³.", "Methane ke carbon par 4 σ bond, lone pair nahi: total 4, yaani sp³.", row("H₃C H"), "4 → sp³"],
+  ["Carbon in ethene has 3 σ bonds: total 3, so sp².", "Ethene ke carbon par 3 σ bond: total 3, yaani sp².", row("CH₂ CH₂", "="), "3 → sp²"],
+  ["Carbon in ethyne has 2 σ bonds: total 2, so sp.", "Ethyne ke carbon par 2 σ bond: total 2, yaani sp.", row("CH CH", "#"), "2 → sp"],
+  ["Nitrogen in ammonia: 3 σ bonds + 1 lone pair = 4, so sp³.", "Ammonia ka nitrogen: 3 σ bond + 1 lone pair = 4, yaani sp³.", apart("NH₃"), "3 + 1 → sp³"]]],
+["b-structure", "In allene", [
+  ["The middle carbon of allene makes two double bonds. It is sp.", "Allene ka beech wala carbon do double bond banata hai. Woh sp hai.", row("CH₂ C CH₂", "=="), "middle C: sp"],
+  ["It has two unhybridised p orbitals at 90° to each other, one for each π bond.", "Iske do bache p orbital aapas mein 90° par hain, har π bond ke liye ek.", row("CH₂ C CH₂", "=="), "π ⊥ π"],
+  ["So the two H atoms of one end lie in a plane at 90° to the two H atoms of the other end.", "Isliye ek sire ke do H, doosre sire ke do H se 90° wale plane mein hote hain.", mol("a:C@1,1.4 b:C@2.4,1.4 c:C@3.8,1.4 h1:H@0,0.4 h2:H@0,2.4 h3:H↑@4.8,0.8 h4:H↓@4.8,2", "a=b b=c a-h1 a-h2 c-h3 c-h4"), "planes at 90°"]]],
+["b-structure", "A carbocation is sp²", [
+  ["Methyl cation: three bonds and an empty p orbital. sp² and flat.", "Methyl cation: teen bond aur ek khali p orbital. sp² aur flat.", apart("CH₃⁺"), "sp², planar"],
+  ["Methyl anion: three bonds and one lone pair. sp³ and pyramidal.", "Methyl anion: teen bond aur ek lone pair. sp³, pyramid jaisa.", apart("CH₃⁻"), "sp³, pyramidal"],
+  ["Methyl radical: three bonds and one single electron. It is nearly flat.", "Methyl radical: teen bond aur ek akela electron. Lagbhag flat.", apart("CH₃•"), "almost planar"]]],
+["b-naming", "The parent chain must contain", [
+  ["This molecule has a –COOH group and also a longer carbon path that misses it.", "Is molecule mein –COOH hai, aur ek lamba rasta bhi jo use chhod deta hai.", mol("c:COOH@0,0 a:CH@1.3,1 b:CH₂@2.6,1 d:CH₂@3.9,1 e:CH₃@5.2,1 f:CH₂@1.3,2.4 g:CH₃@2.6,2.4", "c-a a-b b-d d-e a-f f-g"), "which chain?"],
+  ["The chain must start at the COOH carbon. The longer path without it is rejected.", "Chain COOH ke carbon se shuru honi chahiye. Use chhodne wala lamba rasta nahi chalega.", row("COOH CH CH₂ CH₂ CH₃"), "pentanoic acid"],
+  ["What is left over is named as a branch: 2-ethylpentanoic acid.", "Jo bacha woh branch hai: 2-ethylpentanoic acid.", mol("c:COOH@0,1 a:CH@1.3,1 b:CH₂@2.6,1 d:CH₂@3.9,1 e:CH₃@5.2,1 f:C₂H₅@1.3,2.4", "c-a a-b b-d d-e a-f"), "2-ethylpentanoic acid"]]],
+["b-naming", "Carbon of –CHO", [
+  ["The carbon inside –CHO, –COOH or –CN belongs to the chain: count it.", "–CHO, –COOH ya –CN ka carbon chain ka hissa hai: use gino.", row("CH₃ CH₂ CHO"), "propanal: 3 C"],
+  ["It is at an end, so it is always C-1 and no number is written.", "Yeh sire par hota hai, isliye hamesha C-1 aur number nahi likhte.", row("CH₃ CH₂ COOH"), "propanoic acid"],
+  ["CH₃CH₂CN has three carbons: propanenitrile, not ethanenitrile.", "CH₃CH₂CN mein teen carbon: propanenitrile, ethanenitrile nahi.", row("CH₃ CH₂ C N", "--#"), "propanenitrile"]]],
+["b-naming", "With both C=C", [
+  ["This chain has a double bond at one end and a triple bond at the other.", "Is chain mein ek sire par double bond, doosre par triple bond hai.", row("CH₂ CH CH₂ C CH", "=--#"), "tie"],
+  ["Numbering from either end gives the locants 1 and 4.", "Dono taraf se number karne par locant 1 aur 4 hi aate hain.", row("CH₂ CH CH₂ C CH", "=--#"), "{1,4} = {1,4}"],
+  ["In a tie the double bond wins the lower number: pent-1-en-4-yne.", "Tie mein chhota number double bond ko: pent-1-en-4-yne.", row("CH₂ CH CH₂ C CH", "=--#"), "pent-1-en-4-yne"]]],
+["b-naming", "Compare locant sets", [
+  ["One way of numbering gives {2,7,8}, the other gives {3,4,9}.", "Ek taraf se {2,7,8}, doosri taraf se {3,4,9}.", apart("{2,7,8} {3,4,9}", 2.4), "two choices"],
+  ["Look only at the first numbers that differ: 2 against 3.", "Sirf pehla alag number dekho: 2 aur 3.", apart("2 3"), "2 < 3"],
+  ["So {2,7,8} is correct, although its sum, 17, is bigger than 16.", "Isliye {2,7,8} sahi, chahe uska jod 17, 16 se bada hai.", apart("{2,7,8}"), "first difference, not sum"]]],
+["b-isomer", "Degree of unsaturation", [
+  ["Take C₆H₆. A saturated open chain with 6 carbons would have 2×6 + 2 = 14 H.", "C₆H₆ lo. 6 carbon ki saturated khuli chain mein 2×6 + 2 = 14 H hote.", apart("C₆H₁₄"), "14 H"],
+  ["Eight H are missing. Each ring or π bond removes two.", "Aath H kam hain. Har ring ya π bond do H kam karta hai.", apart("C₆H₆"), "(14 − 6) / 2 = 4"],
+  ["Four: in benzene that is one ring and three π bonds.", "Chaar: benzene mein ek ring aur teen π bond.", apart("ring"), "1 ring + 3 π"]]],
+["b-isomer", "Ring and chain isomers", [
+  ["Propene is an open chain with one double bond: C₃H₆.", "Propene ek double bond wali khuli chain hai: C₃H₆.", row("CH₂ CH CH₃", "="), "C₃H₆"],
+  ["Cyclopropane is a three-carbon ring with only single bonds: also C₃H₆.", "Cyclopropane teen carbon ki ring, sirf single bond: yeh bhi C₃H₆.", mol("a:CH₂@1.2,0.4 b:CH₂@0.4,1.9 c:CH₂@2,1.9", "a-b b-c c-a"), "C₃H₆"],
+  ["Same formula, one ring and one chain: ring-chain isomers.", "Same formula, ek ring ek chain: ring-chain isomer.", apart("ring chain"), "ring ↔ chain"]]],
+["b-isomer", "Tautomers are", [
+  ["The keto form has C=O and an H on the next carbon.", "Keto form mein C=O hai aur bagal wale carbon par H.", row("CH₃ C CH₃", "-="), "keto form"],
+  ["That H moves to oxygen and the double bond shifts to C=C: the enol form.", "Woh H oxygen par jata hai aur double bond C=C ban jata hai: enol form.", mol("a:CH₂@0,1.4 b:C@1.3,1.4 o:OH@1.3,0 c:CH₃@2.6,1.4", "a=b b-o b-c"), "enol form"],
+  ["The two keep changing into each other. For propanone the keto form wins by far.", "Dono ek doosre mein badalte rehte hain. Propanone mein keto form bahut zyada.", apart("keto ⇌ enol"), "equilibrium"]]],
+["b-isomer", "A meso compound", [
+  ["Tartaric acid has two chiral carbons.", "Tartaric acid mein do chiral carbon hain.", row("COOH CHOH CHOH COOH"), "2 chiral C"],
+  ["In the meso form one half is the mirror image of the other.", "Meso form mein ek aadha doosre aadhe ka mirror image hai.", mol("a:COOH@1,0 b:C@1,1.1 c:C@1,2.4 d:COOH@1,3.5 e:OH@2.3,1.1 f:OH@2.3,2.4 g:H@0,1.1 h:H@0,2.4", "a-b b-c c-d b-e c-f b-g c-h"), "mirror plane in the middle"],
+  ["The two halves rotate light equally in opposite ways, so the total is zero.", "Dono aadhe light ko barabar ulti disha mein ghumate hain, isliye total zero.", apart("+θ −θ"), "optically inactive"]]],
+["b-intermediates", "Allylic and benzylic", [
+  ["The allyl cation has a positive carbon next to a double bond.", "Allyl cation mein positive carbon double bond ke bagal mein hai.", row("CH₂ CH CH₂⁺", "="), "CH₂=CH–CH₂⁺"],
+  ["The π electrons move over, and the charge appears at the other end.", "π electron khisakte hain aur charge doosre sire par dikhta hai.", row("CH₂⁺ CH CH₂", "-="), "⁺CH₂–CH=CH₂"],
+  ["Benzyl cation does the same with the ring. A spread charge is a stable charge.", "Benzyl cation ring ke saath yahi karta hai. Phaila hua charge stable hota hai.", arom("CH₂⁺"), "charge shared with the ring"]]],
+["b-intermediates", "Carbanion stability", [
+  ["A carbanion already has extra electrons on carbon.", "Carbanion ke carbon par pehle se extra electron hain.", apart("CH₃⁻"), "CH₃⁻ most stable"],
+  ["Alkyl groups push electrons towards it, which makes it worse.", "Alkyl group aur electron dhakelte hain, jisse halat bigadti hai.", row("CH₃ CH₂⁻"), "1°: less stable"],
+  ["Three alkyl groups push the most.", "Teen alkyl group sabse zyada dhakelte hain.", mol("c:C⁻@1.3,1.4 a:CH₃@0,1.4 b:CH₃@1.3,0 d:CH₃@2.6,1.4", "c-a c-b c-d"), "CH₃⁻ > 1° > 2° > 3°"]]],
+["b-intermediates", "Carbocations rearrange", [
+  ["A secondary cation forms next to a carbon that carries an H.", "Ek 2° cation bana, bagal ke carbon par H hai.", mol("a:CH₃@0,1.4 b:CMeH@1.4,1.4 c:CH⁺@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "2° cation"],
+  ["That H moves across with its electron pair: a hydride shift.", "Woh H apne electron pair ke saath khisakta hai: hydride shift.", mol("a:CH₃@0,2 b:CMe@1.4,2 h:H@1.4,0.5 c:CH⁺@2.8,2 d:CH₃@4.2,2", "a-b b-c c-d b-h"), "hydride shift", [["b-h", "c"]]],
+  ["The charge is now on a carbon with three alkyl groups: more stable.", "Ab charge teen alkyl wale carbon par hai: zyada stable.", mol("a:CH₃@0,1.4 b:C⁺Me@1.4,1.4 c:CH₂@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "3° cation"]]],
+["b-intermediates", "A transition state", [
+  ["Reactants climb an energy hill. The very top is the transition state.", "Reactant energy ki pahadi chadhte hain. Sabse upar transition state hai.", apart("A TS‡"), "top of hill"],
+  ["There bonds are half made and half broken. It cannot be taken out and bottled.", "Wahan bond aadhe bane, aadhe toote hote hain. Ise nikal kar rakh nahi sakte.", apart("HO···C···Br", 3), "half bonds"],
+  ["An intermediate sits in a dip between two hills. It lives for a short time and can sometimes be detected.", "Intermediate do pahadiyon ke beech gaddhe mein hota hai. Thodi der jeeta hai, kabhi pakda bhi ja sakta hai.", apart("TS₁ R⁺ TS₂"), "valley: intermediate"]]],
+["b-effects", "Order of influence", [
+  ["A group on a ring can pull through the σ bond and give through the π system.", "Ring par laga group σ bond se kheench sakta hai aur π system se de sakta hai.", arom("OH"), "−I and +R"],
+  ["In OH or NH₂, resonance wins: the ring becomes richer and reacts faster.", "OH ya NH₂ mein resonance jeetta hai: ring ameer hoti hai, tez react karti hai.", arom("NH₂"), "+R > −I"],
+  ["In halogens the pull wins for speed, so the ring is slower, but resonance still sends the new group ortho and para.", "Halogen mein speed ke liye kheench jeetti hai, ring dheemi; par resonance naya group ortho-para hi bhejta hai.", arom("Cl"), "slow, but o/p"]]],
+["b-effects", "Ortho effect", [
+  ["Put a group right next to –COOH on the benzene ring.", "Benzene ring par –COOH ke theek bagal mein ek group lagao.", arom("COOH", "CH₃"), "o-substituted"],
+  ["It pushes the –COOH out of the plane of the ring, so the ring no longer feeds electrons into it.", "Woh –COOH ko ring ke plane se bahar dhakelta hai, to ring use electron nahi de pati.", arom("COOH", "CH₃"), "twisted COOH"],
+  ["The acid gives up H⁺ more readily: usually stronger than the meta and para isomers.", "Acid H⁺ aasani se deta hai: aam taur par meta aur para se strong.", arom("COO⁻", "CH₃"), "o- is strongest"]]],
+["b-effects", "Resonance needs planarity", [
+  ["Resonance needs the p orbitals to stand parallel, side by side.", "Resonance ke liye p orbital parallel, bagal-bagal chahiye.", arom("NMe₂"), "flat: overlap"],
+  ["Bulky groups on both sides force the group to twist.", "Dono taraf bade group use ghumne par majboor karte hain.", arom("NMe₂", "Me", "", "Me"), "twisted"],
+  ["Now the orbitals do not overlap, and that resonance is lost.", "Ab orbital overlap nahi karte, aur woh resonance khatam.", arom("NMe₂", "Me", "", "Me"), "steric inhibition"]]],
+["b-effects", "Heat of hydrogenation", [
+  ["Adding H₂ to an alkene gives out heat. A stable alkene starts lower, so it gives out less.", "Alkene mein H₂ jodne par garmi nikalti hai. Stable alkene pehle se neeche hai, isliye kam nikalti hai.", apart("alkene H₂"), "less heat = more stable"],
+  ["But-1-ene has one alkyl group on the double bond.", "But-1-ene mein double bond par ek alkyl group.", row("CH₂ CH CH₂ CH₃", "="), "more heat"],
+  ["But-2-ene has two. More hyperconjugation, more stable, less heat.", "But-2-ene mein do. Zyada hyperconjugation, zyada stable, kam garmi.", row("CH₃ CH CH CH₃", "-="), "less heat"]]],
+["b-purify", "Choose by the property", [
+  ["One part evaporates easily and the other does not: sublimation or distillation.", "Ek aasani se udta hai, doosra nahi: sublimation ya distillation.", apart("camphor NaCl", 2), "volatility"],
+  ["One dissolves in a hot solvent and the impurity does not: crystallisation.", "Ek garam solvent mein ghulta hai, impurity nahi: crystallisation.", apart("solid solvent", 2), "solubility"],
+  ["Parts stick to a surface with different strength: chromatography.", "Hisse surface par alag taakat se chipakte hain: chromatography.", apart("dye paper", 2), "adsorption"]]],
+["b-purify", "A mixed melting point", [
+  ["You have an unknown solid and a known sample that melt at the same temperature.", "Ek anjaan solid aur ek pehchana sample same temperature par pighalte hain.", apart("unknown known", 2), "same m.p."],
+  ["Grind a little of both together and find the melting point of the mixture.", "Dono ko saath peeso aur mixture ka melting point nikalo.", apart("mixture"), "mix"],
+  ["Same and sharp: same compound. Lower and spread out: they are different.", "Wahi aur sharp: ek hi compound. Kam aur phaila hua: alag-alag.", apart("same? lower?", 2), "impurity lowers m.p."]]],
+["b-purify", "Azeotropes boil", [
+  ["Distil ethanol and water: the vapour becomes richer in ethanol.", "Ethanol-paani distil karo: bhaap mein ethanol badhta jata hai.", apart("C₂H₅OH H₂O", 2), "distil"],
+  ["At about 95% ethanol, the vapour has the same composition as the liquid.", "Lagbhag 95% ethanol par bhaap aur liquid ki banawat ek jaisi ho jati hai.", apart("95% 95%"), "vapour = liquid"],
+  ["So more distillation changes nothing. The last water is removed in another way, for example with a drying agent.", "Isliye aur distil karne se kuch nahi badalta. Bacha paani doosre tareeke se, jaise drying agent se, hatate hain.", apart("CaO H₂O"), "azeotrope"]]],
+["b-qual", "Lassaigne", [
+  ["Fusing with sodium turns carbon and nitrogen of the compound into NaCN.", "Sodium ke saath fuse karne par compound ke C aur N se NaCN banta hai.", apart("Na C N"), "Na + C + N → NaCN"],
+  ["NaCN with FeSO₄ and then Fe³⁺ gives Prussian blue.", "NaCN, FeSO₄ aur phir Fe³⁺ se Prussian blue deta hai.", apart("CN⁻ Fe²⁺ Fe³⁺"), "Prussian blue"],
+  ["Hydrazine has nitrogen but no carbon, so no CN⁻ forms: the test is negative.", "Hydrazine mein nitrogen hai par carbon nahi, CN⁻ nahi banta: test negative.", row("H₂N NH₂"), "no C, no CN⁻"]]],
+["b-qual", "Beilstein test", [
+  ["Heat a copper wire in a flame until it gives no colour.", "Copper wire ko flame mein tab tak garam karo jab tak rang na de.", apart("Cu CuO"), "clean wire"],
+  ["Touch the sample and heat again. A copper halide forms and is volatile.", "Sample lagakar phir garam karo. Copper halide banta hai jo udta hai.", apart("Cu X"), "CuX₂ forms"],
+  ["A green flame suggests halogen, but some other compounds also give it, so confirm with another test.", "Hari flame halogen ka ishara hai, par kuch aur compound bhi deti hain, isliye doosre test se pakka karo.", apart("green?"), "quick, not specific"]]],
+["b-qual", "Sulphuric acid is avoided", [
+  ["For sulphur, the sodium extract has S²⁻. We add lead acetate.", "Sulphur ke liye sodium extract mein S²⁻ hota hai. Lead acetate milate hain.", apart("S²⁻ Pb²⁺"), "PbS: black"],
+  ["The extract is first acidified with acetic acid.", "Pehle extract ko acetic acid se acidify karte hain.", apart("CH₃COOH"), "correct acid"],
+  ["H₂SO₄ would bring SO₄²⁻, and white PbSO₄ would confuse the result.", "H₂SO₄ se SO₄²⁻ aata, aur safed PbSO₄ natija bigad deta.", apart("Pb²⁺ SO₄²⁻"), "white PbSO₄ ✗"]]],
+["b-quant", "Convert gas volume", [
+  ["In Dumas method the N₂ is collected over water, so the gas also contains water vapour.", "Dumas method mein N₂ paani ke upar jama hoti hai, isliye usme bhaap bhi hai.", apart("N₂ H₂O"), "wet gas"],
+  ["Pressure of dry N₂ = total pressure − aqueous tension.", "Sookhi N₂ ka pressure = total pressure − aqueous tension.", apart("N₂"), "p = P − f"],
+  ["Then change the volume to STP: p₁V₁/T₁ = p₂V₂/T₂, and use 22400 mL = 28 g.", "Phir STP par badlo: p₁V₁/T₁ = p₂V₂/T₂, aur 22400 mL = 28 g lagao.", apart("STP"), "% N = 28 × V × 100 / (22400 × w)"]]],
+["b-quant", "In Kjeldahl", [
+  ["The nitrogen of the compound leaves as NH₃ and goes into a known amount of acid.", "Compound ki nitrogen NH₃ ban kar naape hue acid mein jati hai.", apart("NH₃ H⁺"), "NH₃ absorbed"],
+  ["HCl takes one NH₃ per molecule.", "HCl ka ek molecule ek NH₃ leta hai.", apart("HCl NH₃"), "1 : 1"],
+  ["H₂SO₄ has two H⁺, so it takes two NH₃.", "H₂SO₄ mein do H⁺, isliye do NH₃ leta hai.", apart("H₂SO₄ 2NH₃", 2), "1 : 2"]]],
+["b-quant", "Empirical formula", [
+  ["A compound has 40% C, 6.7% H and 53.3% O. Divide each by its atomic mass.", "Compound mein 40% C, 6.7% H, 53.3% O. Har ek ko atomic mass se bhaag do.", apart("C H O"), "3.33 : 6.7 : 3.33"],
+  ["Now divide all by the smallest number.", "Ab sabko sabse chhote number se bhaag do.", apart("C H O"), "1 : 2 : 1"],
+  ["Write them as subscripts: CH₂O.", "Inhe subscript mein likho: CH₂O.", apart("CH₂O"), "empirical formula"]]],
+]);
+
+// Step animations for the "Go deeper" points of hydrocarbons and haloalkanes. Format and loader: point-anim.js.
+animatePoints([
+["hc-alkanes", "Monochlorination gives", [
+  ["Propane has two kinds of hydrogen: on the end carbons and on the middle carbon.", "Propane mein do tarah ke H: sire wale carbon par aur beech wale par.", row("CH₃ CH₂ CH₃"), "2 kinds of H"],
+  ["Replace an end H: 1-chloropropane.", "Sire ka H badlo: 1-chloropropane.", row("Cl CH₂ CH₂ CH₃"), "product 1"],
+  ["Replace a middle H: 2-chloropropane. Two kinds of H, two isomers.", "Beech ka H badlo: 2-chloropropane. Do tarah ke H, do isomer.", mol("a:CH₃@0,1.4 b:CH@1.3,1.4 c:CH₃@2.6,1.4 x:Cl@1.3,0", "a-b b-c b-x"), "product 2"]]],
+["hc-alkanes", "Bromination is selective", [
+  ["Br• takes an H atom from the alkane. This step needs energy.", "Br• alkane se H atom leta hai. Is step mein energy lagti hai.", apart("Br• H R"), "endothermic", [["p0", "p1"]]],
+  ["So the top of the hill comes late and already looks like the radical.", "Isliye pahadi ki choti der se aati hai aur radical jaisi dikhti hai.", apart("R• HBr"), "late transition state"],
+  ["A more stable radical means a clearly lower hill: 3° is chosen strongly.", "Zyada stable radical matlab kaafi neechi pahadi: 3° saaf jeetta hai.", mol("c:C•@1.3,1.4 a:CH₃@0,1.4 b:CH₃@1.3,0 d:CH₃@2.6,1.4", "c-a c-b c-d"), "3° >> 2° > 1°"]]],
+["hc-alkanes", "Octane number", [
+  ["A straight chain such as heptane knocks badly in an engine: octane number 0.", "Seedhi chain jaise heptane engine mein bahut knock karti hai: octane number 0.", row("CH₃ CH₂ CH₂ CH₂ CH₂ CH₂ CH₃"), "heptane = 0"],
+  ["2,2,4-Trimethylpentane is highly branched and burns smoothly.", "2,2,4-Trimethylpentane bahut branched hai aur aaram se jalta hai.", mol("a:CH₃@0,1.4 b:C@1.3,1.4 c:CH₂@2.6,1.4 d:CH@3.9,1.4 e:CH₃@5.2,1.4 f:CH₃@1.3,0 g:CH₃@1.3,2.8 h:CH₃@3.9,0", "a-b b-c c-d d-e b-f b-g d-h"), "isooctane = 100"],
+  ["More branching, higher octane number, less knocking.", "Zyada branching, zyada octane number, kam knocking.", apart("branched"), "better fuel"]]],
+["hc-alkenes", "Addition of Br₂", [
+  ["The alkene attacks Br₂ and a three-membered bromonium ion forms.", "Alkene Br₂ par hamla karta hai aur teen member wala bromonium ion banta hai.", mol("a:CH₂@0.4,2 b:CH₂@2.2,2 x:Br⁺@1.3,0.6", "a-b a-x b-x"), "bromonium ion"],
+  ["Br⁻ can only come from the opposite face: anti addition.", "Br⁻ sirf ulti taraf se aa sakta hai: anti addition.", mol("a:CH₂@0.4,1.4 b:CH₂@2.2,1.4 x:Br⁺@1.3,0 y:Br⁻@3.4,2.8", "a-b a-x b-x"), "anti", [["y", "b"]]],
+  ["On a metal surface both H atoms come from the same face: syn addition.", "Metal surface par dono H ek hi taraf se aate hain: syn addition.", mol("a:C@1,1 b:C@2.4,1 h:H@1,2.3 i:H@2.4,2.3 m:Ni@1.7,3.5", "a-b a-h b-i"), "H₂/Ni: syn"]]],
+["hc-alkenes", "Markovnikov is really", [
+  ["H⁺ adds first. It adds so that the more stable cation is left.", "Pehle H⁺ judta hai, is tarah ki zyada stable cation bache.", mol("a:CH₃@0,1.4 b:CMeH@1.4,1.4 c:CH@2.8,1.4 d:CH₂@4.2,1.4", "a-b b-c c=d"), "3-methylbut-1-ene + HBr"],
+  ["A 2° cation forms next to a carbon with one H.", "Ek 2° cation banta hai, jiske bagal wale carbon par ek H hai.", mol("a:CH₃@0,1.4 b:CMeH@1.4,1.4 c:CH⁺@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "2° cation"],
+  ["A hydride shift gives a 3° cation, and Br⁻ ends up there: 2-bromo-2-methylbutane.", "Hydride shift se 3° cation, aur Br⁻ wahin judta hai: 2-bromo-2-methylbutane.", mol("a:CH₃@0,1.4 b:CMeBr@1.4,1.4 c:CH₂@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "rearranged product"]]],
+["hc-alkenes", "Ozonolysis in reverse", [
+  ["Suppose ozonolysis gave ethanal and propanone.", "Maan lo ozonolysis se ethanal aur propanone mile.", mol("a:CH₃CH@0,1.4 o:O@1.5,1.4 p:O@3,1.4 b:CMe₂@4.5,1.4", "a=o p=b"), "two C=O"],
+  ["Remove both oxygen atoms.", "Dono oxygen hata do.", apart("CH₃CH CMe₂", 2), "remove O"],
+  ["Join the two carbons with a double bond: 2-methylbut-2-ene.", "Dono carbon ko double bond se jodo: 2-methylbut-2-ene.", row("CH₃CH CMe₂", "=", 1.4, "a", 0, 1.8), "2-methylbut-2-ene"]]],
+["hc-alkynes", "Acidity test order", [
+  ["An acid is stronger when its anion holds the electron pair more comfortably.", "Acid tab strong jab uska anion electron pair aaram se sambhale.", apart("OH⁻ OR⁻"), "water > alcohol"],
+  ["A terminal alkyne's carbon is sp: half s character holds the pair close.", "Terminal alkyne ka carbon sp hai: aadha s character pair ko paas rakhta hai.", row("RC C⁻", "#"), "alkyne > ammonia"],
+  ["Then come NH₃, then alkene (sp²), then alkane (sp³).", "Phir NH₃, phir alkene (sp²), phir alkane (sp³).", apart("NH₃ sp² sp³"), "H₂O > ROH > HC≡CH > NH₃ > alkene > alkane"]]],
+["hc-alkynes", "Acetylide ions", [
+  ["NaNH₂ removes the end H and leaves a negative carbon.", "NaNH₂ sire ka H nikalta hai aur negative carbon chhodta hai.", row("CH₃ C C⁻", "-#"), "CH₃C≡C⁻"],
+  ["That carbon attacks a 1° halide from the back.", "Woh carbon 1° halide par peeche se hamla karta hai.", apart("C⁻ CH₃CH₂ Br", 1.8), "SN2", [["p0", "p1"]]],
+  ["A new C–C bond: the chain is longer by two carbons.", "Naya C–C bond: chain do carbon lambi.", row("CH₃ C C CH₂ CH₃", "-#"), "pent-2-yne"]]],
+["hc-alkynes", "Alkynes add electrophiles", [
+  ["Adding H⁺ to an alkyne puts the positive charge on a double-bonded carbon.", "Alkyne par H⁺ jodne se positive charge double bond wale carbon par aata hai.", row("CH₂ C⁺ CH₃", "="), "vinyl cation"],
+  ["That carbon is sp and holds the charge badly.", "Woh carbon sp hai aur charge theek se nahi sambhalta.", row("CH₂ C⁺ CH₃", "="), "poorly stabilised"],
+  ["A harder step means a slower reaction than for an alkene.", "Mushkil step matlab alkene se dheemi reaction.", row("CH₃ C⁺H CH₃"), "alkyl cation is easier"]]],
+["hc-benzene", "Resonance energy", [
+  ["One C=C in cyclohexene releases about 120 kJ/mol on hydrogenation.", "Cyclohexene ke ek C=C par hydrogenation se lagbhag 120 kJ/mol nikalta hai.", apart("C₆H₁₀"), "−120"],
+  ["Three separate double bonds should release about 360.", "Teen alag double bond se lagbhag 360 nikalna chahiye.", apart("expected"), "−360"],
+  ["Benzene releases only about 208. It was about 150 kJ/mol more stable than expected.", "Benzene se sirf lagbhag 208 nikalta hai. Woh ummeed se lagbhag 150 kJ/mol zyada stable tha.", apart("C₆H₆"), "360 − 208 ≈ 150"]]],
+["hc-benzene", "Cyclopentadienyl anion", [
+  ["Aromatic needs a flat ring, all atoms with a p orbital, and 4n + 2 π electrons.", "Aromatic ke liye flat ring, har atom par p orbital, aur 4n + 2 π electron.", apart("4n+2"), "n = 1 → 6"],
+  ["C₅H₅⁻: two double bonds give 4, the lone pair gives 2. Total 6.", "C₅H₅⁻: do double bond se 4, lone pair se 2. Total 6.", apart("C₅H₅⁻"), "6 π: aromatic"],
+  ["C₇H₇⁺: three double bonds give 6, the positive carbon adds none. Total 6.", "C₇H₇⁺: teen double bond se 6, positive carbon se kuch nahi. Total 6.", apart("C₇H₇⁺"), "6 π: aromatic"]]],
+["hc-benzene", "Friedel-Crafts alkylation", [
+  ["With 1-chloropropane the 1° cation shifts to 2°, so mostly isopropylbenzene forms.", "1-chloropropane se 1° cation 2° ban jata hai, isliye zyadatar isopropylbenzene.", arom("CHMe₂"), "rearranged"],
+  ["The alkyl ring is more reactive than benzene, so it can be alkylated again.", "Alkyl wali ring benzene se zyada reactive, isliye dobara alkylate ho sakti hai.", arom("R", "", "R"), "poly-substitution"],
+  ["Acylation gives one product that cannot rearrange; Clemmensen then gives the straight chain.", "Acylation se ek hi product, rearrange nahi hota; phir Clemmensen se seedhi chain.", arom("COC₂H₅"), "then Zn–Hg/HCl → propylbenzene"]]],
+["hc-benzene", "With two groups", [
+  ["p-Methylphenol has two directors: OH and CH₃.", "p-Methylphenol mein do director: OH aur CH₃.", arom("OH", "", "CH₃"), "who decides?"],
+  ["OH is a far stronger activator than CH₃.", "OH, CH₃ se bahut strong activator hai.", arom("OH", "", "CH₃"), "OH > CH₃"],
+  ["The new group goes ortho to OH.", "Naya group OH ke ortho jata hai.", arom("OH", "E", "CH₃"), "ortho to OH"]]],
+["rx-basics", "Dipole moment", [
+  ["Dipole moment = charge separated × distance between the charges.", "Dipole moment = alag hua charge × charges ke beech doori.", row("δ⁺C Xδ⁻"), "μ = q × d"],
+  ["C–F pulls more charge, but the bond is very short.", "C–F zyada charge kheenchta hai, par bond bahut chhota.", row("CH₃ F"), "big q, small d"],
+  ["The longer C–Cl bond wins slightly: CH₃Cl > CH₃F.", "Lamba C–Cl bond thoda jeet jata hai: CH₃Cl > CH₃F.", row("CH₃ Cl"), "CH₃Cl > CH₃F"]]],
+["rx-basics", "Among isomeric halides", [
+  ["A straight chain has a large surface to touch its neighbours: highest boiling.", "Seedhi chain ka surface bada, padosi se zyada sampark: boiling point sabse zyada.", row("CH₃ CH₂ CH₂ CH₂ Br"), "highest b.p."],
+  ["A branched, ball-like molecule touches less: boils lowest.", "Branched, gend jaisa molecule kam chhoota hai: sabse jaldi ubalta hai.", mol("c:C@1.3,1.4 a:CH₃@0,1.4 b:CH₃@1.3,0 d:CH₃@1.3,2.8 x:Br@2.6,1.4", "c-a c-b c-d c-x"), "lowest b.p."],
+  ["But its neat shape packs well in a crystal, so it often melts highest.", "Par uska gol aakar crystal mein achhe se bhar jata hai, isliye melting point aksar zyada.", apart("● ● ●"), "packs well"]]],
+["rx-basics", "Iodoalkanes darken", [
+  ["The C–I bond is long and weak.", "C–I bond lamba aur kamzor hai.", row("R I"), "weak C–I"],
+  ["Light is enough to break it into radicals.", "Roshni hi use radical mein tod deti hai.", apart("R• I•"), "light"],
+  ["Iodine atoms pair up to I₂, which is brown.", "Iodine atom jud kar I₂ banate hain, jo bhoora hai.", row("I I"), "I₂: brown"]]],
+["rx-sn", "Neopentyl halides", [
+  ["The Br of neopentyl bromide is on a 1° carbon.", "Neopentyl bromide ka Br 1° carbon par hai.", mol("a:CH₂@2.6,1.4 x:Br@3.9,1.4 c:C@1.3,1.4 m:Me@0,1.4 n:Me@1.3,0 o:Me@1.3,2.8", "a-x a-c c-m c-n c-o"), "1° carbon"],
+  ["But the next carbon carries three methyl groups, right behind.", "Par bagal ke carbon par teen methyl hain, theek peeche.", mol("a:CH₂@2.6,1.4 x:Br@3.9,1.4 c:C@1.3,1.4 m:Me@0,1.4 n:Me@1.3,0 o:Me@1.3,2.8", "a-x a-c c-m c-n c-o"), "back side blocked"],
+  ["The nucleophile cannot reach, so SN2 is extremely slow.", "Nucleophile pahunch nahi pata, isliye SN2 bahut dheema.", apart("Nu⁻ ✗"), "very slow SN2"]]],
+["rx-sn", "Polar aprotic", [
+  ["In water or alcohol, H-bonds wrap the anion in a coat of solvent.", "Paani ya alcohol mein H-bond anion ko solvent ka coat pehna dete hain.", apart("H₂O Nu⁻ H₂O"), "caged"],
+  ["DMSO and acetone have no O–H. They hold the cation, not the anion.", "DMSO aur acetone mein O–H nahi. Woh cation ko pakadte hain, anion ko nahi.", apart("DMSO Na⁺"), "cation held"],
+  ["The bare nucleophile attacks much faster.", "Nanga nucleophile bahut tez hamla karta hai.", apart("Nu⁻ R X"), "faster SN2", [["p0", "p1"]]]]],
+["rx-sn", "Inversion does not", [
+  ["SN2 turns the three other groups inside out, like an umbrella.", "SN2 baaki teen group ko chhatri ki tarah palat deta hai.", apart("Nu⁻ C Br"), "inversion of shape", [["p0", "p1"]]],
+  ["R or S is decided by ranking the four groups, not by the shape change alone.", "R ya S chaaron group ki priority se tay hota hai, sirf aakar badalne se nahi.", apart("1 2 3 4"), "CIP priority"],
+  ["If the new group ranks differently from the one that left, the letter may stay the same.", "Agar naye group ki priority nikle hue se alag ho, to akshar wahi reh sakta hai.", apart("R → R?"), "check, do not assume"]]],
+["rx-elim", "A bulky base", [
+  ["2-Bromo-2-methylbutane has β hydrogens inside the chain and on a methyl group.", "2-Bromo-2-methylbutane mein β-H chain ke andar bhi hain aur methyl par bhi.", mol("a:CH₃@0,1.4 b:CH₂@1.3,1.4 c:CMeBr@2.8,1.4 d:CH₃@4.3,1.4", "a-b b-c c-d"), "two choices"],
+  ["A small base takes the inner H: the more substituted alkene (Saytzeff).", "Chhota base andar ka H leta hai: zyada substituted alkene (Saytzeff).", mol("a:CH₃@0,1.4 b:CH@1.3,1.4 c:CMe@2.6,1.4 d:CH₃@3.9,1.4", "a-b b=c c-d"), "2-methylbut-2-ene"],
+  ["t-BuO⁻ is too big to reach inside, so it takes an outer H: the Hofmann alkene.", "t-BuO⁻ itna bada ki andar nahi pahunchta, bahar ka H leta hai: Hofmann alkene.", mol("a:CH₃@0,1.4 b:CH₂@1.3,1.4 c:CMe@2.6,1.4 d:CH₂@3.9,1.4", "a-b b-c c=d"), "2-methylbut-1-ene"]]],
+["rx-elim", "E2 needs", [
+  ["E2 happens in one step: the C–H and C–X bonds break together.", "E2 ek hi step mein: C–H aur C–X bond saath tootte hain.", mol("h:H@0,0.4 a:C@1,1.4 b:C@2.4,1.4 x:Br@3.4,2.4", "h-a a-b b-x"), "one step"],
+  ["The H and the leaving group must point in opposite directions: anti.", "H aur leaving group ulti disha mein hone chahiye: anti.", mol("h:H@0,0.4 a:C@1,1.4 b:C@2.4,1.4 x:Br@3.4,2.4", "h-a a-b b-x"), "anti-periplanar"],
+  ["Then the electrons slide straight into the new π bond.", "Tab electron seedhe naye π bond mein khisakte hain.", row("C C", "="), "alkene"]]],
+["rx-elim", "Higher temperature", [
+  ["Substitution and elimination compete in the same flask.", "Substitution aur elimination ek hi flask mein muqabla karte hain.", apart("RX OH⁻"), "two paths"],
+  ["Elimination makes more particles: alkene, water and halide ion.", "Elimination se zyada particle bante hain: alkene, paani aur halide ion.", apart("alkene H₂O X⁻"), "more disorder"],
+  ["Heat rewards that, so a hot reaction gives more alkene.", "Garmi isko fayda deti hai, isliye garam reaction mein zyada alkene.", row("C C", "="), "heat → elimination"]]],
+["rx-elim", "A Grignard cannot", [
+  ["The carbon bonded to Mg is a very strong base.", "Mg se juda carbon bahut strong base hai.", row("Cδ⁻ MgX"), "R⁻ like"],
+  ["Any O–H or N–H nearby gives it a proton and destroys it.", "Paas ka koi O–H ya N–H use proton dekar khatam kar deta hai.", apart("R⁻ H O", 1.4), "R–H forms", [["p0", "p1"]]],
+  ["A C=O in the same molecule would be attacked too. Protect such groups or avoid them.", "Usi molecule ka C=O bhi attack ho jata. Aise group ko protect karo ya bachao.", apart("R⁻ C=O"), "self reaction"]]],
+["rx-aryl", "With –NO₂ at o and p", [
+  ["Chlorobenzene needs 623 K and high pressure to react with NaOH.", "Chlorobenzene ko NaOH se react karne ke liye 623 K aur high pressure chahiye.", arom("Cl"), "623 K, 300 atm"],
+  ["A nitro group at ortho or para takes the negative charge of the intermediate.", "Ortho ya para ka nitro group intermediate ka negative charge sambhal leta hai.", arom("Cl", "", "NO₂"), "milder: 443 K"],
+  ["With three nitro groups, warm water is enough.", "Teen nitro group ho to garam paani hi kaafi.", arom("Cl", "NO₂", "NO₂", "NO₂"), "2,4,6-trinitro → picric acid"]]],
+["rx-aryl", "Benzyl chloride", [
+  ["In chlorobenzene the Cl sits on a ring carbon, sp².", "Chlorobenzene mein Cl ring ke carbon par hai, sp².", arom("Cl"), "aryl halide"],
+  ["In benzyl chloride a CH₂ stands between the ring and Cl: sp³.", "Benzyl chloride mein ring aur Cl ke beech CH₂ hai: sp³.", arom("CH₂Cl"), "not aryl"],
+  ["Its cation is stabilised by the ring, so it substitutes easily.", "Iska cation ring se stable hota hai, isliye substitution aasani se.", arom("CH₂⁺"), "reactive"]]],
+["rx-aryl", "The para product", [
+  ["An ortho/para director offers two ortho places and one para place.", "Ortho/para director do ortho jagah aur ek para jagah deta hai.", arom("Cl"), "2 ortho, 1 para"],
+  ["At ortho the new group is squeezed against the old one.", "Ortho par naya group purane se takrata hai.", arom("Cl", "E"), "crowded"],
+  ["At para there is room, so para is usually the major product.", "Para par jagah hai, isliye aam taur par para major.", arom("Cl", "", "E"), "para major"]]],
+["rx-poly", "Chloroform is stored", [
+  ["In light and air chloroform slowly turns into phosgene, a poisonous gas.", "Roshni aur hawa mein chloroform dheere-dheere phosgene banata hai, ek zehreeli gas.", apart("CHCl₃ O₂"), "COCl₂ forms"],
+  ["So it is kept in dark, full bottles with about 1% ethanol.", "Isliye gehre rang ki bhari botal mein lagbhag 1% ethanol ke saath rakhte hain.", apart("COCl₂ C₂H₅OH", 2), "add ethanol"],
+  ["Ethanol changes phosgene into harmless diethyl carbonate.", "Ethanol phosgene ko bekhatar diethyl carbonate mein badal deta hai.", mol("c:C@1.5,1.4 o:O@1.5,0 a:OC₂H₅@0,2.2 b:OC₂H₅@3,2.2", "c=o c-a c-b"), "(C₂H₅O)₂CO"]]],
+["rx-poly", "The ozone problem", [
+  ["UV light breaks a Cl atom off a CFC high in the sky.", "UV light upar aasman mein CFC se Cl atom tod deti hai.", apart("CF₂Cl₂ UV"), "Cl• forms"],
+  ["Cl• takes one oxygen from ozone.", "Cl• ozone se ek oxygen le leta hai.", apart("Cl• O₃"), "ClO• + O₂", [["p0", "p1"]]],
+  ["ClO• meets an O atom and Cl• is free again to attack more ozone.", "ClO• ek O atom se milta hai aur Cl• phir azad, aur ozone todne ko.", apart("ClO• O"), "Cl• + O₂: chain"]]],
+]);
+
+// Step animations for the "Go deeper" points of alcohols, phenols and ethers. Format and loader: point-anim.js.
+animatePoints([
+["pehchaan", "An enol", [
+  ["An enol has OH on a carbon of a double bond.", "Enol mein OH double bond wale carbon par hota hai.", mol("a:CH₂@0,1.4 b:CH@1.3,1.4 o:OH@2.6,1.4", "a=b b-o"), "enol"],
+  ["The H moves from oxygen to the other carbon, and the double bond shifts to C=O.", "H oxygen se doosre carbon par jata hai, aur double bond C=O ban jata hai.", row("CH₃ CH O", "-="), "tautomerise"],
+  ["C=O is much stronger, so almost everything stays as the carbonyl compound.", "C=O kaafi mazboot hai, isliye lagbhag sab carbonyl compound hi rehta hai.", row("CH₃ CH O", "-="), "ethanal"]]],
+["pehchaan", "Alcohols and ethers", [
+  ["Ethanol is C₂H₆O: oxygen holds one carbon group and one H.", "Ethanol C₂H₆O hai: oxygen par ek carbon group aur ek H.", row("CH₃ CH₂ OH"), "ethanol"],
+  ["Methoxymethane is also C₂H₆O: oxygen sits between two carbons.", "Methoxymethane bhi C₂H₆O: oxygen do carbon ke beech.", row("CH₃ O CH₃"), "ether"],
+  ["Same formula, different family: functional isomers. Only the alcohol gives H₂ with sodium.", "Same formula, alag parivar: functional isomer. Sodium se H₂ sirf alcohol deta hai.", apart("Na C₂H₅OH", 2), "Na test"]]],
+["pehchaan", "Glycerol has", [
+  ["Glycerol is a three-carbon chain with one OH on every carbon.", "Glycerol teen carbon ki chain hai, har carbon par ek OH.", mol("a:CH₂@0,1.4 b:CH@1.3,1.4 c:CH₂@2.6,1.4 x:OH@0,0 y:OH@1.3,0 z:OH@2.6,0", "a-b b-c a-x b-y c-z"), "propane-1,2,3-triol"],
+  ["The two end carbons touch only one other carbon: 1°.", "Dono sire wale carbon sirf ek carbon se jude: 1°.", mol("a:1°@0,1.4 b:CH@1.3,1.4 c:1°@2.6,1.4 x:OH@0,0 y:OH@1.3,0 z:OH@2.6,0", "a-b b-c a-x b-y c-z"), "two 1° OH"],
+  ["The middle carbon touches two: 2°.", "Beech wala do se juda: 2°.", mol("a:1°@0,1.4 b:2°@1.3,1.4 c:1°@2.6,1.4 x:OH@0,0 y:OH@1.3,0 z:OH@2.6,0", "a-b b-c a-x b-y c-z"), "one 2° OH"]]],
+["banana", "Acid hydration can rearrange", [
+  ["Acid adds H⁺ first, so a carbocation forms.", "Acid pehle H⁺ jodta hai, isliye carbocation banta hai.", mol("a:CH₃@0,1.4 b:CMeH@1.4,1.4 c:CH⁺@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "cation: may shift"],
+  ["It can shift to a better cation, so OH lands in a different place.", "Woh behtar cation mein khisak sakta hai, to OH doosri jagah lagta hai.", mol("a:CH₃@0,1.4 b:CMeOH@1.4,1.4 c:CH₂@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "rearranged alcohol"],
+  ["Hydroboration adds B and H together with no cation, so nothing moves.", "Hydroboration B aur H ek saath jodta hai, cation banta hi nahi, kuch nahi khisakta.", mol("a:CH₃@0,1.4 b:CMeH@1.4,1.4 c:CH₂@2.8,1.4 d:CH₂OH@4.4,1.4", "a-b b-c c-d"), "clean: anti-Markovnikov"]]],
+["banana", "Grignard reagents add twice", [
+  ["RMgX adds to the ester and the OR' group leaves, giving a ketone.", "RMgX ester par judta hai aur OR' group nikalta hai, ketone banta hai.", apart("RMgX CH₃COOC₂H₅", 2.4), "ketone first", [["p0", "p1"]]],
+  ["The ketone is more reactive than the ester, so a second RMgX adds at once.", "Ketone ester se zyada reactive hai, isliye doosra RMgX turant judta hai.", apart("RMgX CH₃COR", 2.2), "second addition", [["p0", "p1"]]],
+  ["Water gives a 3° alcohol with two identical R groups.", "Paani se 3° alcohol, jisme do ek jaise R group.", mol("c:C@1.3,1.4 a:CH₃@0,1.4 b:R@1.3,0 d:R@1.3,2.8 o:OH@2.6,1.4", "c-a c-b c-d c-o"), "3° alcohol"]]],
+["banana", "NaBH₄ reduces", [
+  ["NaBH₄ is a gentle source of H⁻. It reduces aldehydes and ketones.", "NaBH₄ H⁻ ka naram source hai. Aldehyde aur ketone reduce karta hai.", apart("H⁻ CHO"), "→ alcohol", [["p0", "p1"]]],
+  ["Esters and acids are left untouched.", "Ester aur acid waise hi rehte hain.", apart("COOR COOH"), "NaBH₄: no change"],
+  ["LiAlH₄ is much stronger and reduces all of them.", "LiAlH₄ kaafi strong hai, sabko reduce karta hai.", apart("LiAlH₄ COOH"), "all → alcohol"]]],
+["banana", "To plan a Grignard", [
+  ["Target: butan-2-ol. Find the carbon carrying OH.", "Target: butan-2-ol. OH wala carbon dhoondo.", mol("a:CH₃@0,1.4 b:CH@1.3,1.4 c:CH₂@2.6,1.4 d:CH₃@3.9,1.4 o:OH@1.3,0", "a-b b-c c-d b-o"), "target"],
+  ["Cut one C–C bond next to it.", "Uske bagal ka ek C–C bond kaato.", mol("a:CH₃@0,1.4 b:CH@1.3,1.4 c:CH₂@3,1.4 d:CH₃@4.3,1.4 o:OH@1.3,0", "a-b c-d b-o"), "cut here"],
+  ["The OH side was an aldehyde, the other side was RMgX: CH₃CHO + C₂H₅MgBr.", "OH wala hissa aldehyde tha, doosra RMgX: CH₃CHO + C₂H₅MgBr.", apart("CH₃CHO C₂H₅MgBr", 2.2), "then H₃O⁺"]]],
+["acidity", "Compare acids by their anions", [
+  ["Ethoxide keeps the whole negative charge on one oxygen.", "Ethoxide saara negative charge ek oxygen par rakhta hai.", row("C₂H₅ O⁻"), "weak acid"],
+  ["Phenoxide shares it with the ring.", "Phenoxide use ring ke saath baant-ta hai.", arom("O⁻"), "stronger"],
+  ["Carboxylate shares it equally between two oxygens: stronger still.", "Carboxylate do oxygen mein barabar baant-ta hai: aur strong.", mol("c:C@1.3,1.4 a:CH₃@0,1.4 o:O½⁻@2.6,0.6 p:O½⁻@2.6,2.2", "c-a c-o c-p"), "RCOOH > phenol > ROH"]]],
+["acidity", "m-Nitrophenol", [
+  ["In o- and p-nitrophenoxide, resonance carries the charge right onto the nitro group.", "o- aur p-nitrophenoxide mein resonance charge ko seedha nitro group tak le jata hai.", arom("O⁻", "", "NO₂"), "para: charge reaches"],
+  ["At meta the charge never lands on the carbon holding NO₂.", "Meta par charge kabhi NO₂ wale carbon par nahi aata.", arom("O⁻", "", "", "NO₂"), "meta: does not"],
+  ["Meta gets only the inductive pull, so it is the weakest of the three.", "Meta ko sirf inductive khinchav milta hai, isliye teeno mein sabse kamzor.", arom("OH", "", "", "NO₂"), "o, p > m"]]],
+["acidity", "o-Nitrophenol boils lower", [
+  ["In o-nitrophenol, OH and NO₂ are neighbours and make an H-bond inside the same molecule.", "o-Nitrophenol mein OH aur NO₂ padosi hain, usi molecule ke andar H-bond banta hai.", arom("OH", "NO₂"), "intramolecular"],
+  ["So its molecules hardly hold each other: it evaporates easily, even in steam.", "Isliye uske molecule ek doosre ko mushkil se pakadte hain: aasani se udta hai, steam mein bhi.", apart("o o o"), "low b.p."],
+  ["p-Nitrophenol H-bonds between molecules, a long chain that is harder to pull apart.", "p-Nitrophenol molecules ke beech H-bond banata hai, lambi chain jo todni mushkil.", apart("p···p···p", 3), "high b.p."]]],
+["co", "Dehydration may rearrange", [
+  ["Protonated alcohol loses water and a 2° cation forms.", "Protonated alcohol paani chhodta hai, 2° cation banta hai.", mol("a:CH₃@0,1.4 b:CMe₂@1.4,1.4 c:CH⁺@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "3,3-dimethylbutan-2-ol"],
+  ["A methyl group shifts across and gives a 3° cation.", "Ek methyl group khisakta hai aur 3° cation banta hai.", mol("a:CH₃@0,1.4 b:C⁺Me@1.4,1.4 c:CHMe@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "methyl shift"],
+  ["Losing H⁺ now gives the most substituted alkene: 2,3-dimethylbut-2-ene.", "Ab H⁺ nikalne se sabse substituted alkene: 2,3-dimethylbut-2-ene.", mol("a:CH₃@0,1.4 b:CMe@1.4,1.4 c:CMe@2.8,1.4 d:CH₃@4.2,1.4", "a-b b=c c-d"), "2,3-dimethylbut-2-ene"]]],
+["co", "SOCl₂ is preferred", [
+  ["An alcohol reacts with SOCl₂.", "Alcohol SOCl₂ se react karta hai.", apart("ROH SOCl₂"), "ROH + SOCl₂"],
+  ["The by-products are SO₂ and HCl, both gases. They fly off.", "By-product SO₂ aur HCl, dono gas. Ud jate hain.", apart("SO₂↑ HCl↑"), "gases leave"],
+  ["What stays is nearly pure alkyl chloride. PCl₅ would leave liquid POCl₃ to separate.", "Jo bacha woh lagbhag shuddh alkyl chloride. PCl₅ se POCl₃ liquid alag karna padta.", apart("RCl"), "pure RCl"]]],
+["co", "Conc. HCl alone", [
+  ["A 3° alcohol is protonated and loses water very easily.", "3° alcohol protonate hokar aasani se paani chhodta hai.", apart("(CH₃)₃COH H⁺", 2.4), "protonation"],
+  ["The 3° cation is stable enough to form at room temperature.", "3° cation itna stable ki room temperature par ban jata hai.", apart("(CH₃)₃C⁺", 2), "stable cation"],
+  ["Cl⁻ joins it. No ZnCl₂ or heating is needed.", "Cl⁻ jud jata hai. ZnCl₂ ya garmi ki zaroorat nahi.", apart("(CH₃)₃CCl", 2), "SN1"]]],
+["phenol", "In Reimer-Tiemann", [
+  ["Chloroform and base give :CCl₂, which attacks the phenoxide ring.", "Chloroform aur base se :CCl₂ banta hai jo phenoxide ring par hamla karta hai.", arom("O⁻"), ":CCl₂"],
+  ["After hydrolysis the CHO group is mainly ortho.", "Hydrolysis ke baad CHO group mukhya roop se ortho.", arom("OH", "CHO"), "salicylaldehyde"],
+  ["There the OH hydrogen bonds to the C=O inside the same molecule, which holds it comfortably.", "Wahan OH usi molecule ke C=O se H-bond banata hai, jo use aaram se thaamta hai.", arom("OH", "CHO"), "intramolecular H-bond"]]],
+["phenol", "Phenol couples", [
+  ["In mild alkali, phenol becomes phenoxide.", "Halke alkali mein phenol phenoxide ban jata hai.", arom("O⁻"), "pH about 9–10"],
+  ["Phenoxide has a richer ring and attacks the weak electrophile ArN₂⁺ at para.", "Phenoxide ki ring ameer hai aur kamzor electrophile ArN₂⁺ par para se hamla karti hai.", arom("O⁻", "", "N₂Ar"), "coupling at para"],
+  ["The product is an orange azo dye.", "Product narangi azo dye hai.", arom("OH", "", "N=NPh"), "p-hydroxyazobenzene"]]],
+["phenol", "Phenol does not give", [
+  ["The Lucas test needs the C–O bond to break and give a cation.", "Lucas test mein C–O bond toot kar cation banna chahiye.", row("R OH"), "alcohol: R⁺ forms"],
+  ["In phenol the oxygen lone pair is shared with the ring, so C–O has some double bond character.", "Phenol mein oxygen ka lone pair ring ke saath baant-ta hai, C–O thoda double bond jaisa.", arom("OH"), "strong C–O"],
+  ["It does not break, so no cloudiness appears.", "Woh toot-ta nahi, isliye dhundhlapan nahi aata.", arom("OH"), "no turbidity"]]],
+["ether", "Ethers are good solvents", [
+  ["A Grignard reagent has Mg that is short of electrons.", "Grignard reagent ke Mg ko electron ki kami hai.", row("R Mg X"), "RMgX"],
+  ["Ether oxygen shares its lone pairs with Mg from two sides.", "Ether ki oxygen dono taraf se Mg ko lone pair deti hai.", mol("m:Mg@1.5,1.4 r:R@0,1.4 x:X@3,1.4 a:OEt₂@1.5,0 b:OEt₂@1.5,2.8", "r-m m-x m-a m-b"), "stabilised"],
+  ["Ether has no O–H, so it does not destroy the reagent.", "Ether mein O–H nahi, isliye reagent ko khatam nahi karta.", row("C₂H₅ O C₂H₅"), "no acidic H"]]],
+["ether", "Old ether can explode", [
+  ["In air and light, ether slowly takes up oxygen and forms a peroxide.", "Hawa aur roshni mein ether dheere-dheere oxygen lekar peroxide banata hai.", mol("a:CH₃CH@0,1.4 o:O@1.6,1.4 b:C₂H₅@3,1.4 p:OOH@0,0", "a-o o-b a-p"), "ether hydroperoxide"],
+  ["Peroxides boil higher than ether, so they collect in the last drops and can explode.", "Peroxide ether se zyada temperature par ubalta hai, aakhri boondon mein jama hokar phat sakta hai.", apart("residue !"), "do not distil dry"],
+  ["Test first with KI: peroxide releases brown iodine.", "Pehle KI se jaancho: peroxide bhoora iodine chhodta hai.", apart("KI I₂"), "I₂ = peroxide present"]]],
+["ether", "With a 3° alkyl", [
+  ["tert-Butyl methyl ether is first protonated.", "tert-Butyl methyl ether pehle protonate hota hai.", mol("m:CH₃@0,1.4 o:O⁺H@1.3,1.4 c:CMe₃@2.8,1.4", "m-o o-c"), "+ H⁺"],
+  ["It breaks to give the stable 3° cation and methanol.", "Toot kar stable 3° cation aur methanol deta hai.", apart("CH₃OH Me₃C⁺", 2), "SN1"],
+  ["I⁻ joins the cation: the 3° group gets the halide.", "I⁻ cation se judta hai: halide 3° group ko milta hai.", apart("CH₃OH Me₃CI", 2), "(CH₃)₃CI + CH₃OH"]]],
+]);
+
+// Step animations for the "Go deeper" points of carbonyls, amines and biomolecules. Format and loader: point-anim.js.
+animatePoints([
+["co-basics", "Resonance in C=O", [
+  ["In C=O, oxygen pulls the π electrons strongly.", "C=O mein oxygen π electron zor se kheenchti hai.", row("C O", "="), "C=O"],
+  ["A second form has C⁺ and O⁻, and it contributes to the real molecule.", "Doosra form C⁺ aur O⁻ wala hai, jo asli molecule mein hissa deta hai.", row("C⁺ O⁻"), "charge separation"],
+  ["So the carbonyl dipole is much larger than that of the C–O bonds in an ether.", "Isliye carbonyl ka dipole ether ke C–O bond se kaafi bada.", row("R O R"), "C=O > C–O–C"]]],
+["co-basics", "DIBAL-H", [
+  ["At low temperature DIBAL-H gives one H⁻ to the ester.", "Low temperature par DIBAL-H ester ko ek hi H⁻ deta hai.", apart("H⁻ RCOOR'", 2), "−78 °C", [["p0", "p1"]]],
+  ["The intermediate stays locked to aluminium and does not fall apart yet.", "Intermediate aluminium se bandha rehta hai, abhi toot-ta nahi.", mol("c:CHR@1.3,1.4 o:OAl@0,0.4 p:OR'@2.6,0.4", "c-o c-p"), "held"],
+  ["Water then releases the aldehyde, with no reducing agent left to go further.", "Phir paani aldehyde chhodta hai, aage reduce karne wala kuch bacha nahi.", row("R CHO"), "aldehyde"]]],
+["co-basics", "Dialkylcadmium", [
+  ["Start with an acyl chloride and an organometallic reagent.", "Acyl chloride aur organometallic reagent se shuru karo.", apart("RCOCl R'₂Cd", 2), "2RCOCl + R'₂Cd"],
+  ["R'₂Cd is mild: it attacks the very reactive acyl chloride.", "R'₂Cd naram hai: bahut reactive acyl chloride par hamla karta hai.", apart("R'⁻ RCOCl", 2), "→ ketone", [["p0", "p1"]]],
+  ["It leaves the ketone alone. A Grignard would add again and give an alcohol.", "Ketone ko chhod deta hai. Grignard dobara judkar alcohol bana deta.", row("R CO R'"), "stops at ketone"]]],
+["co-addition", "Electron-withdrawing groups", [
+  ["The nucleophile looks for a positive carbonyl carbon.", "Nucleophile positive carbonyl carbon dhoondta hai.", arom("CHO"), "benzaldehyde"],
+  ["–NO₂ pulls electrons away, so that carbon becomes more positive: faster.", "–NO₂ electron kheenchta hai, carbon aur positive: tez.", arom("CHO", "", "NO₂"), "p-nitro: fastest"],
+  ["–CH₃ pushes electrons in: slower.", "–CH₃ electron deta hai: dheema.", arom("CHO", "", "CH₃"), "NO₂ > H > CH₃"]]],
+["co-addition", "Imine formation", [
+  ["A little acid protonates C=O and makes the carbon easier to attack.", "Thoda acid C=O ko protonate karke carbon par hamla aasan karta hai.", apart("C=O⁺H"), "acid activates"],
+  ["Too much acid turns the amine into RNH₃⁺, which has no lone pair to attack with.", "Zyada acid amine ko RNH₃⁺ bana deta hai, jiske paas hamla karne ko lone pair nahi.", apart("RNH₃⁺ ✗"), "amine used up"],
+  ["So the middle, about pH 4–5, is fastest.", "Isliye beech ka, lagbhag pH 4–5, sabse tez.", apart("pH4–5"), "best of both"]]],
+["co-addition", "Chloral forms", [
+  ["Most aldehyde hydrates lose water again at once.", "Zyadatar aldehyde ke hydrate turant paani wapas chhod dete hain.", apart("RCH(OH)₂", 2), "unstable"],
+  ["In chloral, CCl₃ pulls electrons hard, so C=O is uncomfortable and water adds readily.", "Chloral mein CCl₃ zor se kheenchta hai, C=O asahaj, paani aasani se judta hai.", row("CCl₃ CH O", "-="), "very electron poor C"],
+  ["The hydrate stays: chloral hydrate can be isolated.", "Hydrate tika rehta hai: chloral hydrate alag kiya ja sakta hai.", mol("c:CH@1.3,1.4 a:CCl₃@0,1.4 o:OH@2.6,0.6 p:OH@2.6,2.2", "c-a c-o c-p"), "CCl₃CH(OH)₂"]]],
+["co-redox", "α-Hydroxy ketones", [
+  ["A ketone with OH on the next carbon.", "Ketone jiske bagal wale carbon par OH.", mol("a:R@0,1.4 b:C@1.3,1.4 o:O@1.3,0 c:CH₂OH@2.8,1.4", "a-b b=o b-c"), "α-hydroxy ketone"],
+  ["In alkali it can shift H atoms and change through an enediol into an aldehyde.", "Alkali mein H khisak kar enediol ke raaste aldehyde ban sakta hai.", mol("a:R@0,1.4 b:CHOH@1.5,1.4 c:CHO@3,1.4", "a-b b-c"), "aldehyde form"],
+  ["That aldehyde reduces Tollens and Fehling. This is why fructose tests positive.", "Woh aldehyde Tollens aur Fehling ko reduce karta hai. Isiliye fructose positive aata hai.", apart("Ag↓ Cu₂O↓", 2), "positive test"]]],
+["co-redox", "Methanoic acid reduces", [
+  ["Methanoic acid has an H directly on the C=O carbon, like an aldehyde.", "Methanoic acid mein C=O wale carbon par seedha H, aldehyde jaisa.", mol("c:C@1.3,1.4 h:H@0,1.4 o:O@1.3,0 p:OH@2.6,1.4", "c-h c=o c-p"), "H–COOH"],
+  ["That part can be oxidised further, giving CO₂ and water.", "Woh hissa aur oxidise ho sakta hai: CO₂ aur paani.", apart("CO₂ H₂O"), "oxidised"],
+  ["Silver ion is reduced to a silver mirror. Ethanoic acid cannot do this.", "Silver ion silver mirror banta hai. Ethanoic acid yeh nahi kar sakta.", apart("Ag⁺ → Ag"), "silver mirror"]]],
+["co-redox", "Iodoform is also given", [
+  ["Butan-2-ol has the unit CH₃CH(OH)–.", "Butan-2-ol mein CH₃CH(OH)– hissa hai.", mol("a:CH₃@0,1.4 b:CH(OH)@1.5,1.4 c:C₂H₅@3,1.4", "a-b b-c"), "CH₃CH(OH)R"],
+  ["I₂ in NaOH first oxidises it to a methyl ketone.", "NaOH mein I₂ pehle use methyl ketone mein oxidise karta hai.", row("CH₃ CO C₂H₅"), "oxidation"],
+  ["The methyl ketone then gives yellow CHI₃.", "Phir methyl ketone peela CHI₃ deta hai.", apart("CHI₃↓ C₂H₅COO⁻", 2.4), "yellow precipitate"]]],
+["co-aldol", "To read an aldol", [
+  ["The product is a β-hydroxy aldehyde.", "Product β-hydroxy aldehyde hai.", mol("a:CH₃@0,1.4 b:CH(OH)@1.5,1.4 c:CH₂@3,1.4 d:CHO@4.3,1.4", "a-b b-c c-d"), "β α"],
+  ["Cut the bond between the α and β carbons.", "α aur β carbon ke beech ka bond kaato.", mol("a:CH₃@0,1.4 b:CH(OH)@1.5,1.4 c:CH₂@3.4,1.4 d:CHO@4.7,1.4", "a-b c-d"), "cut Cα–Cβ"],
+  ["The β part was the C=O, the α part gave the H: two molecules of ethanal.", "β wala hissa C=O tha, α wale ne H diya: ethanal ke do molecule.", apart("CH₃CHO CH₃CHO", 2.2), "starting materials"]]],
+["co-aldol", "Cross aldol is useful", [
+  ["Benzaldehyde has no α-H, so it can only be attacked.", "Benzaldehyde mein α-H nahi, isliye sirf hamla jhel sakta hai.", arom("CHO"), "no α-H"],
+  ["Ethanal has α-H, so it supplies the enolate.", "Ethanal mein α-H hai, woh enolate deta hai.", apart("⁻CH₂CHO C₆H₅CHO", 2.4), "enolate attacks", [["p0", "p1"]]],
+  ["One main product, and heating gives cinnamaldehyde.", "Ek mukhya product, garam karne par cinnamaldehyde.", arom("CH=CHCHO"), "Claisen–Schmidt"]]],
+["co-aldol", "In crossed Cannizzaro", [
+  ["Neither formaldehyde nor benzaldehyde has an α-H.", "Formaldehyde aur benzaldehyde dono mein α-H nahi.", apart("HCHO C₆H₅CHO", 2), "conc. NaOH"],
+  ["OH⁻ adds fastest to formaldehyde, the least crowded one, which then gives away H⁻.", "OH⁻ sabse tez formaldehyde par judta hai, sabse khula, aur wahi H⁻ deta hai.", apart("HCHO OH⁻"), "H⁻ donor", [["p1", "p0"]]],
+  ["So formaldehyde becomes formate and benzaldehyde becomes benzyl alcohol.", "To formaldehyde formate banta hai aur benzaldehyde benzyl alcohol.", apart("HCOO⁻ C₆H₅CH₂OH", 2.4), "formate + benzyl alcohol"]]],
+["co-acids", "The closer an electron", [
+  ["A Cl atom pulls electrons through the chain, helping the carboxylate ion.", "Cl atom chain se electron kheench kar carboxylate ion ki madad karta hai.", row("Cl CH₂ COO⁻"), "−I effect"],
+  ["Right next to COOH the help is large.", "COOH ke theek bagal mein madad badi.", mol("a:CH₃@0,1.4 b:CH₂@1.3,1.4 c:CHCl@2.6,1.4 d:COOH@4,1.4", "a-b b-c c-d"), "2-chloro: strong"],
+  ["The effect fades quickly with every extra bond.", "Har extra bond ke saath asar tezi se ghat-ta hai.", mol("a:CH₂Cl@0,1.4 b:CH₂@1.5,1.4 c:CH₂@2.8,1.4 d:COOH@4.1,1.4", "a-b b-c c-d"), "4-chloro: weak"]]],
+["co-acids", "Carboxylic acids show doubled", [
+  ["In benzene there is nothing for the acid to H-bond with except another acid.", "Benzene mein acid ko H-bond ke liye doosre acid ke siva koi nahi.", apart("RCOOH RCOOH", 2), "non-polar solvent"],
+  ["Two molecules lock together with two H-bonds.", "Do molecule do H-bond se jud jate hain.", mol("a:R@0,1.4 b:C@1,1.4 o:O@2,0.5 p:OH@2,2.3 q:HO@3.6,0.5 s:O@3.6,2.3 c:C@4.6,1.4 d:R@5.6,1.4", "a-b b=o b-p c-q c=s c-d"), "dimer"],
+  ["The solution counts one particle for two molecules, so the molar mass looks doubled.", "Solution do molecule ko ek particle ginta hai, isliye molar mass dugna dikhta hai.", apart("(RCOOH)₂", 2), "≈ 2 × M"]]],
+["co-acids", "Both C–O bonds", [
+  ["The acid has one C=O and one C–OH, of different lengths.", "Acid mein ek C=O aur ek C–OH, alag lambai.", mol("c:C@1.3,1.4 a:R@0,1.4 o:O@2.4,0.5 p:OH@2.4,2.3", "c-a c=o c-p"), "unequal"],
+  ["After H⁺ leaves, the charge and the π bond can be drawn on either oxygen.", "H⁺ jane ke baad charge aur π bond kisi bhi oxygen par bana sakte hain.", mol("c:C@1.3,1.4 a:R@0,1.4 o:O⁻@2.4,0.5 p:O@2.4,2.3", "c-a c-o c=p"), "two equal forms"],
+  ["The real ion is the average: two identical bonds.", "Asli ion dono ka ausat: do ek jaise bond.", mol("c:C@1.3,1.4 a:R@0,1.4 o:O½⁻@2.4,0.5 p:O½⁻@2.4,2.3", "c-a c-o c-p"), "equal C–O"]]],
+["co-acidrxn", "In Fischer esterification", [
+  ["Label the alcohol's oxygen with ¹⁸O and mix with the acid and H⁺.", "Alcohol ki oxygen par ¹⁸O ka nishan lagao, acid aur H⁺ milao.", apart("RCOOH R'¹⁸OH", 2.2), "isotope label"],
+  ["The alcohol oxygen attacks the carbonyl carbon, and the acid's OH leaves as water.", "Alcohol ki oxygen carbonyl carbon par hamla karti hai, acid ka OH paani ban kar nikalta hai.", apart("¹⁸O C OH", 1.4), "C–OH of acid breaks", [["p0", "p1"]]],
+  ["The label is found in the ester, not in the water.", "Nishan ester mein milta hai, paani mein nahi.", mol("c:C@1.3,1.4 a:R@0,1.4 o:O@1.3,0 p:¹⁸OR'@2.8,1.4", "c-a c=o c-p"), "water O from the acid"]]],
+["co-acidrxn", "Reactivity of derivatives", [
+  ["Acyl chloride: Cl pulls electrons and gives little back. Most reactive.", "Acyl chloride: Cl kheenchta hai, wapas kam deta hai. Sabse reactive.", row("R CO Cl"), "fastest"],
+  ["Anhydride, then ester: oxygen gives back more electrons to the carbonyl carbon.", "Phir anhydride, phir ester: oxygen carbonyl carbon ko zyada electron lautati hai.", row("R CO OR'"), "middle"],
+  ["Amide: nitrogen gives back the most. Least reactive.", "Amide: nitrogen sabse zyada lautata hai. Sabse kam reactive.", row("R CO NH₂"), "Cl > anhydride > ester > amide"]]],
+["co-acidrxn", "β-Keto acids", [
+  ["A β-keto acid has C=O two carbons away from –COOH.", "β-Keto acid mein C=O, –COOH se do carbon door.", mol("a:R@0,1.4 b:CO@1.3,1.4 c:CH₂@2.6,1.4 d:COOH@4,1.4", "a-b b-c c-d"), "β-keto acid"],
+  ["A six-membered ring forms inside the molecule, and CO₂ breaks away on gentle heating.", "Molecule ke andar chhe member wala ring banta hai aur halki garmi par CO₂ nikalta hai.", apart("CO₂↑ enol", 2), "decarboxylation"],
+  ["The enol turns into a ketone.", "Enol ketone ban jata hai.", row("R CO CH₃"), "methyl ketone"]]],
+["am-basics", "Gabriel and Hoffmann", [
+  ["Ammonia with alkyl halide keeps reacting: 1°, 2°, 3° and a salt.", "Ammonia alkyl halide se baar-baar react karta hai: 1°, 2°, 3° aur salt.", apart("1° 2° 3° 4°"), "mixture"],
+  ["Gabriel: phthalimide can take only one alkyl group on N.", "Gabriel: phthalimide ke N par sirf ek alkyl lag sakta hai.", apart("N⁻ R X"), "only 1°", [["p0", "p1"]]],
+  ["Hoffmann: the amide turns into a 1° amine only.", "Hoffmann: amide se sirf 1° amine banta hai.", row("R NH₂"), "pure 1° amine"]]],
+["am-basics", "Track the carbon count", [
+  ["Start with a nitrile: three carbons, one of them in CN.", "Nitrile se shuru: teen carbon, ek CN mein.", row("CH₃ CH₂ C N", "--#"), "3 C"],
+  ["Reducing it keeps every carbon.", "Reduce karne par har carbon rehta hai.", row("CH₃ CH₂ CH₂ NH₂"), "3 C → propan-1-amine"],
+  ["Hoffmann on propanamide removes the C=O carbon.", "Propanamide par Hoffmann C=O wala carbon hata deta hai.", row("CH₃ CH₂ NH₂"), "3 C → 2 C"]]],
+["am-basics", "Amines invert", [
+  ["An amine with three different groups and a lone pair looks chiral.", "Teen alag group aur lone pair wala amine chiral dikhta hai.", mol("n:N@1.5,1 a:R@0,2 b:R'@1.5,2.6 c:R\"@3,2", "n-a n-b n-c"), "pyramid"],
+  ["The pyramid flips inside out, like an umbrella in wind.", "Pyramid ulat jata hai, jaise hawa mein chhatri.", mol("n:N@1.5,2 a:R@0,1 b:R'@1.5,0.4 c:R\"@3,1", "n-a n-b n-c"), "its mirror image"],
+  ["It flips so fast that the two forms cannot be separated.", "Itni tez palat-ta hai ki dono form alag nahi kiye ja sakte.", apart("⇌ ⇌ ⇌"), "cannot resolve"]]],
+["am-basicity", "Benzylamine is much stronger", [
+  ["In aniline the lone pair of N is next to the ring and spreads into it.", "Aniline mein N ka lone pair ring ke bagal mein hai aur usme phail jata hai.", arom("NH₂"), "weak base"],
+  ["In benzylamine a CH₂ separates N from the ring.", "Benzylamine mein CH₂ N ko ring se alag rakhta hai.", arom("CH₂NH₂"), "no resonance"],
+  ["The lone pair stays on N, ready to take H⁺.", "Lone pair N par hi, H⁺ lene ko taiyar.", arom("CH₂NH₃⁺"), "strong base"]]],
+["am-basicity", "p-Methoxyaniline", [
+  ["Start with aniline for comparison.", "Tulna ke liye aniline.", arom("NH₂"), "reference"],
+  ["–OCH₃ pushes electrons into the ring and towards N: more basic.", "–OCH₃ ring aur N ki taraf electron dhakelta hai: zyada basic.", arom("NH₂", "", "OCH₃"), "stronger"],
+  ["–NO₂ pulls the lone pair out strongly: far less basic.", "–NO₂ lone pair ko zor se kheenchta hai: bahut kam basic.", arom("NH₂", "", "NO₂"), "much weaker"]]],
+["am-basicity", "Amides are barely basic", [
+  ["An amide has N next to C=O.", "Amide mein N, C=O ke bagal mein hai.", row("R CO NH₂"), "amide"],
+  ["The N lone pair shifts towards oxygen.", "N ka lone pair oxygen ki taraf khisakta hai.", mol("a:R@0,1.4 c:C@1.3,1.4 o:O⁻@1.3,0 n:N⁺H₂@2.8,1.4", "a-c c-o c=n"), "resonance"],
+  ["Little is left on N to catch a proton.", "Proton pakadne ko N par kam hi bachta hai.", row("R CO NH₂"), "very weak base"]]],
+["am-tests", "Hinsberg separates", [
+  ["Shake the mixture with benzenesulphonyl chloride and alkali. 1° and 2° react, 3° does not.", "Mixture ko benzenesulphonyl chloride aur alkali ke saath hilao. 1° aur 2° react karte hain, 3° nahi.", apart("1° 2° 3°"), "PhSO₂Cl, KOH"],
+  ["Only the 1° product still has an H on N, so alkali dissolves it.", "Sirf 1° ke product mein N par H bachta hai, isliye alkali mein ghulta hai.", apart("PhSO₂N⁻R K⁺", 3), "1°: dissolves"],
+  ["The 2° product stays solid, and the 3° amine can be distilled off.", "2° ka product thos rehta hai, aur 3° amine distil kar sakte hain.", apart("solid 3°", 2), "three separated"]]],
+["am-tests", "Aromatic 1° amines", [
+  ["Treat aniline with NaNO₂ and HCl at 0–5 °C: a diazonium salt.", "Aniline ko 0–5 °C par NaNO₂ aur HCl do: diazonium salt.", arom("N₂⁺Cl⁻"), "stable when cold"],
+  ["Add alkaline β-naphthol: an orange-red dye appears.", "Alkaline β-naphthol milao: narangi-laal dye.", apart("ArN₂⁺ naphthol", 2.2), "coupling", [["p1", "p0"]]],
+  ["An aliphatic diazonium salt breaks at once, giving N₂ and no dye.", "Aliphatic diazonium salt turant toot jata hai: N₂ nikalti hai, dye nahi.", apart("RN₂⁺ N₂↑", 2), "no dye"]]],
+["am-tests", "To get p-nitroaniline", [
+  ["Direct nitration protonates aniline and gives much meta product. So first acetylate.", "Seedha nitration aniline ko protonate karke kaafi meta deta hai. Isliye pehle acetylate.", arom("NHCOCH₃"), "step 1: (CH₃CO)₂O"],
+  ["Nitrate the protected ring: mainly para.", "Protected ring ko nitrate karo: zyadatar para.", arom("NHCOCH₃", "", "NO₂"), "step 2: HNO₃/H₂SO₄"],
+  ["Hydrolyse to free the NH₂ again.", "Hydrolyse karke NH₂ wapas lao.", arom("NH₂", "", "NO₂"), "step 3: p-nitroaniline"]]],
+["am-diazo", "Diazonium salts are the gateway", [
+  ["The diazonium group can leave as N₂, a very good leaving group.", "Diazonium group N₂ ban kar nikal sakta hai, bahut achha leaving group.", arom("N₂⁺"), "ArN₂⁺"],
+  ["KI gives ArI. HBF₄ and heat give ArF.", "KI se ArI. HBF₄ aur garmi se ArF.", apart("ArI ArF"), "halides"],
+  ["CuCN gives ArCN, warm water gives ArOH.", "CuCN se ArCN, garam paani se ArOH.", apart("ArCN ArOH"), "CN and OH"]]],
+["am-diazo", "To remove –NH₂", [
+  ["Aniline directs three bromine atoms to 2, 4 and 6.", "Aniline teen bromine 2, 4 aur 6 par bhejta hai.", arom("NH₂", "Br", "Br", "Br"), "2,4,6-tribromoaniline"],
+  ["Diazotise the NH₂.", "NH₂ ko diazotise karo.", arom("N₂⁺", "Br", "Br", "Br"), "NaNO₂/HCl, cold"],
+  ["H₃PO₂ replaces N₂⁺ with H: 1,3,5-tribromobenzene, which direct bromination cannot give.", "H₃PO₂ N₂⁺ ki jagah H lagata hai: 1,3,5-tribromobenzene, jo seedhe bromination se nahi banta.", arom("H", "Br", "Br", "Br"), "1,3,5-tribromobenzene"]]],
+["am-diazo", "Coupling happens para", [
+  ["The diazonium ion is a weak and bulky electrophile.", "Diazonium ion kamzor aur bada electrophile hai.", arom("OH"), "phenol + ArN₂⁺"],
+  ["It takes the roomy para position.", "Woh khuli para jagah leta hai.", arom("OH", "", "N=NAr"), "para"],
+  ["If para is already filled, it goes ortho.", "Para bhara ho to ortho jata hai.", arom("OH", "N=NAr", "CH₃"), "ortho"]]],
+["bio-carbs", "Mutarotation", [
+  ["α-Glucose in water slowly opens into the chain form.", "Paani mein α-glucose dheere-dheere khul kar chain banta hai.", apart("α chain", 2), "ring opens"],
+  ["The chain can close again with the C1 OH on either side.", "Chain dobara band hoti hai, C1 ka OH kisi bhi taraf.", apart("chain β", 2), "closes as β"],
+  ["The rotation of light changes until the mixture settles at +52.7°.", "Light ka rotation badalta hai jab tak mixture +52.7° par na tik jaye.", apart("α ⇌ β"), "+112° and +19° → +52.7°"]]],
+["bio-carbs", "Glucose and mannose", [
+  ["Glucose: look at the OH at C-2 and at C-4.", "Glucose: C-2 aur C-4 ke OH dekho.", row("C1 C2 C3 C4 C5 C6"), "glucose"],
+  ["Flip only C-2 and you have mannose.", "Sirf C-2 palto, mannose.", row("C1 C2* C3 C4 C5 C6"), "mannose: C-2 epimer"],
+  ["Flip only C-4 and you have galactose.", "Sirf C-4 palto, galactose.", row("C1 C2 C3 C4* C5 C6"), "galactose: C-4 epimer"]]],
+["bio-carbs", "Starch and cellulose", [
+  ["Both are long chains of glucose.", "Dono glucose ki lambi chain hain.", row("Glc Glc Glc Glc"), "same unit"],
+  ["Starch uses α links: the chain coils, and our enzymes can cut it.", "Starch mein α link: chain kundli banati hai, hamare enzyme ise kaat sakte hain.", row("Glc α Glc α Glc"), "food"],
+  ["Cellulose uses β links: straight chains bundle into fibres, and we cannot digest them.", "Cellulose mein β link: seedhi chain fibre banati hai, hum pacha nahi sakte.", row("Glc β Glc β Glc"), "wood, cotton"]]],
+["bio-protein", "At its isoelectric point", [
+  ["In acid the amino acid is positive and moves to the negative electrode.", "Acid mein amino acid positive, negative electrode ki taraf jata hai.", row("H₃N⁺ CHR COOH"), "low pH: +"],
+  ["In base it is negative and moves to the positive electrode.", "Base mein negative, positive electrode ki taraf.", row("H₂N CHR COO⁻"), "high pH: −"],
+  ["At one pH both charges balance: no net charge, so it does not move.", "Ek pH par dono charge barabar: net charge zero, isliye hilta nahi.", row("H₃N⁺ CHR COO⁻"), "pI: zwitter ion"]]],
+["bio-protein", "A change in one amino acid", [
+  ["Normal haemoglobin has glutamic acid at position 6 of its β chain.", "Normal haemoglobin ki β chain mein position 6 par glutamic acid.", row("Val Glu Lys"), "water loving"],
+  ["In sickle cell it is replaced by valine, which avoids water.", "Sickle cell mein wahan valine, jo paani se bachta hai.", row("Val Val Lys"), "one change"],
+  ["Molecules stick together and the red cell bends into a sickle shape.", "Molecule chipak jate hain aur laal cell hansiya jaisa mud jata hai.", apart("sickle"), "disease"]]],
+["bio-protein", "n different amino acids", [
+  ["Take three different amino acids: Gly, Ala, Val, each used once.", "Teen alag amino acid lo: Gly, Ala, Val, har ek ek baar.", apart("Gly Ala Val"), "n = 3"],
+  ["The first place has 3 choices, the next 2, the last 1.", "Pehli jagah 3 option, agli 2, aakhri 1.", apart("3 × 2 × 1"), "3! = 6"],
+  ["Six different tripeptides, because Gly–Ala is not the same as Ala–Gly.", "Chhe alag tripeptide, kyunki Gly–Ala aur Ala–Gly alag hain.", row("Gly Ala Val"), "direction matters"]]],
+["bio-vitdna", "Chargaff", [
+  ["In double stranded DNA every A faces a T.", "Double strand DNA mein har A ke saamne T.", row("A T"), "A = T"],
+  ["Every G faces a C.", "Har G ke saamne C.", row("G C"), "G = C"],
+  ["So purines equal pyrimidines. If A is 30%, then T is 30% and G and C are 20% each.", "To purine = pyrimidine. A 30% ho to T 30%, G aur C 20-20%.", apart("A30 T30 G20 C20"), "A + G = T + C"]]],
+["bio-vitdna", "More G–C pairs", [
+  ["A pairs with T by two H-bonds.", "A, T se do H-bond.", row("A T", "="), "2 H-bonds"],
+  ["G pairs with C by three H-bonds.", "G, C se teen H-bond.", row("G C", "#"), "3 H-bonds"],
+  ["More G–C means more heat is needed to separate the strands.", "Zyada G–C matlab strand alag karne ko zyada garmi.", apart("heat"), "higher melting temperature"]]],
+["bio-vitdna", "Vitamin C is lost", [
+  ["Vitamin C has many OH groups, so it dissolves in water.", "Vitamin C mein kai OH group, isliye paani mein ghulta hai.", apart("vit.C H₂O", 2), "water soluble"],
+  ["Heat and air oxidise it.", "Garmi aur hawa use oxidise karti hain.", apart("vit.C O₂", 2), "destroyed"],
+  ["Cut late, cook briefly and do not throw away the water.", "Der se kaato, kam pakao, paani mat phenko.", apart("fresh"), "keep more"]]],
+]);
 
 // One topic page: question, teacher lessons, mini lab, exam check, revision card.
 // Needs TOPIC (from topics-*.js), LESSONS, and CHAPTER when the topic has a lab.
