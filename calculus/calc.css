@@ -17,14 +17,23 @@ button:disabled{opacity:1;color:var(--ink-2);box-shadow:none;border-color:var(--
 .langtog button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-ink)}
 #motion[aria-pressed="true"]{background:var(--knob);color:var(--knob-ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-nav.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 1.5rem}
+nav.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 .8rem}
 #chapter{flex:1 0 100%;max-width:24rem}
 #topic{flex:1 1 0;min-width:0;max-width:20rem}
 #prevTopic,#nextTopic{min-width:42px;padding:0}
 #count{flex-basis:100%;text-align:center;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2)}
 .opener .lede{text-align:center}
+/* on a topic page the heading stays small, so graph and buttons fit on one screen */
+.reading .topbar{margin-bottom:.8rem}
+/* the shared sheet hides a second crumb on phones; Contents is the way back here */
+.topbar .crumbs > a + a:not([hidden]){display:block}
+.reading .opener .eyebrow{display:none}
+.reading .opener{padding-block:0 .6rem;margin-bottom:.8rem}
+.reading .opener h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+.reading .opener .lede{font-size:1.05rem;margin-top:.4rem}
+@media(min-width:760px){nav.pick{flex-wrap:nowrap}#chapter{flex:0 1 18rem}#count{flex:none}}
 .stage{background:var(--card);border-radius:24px;box-shadow:var(--lift);padding:14px;margin:0 0 1.5rem}
-canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:pan-y;cursor:grab;user-select:none}
+canvas{display:block;width:100%;aspect-ratio:16/10;max-height:min(42vh,360px);touch-action:pan-y;cursor:grab;user-select:none}
 canvas:active{cursor:grabbing}
 .tools{display:flex;gap:8px;align-items:center;padding-top:10px}
 .tools label{flex:1;display:flex;gap:8px;align-items:center;min-width:0;font-family:var(--font-display)}
@@ -36,8 +45,8 @@ input[aria-invalid]{border-color:var(--bad)}
 .f>span:last-child{padding:0 .35em}
 .math{font-family:var(--font-display);font-size:1.15rem;overflow-x:auto;padding:4px 0}
 .wide-text{overflow-x:auto}
-.question{font-size:1.35rem;text-align:center;margin:0 0 1rem}
-.controls{justify-content:center}
+.question{font-size:1.25rem;text-align:center;margin:0 0 .6rem}
+.controls{justify-content:center;margin:0 0 1rem}
 .live{padding:10px 4px 0;min-height:6rem;font-variant-numeric:tabular-nums}
 .live .math{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.02rem}
 .rule{color:var(--right);font-family:var(--font-display);font-size:.9rem}

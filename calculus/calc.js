@@ -37,7 +37,14 @@ function autoView(){
   const lo = ys[Math.floor(ys.length*.03)], hi = ys[Math.ceil(ys.length*.97)-1], pad = Math.max(.5,(hi-lo)*.15);
   return [x0,x1,Math.min(lo,0)-pad,Math.max(hi,0)+pad];
 }
-const sweep = () => { const [lo,hi] = (T.range ?? T.x)(a), m = T.range ? 0 : (hi-lo)*.08; return [lo+m,hi-m]; };
+const sweep = () => {
+  if (T.range) return T.range(a);
+  const [x0,x1] = T.x(a), fn = T.g(a)[1];
+  /* stay where the curve exists, so the moving point never starts outside the domain */
+  const xs = Array.from({length:201}, (_,i)=>x0+(x1-x0)*i/200).filter(x=>Number.isFinite(fn(x)));
+  const lo = xs[0] ?? x0, hi = xs.at(-1) ?? x1, m = (hi-lo)*.08;
+  return [lo+m, hi-m];
+};
 function homeView(){
   if (!isLimit()) return autoView();
   const at = T.at(a), y = T.unknown ? -(a**3)/6 : T.id==='sides' ? a-.5 : T.ans(a);
@@ -249,7 +256,7 @@ function animate(){
   };
   frame = requestAnimationFrame(tick);
 }
-document.addEventListener('visibilitychange', ()=> document.hidden ? cancelAnimationFrame(frame) : animate());
+document.addEventListener('visibilitychange', ()=> document.hidden || onContents() ? cancelAnimationFrame(frame) : animate());
 
 /* ---------- steps: four to read the question, then the solution lines ---------- */
 const readingOf = () => isLimit() ? reading(T,a) : [
@@ -273,6 +280,8 @@ function renderSteps(){
   keep($('#reading'), read.slice(0,shown).map(([head,body],i)=>({now:nowClass(i), body:`<b>${i+1}. ${t(head)}</b><div class="wide-text">${t(body)}</div>`})));
   keep($('#solution'), sol.slice(0,Math.max(0,shown-read.length)).map(([eq,rule],i)=>({now:nowClass(i+read.length),
     body:`<div class="math">${eq}</div><div class="rule">${lang==='en'?'Rule':'Niyam'}: ${t(rule)}</div>`})));
+  $('#readHead').hidden = shown===0;
+  $('#solHead').hidden = shown<=read.length;
   $('#back').disabled = shown===0;
   $('#next').disabled = solved();
   $('#play').textContent = t(playing ? UI.pause : UI.play);
@@ -362,6 +371,7 @@ $('#nextTopic').onclick = ()=>hop(1);
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick = ()=>{
   lang = b.dataset.set; keep('harness-book-lang', lang);
   pressLang();
+  if (onContents()) return contents();
   texts(); say(''); renderSteps();
 });
 const pressLang = ()=> document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.set===lang));
@@ -377,18 +387,32 @@ $('#motion').onclick = ()=>{
   document.body.classList.toggle('still', !motion);
   animate();
 };
+function contents(){
+  stop(); cancelAnimationFrame(frame);
+  $('#title').textContent = 'Calculus in Motion';
+  $('#idea').textContent = t(['Pick a topic. Every question has a moving graph, step-by-step working and practice.','Koi topic chuno. Har sawaal me chalta graph, stepwise solution aur practice hai.']);
+  $('#contents').innerHTML = CHAPTERS.map((c,i)=>`<section class="part"><h2><span class="pn">${t(['Chapter','Chapter'])} ${i+1}</span>${t(c.name)}</h2><ol class="chapters">`
+    + c.types.map((type,j)=>`<li><span class="cn">${j+1}</span><a class="ct" href="#${c.id}/${type.id}">${t(type.name)}<span>${type.group ? t(type.group) : t(c.name)}</span></a></li>`).join('')
+    + '</ol></section>').join('');
+}
+const onContents = ()=> !CHAPTERS.some(c=>c.id===location.hash.slice(1).split('/')[0]);
 const route = ()=>{
+  const list = onContents();
+  document.body.classList.toggle('reading', !list);
+  $('#contents').hidden = !list; $('#reader').hidden = list; $('#toContents').hidden = list;
+  if (list){ contents(); scrollTo(0,0); return; }
   const [c,id] = location.hash.slice(1).split('/');
   const chapter = CHAPTERS.find(x=>x.id===c) ?? CHAPTERS[0];
   const type = chapter.types.find(x=>x.id===id) ?? chapter.types[0];
   open(type, type.a[2]);
+  scrollTo(0,0);
 };
 addEventListener('hashchange', route);
-addEventListener('resize', draw);
+addEventListener('resize', ()=>{ if (!onContents()) draw(); });
 buildTools();
 state = fresh();
 pressLang();
 $('#motion').setAttribute('aria-pressed', motion);
 document.body.classList.toggle('still', !motion);
 route();
-document.fonts?.ready.then(draw);
+document.fonts?.ready.then(()=>{ if (!onContents()) draw(); });

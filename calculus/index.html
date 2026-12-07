@@ -13,7 +13,7 @@
 <body>
 <div class="page wide">
 <div class="topbar">
-  <div class="crumbs"><a href="../#home">All books</a><span>Calculus in Motion</span></div>
+  <div class="crumbs"><a href="../#home">All books</a><a href="#contents" id="toContents" hidden>Contents</a></div>
   <div class="langtog" role="group" aria-label="Language">
     <button type="button" data-set="en" aria-pressed="false">English</button>
     <button type="button" data-set="hi" aria-pressed="true">Hinglish</button>
@@ -24,6 +24,8 @@
   <h1 id="title">Calculus in Motion</h1>
   <p class="lede" id="idea"></p>
 </header>
+<div class="parts" id="contents" hidden></div>
+<div id="reader">
 <nav class="pick" aria-label="Chapters and topics">
   <select id="chapter" aria-label="Chapter"></select>
   <select id="topic" aria-label="Topic"></select>
@@ -31,21 +33,17 @@
   <button id="nextTopic" aria-label="Next topic">›</button>
   <span id="count"></span>
 </nav>
-<nav class="pick" aria-label="Display">
-  <button id="motion" aria-pressed="true">Animation</button>
-  <button id="theme">Light / Dark</button>
-</nav>
 <noscript><p>This book needs JavaScript for its graphs and steps.</p></noscript>
 <main>
   <div class="math question" id="q"></div>
-  <div class="stage">
-    <canvas id="graph" role="img" aria-label="Graph of the current question with a movable point"></canvas>
-  </div>
   <div class="row controls">
     <button class="primary" id="play"></button>
     <button id="back"></button>
     <button id="next"></button>
     <button id="restart"></button>
+  </div>
+  <div class="stage">
+    <canvas id="graph" role="img" aria-label="Graph of the current question with a movable point"></canvas>
   </div>
   <h3 id="readHead"></h3>
   <ol class="cards" id="reading"></ol>
@@ -63,7 +61,12 @@
     <button class="primary" id="check"></button>
   </form>
   <p id="msg" aria-live="polite"></p>
+<nav class="pick" aria-label="Display">
+  <button id="motion" aria-pressed="true">Animation</button>
+  <button id="theme">Light / Dark</button>
+</nav>
 </main>
+</div>
 </div>
 <script src="calc-math.js"></script>
 <script src="limits-data.js"></script>
