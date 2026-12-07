@@ -3591,5 +3591,159 @@ Object.assign(window.QUIZ, {
     "Insulin."
    ]
   }
+ ],
+ "b5-ch63": [
+  {
+   "q": [
+    "The monomers of nylon-6,6 are:",
+    "Nylon-6,6 ke monomer:"
+   ],
+   "o": [
+    [
+     "Hexamethylenediamine and adipic acid",
+     "Hexamethylenediamine aur adipic acid"
+    ],
+    [
+     "Caprolactam only",
+     "Sirf caprolactam"
+    ],
+    [
+     "Ethylene glycol and terephthalic acid",
+     "Ethylene glycol aur terephthalic acid"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Six carbons in the diamine, six in the diacid.",
+    "Diamine mein chhe carbon, diacid mein chhe."
+   ]
+  },
+  {
+   "q": [
+    "Which is an addition polymer?",
+    "Addition polymer kaun?"
+   ],
+   "o": [
+    [
+     "Terylene",
+     "Terylene"
+    ],
+    [
+     "PTFE",
+     "PTFE"
+    ],
+    [
+     "Bakelite",
+     "Bakelite"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "PTFE forms from CF₂=CF₂ without losing anything.",
+    "PTFE CF₂=CF₂ se bina kuch khoye banta hai."
+   ]
+  },
+  {
+   "q": [
+    "Which polymer is biodegradable?",
+    "Biodegradable polymer kaun?"
+   ],
+   "o": [
+    [
+     "PVC",
+     "PVC"
+    ],
+    [
+     "PHBV",
+     "PHBV"
+    ],
+    [
+     "Polythene",
+     "Polythene"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "Microbes can break its ester links.",
+    "Keetanu iske ester link tod sakte hain."
+   ]
+  }
+ ],
+ "b5-ch64": [
+  {
+   "q": [
+    "Which is a broad spectrum antibiotic?",
+    "Broad spectrum antibiotic kaun?"
+   ],
+   "o": [
+    [
+     "Penicillin G",
+     "Penicillin G"
+    ],
+    [
+     "Chloramphenicol",
+     "Chloramphenicol"
+    ],
+    [
+     "Aspirin",
+     "Aspirin"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "It acts on a wide range of bacteria.",
+    "Yeh bahut tarah ke bacteria par asar karta hai."
+   ]
+  },
+  {
+   "q": [
+    "Which sweetener is not suitable for cooking?",
+    "Pakane ke liye kaunsa sweetener theek nahi?"
+   ],
+   "o": [
+    [
+     "Aspartame",
+     "Aspartame"
+    ],
+    [
+     "Sucralose",
+     "Sucralose"
+    ],
+    [
+     "Saccharin",
+     "Saccharin"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "It decomposes at cooking temperature.",
+    "Yeh pakane ke temperature par toot jata hai."
+   ]
+  },
+  {
+   "q": [
+    "Why is BHA added to butter?",
+    "Butter mein BHA kyun daalte hain?"
+   ],
+   "o": [
+    [
+     "As a sweetener",
+     "Meetha karne ke liye"
+    ],
+    [
+     "As an antioxidant",
+     "Antioxidant ke roop mein"
+    ],
+    [
+     "As a colour",
+     "Rang ke liye"
+    ]
+   ],
+   "a": 1,
+   "w": [
+    "It takes up oxygen before the fat does.",
+    "Yeh fat se pehle oxygen le leta hai."
+   ]
+  }
  ]
 });

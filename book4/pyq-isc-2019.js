@@ -9,7 +9,7 @@ q("1(a)(ii)", 1, "co",
   [["The reagent turns an alcohol into an insoluble alkyl chloride.", "Reagent alcohol ko na ghulne wale alkyl chloride mein badalta hai.", row("(CH₃)₃C OH"), "3° alcohol"],
    ["The tertiary chloride separates immediately.", "Tertiary chloride turant alag ho jata hai.", row("(CH₃)₃C Cl"), "cloudiness at once"]]);
 
-q("1(b)(ii)", 1, "co-acidrxn",
+q("1(b)(ii)", 1, "x-polymers",
   ["Which of the following polymers is a polyester?<br>(a) Melamine (b) Bakelite (c) Terylene (d) Polythene", "Inmein polyester kaun hai?<br>(a) Melamine (b) Bakelite (c) Terylene (d) Polythene"],
   [s("(c) Terylene."), ["It is made from ethylene glycol and terephthalic acid, joined by ester links.", "Yeh ethylene glycol aur terephthalic acid se ester link jod kar banta hai."]],
   [["An acid with two COOH groups meets an alcohol with two OH groups.", "Do COOH wala acid do OH wale alcohol se milta hai.", apart("diacid diol"), "HOOC–C₆H₄–COOH + HOCH₂CH₂OH"],
@@ -29,7 +29,7 @@ q("4", 2, "rx-elim",
   [["(a) Cu₂O takes the chlorine, ammonia gives the NH₂.", "(a) Cu₂O chlorine leta hai, ammonia NH₂ deta hai.", arom("NH₂"), "aniline"],
    ["(b) Alcoholic KOH acts as a base and removes HCl.", "(b) Alcoholic KOH base ki tarah HCl nikalta hai.", row("CH₂ CH₂", "="), "elimination"]]);
 
-q("5", 2, "co-acidrxn",
+q("5", 2, "x-polymers",
   ["(a) Name the monomer and the type of polymerisation when PTFE is formed. (b) Name the monomers of nylon-6,6.", "(a) PTFE ka monomer aur polymerisation ka prakar batao. (b) Nylon-6,6 ke monomer batao."],
   [["(a) Tetrafluoroethene, CF₂=CF₂; addition polymerisation.", "(a) Tetrafluoroethene, CF₂=CF₂; addition polymerisation."], ["(b) Hexamethylenediamine and adipic acid.", "(b) Hexamethylenediamine aur adipic acid."]],
   [["(a) The double bonds open and the units add to each other.", "(a) Double bond khulte hain aur unit aapas mein judte hain.", row("CF₂ CF₂", "="), "addition"],

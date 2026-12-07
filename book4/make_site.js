@@ -23,7 +23,7 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
@@ -68,12 +68,15 @@ chapters.push({ kind: "map", id: "map", part: UNITS.length });
 hi.PAPERS.filter(([id]) => hi.PYQ.some(p => p.year === id)).forEach(([id]) => chapters.push({ kind: "pyq", id, part: UNITS.length + 1 }));
 if (hi.PYQ.some(p => !hi.PAPERS.some(([id]) => id === p.year))) throw new Error("a question belongs to no paper");
 const paperName = id => hi.PAPERS.find(p => p[0] === id)[1];
-const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12 and JEE Main"]];
+const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12 and JEE Main"], ["Asked in exams: extra topics", "Exam mein pooche gaye extra topics", "ISC and JEE"]];
+// the extra topics come last, so that adding a paper never moves a unit chapter or an earlier paper
+const EXTRA = UNITS.length + 2;
+Object.keys(hi.TOPICS).filter(k => hi.TOPICS[k].ncert === "Exam extras").forEach(id => chapters.push({ kind: "topic", id, part: EXTRA }));
 if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
 
 const nn = i => String(i + 1).padStart(2, "0");
 const bi = (e, h) => `<span class="l-en">${e}</span><span class="l-hi">${h}</span>`;
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const fileOf = (kind, id) => `ch${nn(chapters.findIndex(c => c.kind === kind && c.id === id))}.html`;
 
 function notesSource(id) {

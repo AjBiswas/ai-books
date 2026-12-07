@@ -23,7 +23,7 @@ q("1(b)(iv)", 1, "am-tests",
   [["Dichlorocarbene from chloroform is attacked by the amine.", "Chloroform se bane dichlorocarbene par amine hamla karta hai.", apart("RNH₂ CCl₂"), ":CCl₂", [["p0", "p1"]]],
    ["The isocyanide forms: carbon is joined through nitrogen.", "Isocyanide banta hai: carbon nitrogen ke through juda hai.", row("R N C", "-#"), "R–NC"]]);
 
-q("1(d)(i)", 2, "co-acidrxn",
+q("1(d)(i)", 2, "x-polymers",
   ["What is the common name of the polymer obtained by polymerisation of caprolactam? Is it an addition or a condensation polymer?", "Caprolactam ke polymerisation se bane polymer ka aam naam kya hai? Yeh addition polymer hai ya condensation?"],
   [["Nylon-6; it is classed as a condensation polymer (it is a polyamide).", "Nylon-6; ise condensation polymer mana jata hai (yeh polyamide hai)."]],
   [["Caprolactam is a ring containing one amide group.", "Caprolactam ek ring hai jisme ek amide group hai.", apart("caprolactam H₂O"), "ring amide"],
@@ -45,7 +45,7 @@ q("4", 2, "bio-carbs",
    ["Gluconic acid forms.", "Gluconic acid banta hai.", row("HOCH₂ (CHOH)₄ COOH"), "gluconic acid"],
    ["In glycine, H⁺ moves from COOH to NH₂.", "Glycine mein H⁺ COOH se NH₂ par chala jata hai.", row("NH₃⁺ CH₂ COO⁻"), "zwitter ion"]]);
 
-q("5", 2, "phenol",
+q("5", 2, "x-everyday",
   ["(i) How do antiseptics differ from disinfectants? (ii) Name a substance that can be used as an antiseptic as well as a disinfectant.", "(i) Antiseptic aur disinfectant mein kya fark hai? (ii) Ek padarth jo dono ban sake."],
   [["(i) Antiseptics are safe on living tissue; disinfectants kill microbes on non-living objects and harm living tissue.", "(i) Antiseptic jeevit tissue par safe hain; disinfectant nirjeev cheezon par keetanu maarte hain aur jeevit tissue ko nuksaan karte hain."],
    ["(ii) Phenol: about 0.2% solution is antiseptic, about 1% is disinfectant.", "(ii) Phenol: lagbhag 0.2% antiseptic, lagbhag 1% disinfectant."]],

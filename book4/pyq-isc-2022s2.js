@@ -54,7 +54,7 @@ pyq("2022s2", "6", 2, "am-tests",
   [["Chloroform and alkali give dichlorocarbene, which the amine attacks.", "Chloroform aur alkali se dichlorocarbene banta hai, jis par amine hamla karta hai.", apart("CH₃NH₂ CCl₂"), ":CCl₂", [["p0", "p1"]]],
    ["Two HCl are removed.", "Do HCl nikalte hain.", row("CH₃ N C", "-#"), "CH₃NC"]]);
 
-pyq("2022s2", "7", 2, "phenol",
+pyq("2022s2", "7", 2, "x-everyday",
   ["(i) Name a compound that can be used as an antiseptic as well as a disinfectant. (ii) What are artificial sweetening agents? Give one example.", "(i) Ek compound jo antiseptic bhi ho aur disinfectant bhi. (ii) Artificial sweetening agent kya hain? Ek example do."],
   [["(i) Phenol: about 0.2% solution is antiseptic, about 1% is disinfectant.", "(i) Phenol: lagbhag 0.2% solution antiseptic, lagbhag 1% disinfectant."],
    ["(ii) Substances that sweeten food without being sugar, adding few or no calories, e.g. saccharin, aspartame.", "(ii) Cheeni na hote hue khaana meetha karne wale padarth, bahut kam ya zero calorie, jaise saccharin, aspartame."]],

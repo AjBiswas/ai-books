@@ -31,7 +31,7 @@ mcqQ(P, "6", "co-addition", ["Assertion: Acetal or ketal is stable in basic medi
    ["A base cannot push RO⁻ out. Acid can, by first protonating the oxygen.", "Base RO⁻ ko bahar nahi kar sakta. Acid pehle oxygen par proton lagakar kar sakta hai.", mol("a:R@0,1.4 c:CH@1.5,1.4 o:O⁺HR@3,1.4 p:OR@1.5,0", "a-c c-o c-p"), "H⁺ needed"]],
   undefined, ["A sahi, R galat", "A galat, R sahi", "Dono sahi, R wajah nahi", "Dono sahi, R wajah hai"]);
 
-mcqQ(P, "9", "bio-vitdna", ["Which statement about antibiotics is incorrect?", "Antibiotic ke baare mein kaunsa statement galat hai?"],
+mcqQ(P, "9", "x-everyday", ["Which statement about antibiotics is incorrect?", "Antibiotic ke baare mein kaunsa statement galat hai?"],
   ["An antibiotic must be a product of metabolism", "An antibiotic should promote the growth or survival of microorganisms", "An antibiotic can be a synthetic analogue of a natural antibiotic", "An antibiotic should be effective in low concentration"], 1,
   [["An antibiotic kills microorganisms or stops their growth.", "Antibiotic keetanu ko maarta hai ya unki badhat rokta hai."]],
   [["The medicine reaches the bacteria.", "Dawa bacteria tak pahunchti hai.", apart("antibiotic bacteria"), "low concentration", [["p0", "p1"]]],

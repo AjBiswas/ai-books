@@ -3418,6 +3418,121 @@ deep("bio-vitdna", [], [
   ["Strand 5′-ATGC-3′. Write the partner.", "Strand 5′-ATGC-3′ ka partner?", "A pairs T, G pairs C|The partner runs the opposite way|3′-TACG-5′", "A ke saath T, G ke saath C|Partner ulti disha mein|3′-TACG-5′"]
 ]);
 
+// Things the previous year papers ask that the seven unit chapters did not teach.
+// Two extra topics (polymers, everyday chemistry) and extra points and examples for existing topics.
+// Needs tr(), LESSONS, TOPICS, DEEP, deep(), row(), apart(), arom(). Loaded after the deep files.
+{
+const lesson = (key, en, hi, lines) => { LESSONS[key] = { title: tr(en, hi), beats: lines.map(([e, h, m, b]) => ({ t: tr(e, h), m, b })) }; };
+// quiz row = [qEn, qHi, optionsEn, optionsHi, right, whyEn, whyHi, lesson, line]
+const topic = (id, title, hook, lessons, quiz, card) => {
+  TOPICS[id] = { ncert: "Exam extras", title: tr(...title), hook: [tr(hook[0], hook[1]), tr(hook[2], hook[3])], lessons,
+    quiz: quiz.map(([qe, qh, oe, oh, right, we, wh, l, n]) => [tr(qe, qh), tr(oe, oh), right, tr(we, wh), l, n]),
+    card: card.map(([ke, kh, ve, vh]) => [tr(ke, kh), tr(ve, vh)]) };
+};
+const same = o => [o, o];
+
+// ================================================================ polymers
+lesson("poly-add", "Addition polymers", "Addition polymer", [
+  ["A polymer is a very long molecule made of one small unit repeated. Start with ethene.", "Polymer bahut lamba molecule hai jisme ek chhoti unit dohrati hai. Ethene se shuru karo.", row("CH₂ CH₂", "="), "monomer: ethene"],
+  ["The double bonds open and the units join end to end. Nothing is lost: addition polymerisation.", "Double bond khulte hain aur unit sire se judte hain. Kuch nahi nikalta: addition polymerisation.", row("CH₂ CH₂ CH₂ CH₂"), "polythene"],
+  ["Change the groups on ethene and you get new materials. CF₂=CF₂ gives PTFE (Teflon).", "Ethene ke group badlo to naya padarth. CF₂=CF₂ se PTFE (Teflon).", row("CF₂ CF₂", "="), "PTFE"],
+  ["Acrylonitrile gives polyacrylonitrile (acrilan, orlon), used as synthetic wool.", "Acrylonitrile se polyacrylonitrile (acrilan, orlon): synthetic wool.", row("CH₂ CH CN", "=-"), "acrilan"],
+  ["Chloroprene gives neoprene, a rubber that resists oil: used for gaskets and hoses.", "Chloroprene se neoprene, tel-rodhi rubber: gasket aur hose.", row("CH₂ CCl CH CH₂", "=-="), "neoprene"]]);
+lesson("poly-cond", "Condensation polymers", "Condensation polymer", [
+  ["Here each monomer has two reactive ends, and a small molecule such as water leaves at every joint.", "Yahan har monomer ke do reactive sire hain, aur har jod par paani jaisa chhota molecule nikalta hai.", apart("diacid diamine"), "– H₂O each time"],
+  ["Hexamethylenediamine and adipic acid give nylon-6,6, joined by amide links.", "Hexamethylenediamine aur adipic acid se nylon-6,6, amide link.", row("NH (CH₂)₆ NH CO (CH₂)₄ CO"), "nylon-6,6"],
+  ["Caprolactam alone gives nylon-6.", "Akela caprolactam nylon-6 deta hai.", row("NH (CH₂)₅ CO"), "nylon-6"],
+  ["Ethylene glycol with terephthalic acid gives terylene, a polyester. With phthalic acid it gives glyptal, used in paints.", "Ethylene glycol aur terephthalic acid se terylene (polyester). Phthalic acid se glyptal, paint mein.", row("O CH₂CH₂ O CO C₆H₄ CO"), "terylene / glyptal"],
+  ["Phenol and formaldehyde give bakelite, a hard cross-linked solid.", "Phenol aur formaldehyde se bakelite: sakht, cross-linked.", arom("OH", "CH₂", "CH₂"), "bakelite"],
+  ["PHBV, from two hydroxy acids, can be broken down by microbes: it is biodegradable.", "Do hydroxy acid se bana PHBV keetanu tod sakte hain: biodegradable.", apart("PHBV microbes"), "biodegradable"]]);
+topic("x-polymers", ["Polymers", "Polymers"],
+  ["A non-stick pan, a nylon rope and a car gasket are all very long molecules. What makes them so different?", "Non-stick tava, nylon rassi aur gaadi ka gasket, teeno bahut lambe molecule hain. Phir itne alag kyun?",
+   "The small unit that repeats (the monomer) and how the units are joined.", "Dohraane wali chhoti unit (monomer) aur unke judne ka tareeka."],
+  ["poly-add", "poly-cond"],
+  [["The monomers of nylon-6,6 are:", "Nylon-6,6 ke monomer:", ["Hexamethylenediamine and adipic acid", "Caprolactam only", "Ethylene glycol and terephthalic acid"], ["Hexamethylenediamine aur adipic acid", "Sirf caprolactam", "Ethylene glycol aur terephthalic acid"], 0, "Six carbons in the diamine, six in the diacid.", "Diamine mein chhe carbon, diacid mein chhe.", "poly-cond", 1],
+   ["Which is an addition polymer?", "Addition polymer kaun?", ...same(["Terylene", "PTFE", "Bakelite"]), 1, "PTFE forms from CF₂=CF₂ without losing anything.", "PTFE CF₂=CF₂ se bina kuch khoye banta hai.", "poly-add", 2],
+   ["Which polymer is biodegradable?", "Biodegradable polymer kaun?", ...same(["PVC", "PHBV", "Polythene"]), 1, "Microbes can break its ester links.", "Keetanu iske ester link tod sakte hain.", "poly-cond", 5]],
+  [["Addition", "Addition", "polythene, PTFE, PVC, acrilan, neoprene, natural rubber", "polythene, PTFE, PVC, acrilan, neoprene, natural rubber"],
+   ["Condensation", "Condensation", "nylon-6, nylon-6,6, terylene, glyptal, bakelite, melamine", "nylon-6, nylon-6,6, terylene, glyptal, bakelite, melamine"],
+   ["Rubbers", "Rubber", "Buna-S: butadiene + styrene; Buna-N: butadiene + acrylonitrile", "Buna-S: butadiene + styrene; Buna-N: butadiene + acrylonitrile"],
+   ["Biodegradable", "Biodegradable", "PHBV, nylon-2–nylon-6", "PHBV, nylon-2–nylon-6"]]);
+deep("x-polymers", [], [
+  ["Not part of the current rationalised NCERT. Older ISC and JEE papers in this book ask it, so check your own syllabus.", "Yeh ab rationalised NCERT mein nahi hai. Is kitab ke purane ISC aur JEE papers mein poocha gaya hai, isliye apna syllabus check karo."],
+  ["Low density polythene is made under high pressure with a peroxide: branched chains, flexible, used for pipes and bags. High density polythene uses a Ziegler–Natta catalyst: straight chains, tough.", "LDP high pressure aur peroxide se: branched chain, lachila, pipe aur thaili. HDP Ziegler–Natta catalyst se: seedhi chain, mazboot."],
+  ["Natural rubber is cis-polyisoprene. Heating it with sulphur (vulcanisation) cross-links the chains and makes it strong and elastic.", "Natural rubber cis-polyisoprene hai. Sulphur ke saath garam karna (vulcanisation) chain jodta hai aur mazboot banata hai."],
+  ["Thermoplastics soften on heating (polythene, PVC). Thermosetting polymers set once and stay hard (bakelite, melamine).", "Thermoplastic garam karne par naram (polythene, PVC). Thermosetting ek baar jam kar sakht (bakelite, melamine)."]],
+  [["Name the monomers of Buna-S.", "Buna-S ke monomer batao.", "Bu stands for butadiene.|S stands for styrene.|Buta-1,3-diene and styrene.", "Bu matlab butadiene.|S matlab styrene.|Buta-1,3-diene aur styrene."],
+   ["Is nylon-6 made from one monomer or two?", "Nylon-6 ek monomer se banta hai ya do se?", "The number 6 appears once.|It comes from caprolactam, a six carbon ring amide.|One monomer.", "Number 6 ek hi baar hai.|Yeh chhe carbon wale ring amide caprolactam se.|Ek monomer."]]);
+
+// ================================================================ chemistry in everyday life
+lesson("life-drugs", "Medicines by what they do", "Dawa, kaam ke hisaab se", [
+  ["An analgesic reduces pain; aspirin is one. Morphine is a narcotic analgesic. An antipyretic lowers fever; paracetamol is one.", "Analgesic dard ghatata hai, jaise aspirin. Morphine narcotic analgesic hai. Antipyretic bukhaar ghatata hai, jaise paracetamol.", apart("aspirin paracetamol"), "pain / fever"],
+  ["An antacid works against stomach acid: ranitidine and cimetidine stop its release.", "Antacid pet ke acid ke khilaaf: ranitidine aur cimetidine uska nikalna rokte hain.", apart("ranitidine"), "antacid"],
+  ["A tranquilizer calms anxiety and stress, for example equanil.", "Tranquilizer chinta aur tanaav shaant karta hai, jaise equanil.", apart("equanil"), "tranquilizer"]]);
+lesson("life-anti", "Antiseptic, disinfectant, antibiotic", "Antiseptic, disinfectant, antibiotic", [
+  ["An antiseptic is put on living tissue: furacin, soframycin, or 0.2% phenol.", "Antiseptic jeevit tissue par: furacin, soframycin, ya 0.2% phenol.", apart("skin furacin"), "living"],
+  ["A disinfectant is used on objects and water: 1% phenol, chlorine, or very dilute sulphur dioxide.", "Disinfectant cheezon aur paani par: 1% phenol, chlorine, ya bahut halka sulphur dioxide.", apart("floor SO₂"), "non-living"],
+  ["A narrow spectrum antibiotic acts on few kinds of bacteria: penicillin G.", "Narrow spectrum antibiotic kam tarah ke bacteria par: penicillin G.", apart("PenicillinG"), "narrow"],
+  ["A broad spectrum antibiotic acts on many: ampicillin, amoxycillin, chloramphenicol.", "Broad spectrum bahut tarah par: ampicillin, amoxycillin, chloramphenicol.", apart("Chloramphenicol"), "broad"]]);
+lesson("life-food", "Food additives and cleaning agents", "Khaane ke additive aur saabun", [
+  ["Artificial sweeteners taste sweet with very few calories: saccharin, aspartame, sucralose, alitame. Aspartame breaks down on cooking.", "Artificial sweetener kam calorie mein meetha: saccharin, aspartame, sucralose, alitame. Aspartame pakane par toot jata hai.", apart("saccharin aspartame"), "sweeteners"],
+  ["A preservative stops spoiling by microbes: sodium benzoate. An antioxidant such as BHT or BHA is attacked by oxygen before the fat is.", "Preservative keetanu se kharabi rokta hai: sodium benzoate. BHT ya BHA jaisa antioxidant fat se pehle oxygen se react karta hai.", apart("BHA O₂"), "preserve"],
+  ["Soap is the sodium or potassium salt of a long chain fatty acid. In hard water it forms an insoluble scum.", "Saabun lambe fatty acid ka sodium ya potassium salt hai. Hard water mein na ghulne wala jhaag-kachra banata hai.", row("C₁₇H₃₅ COO⁻Na⁺"), "soap"],
+  ["Synthetic detergents such as sodium lauryl sulphate work even in hard water.", "Sodium lauryl sulphate jaise detergent hard water mein bhi kaam karte hain.", row("C₁₂H₂₅ OSO₃⁻Na⁺"), "anionic detergent"]]);
+topic("x-everyday", ["Chemistry in everyday life", "Roz ki zindagi mein chemistry"],
+  ["Phenol cleans a wound and also scrubs a floor. How can one compound be both?", "Phenol ghaav bhi saaf karta hai aur farsh bhi. Ek compound dono kaise?",
+   "Its concentration decides: about 0.2% on skin, about 1% on objects.", "Concentration tay karti hai: twacha par lagbhag 0.2%, cheezon par lagbhag 1%."],
+  ["life-drugs", "life-anti", "life-food"],
+  [["Which is a broad spectrum antibiotic?", "Broad spectrum antibiotic kaun?", ...same(["Penicillin G", "Chloramphenicol", "Aspirin"]), 1, "It acts on a wide range of bacteria.", "Yeh bahut tarah ke bacteria par asar karta hai.", "life-anti", 3],
+   ["Which sweetener is not suitable for cooking?", "Pakane ke liye kaunsa sweetener theek nahi?", ...same(["Aspartame", "Sucralose", "Saccharin"]), 0, "It decomposes at cooking temperature.", "Yeh pakane ke temperature par toot jata hai.", "life-food", 0],
+   ["Why is BHA added to butter?", "Butter mein BHA kyun daalte hain?", ["As a sweetener", "As an antioxidant", "As a colour"], ["Meetha karne ke liye", "Antioxidant ke roop mein", "Rang ke liye"], 1, "It takes up oxygen before the fat does.", "Yeh fat se pehle oxygen le leta hai.", "life-food", 1]],
+  [["Pain, fever", "Dard, bukhaar", "analgesic: aspirin; antipyretic: paracetamol", "analgesic: aspirin; antipyretic: paracetamol"],
+   ["Antimicrobials", "Antimicrobial", "antiseptic: living tissue; disinfectant: objects", "antiseptic: jeevit tissue; disinfectant: cheezein"],
+   ["Antibiotics", "Antibiotic", "narrow: penicillin G; broad: chloramphenicol", "narrow: penicillin G; broad: chloramphenicol"],
+   ["Food", "Khaana", "sweetener, preservative (sodium benzoate), antioxidant (BHT, BHA)", "sweetener, preservative (sodium benzoate), antioxidant (BHT, BHA)"]]);
+deep("x-everyday", [], [
+  ["Not part of the current rationalised NCERT. Older ISC and JEE papers in this book ask it, so check your own syllabus.", "Yeh ab rationalised NCERT mein nahi hai. Is kitab ke purane ISC aur JEE papers mein poocha gaya hai, isliye apna syllabus check karo."],
+  ["Bactericidal drugs kill bacteria (penicillin, ofloxacin). Bacteriostatic drugs stop their growth (erythromycin, tetracycline, chloramphenicol).", "Bactericidal dawa bacteria maarti hai (penicillin, ofloxacin). Bacteriostatic unki badhat rokti hai (erythromycin, tetracycline, chloramphenicol)."],
+  ["Dettol is a mixture of chloroxylenol and terpineol. Iodine in alcohol (tincture of iodine) is also an antiseptic.", "Dettol chloroxylenol aur terpineol ka mixture hai. Alcohol mein iodine (tincture of iodine) bhi antiseptic hai."],
+  ["Detergents are anionic (sodium lauryl sulphate), cationic (cetyltrimethylammonium bromide) or non-ionic.", "Detergent anionic (sodium lauryl sulphate), cationic (cetyltrimethylammonium bromide) ya non-ionic hote hain."]],
+  [["Why does soap work badly in hard water?", "Hard water mein saabun theek kaam kyun nahi karta?", "Hard water has Ca²⁺ and Mg²⁺ ions.|They form insoluble salts with the soap anion.|The soap is lost as scum.", "Hard water mein Ca²⁺ aur Mg²⁺ hote hain.|Woh saabun ke anion se na ghulne wale salt banate hain.|Saabun kachre mein chala jata hai."]]);
+
+// ================================================================ additions to existing topics
+const more = (id, points, examples = []) => { DEEP[id].points.push(...points); DEEP[id].examples.push(...examples); };
+
+more("hc-alkanes",
+  [["Butane about C2–C3: anti (methyls 180°) is most stable, then gauche (60°, about 4 kJ/mol higher), then the eclipsed forms. Methyl eclipsing methyl is the highest.", "Butane ka C2–C3: anti (methyl 180°) sabse stable, phir gauche (60°, lagbhag 4 kJ/mol upar), phir eclipsed. Methyl-methyl eclipsed sabse upar."]],
+  [["Which is more stable, gauche or anti butane, and why?", "Gauche ya anti butane, zyada stable kaun aur kyun?", "Look at the angle between the two methyl groups.|Gauche: 60°, they crowd each other.|Anti: 180°, farthest apart, so anti is more stable.", "Dono methyl ke beech angle dekho.|Gauche: 60°, takraav.|Anti: 180°, sabse door, isliye anti stable."]]);
+more("co-aldol",
+  [["Benzoin condensation: two aromatic aldehyde molecules join with alcoholic KCN, 2C₆H₅CHO → C₆H₅CH(OH)COC₆H₅.", "Benzoin condensation: alcoholic KCN se do aromatic aldehyde judte hain, 2C₆H₅CHO → C₆H₅CH(OH)COC₆H₅."]]);
+more("co-addition",
+  [["Methanal with ammonia gives urotropine, 6HCHO + 4NH₃ → (CH₂)₆N₄ + 6H₂O, used as a urinary antiseptic.", "Methanal aur ammonia se urotropine, 6HCHO + 4NH₃ → (CH₂)₆N₄ + 6H₂O, urinary antiseptic."],
+   ["An acetal survives bases but is broken by aqueous acid. That is why it is used to protect a C=O group.", "Acetal base mein bacha rehta hai par aqueous acid use todta hai. Isliye C=O ko bachane mein use hota hai."]]);
+more("co-acidrxn",
+  [["Hunsdiecker reaction: RCOOAg + Br₂ (in CCl₄) → RBr + CO₂ + AgBr. The product has one carbon less.", "Hunsdiecker reaction: RCOOAg + Br₂ (CCl₄ mein) → RBr + CO₂ + AgBr. Product mein ek carbon kam."]],
+  [["Which bromide forms from silver propanoate and bromine?", "Silver propanoate aur bromine se kaunsa bromide?", "Propanoate has three carbons.|CO₂ takes one away.|Bromoethane, C₂H₅Br.", "Propanoate mein teen carbon.|CO₂ ek le jati hai.|Bromoethane, C₂H₅Br."]]);
+more("phenol",
+  [["Chlorobenzene to phenol with NaOH at 623 K and 300 atm, then acid, is called Dow's process.", "623 K aur 300 atm par NaOH, phir acid se chlorobenzene → phenol ko Dow process kehte hain."]]);
+more("b-purify",
+  [["In thin layer chromatography, Rf = distance moved by the compound ÷ distance moved by the solvent, both measured from the baseline. It is never more than 1.", "TLC mein Rf = compound ki doori ÷ solvent ki doori, dono baseline se. Yeh 1 se zyada nahi hota."]],
+  [["From the baseline a spot moves 3.0 cm and the solvent 5.0 cm. Find Rf.", "Baseline se spot 3.0 cm aur solvent 5.0 cm chala. Rf nikalo.", "Rf = spot distance ÷ solvent distance.|3.0 ÷ 5.0|Rf = 0.6", "Rf = spot ki doori ÷ solvent ki doori.|3.0 ÷ 5.0|Rf = 0.6"]]);
+more("b-isomer",
+  [["Tautomers are isomers that change into each other by the shift of an H atom and a double bond: keto and enol, amide and imidic acid.", "Tautomer woh isomer hain jo H atom aur double bond ke khisakne se ek doosre mein badalte hain: keto-enol, amide-imidic acid."]]);
+more("bio-vitdna",
+  [["DNA has adenine, guanine, cytosine and thymine; RNA has uracil in place of thymine. A and G are purines; C, T and U are pyrimidines.", "DNA mein adenine, guanine, cytosine, thymine; RNA mein thymine ki jagah uracil. A, G purine; C, T, U pyrimidine."]],
+  [["One strand of DNA reads A T G C. What does the other strand read?", "DNA ki ek strand A T G C hai. Doosri kya?", "A pairs with T (two hydrogen bonds).|G pairs with C (three).|T A C G", "A, T se judta hai (do hydrogen bond).|G, C se (teen).|T A C G"]]);
+more("bio-vitdna",
+  [["Deficiency list: A night blindness; B₁ beriberi; B₂ cracked lips; B₆ convulsions; B₁₂ pernicious anaemia; C scurvy; D rickets; E fragile red blood cells; K slow blood clotting.", "Kami ki list: A raat mein na dikhna; B₁ beriberi; B₂ hont phatna; B₆ convulsions; B₁₂ pernicious anaemia; C scurvy; D rickets; E kamzor RBC; K khoon der se jamna."]]);
+more("bio-carbs",
+  [["Haworth drawing of a D sugar: OH on the anomeric carbon down is α, up is β. A six membered ring is a pyranose, a five membered ring a furanose.", "D sugar ka Haworth: anomeric carbon ka OH neeche to α, upar to β. Chhe wali ring pyranose, paanch wali furanose."],
+   ["Links: sucrose C1 of α-glucose to C2 of β-fructose; maltose α-1,4 between two glucose; lactose β-1,4 from galactose to glucose.", "Link: sucrose mein α-glucose C1 se β-fructose C2; maltose mein do glucose α-1,4; lactose mein galactose se glucose β-1,4."]],
+  [["A glucose ring is drawn with the C1 OH pointing up. Is it α or β?", "Glucose ring mein C1 ka OH upar hai. α hai ya β?", "C1 is the anomeric carbon.|Up means β for a D sugar.|β-D-glucopyranose.", "C1 anomeric carbon hai.|D sugar mein upar matlab β.|β-D-glucopyranose."]]);
+more("co-addition",
+  [["Semicarbazide gives a semicarbazone: R₂C=O + H₂NNHCONH₂ → R₂C=NNHCONH₂ + H₂O. Only the NH₂ far from C=O attacks.", "Semicarbazide se semicarbazone: R₂C=O + H₂NNHCONH₂ → R₂C=NNHCONH₂ + H₂O. C=O se door wala NH₂ hi hamla karta hai."]]);
+more("rx-sn",
+  [["Silver oxide: moist Ag₂O turns an alkyl halide into an alcohol; dry Ag₂O turns it into an ether (2RX + Ag₂O → ROR + 2AgX).", "Silver oxide: geela Ag₂O alkyl halide ko alcohol banata hai; sookha Ag₂O ether (2RX + Ag₂O → ROR + 2AgX)."]]);
+}
+
 // One topic page: question, teacher lessons, mini lab, exam check, revision card.
 // Needs TOPIC (from topics-*.js), LESSONS, and CHAPTER when the topic has a lab.
 function renderTopic() {
@@ -3511,7 +3626,7 @@ const PYQ = [];
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
   [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"],
-  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"]];
+  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"], ["j23-25jan2", "JEE Main 2023, 25 January Shift 2"], ["j23-29jan1", "JEE Main 2023, 29 January Shift 1"]];
 const paperName = id => PAPERS.find(p => p[0] === id)[1];
 // A multiple choice question (JEE): q = [en, hi], options as strings, right = 0..3, why = [[en, hi]...]
 function mcqQ(paper, no, topic, q, opts, right, why, steps, note, optsHi) {
@@ -4297,7 +4412,7 @@ pyq("2022s2", "6", 2, "am-tests",
   [["Chloroform and alkali give dichlorocarbene, which the amine attacks.", "Chloroform aur alkali se dichlorocarbene banta hai, jis par amine hamla karta hai.", apart("CH₃NH₂ CCl₂"), ":CCl₂", [["p0", "p1"]]],
    ["Two HCl are removed.", "Do HCl nikalte hain.", row("CH₃ N C", "-#"), "CH₃NC"]]);
 
-pyq("2022s2", "7", 2, "phenol",
+pyq("2022s2", "7", 2, "x-everyday",
   ["(i) Name a compound that can be used as an antiseptic as well as a disinfectant. (ii) What are artificial sweetening agents? Give one example.", "(i) Ek compound jo antiseptic bhi ho aur disinfectant bhi. (ii) Artificial sweetening agent kya hain? Ek example do."],
   [["(i) Phenol: about 0.2% solution is antiseptic, about 1% is disinfectant.", "(i) Phenol: lagbhag 0.2% solution antiseptic, lagbhag 1% disinfectant."],
    ["(ii) Substances that sweeten food without being sugar, adding few or no calories, e.g. saccharin, aspartame.", "(ii) Cheeni na hote hue khaana meetha karne wale padarth, bahut kam ya zero calorie, jaise saccharin, aspartame."]],
@@ -4516,7 +4631,7 @@ q("1(b)(iv)", 1, "am-tests",
   [["Dichlorocarbene from chloroform is attacked by the amine.", "Chloroform se bane dichlorocarbene par amine hamla karta hai.", apart("RNH₂ CCl₂"), ":CCl₂", [["p0", "p1"]]],
    ["The isocyanide forms: carbon is joined through nitrogen.", "Isocyanide banta hai: carbon nitrogen ke through juda hai.", row("R N C", "-#"), "R–NC"]]);
 
-q("1(d)(i)", 2, "co-acidrxn",
+q("1(d)(i)", 2, "x-polymers",
   ["What is the common name of the polymer obtained by polymerisation of caprolactam? Is it an addition or a condensation polymer?", "Caprolactam ke polymerisation se bane polymer ka aam naam kya hai? Yeh addition polymer hai ya condensation?"],
   [["Nylon-6; it is classed as a condensation polymer (it is a polyamide).", "Nylon-6; ise condensation polymer mana jata hai (yeh polyamide hai)."]],
   [["Caprolactam is a ring containing one amide group.", "Caprolactam ek ring hai jisme ek amide group hai.", apart("caprolactam H₂O"), "ring amide"],
@@ -4538,7 +4653,7 @@ q("4", 2, "bio-carbs",
    ["Gluconic acid forms.", "Gluconic acid banta hai.", row("HOCH₂ (CHOH)₄ COOH"), "gluconic acid"],
    ["In glycine, H⁺ moves from COOH to NH₂.", "Glycine mein H⁺ COOH se NH₂ par chala jata hai.", row("NH₃⁺ CH₂ COO⁻"), "zwitter ion"]]);
 
-q("5", 2, "phenol",
+q("5", 2, "x-everyday",
   ["(i) How do antiseptics differ from disinfectants? (ii) Name a substance that can be used as an antiseptic as well as a disinfectant.", "(i) Antiseptic aur disinfectant mein kya fark hai? (ii) Ek padarth jo dono ban sake."],
   [["(i) Antiseptics are safe on living tissue; disinfectants kill microbes on non-living objects and harm living tissue.", "(i) Antiseptic jeevit tissue par safe hain; disinfectant nirjeev cheezon par keetanu maarte hain aur jeevit tissue ko nuksaan karte hain."],
    ["(ii) Phenol: about 0.2% solution is antiseptic, about 1% is disinfectant.", "(ii) Phenol: lagbhag 0.2% antiseptic, lagbhag 1% disinfectant."]],
@@ -4631,7 +4746,7 @@ q("1(a)(ii)", 1, "co",
   [["The reagent turns an alcohol into an insoluble alkyl chloride.", "Reagent alcohol ko na ghulne wale alkyl chloride mein badalta hai.", row("(CH₃)₃C OH"), "3° alcohol"],
    ["The tertiary chloride separates immediately.", "Tertiary chloride turant alag ho jata hai.", row("(CH₃)₃C Cl"), "cloudiness at once"]]);
 
-q("1(b)(ii)", 1, "co-acidrxn",
+q("1(b)(ii)", 1, "x-polymers",
   ["Which of the following polymers is a polyester?<br>(a) Melamine (b) Bakelite (c) Terylene (d) Polythene", "Inmein polyester kaun hai?<br>(a) Melamine (b) Bakelite (c) Terylene (d) Polythene"],
   [s("(c) Terylene."), ["It is made from ethylene glycol and terephthalic acid, joined by ester links.", "Yeh ethylene glycol aur terephthalic acid se ester link jod kar banta hai."]],
   [["An acid with two COOH groups meets an alcohol with two OH groups.", "Do COOH wala acid do OH wale alcohol se milta hai.", apart("diacid diol"), "HOOC–C₆H₄–COOH + HOCH₂CH₂OH"],
@@ -4651,7 +4766,7 @@ q("4", 2, "rx-elim",
   [["(a) Cu₂O takes the chlorine, ammonia gives the NH₂.", "(a) Cu₂O chlorine leta hai, ammonia NH₂ deta hai.", arom("NH₂"), "aniline"],
    ["(b) Alcoholic KOH acts as a base and removes HCl.", "(b) Alcoholic KOH base ki tarah HCl nikalta hai.", row("CH₂ CH₂", "="), "elimination"]]);
 
-q("5", 2, "co-acidrxn",
+q("5", 2, "x-polymers",
   ["(a) Name the monomer and the type of polymerisation when PTFE is formed. (b) Name the monomers of nylon-6,6.", "(a) PTFE ka monomer aur polymerisation ka prakar batao. (b) Nylon-6,6 ke monomer batao."],
   [["(a) Tetrafluoroethene, CF₂=CF₂; addition polymerisation.", "(a) Tetrafluoroethene, CF₂=CF₂; addition polymerisation."], ["(b) Hexamethylenediamine and adipic acid.", "(b) Hexamethylenediamine aur adipic acid."]],
   [["(a) The double bonds open and the units add to each other.", "(a) Double bond khulte hain aur unit aapas mein judte hain.", row("CF₂ CF₂", "="), "addition"],
@@ -4867,7 +4982,7 @@ mcqQ(P, "6", "co-addition", ["Assertion: Acetal or ketal is stable in basic medi
    ["A base cannot push RO⁻ out. Acid can, by first protonating the oxygen.", "Base RO⁻ ko bahar nahi kar sakta. Acid pehle oxygen par proton lagakar kar sakta hai.", mol("a:R@0,1.4 c:CH@1.5,1.4 o:O⁺HR@3,1.4 p:OR@1.5,0", "a-c c-o c-p"), "H⁺ needed"]],
   undefined, ["A sahi, R galat", "A galat, R sahi", "Dono sahi, R wajah nahi", "Dono sahi, R wajah hai"]);
 
-mcqQ(P, "9", "bio-vitdna", ["Which statement about antibiotics is incorrect?", "Antibiotic ke baare mein kaunsa statement galat hai?"],
+mcqQ(P, "9", "x-everyday", ["Which statement about antibiotics is incorrect?", "Antibiotic ke baare mein kaunsa statement galat hai?"],
   ["An antibiotic must be a product of metabolism", "An antibiotic should promote the growth or survival of microorganisms", "An antibiotic can be a synthetic analogue of a natural antibiotic", "An antibiotic should be effective in low concentration"], 1,
   [["An antibiotic kills microorganisms or stops their growth.", "Antibiotic keetanu ko maarta hai ya unki badhat rokta hai."]],
   [["The medicine reaches the bacteria.", "Dawa bacteria tak pahunchti hai.", apart("antibiotic bacteria"), "low concentration", [["p0", "p1"]]],
@@ -4913,6 +5028,129 @@ mcqQ(P, "23", "b-quant", ["In estimation of sulphur, 0.471 g of an organic compo
   [["233 g of BaSO₄ contains 32 g of sulphur.", "233 g BaSO₄ mein 32 g sulphur.", apart("BaSO₄"), "32/233"],
    ["So 1.4439 g contains 0.198 g of sulphur.", "To 1.4439 g mein 0.198 g sulphur.", apart("S"), "0.198 g"],
    ["Divide by the mass of the compound and multiply by 100.", "Compound ke mass se bhaag dekar 100 se guna.", apart("42%"), "0.198/0.471 × 100"]]);
+}
+
+// JEE Main 2023, 25 January Shift 2: organic questions. Q30 is left out: one structure in it is drawn ambiguously.
+{
+const P = "j23-25jan2", s = t => [t, t];
+
+mcqQ(P, "2", "co", ["1,2,3-Trimethylcyclohexan-1-ol is heated with conc. H₂SO₄. The major product is:", "1,2,3-Trimethylcyclohexan-1-ol ko conc. H₂SO₄ ke saath garam karte hain. Major product:"],
+  ["1,5,5-Trimethylcyclohexene", "1,3-Dimethyl-2-methylidenecyclohexane", "1,3,3-Trimethylcyclohexene", "1,2,3-Trimethylcyclohexene"], 3,
+  [["The tertiary carbocation loses H from C2, giving the most substituted (four groups) double bond: Saytzeff.", "Tertiary carbocation C2 se H chhodta hai, sabse zyada substituted (chaar group wala) double bond: Saytzeff."]],
+  [["Acid protonates OH and water leaves: a 3° carbocation at C1.", "Acid OH par proton lagata hai, paani nikalta hai: C1 par 3° carbocation.", apart("C1⁺ H₂O"), "3° carbocation"],
+   ["The H on C2 is removed.", "C2 ka H nikalta hai.", row("C1 C2"), "C1=C2"],
+   ["The double bond carries four groups: most stable alkene.", "Double bond par chaar group: sabse stable alkene.", mol("a:C@1.3,1.4 b:C@2.7,1.4 m:CH₃@0.4,0.3 r:ring@0.4,2.5 n:CH₃@3.6,0.3 q:ring@3.6,2.5", "a=b a-m a-r b-n b-q"), "1,2,3-trimethylcyclohexene"]]);
+
+mcqQ(P, "6", "x-polymers", ["Match polymers with uses: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paints and lacquers, IV gaskets.", "Polymer aur use milao: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paint aur lacquer, IV gaskets."],
+  ["A-III, B-IV, C-I, D-II", "A-III, B-II, C-IV, D-I", "A-III, B-I, C-IV, D-II", "A-III, B-IV, C-II, D-I"], 3,
+  [s("Glyptal: paints; neoprene: gaskets; acrilan (polyacrylonitrile): synthetic wool; low density polythene: flexible pipes")],
+  [["Glyptal is a polyester used in coatings; neoprene is an oil resistant rubber.", "Glyptal coating wala polyester hai; neoprene tel-rodhi rubber.", apart("Glyptal Neoprene"), "III, IV"],
+   ["Acrilan is made from acrylonitrile and feels like wool; LDP is soft and flexible.", "Acrilan acrylonitrile se banta hai aur oon jaisa; LDP naram aur lachila.", apart("Acrilan LDP"), "II, I"]]);
+
+mcqQ(P, "9", "am-basicity", ["Match amines with pKb values: A aniline, B ethanamine, C N-ethylethanamine, D N,N-diethylethanamine; I 3.25, II 3.00, III 9.38, IV 3.29.", "Amine aur pKb milao: A aniline, B ethanamine, C N-ethylethanamine, D N,N-diethylethanamine; I 3.25, II 3.00, III 9.38, IV 3.29."],
+  ["A-III, B-IV, C-II, D-I", "A-III, B-II, C-I, D-IV", "A-I, B-IV, C-II, D-III", "A-III, B-II, C-IV, D-I"], 0,
+  [["Smaller pKb means stronger base. Aqueous order: 2° > 3° > 1° ≫ aniline.", "Chhota pKb matlab strong base. Paani mein order: 2° > 3° > 1° ≫ aniline."]],
+  [["Aniline is by far the weakest, so it has the largest pKb.", "Aniline sabse kamzor, isliye sabse bada pKb.", arom("NH₂"), "9.38"],
+   ["The secondary amine is strongest.", "Secondary amine sabse strong.", row("C₂H₅ NH C₂H₅"), "3.00"],
+   ["Then tertiary (3.25), then primary (3.29).", "Phir tertiary (3.25), phir primary (3.29).", row("C₂H₅ NH₂"), "3.29"]]);
+
+mcqQ(P, "10", "b-isomer", ["Match pairs with type of isomerism: A propanamine and N-methylethanamine, B hexan-2-one and hexan-3-one, C ethanamide and hydroxyethanimine, D o-nitrophenol and p-nitrophenol; I metamers, II positional, III functional, IV tautomers.", "Jodi aur isomerism milao: A propanamine aur N-methylethanamine, B hexan-2-one aur hexan-3-one, C ethanamide aur hydroxyethanimine, D o- aur p-nitrophenol; I metamer, II positional, III functional, IV tautomer."],
+  ["A-II, B-III, C-I, D-IV", "A-III, B-I, C-IV, D-II", "A-III, B-IV, C-I, D-II", "A-IV, B-III, C-I, D-II"], 1,
+  [s("Primary vs secondary amine: functional; alkyl groups on either side of C=O change: metamers; amide vs imidic acid: tautomers; ring position: positional")],
+  [["A 1° and a 2° amine are functional isomers.", "1° aur 2° amine functional isomer hain.", row("CH₃ CH₂ CH₂ NH₂"), "A: III"],
+   ["The two ketones split the carbon chain differently around C=O.", "Dono ketone C=O ke dono taraf carbon alag baantte hain.", row("CH₃ CO C₄H₉"), "B: I"],
+   ["An H moves between O and N: tautomers.", "Ek H O aur N ke beech khisakta hai: tautomer.", row("CH₃ C NH", "-="), "C: IV"],
+   ["Only the position of NO₂ differs.", "Sirf NO₂ ki jagah alag.", arom("OH", "NO₂"), "D: II"]]);
+
+mcqQ(P, "13", "b-effects", ["Assertion: Butylated hydroxyanisole added to butter increases its shelf life. Reason: Butylated hydroxyanisole is more reactive towards oxygen than food.", "Assertion: Butter mein butylated hydroxyanisole daalne se shelf life badhti hai. Reason: BHA khaane se zyada tezi se oxygen se react karta hai."],
+  ["A is correct, R is not", "A is not correct, R is", "Both correct, R explains A", "Both correct, R does not explain A"], 2,
+  [["BHA is an antioxidant: it is used up by oxygen first, so the fat is protected.", "BHA antioxidant hai: oxygen pehle ise khatam karti hai, isliye fat bacha rehta hai."]],
+  [["Oxygen turns fats rancid.", "Oxygen fat ko kharab karti hai.", apart("O₂ fat"), "rancidity", [["p0", "p1"]]],
+   ["The antioxidant reacts with oxygen first.", "Antioxidant pehle oxygen se react karta hai.", apart("O₂ BHA"), "fat bach gaya / protected", [["p0", "p1"]]]],
+  undefined, ["A sahi, R galat", "A galat, R sahi", "Dono sahi, R wajah hai", "Dono sahi, R wajah nahi"]);
+
+mcqQ(P, "14", "b-isomer", ["The isomeric deuterated bromide of formula C₄H₈DBr with two chiral carbon atoms is:", "C₄H₈DBr formula ka kaunsa isomer do chiral carbon wala hai?"],
+  ["2-Bromo-2-deuterobutane", "2-Bromo-1-deuterobutane", "2-Bromo-1-deutero-2-methylpropane", "2-Bromo-3-deuterobutane"], 3,
+  [["In CH₃–CH(Br)–CH(D)–CH₃ both C2 and C3 carry four different groups.", "CH₃–CH(Br)–CH(D)–CH₃ mein C2 aur C3 dono par chaar alag group."]],
+  [["C2 has Br, H, CH₃ and CHDCH₃.", "C2 par Br, H, CH₃ aur CHDCH₃.", row("CH₃ CHBr CHD CH₃"), "chiral C2"],
+   ["C3 has D, H, CH₃ and CHBrCH₃: also chiral.", "C3 par D, H, CH₃ aur CHBrCH₃: yeh bhi chiral.", row("CH₃ CHBr CHD CH₃"), "chiral C3"]]);
+
+mcqQ(P, "17", "co-addition", ["2,2-Dimethylpropanal reacts with 2-hydroxy-2-methylpropanoic acid in acid. The major product ‘A’ is:", "2,2-Dimethylpropanal acid mein 2-hydroxy-2-methylpropanoic acid se react karta hai. Major product ‘A’:"],
+  ["2-tert-Butyl-5,5-dimethyl-1,3-dioxolan-4-ol", "A cyclic hemiacetal ether that keeps a free COOH group", "An open chain hydroxy ester", "2-tert-Butyl-5,5-dimethyl-1,3-dioxolan-4-one"], 3,
+  [["The hydroxy acid uses both its OH and its COOH oxygen on the aldehyde carbon: a five membered cyclic acetal that is also a lactone.", "Hydroxy acid apne OH aur COOH dono ki oxygen se aldehyde carbon par judta hai: paanch wali cyclic acetal jo lactone bhi hai."]],
+  [["The alcohol OH adds to the aldehyde first.", "Pehle alcohol OH aldehyde par judta hai.", apart("RCHO HO–C"), "aldehyde + hydroxy acid, H⁺", [["p1", "p0"]]],
+   ["Then the acid oxygen closes the ring and water leaves.", "Phir acid ki oxygen ring band karti hai aur paani nikalta hai.", mol("c:CH@1,1.5 o:O@2,0.5 k:C=O@3.2,1 m:CMe₂@3.2,2.4 p:O@1.8,2.9 t:tBu@0,0.6", "c-o o-k k-m m-p p-c c-t"), "dioxolan-4-one"]]);
+
+mcqQ(P, "23", "b-quant", ["A hydrocarbon A has 85.8% carbon and molar mass 84 g mol⁻¹. The number of hydrogen atoms per molecule is:", "Hydrocarbon A mein 85.8% carbon, molar mass 84 g mol⁻¹. Ek molecule mein hydrogen atom:"],
+  ["6", "8", "10", "12"], 3,
+  [s("Carbon = 0.858 × 84 = 72 g, so 6 C; hydrogen = 84 − 72 = 12, so C₆H₁₂")],
+  [["Mass of carbon in one mole.", "Ek mole mein carbon ka mass.", apart("C₆"), "72 g"],
+   ["The remaining 12 g is hydrogen.", "Baaki 12 g hydrogen.", apart("C₆H₁₂"), "12 H"]]);
+}
+
+// JEE Main 2023, 29 January Shift 1: organic questions.
+{
+const P = "j23-29jan1", s = t => [t, t];
+
+mcqQ(P, "6", "phenol", ["Increasing order of pKa for: (A) 2,4-dinitrophenol (B) 4-nitrophenol (C) 2,4,5-trimethylphenol (D) phenol (E) 3-chlorophenol.", "pKa ka badhta order: (A) 2,4-dinitrophenol (B) 4-nitrophenol (C) 2,4,5-trimethylphenol (D) phenol (E) 3-chlorophenol."],
+  ["A < B < E < D < C", "C < D < E < B < A", "A < E < B < D < C", "C < E < D < B < A"], 0,
+  [["Higher acidity means smaller pKa. Electron withdrawing groups raise acidity; methyl groups lower it.", "Zyada acidity matlab chhota pKa. Electron kheenchne wale group acidity badhate hain; methyl ghatate hain."]],
+  [["Two nitro groups stabilise phenoxide the most.", "Do nitro group phenoxide ko sabse zyada stable karte hain.", arom("OH", "NO₂", "NO₂"), "A: smallest pKa"],
+   ["One para nitro group is next, then meta chlorine.", "Phir para nitro, phir meta chlorine.", arom("OH", "", "NO₂"), "B, then E"],
+   ["Methyl groups push electrons: trimethylphenol is the weakest.", "Methyl electron dhakelte hain: trimethylphenol sabse kamzor.", arom("OH", "CH₃", "CH₃", "CH₃"), "C: largest pKa"]]);
+
+mcqQ(P, "8", "x-everyday", ["Match: (A) narrow spectrum antibiotic (B) antiseptic (C) disinfectant (D) broad spectrum antibiotic with (I) furacin (II) sulphur dioxide (III) penicillin G (IV) chloramphenicol.", "Milao: (A) narrow spectrum antibiotic (B) antiseptic (C) disinfectant (D) broad spectrum antibiotic, (I) furacin (II) sulphur dioxide (III) penicillin G (IV) chloramphenicol."],
+  ["A-II, B-I, C-IV, D-III", "A-I, B-II, C-IV, D-III", "A-II, B-I, C-III, D-IV", "A-III, B-I, C-II, D-IV"], 3,
+  [s("Penicillin G: narrow spectrum; furacin: antiseptic; SO₂ (in very low concentration): disinfectant; chloramphenicol: broad spectrum")],
+  [["Penicillin G acts on few kinds of bacteria; chloramphenicol on many.", "Penicillin G kam tarah ke bacteria par; chloramphenicol bahut par.", apart("PenG CAP"), "penicillin G / chloramphenicol"],
+   ["Furacin is applied on wounds; SO₂ treats water and objects.", "Furacin ghaav par; SO₂ paani aur cheezon par.", apart("furacin SO₂"), "antiseptic / disinfectant"]]);
+
+mcqQ(P, "11", "bio-protein", ["The number of cyclic tripeptides that can be formed from 2 amino acids A and B is:", "Do amino acid A aur B se kitne cyclic tripeptide ban sakte hain?"],
+  ["5", "2", "4", "3"], 2,
+  [["In a ring, rotations of a sequence are the same molecule. The possibilities are AAA, BBB, AAB and ABB.", "Ring mein sequence ghumane se wahi molecule. Possibilities: AAA, BBB, AAB, ABB."]],
+  [["With one kind only: AAA or BBB.", "Sirf ek tarah se: AAA ya BBB.", apart("AAA BBB"), "2"],
+   ["With both: AAB or ABB. ABA is only a rotation of AAB.", "Dono ke saath: AAB ya ABB. ABA bas AAB ka ghumaav hai.", apart("AAB ABB"), "total 4"]],
+  ["If the question meant that both amino acids must be used in each peptide, the count would be 2. The paper takes it to mean 4.", "Agar har peptide mein dono amino acid zaroori maane jayein to 2 hota. Paper 4 maanta hai."]);
+
+mcqQ(P, "14", "rx-basics", ["Which orders are correct? (A) b.p.: C₂H₅Cl < C₃H₇Cl < C₄H₉Cl (B) density: C₂H₅Br < C₂H₅Cl < C₂H₅I (C) b.p.: CH₃CH₂Br < CH₃CHBr₂ < CH₃CBr₃ (D) density: CH₃CH₂CHBrI < CH₃CH₂CH₂Br < CH₃CH₂CHBrCl (E) b.p.: n-butyl chloride > isobutyl chloride > tert-butyl chloride.", "Kaunse order sahi hain? (A) b.p.: C₂H₅Cl < C₃H₇Cl < C₄H₉Cl (B) density: C₂H₅Br < C₂H₅Cl < C₂H₅I (C) b.p.: CH₃CH₂Br < CH₃CHBr₂ < CH₃CBr₃ (D) density: CH₃CH₂CHBrI < CH₃CH₂CH₂Br < CH₃CH₂CHBrCl (E) b.p.: n-butyl > isobutyl > tert-butyl chloride."],
+  ["B, C and D only", "A, C and D only", "A, B and E only", "A, C and E only"], 3,
+  [["Boiling point rises with molar mass and falls with branching. Density rises with heavier halogen: Cl < Br < I.", "Boiling point molar mass se badhta hai, branching se ghatta hai. Density bhaari halogen se badhti hai: Cl < Br < I."]],
+  [["A and C: more mass, higher boiling point. True.", "A aur C: zyada mass, zyada boiling point. Sahi.", row("CH₃ CBr₃"), "A, C ✓"],
+   ["E: branching makes the molecule compact, so less surface contact. True.", "E: branching se molecule gathila, kam sampark. Sahi.", row("(CH₃)₃C Cl"), "E ✓"],
+   ["B and D put a lighter compound above a heavier one. False.", "B aur D halke compound ko bhaari se upar rakhte hain. Galat.", apart("B D"), "✗"]]);
+
+mcqQ(P, "18", "am-basics", ["Match reactions with reagents: (A) Hofmann degradation (B) Clemmensen reduction (C) Cannizzaro reaction (D) Reimer–Tiemann; (I) conc. KOH (II) CHCl₃, NaOH/H₃O⁺ (III) Br₂, NaOH (IV) Zn–Hg/HCl.", "Reaction aur reagent milao: (A) Hofmann degradation (B) Clemmensen (C) Cannizzaro (D) Reimer–Tiemann; (I) conc. KOH (II) CHCl₃, NaOH/H₃O⁺ (III) Br₂, NaOH (IV) Zn–Hg/HCl."],
+  ["A-III, B-IV, C-I, D-II", "A-II, B-I, C-III, D-IV", "A-III, B-IV, C-II, D-I", "A-II, B-IV, C-I, D-III"], 0,
+  [s("Hofmann: Br₂/NaOH; Clemmensen: Zn–Hg/HCl; Cannizzaro: conc. KOH; Reimer–Tiemann: CHCl₃/NaOH then acid")],
+  [["Hofmann makes an amine with one carbon less.", "Hofmann ek carbon kam wala amine banata hai.", row("R NH₂"), "Br₂/NaOH"],
+   ["Clemmensen turns C=O into CH₂.", "Clemmensen C=O ko CH₂ banata hai.", row("R CH₂ R"), "Zn–Hg/HCl"],
+   ["Cannizzaro and Reimer–Tiemann both use alkali.", "Cannizzaro aur Reimer–Tiemann dono alkali lete hain.", arom("OH", "CHO"), "KOH / CHCl₃"]]);
+
+mcqQ(P, "19", "am-basics", ["C₆H₅CO(CH₂)₃CONH₂ is treated with (1) Zn/Hg, HCl (2) LiAlH₄ (3) H₃O⁺. The major product P is:", "C₆H₅CO(CH₂)₃CONH₂ par (1) Zn/Hg, HCl (2) LiAlH₄ (3) H₃O⁺. Major product P:"],
+  ["C₆H₅CH(OH)(CH₂)₃CH₂OH", "C₆H₅CH(OH)(CH₂)₃CH₂NH₂", "C₆H₅CH(OH)(CH₂)₃CH(OH)NH₂", "C₆H₅(CH₂)₅NH₂"], 3,
+  [["Clemmensen reduction removes the ketone oxygen; LiAlH₄ then reduces the amide to an amine.", "Clemmensen ketone ki oxygen hatata hai; phir LiAlH₄ amide ko amine banata hai."]],
+  [["Start: a ketone at one end, an amide at the other.", "Shuru: ek sire par ketone, doosre par amide.", row("C₆H₅ CO (CH₂)₃ CO NH₂"), "keto amide"],
+   ["Zn/Hg turns the ketone into CH₂.", "Zn/Hg ketone ko CH₂ banata hai.", row("C₆H₅ CH₂ (CH₂)₃ CO NH₂"), "C=O → CH₂"],
+   ["LiAlH₄ turns CONH₂ into CH₂NH₂.", "LiAlH₄ CONH₂ ko CH₂NH₂ banata hai.", row("C₆H₅ CH₂ (CH₂)₃ CH₂ NH₂"), "C₆H₅(CH₂)₅NH₂"]]);
+
+mcqQ(P, "20", "b-qual", ["Which compound gives a positive Lassaigne test for both nitrogen and halogen?", "Kaunsa compound nitrogen aur halogen dono ke liye Lassaigne test deta hai?"],
+  ["NH₂OH·HCl", "CH₃NH₂·HCl", "NH₄Cl", "N₂H₄·HCl"], 1,
+  [["Nitrogen is detected as NaCN, so the compound must contain carbon along with nitrogen.", "Nitrogen NaCN ban kar pakdi jati hai, isliye compound mein nitrogen ke saath carbon zaroori."]],
+  [["Fusion with sodium must make CN⁻.", "Sodium ke saath fusion se CN⁻ banna chahiye.", apart("Na C N"), "NaCN"],
+   ["Only methylamine hydrochloride has carbon, nitrogen and chlorine.", "Sirf methylamine hydrochloride mein carbon, nitrogen aur chlorine.", row("CH₃ NH₃⁺Cl⁻"), "CH₃NH₂·HCl"]]);
+
+mcqQ(P, "25", "hc-alkenes", ["17 mg of a hydrocarbon C₁₀H₁₆ takes up 8.40 mL of H₂ (0 °C, 760 mm). The number of double bonds in it is:", "17 mg hydrocarbon C₁₀H₁₆, 8.40 mL H₂ (0 °C, 760 mm) leta hai. Double bond kitne?"],
+  ["1", "2", "3", "4"], 2,
+  [s("n(C₁₀H₁₆) = 17/136 = 0.125 mmol; n(H₂) = 8.40/22.4 = 0.375 mmol; ratio 3 : 1"), ["The paper also gives ozonolysis products consistent with three C=C bonds.", "Paper ke ozonolysis products bhi teen C=C se milte hain."]],
+  [["Find the moles of the hydrocarbon.", "Hydrocarbon ke mole nikaalo.", apart("C₁₀H₁₆"), "0.125 mmol"],
+   ["Find the moles of hydrogen.", "Hydrogen ke mole.", apart("H₂"), "0.375 mmol"],
+   ["Three molecules of H₂ per molecule: three double bonds.", "Har molecule par teen H₂: teen double bond.", row("C C", "="), "3"]]);
+
+mcqQ(P, "28", "b-purify", ["On a 6 cm TLC plate the baseline is 0.5 cm above the bottom, the solvent front is 0.5 cm below the top, and compound A is 3.5 cm above the bottom. The retardation factor of A is ____ × 10⁻¹.", "6 cm TLC plate par baseline neeche se 0.5 cm upar, solvent front upar se 0.5 cm neeche, aur compound A neeche se 3.5 cm. A ka retardation factor ____ × 10⁻¹."],
+  ["5", "6", "7", "8"], 1,
+  [s("Rf = (3.5 − 0.5) / (6 − 0.5 − 0.5) = 3.0 / 5.0 = 0.6 = 6 × 10⁻¹")],
+  [["Measure both distances from the baseline, not from the bottom of the plate.", "Dono doori baseline se naapo, plate ke neeche se nahi.", apart("baseline"), "start line"],
+   ["Compound moved 3.0 cm, solvent 5.0 cm.", "Compound 3.0 cm chala, solvent 5.0 cm.", apart("3.0 5.0"), "Rf = 0.6"]]);
 }
 
 function runLab(CHAPTER) {
