@@ -15,12 +15,21 @@ function mountTopic(id) {
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
 }
 
-// previous year paper: the animation is built when the answer is first opened, so it can measure the screen
+// previous year paper: the answer opens only after the student answers; the animation is built then, so it can measure the screen
 function mountPyq() {
-  document.querySelectorAll("#app details.solve").forEach(d => d.addEventListener("toggle", () => {
-    const box = d.querySelector("figure[data-lesson]");
-    if (d.open && !box.children.length) teacher(box);
-  }));
+  document.querySelectorAll("#app .attempt").forEach(a => {
+    const options = a.querySelectorAll(".opt"), right = +a.dataset.right, solve = a.nextElementSibling;
+    options.forEach(b => b.onclick = () => {
+      const ok = +b.dataset.n === right;
+      options.forEach(o => { o.disabled = true; });
+      b.classList.add(ok ? "right" : "wrong");
+      options[right].classList.add("right");
+      a.querySelector(".verdict").textContent = ok ? tr("Correct.", "Sahi.") : tr("Not quite. The correct option is marked.", "Sahi nahi. Sahi option mark kiya hai.");
+      solve.hidden = false;
+      const box = solve.querySelector("figure[data-lesson]");
+      if (!box.children.length) teacher(box);
+    });
+  });
 }
 
 // full mixing lab of one unit; `links` maps old page names to site chapters

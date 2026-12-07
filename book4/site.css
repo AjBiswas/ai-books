@@ -76,3 +76,11 @@
   .chem .bar { grid-template-columns: 7rem 1fr 2.8rem; font-size: .82rem; }
 }
 @media (prefers-reduced-motion: reduce) { .chem * { animation: none !important; transition: none !important; } }
+
+/* previous year questions: the student answers before anything opens */
+.chem .attempt button.opt { display: block; width: 100%; text-align: left; border-radius: .6rem !important; margin: .35rem 0; }
+.chem .attempt button.opt.right { border-color: #2e8b57 !important; box-shadow: inset 0 0 0 2px #2e8b57; opacity: 1; }
+.chem .attempt button.opt.wrong { border-color: #c0392b !important; box-shadow: inset 0 0 0 2px #c0392b; opacity: 1; }
+.chem .attempt .verdict { font-weight: 600; margin: .4rem 0 0; }
+.chem .solve { border-left: 3px solid var(--amber); padding-left: .8rem; margin-top: .8rem; }
+@media (max-width: 640px) { .chem .solve { padding-left: .4rem; } }

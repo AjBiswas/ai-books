@@ -109,7 +109,7 @@ HOME = """<div class="page wide">
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
   <li><span class="cn">4</span><a class="ct" href="#b4-index"><span class="l-en">DSA, the Playful Way</span><span class="l-hi">DSA khel khel mein</span><span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
-  <li><span class="cn">5</span><a class="ct" href="#b5-index">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 53 chapters with animated lessons, notes, mixing labs and previous year questions, English and Hinglish</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">5</span><a class="ct" href="#b5-index">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 55 chapters with animated lessons, notes, mixing labs and previous year questions, English and Hinglish</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
 pages["home"] = ("Read and Learn", HOME, "")

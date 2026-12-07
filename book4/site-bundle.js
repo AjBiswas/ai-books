@@ -3507,10 +3507,16 @@ function miniLab(T, CHAPTER) {
 // Needs tr(), LESSONS, row(), apart(), arom() (pack.js).
 // pyq(year, number, marks, topic, [question en, hi], [[answer en, hi]...], [[step en, hi, molecule, board, arrows?]...], [note en, hi]?)
 const PYQ = [];
+// Papers in the order of their chapters. Add new ones at the end, so existing chapter addresses stay the same.
+// `year` in pyq() is the paper id here.
+const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
+  [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"]];
+const paperName = id => PAPERS.find(p => p[0] === id)[1];
 function pyq(year, no, marks, topic, q, ans, steps, note) {
   const key = `pyq-${year}-${no.replace(/\W+/g, "")}`;
-  PYQ.push({ key, year, no, marks, topic, q, ans, note });
-  LESSONS[key] = { title: `ISC ${year}, ${tr("Question", "Sawaal")} ${no}`, beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+  const n = PYQ.filter(p => p.year === year).length + 1;   // shown to the student; `no` is the paper's own number
+  PYQ.push({ key, year, no, n, marks, topic, q, ans, note });
+  LESSONS[key] = { title: `${paperName(year)}, ${tr("Question", "Sawaal")} ${n}`, beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
 }
 
 // ====================================================================== 2025
@@ -3864,6 +3870,485 @@ pyq(2024, "19", 5, "co-aldol",
    ["(b) Propan-2-ol oxidises to propanone.", "(b) Propan-2-ol oxidise hokar propanone.", row("CH₃ CO CH₃"), "A: propanone"],
    ["Hydroxylamine gives the oxime.", "Hydroxylamine se oxime.", mol("a0:CH₃@0,1.4 a1:C@1.3,1.4 a2:CH₃@2.6,1.4 n:N@1.3,0 o:OH@2.6,0", "a0-a1 a1-a2 a1=n n-o"), "B: (CH₃)₂C=NOH"]]);
 
+// ISC Class 12 Chemistry 2023: organic questions. Loaded after pyq.js, which defines pyq().
+// Answers are solved independently of the printed key.
+
+pyq(2023, "1(A)(i)", 1, "co",
+  ["Primary alcohols are easily oxidised first into ______ and then into ______.",
+   "Primary alcohol aasaani se oxidise hokar pehle ______ aur phir ______ banate hain."],
+  [["Aldehyde, then carboxylic acid.", "Pehle aldehyde, phir carboxylic acid."],
+   ["RCH₂OH —[O]→ RCHO —[O]→ RCOOH", "RCH₂OH —[O]→ RCHO —[O]→ RCOOH"]],
+  [["A primary alcohol has two hydrogens on the carbon that carries OH.", "Primary alcohol mein OH wale carbon par do hydrogen hote hain.", row("CH₃ CH₂ OH"), "RCH₂OH"],
+   ["The first oxidation removes two hydrogens and gives an aldehyde.", "Pehla oxidation do hydrogen hatata hai aur aldehyde deta hai.", row("CH₃ CH O", "-="), "RCHO"],
+   ["The aldehyde still has one hydrogen, so it is oxidised again to the acid.", "Aldehyde mein abhi ek hydrogen hai, isliye dobara oxidise hokar acid.", row("CH₃ CO OH"), "RCOOH"]]);
+
+pyq(2023, "1(A)(iv)", 1, "co-redox",
+  ["Propanone on reaction with zinc amalgam in presence of conc. HCl gives ______ and the reaction is known as ______ reduction.",
+   "Propanone zinc amalgam aur conc. HCl se ______ deta hai, aur reaction ______ reduction kehlata hai."],
+  [["Propane; Clemmensen reduction.", "Propane; Clemmensen reduction."],
+   ["CH₃COCH₃ + 4[H] —Zn/Hg, conc. HCl→ CH₃CH₂CH₃ + H₂O", "CH₃COCH₃ + 4[H] —Zn/Hg, conc. HCl→ CH₃CH₂CH₃ + H₂O"]],
+  [["Propanone has a C=O group in the middle.", "Propanone mein beech wale carbon par C=O hai.", row("CH₃ CO CH₃"), "CH₃COCH₃"],
+   ["Zinc amalgam in acid reduces C=O all the way to CH₂.", "Acid mein zinc amalgam C=O ko seedha CH₂ bana deta hai.", row("CH₃ CH₂ CH₃"), "CH₃CH₂CH₃ + H₂O"]]);
+
+pyq(2023, "1(B)(i)", 1, "am-tests",
+  ["The reaction of a primary amine with chloroform and ethanolic KOH is called:<br>(a) Carbylamine reaction (b) Kolbe's reaction (c) Reimer–Tiemann reaction (d) Wurtz–Fittig reaction",
+   "Primary amine ka chloroform aur ethanolic KOH se reaction kehlata hai:<br>(a) Carbylamine reaction (b) Kolbe reaction (c) Reimer–Tiemann reaction (d) Wurtz–Fittig reaction"],
+  [["(a) Carbylamine reaction.", "(a) Carbylamine reaction."],
+   ["RNH₂ + CHCl₃ + 3KOH → RNC + 3KCl + 3H₂O", "RNH₂ + CHCl₃ + 3KOH → RNC + 3KCl + 3H₂O"],
+   ["Reimer–Tiemann also uses CHCl₃ and alkali, but with phenol.", "Reimer–Tiemann mein bhi CHCl₃ aur alkali hai, par phenol ke saath."]],
+  [["A primary amine, chloroform and alcoholic KOH are warmed.", "Primary amine, chloroform aur alcoholic KOH garam karte hain.", apart("RNH₂ CHCl₃ KOH"), "RNH₂ + CHCl₃ + 3KOH"],
+   ["An isocyanide (carbylamine) with a very bad smell forms.", "Bahut badboo wala isocyanide (carbylamine) banta hai.", row("R N C", "-#"), "R–N≡C"]]);
+
+pyq(2023, "1(C)", 2, "bio-protein",
+  ["Match (organic items of the question): (i) Phenol (ii) Insulin, with: azo dye, globular protein, hexane + heptane, hexadentate ligand.",
+   "Milao (sawaal ke organic hisse): (i) Phenol (ii) Insulin, inke saath: azo dye, globular protein, hexane + heptane, hexadentate ligand."],
+  [["Phenol: azo dye (it couples with diazonium salts)", "Phenol: azo dye (diazonium salt se coupling)"],
+   ["Insulin: globular protein", "Insulin: globular protein"]],
+  [["Phenol couples with a diazonium salt and gives a coloured azo compound.", "Phenol diazonium salt se jud kar rangeen azo compound deta hai.", row("C₆H₅ N N C₆H₄OH", "-=-"), "azo dye"],
+   ["Insulin is a protein folded into a compact, water soluble ball: globular.", "Insulin ek gol mudha hua, paani mein ghulne wala protein hai: globular.", apart("Insulin"), "globular protein"]]);
+
+pyq(2023, "1(D)(ii)", 1, "b-isomer",
+  ["Assertion: Addition of bromine water to 1-butene gives two optical isomers.<br>Reason: The product formed contains two asymmetric carbon atoms.<br>(a) Both true, Reason explains Assertion (b) Both true, Reason does not explain (c) Assertion true, Reason false (d) Assertion false, Reason true",
+   "Assertion: 1-Butene mein bromine water jodne se do optical isomer bante hain.<br>Reason: Bane product mein do asymmetric carbon hain.<br>(a) Dono sahi, Reason sahi wajah (b) Dono sahi, Reason wajah nahi (c) Assertion sahi, Reason galat (d) Assertion galat, Reason sahi"],
+  [["(c) Assertion is true, Reason is false.", "(c) Assertion sahi, Reason galat."],
+   ["The product (mainly 1-bromobutan-2-ol; with Br₂ alone, 1,2-dibromobutane) has only ONE asymmetric carbon, C2.", "Product (mainly 1-bromobutan-2-ol; sirf Br₂ se 1,2-dibromobutane) mein sirf EK asymmetric carbon hai, C2."],
+   ["One asymmetric carbon gives exactly two optical isomers (a pair of enantiomers).", "Ek asymmetric carbon se theek do optical isomer (enantiomer ka joda) bante hain."]],
+  [["Start with but-1-ene.", "But-1-ene se shuru.", row("CH₂ CH CH₂ CH₃", "=--"), "CH₂=CHCH₂CH₃"],
+   ["Br adds to C1, and water adds to C2.", "Br C1 par judta hai aur paani C2 par.", row("CH₂Br CHOH CH₂ CH₃"), "1-bromobutan-2-ol"],
+   ["Look at C2: it has four different groups. C1 has two hydrogens, so it is not asymmetric.", "C2 dekho: char alag group. C1 par do hydrogen hain, isliye woh asymmetric nahi.", mol("c:C*@2,1.4 a:CH₂Br@0.5,1.4 o:OH@2,0 h:H@2,2.8 e:C₂H₅@3.5,1.4", "c-a c-o c-h c-e"), "ek hi chiral carbon / only one"]],
+  ["Some printed keys give (a). That cannot be right: no product of this addition has two asymmetric carbons.", "Kuch chhapi hui key (a) batati hain. Woh sahi nahi ho sakta: is addition ke kisi product mein do asymmetric carbon nahi."]);
+
+pyq(2023, "4", 2, "rx-sn",
+  ["Give chemical equations: (i) Ethyl chloride is treated with aqueous KOH. (ii) Chlorobenzene is treated with ammonia at 573 K and high pressure.",
+   "Equation likho: (i) Ethyl chloride par aqueous KOH. (ii) Chlorobenzene par ammonia, 573 K aur high pressure."],
+  [["(i) C₂H₅Cl + KOH(aq) → C₂H₅OH + KCl", "(i) C₂H₅Cl + KOH(aq) → C₂H₅OH + KCl"],
+   ["(ii) C₆H₅Cl + 2NH₃ —Cu₂O catalyst, 573 K, high pressure→ C₆H₅NH₂ + NH₄Cl", "(ii) C₆H₅Cl + 2NH₃ —Cu₂O catalyst, 573 K, high pressure→ C₆H₅NH₂ + NH₄Cl"]],
+  [["(i) OH⁻ attacks the carbon that carries Cl from the back.", "(i) OH⁻ Cl wale carbon par peeche se hamla karta hai.", apart("HO⁻ C₂H₅ Cl"), "SN2", [["p0", "p1"]]],
+   ["Chloride leaves and ethanol forms.", "Chloride nikalta hai aur ethanol banta hai.", row("CH₃ CH₂ OH"), "C₂H₅OH + KCl"],
+   ["(ii) The C–Cl bond of chlorobenzene is strong, so drastic conditions are needed.", "(ii) Chlorobenzene ka C–Cl bond mazboot hai, isliye kadi conditions chahiye.", arom("Cl"), "C₆H₅Cl"],
+   ["Ammonia replaces chlorine.", "Ammonia chlorine ki jagah le leta hai.", arom("NH₂"), "C₆H₅NH₂ + NH₄Cl"]]);
+
+pyq(2023, "5", 2, "am-basicity",
+  ["State one reason for each: (i) Alkylamine is soluble in water whereas arylamine is insoluble. (ii) Methylamine is a stronger base than methyl alcohol.",
+   "Ek-ek wajah: (i) Alkylamine paani mein ghulta hai par arylamine nahi. (ii) Methylamine methyl alcohol se strong base hai."],
+  [["(i) A small alkylamine forms hydrogen bonds with water. In an arylamine the large hydrophobic benzene ring outweighs the hydrogen bonding of NH₂.", "(i) Chhota alkylamine paani se hydrogen bond banata hai. Arylamine mein bada paani-virodhi benzene ring, NH₂ ke hydrogen bond par bhaari padta hai."],
+   ["(ii) Nitrogen is less electronegative than oxygen, so it gives its lone pair to H⁺ more readily.", "(ii) Nitrogen oxygen se kam electronegative hai, isliye apna lone pair H⁺ ko aasaani se deta hai."]],
+  [["(i) The NH₂ group of methylamine bonds with water.", "(i) Methylamine ka NH₂ paani se hydrogen bond banata hai.", apart("CH₃NH₂ H₂O"), "H-bond"],
+   ["In aniline most of the molecule is a ring that does not like water.", "Aniline mein molecule ka bada hissa ring hai jo paani pasand nahi karta.", arom("NH₂"), "hydrophobic ring"],
+   ["(ii) Methylamine takes H⁺ with its nitrogen lone pair.", "(ii) Methylamine nitrogen ke lone pair se H⁺ leta hai.", apart("CH₃NH₂ H⁺"), "CH₃NH₃⁺", [["p0", "p1"]]],
+   ["Oxygen holds its lone pairs more tightly, so methanol hardly does this.", "Oxygen apne lone pair kas kar pakadta hai, isliye methanol aisa mushkil se karta hai.", row("CH₃ OH"), "kamzor base / weak base"]]);
+
+pyq(2023, "8(i)", 2, "banana",
+  ["How will you obtain (give equations): (a) ethanol from a Grignard reagent (b) diethyl ether from sodium ethoxide?",
+   "Equation ke saath banao: (a) Grignard reagent se ethanol (b) sodium ethoxide se diethyl ether."],
+  [["(a) HCHO + CH₃MgBr —dry ether→ CH₃CH₂OMgBr —H₃O⁺→ CH₃CH₂OH", "(a) HCHO + CH₃MgBr —dry ether→ CH₃CH₂OMgBr —H₃O⁺→ CH₃CH₂OH"],
+   ["(b) C₂H₅ONa + C₂H₅Br → C₂H₅OC₂H₅ + NaBr (Williamson synthesis)", "(b) C₂H₅ONa + C₂H₅Br → C₂H₅OC₂H₅ + NaBr (Williamson synthesis)"]],
+  [["(a) Methanal gives a primary alcohol with a Grignard reagent.", "(a) Methanal Grignard se primary alcohol deta hai.", mol("c:CH₂@2,1.4 o:O@3.4,1.4 m:CH₃@0.4,1.4", "c=o"), "HCHO + CH₃MgBr", [["m", "c"]]],
+   ["The methyl joins the carbon. Oxygen holds MgBr.", "Methyl carbon se judta hai. Oxygen par MgBr.", mol("c:CH₂@2,1.4 o:OMgBr@3.4,1.4 m:CH₃@0.4,1.4", "c-o m-c"), "CH₃CH₂OMgBr"],
+   ["Water and acid give ethanol.", "Paani aur acid se ethanol.", mol("c:CH₂@2,1.4 o:OH@3.4,1.4 m:CH₃@0.4,1.4", "c-o m-c"), "C₂H₅OH"],
+   ["(b) Ethoxide attacks ethyl bromide.", "(b) Ethoxide ethyl bromide par hamla karta hai.", apart("C₂H₅O⁻ C₂H₅ Br"), "SN2", [["p0", "p1"]]],
+   ["Diethyl ether forms.", "Diethyl ether ban gaya.", row("C₂H₅ O C₂H₅"), "C₂H₅OC₂H₅"]]);
+
+pyq(2023, "8(ii) OR", 2, "co",
+  ["[A], C₂H₆O, on heating with conc. H₂SO₄ at 413 K gives a neutral compound [B], C₄H₁₀O. [B] with PCl₅ gives a product which with KCN yields [C], C₃H₅N. [C] on hydrolysis gives an acid [D], C₃H₆O₂. Identify [A], [B], [C] and [D].",
+   "[A], C₂H₆O, conc. H₂SO₄ ke saath 413 K par neutral compound [B], C₄H₁₀O, deta hai. [B] PCl₅ se jo product deta hai, woh KCN se [C], C₃H₅N, banata hai. [C] hydrolysis se acid [D], C₃H₆O₂. [A], [B], [C], [D] pehchano."],
+  [["A = ethanol; B = diethyl ether; C = propanenitrile; D = propanoic acid", "A = ethanol; B = diethyl ether; C = propanenitrile; D = propanoic acid"],
+   ["C₂H₅OC₂H₅ + PCl₅ → 2C₂H₅Cl + POCl₃; C₂H₅Cl + KCN → C₂H₅CN + KCl", "C₂H₅OC₂H₅ + PCl₅ → 2C₂H₅Cl + POCl₃; C₂H₅Cl + KCN → C₂H₅CN + KCl"]],
+  [["C₂H₆O that gives an ether on heating is ethanol.", "C₂H₆O jo garam karne par ether de, ethanol hai.", row("CH₃ CH₂ OH"), "A: C₂H₅OH"],
+   ["At 413 K two molecules join and lose water.", "413 K par do molecule jud kar paani chhodte hain.", row("C₂H₅ O C₂H₅"), "B: C₂H₅OC₂H₅"],
+   ["PCl₅ breaks the ether into two molecules of ethyl chloride.", "PCl₅ ether ko do ethyl chloride mein tod deta hai.", apart("C₂H₅Cl C₂H₅Cl"), "2C₂H₅Cl + POCl₃"],
+   ["KCN puts a CN group in place of Cl.", "KCN Cl ki jagah CN lagata hai.", row("CH₃ CH₂ C N", "--#"), "C: C₂H₅CN"],
+   ["Hydrolysis turns CN into COOH.", "Hydrolysis CN ko COOH bana deta hai.", row("CH₃ CH₂ CO OH"), "D: C₂H₅COOH"]]);
+
+pyq(2023, "10", 2, "co-aldol",
+  ["An aromatic carboxylic acid [A] that readily sublimes gives [B] with PCl₅. [B], reduced over Pd/BaSO₄ poisoned by sulphur in xylene, gives [C]. [C] condensed in presence of alcoholic KCN gives [D], C₁₄H₁₂O₂. Identify [A], [B], [C] and [D].",
+   "Aasaani se sublime hone wala aromatic carboxylic acid [A], PCl₅ se [B] deta hai. [B] sulphur se poisoned Pd/BaSO₄ par xylene mein reduce hokar [C]. [C] alcoholic KCN ki maujoodgi mein [D], C₁₄H₁₂O₂, deta hai. [A], [B], [C], [D] pehchano."],
+  [["A = benzoic acid; B = benzoyl chloride; C = benzaldehyde; D = benzoin", "A = benzoic acid; B = benzoyl chloride; C = benzaldehyde; D = benzoin"],
+   ["2C₆H₅CHO —alc. KCN→ C₆H₅CH(OH)COC₆H₅ (benzoin condensation)", "2C₆H₅CHO —alc. KCN→ C₆H₅CH(OH)COC₆H₅ (benzoin condensation)"]],
+  [["Benzoic acid is an aromatic acid that sublimes.", "Benzoic acid sublime hone wala aromatic acid hai.", arom("COOH"), "A: C₆H₅COOH"],
+   ["PCl₅ gives the acid chloride.", "PCl₅ se acid chloride.", arom("COCl"), "B: C₆H₅COCl"],
+   ["Rosenmund reduction stops at the aldehyde.", "Rosenmund reduction aldehyde par rukta hai.", arom("CHO"), "C: C₆H₅CHO"],
+   ["With cyanide, two benzaldehyde molecules join carbon to carbon: benzoin.", "Cyanide ke saath do benzaldehyde carbon se carbon judte hain: benzoin.", mol("a:C₆H₅@0,1.4 b:CHOH@1.5,1.4 c:CO@3,1.4 d:C₆H₅@4.5,1.4", "a-b b-c c-d"), "D: benzoin, C₁₄H₁₂O₂"]]);
+
+pyq(2023, "13", 3, "am-diazo",
+  ["Write balanced equations for: (i) Sandmeyer reaction (ii) Wurtz reaction (iii) Finkelstein reaction.",
+   "Balanced equation likho: (i) Sandmeyer reaction (ii) Wurtz reaction (iii) Finkelstein reaction."],
+  [["(i) C₆H₅N₂⁺Cl⁻ —CuCl/HCl→ C₆H₅Cl + N₂", "(i) C₆H₅N₂⁺Cl⁻ —CuCl/HCl→ C₆H₅Cl + N₂"],
+   ["(ii) 2C₂H₅Br + 2Na —dry ether→ C₄H₁₀ + 2NaBr", "(ii) 2C₂H₅Br + 2Na —dry ether→ C₄H₁₀ + 2NaBr"],
+   ["(iii) CH₃Br + NaI —dry acetone→ CH₃I + NaBr↓", "(iii) CH₃Br + NaI —dry acetone→ CH₃I + NaBr↓"]],
+  [["(i) Aniline is first turned into the diazonium salt at 273–278 K.", "(i) Pehle aniline ko 273–278 K par diazonium salt banate hain.", arom("N₂⁺Cl⁻"), "C₆H₅N₂⁺Cl⁻"],
+   ["Copper(I) chloride replaces the N₂ group by Cl.", "Copper(I) chloride N₂ ki jagah Cl lagata hai.", arom("Cl"), "C₆H₅Cl + N₂↑"],
+   ["(ii) Sodium joins two alkyl groups.", "(ii) Sodium do alkyl group jodta hai.", apart("C₂H₅Br 2Na C₂H₅Br"), "Wurtz"],
+   ["Butane forms.", "Butane ban gaya.", row("C₂H₅ C₂H₅"), "C₄H₁₀ + 2NaBr"],
+   ["(iii) Iodide pushes bromide out. NaBr precipitates in acetone.", "(iii) Iodide bromide ko bahar karta hai. NaBr acetone mein precipitate hota hai.", apart("I⁻ CH₃ Br"), "CH₃I + NaBr↓", [["p0", "p1"]]]],
+  ["Sandmeyer uses copper(I), CuCl. A key that shows CuCl₂ is wrong.", "Sandmeyer mein copper(I), yaani CuCl lagta hai. CuCl₂ dikhane wali key galat hai."]);
+
+pyq(2023, "14", 3, "bio-carbs",
+  ["(i) Give one reducing and one non-reducing sugar. (ii) What is denaturation of proteins? (iii) Give one water soluble and one fat soluble vitamin.",
+   "(i) Ek reducing aur ek non-reducing sugar batao. (ii) Protein ka denaturation kya hai? (iii) Ek water soluble aur ek fat soluble vitamin batao."],
+  [["(i) Reducing: maltose (or glucose, lactose). Non-reducing: sucrose.", "(i) Reducing: maltose (ya glucose, lactose). Non-reducing: sucrose."],
+   ["(ii) Loss of the natural folded shape (secondary and tertiary structure) by heat or chemicals, with the loss of biological activity. The primary structure stays.", "(ii) Heat ya chemical se protein ka natural mudha hua aakaar (secondary aur tertiary structure) bigadna, aur biological activity khatam hona. Primary structure bani rehti hai."],
+   ["(iii) Water soluble: vitamin C or B group. Fat soluble: A, D, E or K.", "(iii) Water soluble: vitamin C ya B group. Fat soluble: A, D, E ya K."]],
+  [["(i) Maltose keeps one free anomeric carbon, so it reduces.", "(i) Maltose mein ek anomeric carbon free rehta hai, isliye reduce karta hai.", row("Glucose O Glucose"), "reducing"],
+   ["Sucrose has none.", "Sucrose mein ek bhi nahi.", row("Glucose O Fructose"), "non-reducing"],
+   ["(ii) Heating uncoils the protein, but the chain of amino acids is not broken.", "(ii) Garam karne se protein khul jata hai, par amino acid ki chain nahi tootti.", apart("folded unfolded"), "peptide bond bache rehte hain / stay"],
+   ["(iii) Vitamins are grouped by what they dissolve in.", "(iii) Vitamin is hisaab se bante hain ki kisme ghulte hain.", apart("C A"), "C: paani / water, A: fat"]]);
+
+pyq(2023, "16", 3, "acidity",
+  ["Account for: (i) Phenol is a stronger acid than aliphatic alcohols. (ii) Ethanol gives the iodoform reaction but methanol does not. (iii) Ethers should not be distilled to dryness.",
+   "Wajah batao: (i) Phenol aliphatic alcohol se strong acid hai. (ii) Ethanol iodoform deta hai par methanol nahi. (iii) Ether ko poora sookhne tak distil nahi karna chahiye."],
+  [["(i) The phenoxide ion is stabilised by resonance; an alkoxide ion is not.", "(i) Phenoxide ion resonance se stable hota hai; alkoxide ion nahi."],
+   ["(ii) Ethanol oxidises to ethanal, which has the CH₃CO group. Methanol gives methanal, which does not.", "(ii) Ethanol oxidise hokar ethanal banata hai jisme CH₃CO group hai. Methanol se methanal banta hai jisme nahi."],
+   ["(iii) Ethers slowly form peroxides with air. These are less volatile, collect in the residue and can explode when heated.", "(iii) Ether hawa se dheere-dheere peroxide banate hain. Yeh kam volatile hain, bache hue hisse mein jama hote hain aur garam hone par phat sakte hain."]],
+  [["(i) The charge of phenoxide spreads into the ring.", "(i) Phenoxide ka charge ring mein phail jata hai.", arom("O⁻"), "resonance"],
+   ["(ii) Ethanol is first oxidised to ethanal, then gives yellow CHI₃.", "(ii) Ethanol pehle ethanal banata hai, phir peela CHI₃.", row("CH₃ CH O", "-="), "CH₃CO– → CHI₃"],
+   ["Methanal has no methyl group next to C=O.", "Methanal mein C=O ke paas methyl nahi.", row("H CH O", "-="), "no CHI₃"],
+   ["(iii) Oxygen of the air adds next to the ether oxygen and makes an explosive peroxide.", "(iii) Hawa ki oxygen ether ke oxygen ke bagal wale carbon par jud kar visphotak peroxide banati hai.", row("C₂H₅ O CHCH₃ OOH"), "peroxide: khatra / danger"]]);
+
+pyq(2023, "17(i)", 3, "am-tests",
+  ["Identify [A], [B], [C]: (a) CH₃COOH —NH₃, heat→ [A] —Br₂ + KOH→ [B] —CHCl₃ + alc. NaOH→ [C]. (b) CH₃Br —KCN→ [A] —LiAlH₄→ [B] —HNO₂, 273 K→ [C].",
+   "[A], [B], [C] pehchano: (a) CH₃COOH —NH₃, heat→ [A] —Br₂ + KOH→ [B] —CHCl₃ + alc. NaOH→ [C]. (b) CH₃Br —KCN→ [A] —LiAlH₄→ [B] —HNO₂, 273 K→ [C]."],
+  [["(a) A = ethanamide, CH₃CONH₂; B = methanamine, CH₃NH₂; C = methyl isocyanide, CH₃NC", "(a) A = ethanamide, CH₃CONH₂; B = methanamine, CH₃NH₂; C = methyl isocyanide, CH₃NC"],
+   ["(b) A = ethanenitrile, CH₃CN; B = ethanamine, C₂H₅NH₂; C = ethanol, C₂H₅OH", "(b) A = ethanenitrile, CH₃CN; B = ethanamine, C₂H₅NH₂; C = ethanol, C₂H₅OH"]],
+  [["(a) Ammonia and heat turn the acid into the amide.", "(a) Ammonia aur heat acid ko amide banate hain.", row("CH₃ CO NH₂"), "A: CH₃CONH₂"],
+   ["Hofmann bromamide reaction: one carbon is lost.", "Hofmann bromamide reaction: ek carbon kam.", row("CH₃ NH₂"), "B: CH₃NH₂"],
+   ["Carbylamine reaction.", "Carbylamine reaction.", row("CH₃ N C", "-#"), "C: CH₃NC"],
+   ["(b) KCN adds one carbon.", "(b) KCN ek carbon badhata hai.", row("CH₃ C N", "-#"), "A: CH₃CN"],
+   ["LiAlH₄ reduces the nitrile.", "LiAlH₄ nitrile ko reduce karta hai.", row("CH₃ CH₂ NH₂"), "B: C₂H₅NH₂"],
+   ["Nitrous acid replaces NH₂ by OH, and N₂ leaves.", "Nitrous acid NH₂ ki jagah OH lagata hai, N₂ nikalta hai.", row("CH₃ CH₂ OH"), "C: C₂H₅OH + N₂↑"]]);
+
+pyq(2023, "17(ii) OR", 3, "am-diazo",
+  ["Convert, giving equations: (a) ethyl bromide to ethyl isocyanide (b) aniline to benzene diazonium chloride (c) benzene diazonium chloride to phenol.",
+   "Equation ke saath badlo: (a) ethyl bromide se ethyl isocyanide (b) aniline se benzene diazonium chloride (c) benzene diazonium chloride se phenol."],
+  [["(a) C₂H₅Br + AgCN → C₂H₅NC + AgBr", "(a) C₂H₅Br + AgCN → C₂H₅NC + AgBr"],
+   ["(b) C₆H₅NH₂ + NaNO₂ + 2HCl —273–278 K→ C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O", "(b) C₆H₅NH₂ + NaNO₂ + 2HCl —273–278 K→ C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O"],
+   ["(c) C₆H₅N₂⁺Cl⁻ + H₂O —warm→ C₆H₅OH + N₂ + HCl", "(c) C₆H₅N₂⁺Cl⁻ + H₂O —garam→ C₆H₅OH + N₂ + HCl"]],
+  [["(a) AgCN is covalent, so carbon is held by silver and nitrogen attacks.", "(a) AgCN covalent hai: carbon silver se bandha hai, isliye nitrogen hamla karta hai.", apart("AgCN C₂H₅ Br"), "ambident nucleophile", [["p0", "p1"]]],
+   ["Ethyl isocyanide forms.", "Ethyl isocyanide ban gaya.", row("CH₃ CH₂ N C", "--#"), "C₂H₅NC"],
+   ["(b) Cold nitrous acid turns aniline into the diazonium salt.", "(b) Thanda nitrous acid aniline ko diazonium salt banata hai.", arom("N₂⁺Cl⁻"), "273–278 K"],
+   ["(c) On warming with water, N₂ leaves and OH takes its place.", "(c) Paani ke saath garam karne par N₂ nikalta hai aur OH aata hai.", arom("OH"), "C₆H₅OH + N₂↑"]]);
+
+pyq(2023, "19", 5, "co-aldol",
+  ["(i) Write equations to illustrate: (a) Cannizzaro reaction (b) HVZ reaction (c) aldol condensation. (ii) Convert, giving equations: (a) acetaldehyde to acetone (b) formaldehyde to urotropine.",
+   "(i) Equation likho: (a) Cannizzaro reaction (b) HVZ reaction (c) aldol condensation. (ii) Equation ke saath badlo: (a) acetaldehyde se acetone (b) formaldehyde se urotropine."],
+  [["(a) 2HCHO + conc. KOH → CH₃OH + HCOOK", "(a) 2HCHO + conc. KOH → CH₃OH + HCOOK"],
+   ["(b) CH₃CH₂COOH + Br₂ —red P, then H₂O→ CH₃CHBrCOOH + HBr", "(b) CH₃CH₂COOH + Br₂ —red P, phir H₂O→ CH₃CHBrCOOH + HBr"],
+   ["(c) 2CH₃CHO —dil. NaOH→ CH₃CH(OH)CH₂CHO —heat, −H₂O→ CH₃CH=CHCHO", "(c) 2CH₃CHO —dil. NaOH→ CH₃CH(OH)CH₂CHO —heat, −H₂O→ CH₃CH=CHCHO"],
+   ["(ii)(a) CH₃CHO —[O]→ CH₃COOH —Ca(OH)₂→ (CH₃COO)₂Ca —heat→ CH₃COCH₃ + CaCO₃", "(ii)(a) CH₃CHO —[O]→ CH₃COOH —Ca(OH)₂→ (CH₃COO)₂Ca —heat→ CH₃COCH₃ + CaCO₃"],
+   ["(ii)(b) 6HCHO + 4NH₃ → (CH₂)₆N₄ + 6H₂O", "(ii)(b) 6HCHO + 4NH₃ → (CH₂)₆N₄ + 6H₂O"]],
+  [["(a) Methanal has no α hydrogen. One molecule is reduced to methanol.", "(a) Methanal mein α hydrogen nahi. Ek molecule reduce hokar methanol.", row("CH₃ OH"), "reduction"],
+   ["The other is oxidised to formate.", "Doosra oxidise hokar formate.", row("H CO O⁻K⁺"), "oxidation: HCOOK"],
+   ["(b) Red phosphorus and bromine put Br on the α carbon.", "(b) Red phosphorus aur bromine α carbon par Br lagate hain.", row("CH₃ CHBr CO OH"), "2-bromopropanoic acid"],
+   ["(c) Two ethanal molecules join to give an aldol.", "(c) Do ethanal jud kar aldol banate hain.", row("CH₃ CHOH CH₂ CHO"), "3-hydroxybutanal"],
+   ["On heating, water leaves.", "Garam karne par paani nikalta hai.", row("CH₃ CH CH CHO", "-=-"), "but-2-enal"],
+   ["(ii)(a) Calcium ethanoate on heating gives propanone.", "(ii)(a) Calcium ethanoate garam karne par propanone deta hai.", row("CH₃ CO CH₃"), "CH₃COCH₃ + CaCO₃"],
+   ["(ii)(b) Six methanal and four ammonia build a cage: urotropine, (CH₂)₆N₄.", "(ii)(b) Chhe methanal aur char ammonia ek pinjra banate hain: urotropine, (CH₂)₆N₄.", apart("6HCHO 4NH₃"), "(CH₂)₆N₄ + 6H₂O"]],
+  ["Urotropine is (CH₂)₆N₄: it has four nitrogen atoms.", "Urotropine (CH₂)₆N₄ hai: isme char nitrogen hain."]);
+
+// Options for the previous year questions that have none in the paper, so every question can be answered by a click.
+// The first entry is the correct one; the page changes the order. Each wrong option is wrong on a clear fact.
+// An entry is one string (same in both languages) or [English, Hinglish].
+const PYQ_OPTIONS = {
+  // ---------- 2025 ----------
+  "pyq-2025-1Aiii": ["ethane; Wolff–Kishner", "ethanol; Wolff–Kishner", "ethane; Clemmensen", "ethene; Rosenmund"],
+  "pyq-2025-3": [
+    "A = benzoic acid, B = benzoyl chloride, C = benzamide, D = aniline",
+    "A = benzoic acid, B = benzoyl chloride, C = benzamide, D = benzylamine",
+    "A = benzoic acid, B = chlorobenzene, C = aniline, D = phenol",
+    "A = salicylaldehyde, B = benzoyl chloride, C = benzonitrile, D = aniline"],
+  "pyq-2025-5": [
+    "A = (CH₃)₃CBr, B = CH₃CH₂CH₂CH₂Br",
+    "A = CH₃CH₂CH₂CH₂Br, B = (CH₃)₃CBr",
+    "A = (CH₃)₂CHCH₂Br, B = (CH₃)₃CBr",
+    "A = CH₃CH₂CH₂CH₂Br, B = (CH₃)₂CHCH₂Br"],
+  "pyq-2025-6": [
+    "(i) CH₃CH₂CH₂NH₂  (ii) 2,4,6-tribromoaniline",
+    "(i) CH₃CH₂NH₂  (ii) 2,4,6-tribromoaniline",
+    "(i) CH₃CH₂CH₂NH₂  (ii) m-bromoaniline",
+    "(i) CH₃CH₂CHO  (ii) bromobenzene"],
+  "pyq-2025-8": [
+    "(i) CH₃CH₂OH < CCl₃CH₂OH < CF₃CH₂OH  (ii) CH₃CH₂Cl < CH₃CH₂OH < HOCH₂CH₂OH",
+    "(i) CF₃CH₂OH < CCl₃CH₂OH < CH₃CH₂OH  (ii) CH₃CH₂Cl < CH₃CH₂OH < HOCH₂CH₂OH",
+    "(i) CH₃CH₂OH < CCl₃CH₂OH < CF₃CH₂OH  (ii) CH₃CH₂OH < CH₃CH₂Cl < HOCH₂CH₂OH",
+    "(i) CCl₃CH₂OH < CH₃CH₂OH < CF₃CH₂OH  (ii) HOCH₂CH₂OH < CH₃CH₂OH < CH₃CH₂Cl"],
+  "pyq-2025-9i": [
+    "A = CH₃COCl, B = CH₃CHO, C = CH₃COOH, D = CH₃COCH₃",
+    "A = CH₃COCl, B = CH₃CH₂OH, C = CH₃CHO, D = CH₄",
+    "A = CH₃COCl, B = CH₃CHO, C = CH₃COOH, D = CH₃CHO",
+    "A = ClCH₂COOH, B = CH₃COOH, C = CH₃CHO, D = CH₃COCH₃"],
+  "pyq-2025-9iiOR": [
+    "(a) oxidise to acid, make Na salt, heat with soda lime  (b) SOCl₂, then H₂ with Pd/BaSO₄",
+    "(a) reduce with Zn/Hg and HCl  (b) SOCl₂, then H₂ with Pd/BaSO₄",
+    "(a) oxidise to acid, make Na salt, heat with soda lime  (b) LiAlH₄",
+    "(a) heat with Fehling solution  (b) NaBH₄"],
+  "pyq-2025-11": [
+    "(i) Tollens' reagent  (ii) NaHCO₃ solution",
+    "(i) neutral FeCl₃  (ii) Tollens' reagent",
+    "(i) Lucas reagent  (ii) Tollens' reagent",
+    "(i) NaHCO₃ solution  (ii) Fehling solution"],
+  "pyq-2025-12": [
+    "(i) C₂H₅CN, C₃H₇NH₂, C₃H₇OH  (ii) C₂H₅NH₂, C₂H₅NC, C₂H₅NHCH₃",
+    "(i) C₂H₅NC, C₂H₅NHCH₃, C₂H₅OH  (ii) C₂H₅NH₂, C₂H₅NC, C₂H₅NHCH₃",
+    "(i) C₂H₅CN, C₃H₇NH₂, C₃H₇OH  (ii) C₃H₇NH₂, C₃H₇NC, C₃H₇NHCH₃",
+    "(i) C₂H₅CN, C₂H₅COOH, C₂H₅CHO  (ii) C₂H₅COOH, C₂H₅NC, C₂H₅NH₂"],
+  "pyq-2025-14": [
+    "(i) C₂H₅Cl + NaI (acetone)  (ii) C₂H₅ONa + CH₃I  (iii) phenol + CHCl₃ + NaOH",
+    "(i) 2C₂H₅Cl + 2Na  (ii) C₂H₅ONa + CH₃I  (iii) phenol + CHCl₃ + NaOH",
+    "(i) C₂H₅Cl + NaI (acetone)  (ii) 2C₂H₅OH with conc. H₂SO₄  (iii) phenol + CO₂ + NaOH",
+    "(i) C₂H₅Br + AgF  (ii) C₂H₅Cl + KCN  (iii) aniline + CHCl₃ + KOH"],
+  "pyq-2025-17": [
+    "zwitter ion, glycine; vitamin C; glycosidic linkage",
+    "zwitter ion, alanine; vitamin C; glycosidic linkage",
+    "zwitter ion, glycine; vitamin K; peptide linkage",
+    "enantiomer, glycine; vitamin A; glycosidic linkage"],
+  "pyq-2025-19": [
+    "picric acid by H₂SO₄ then HNO₃; A = butan-2-ol, B = butan-2-one, C = butane",
+    "picric acid by H₂SO₄ then HNO₃; A = 2-methylpropan-2-ol, B = propanone, C = propane",
+    "picric acid by H₂SO₄ then HNO₃; A = butan-1-ol, B = butanal, C = butane",
+    "picric acid by Br₂ water; A = butan-2-ol, B = butan-2-one, C = butan-2-ol"],
+  // ---------- 2024 ----------
+  "pyq-2024-1Aiii": ["phosgene; ethyl carbonate", "chlorine; ethyl chloride", "phosgene; diethyl ether", "carbon monoxide; ethyl carbonate"],
+  "pyq-2024-1Aiv": ["diethyl ether; ethene", "ethene; diethyl ether", "ethyl hydrogen sulphate; ethanal", "ethanal; ethene"],
+  "pyq-2024-2": [
+    "(i) neutral FeCl₃  (ii) CH₃MgBr, then H₃O⁺",
+    "(i) Na metal  (ii) NaBH₄",
+    "(i) neutral FeCl₃  (ii) HCHO with conc. NaOH",
+    "(i) Tollens' reagent  (ii) CH₃MgBr, then H₃O⁺"],
+  "pyq-2024-4": [
+    "(i) C₂H₅ONa (Williamson)  (ii) CHCl₃ + NaOH, then H⁺",
+    "(i) Na in dry ether  (ii) CHCl₃ + NaOH, then H⁺",
+    "(i) C₂H₅ONa (Williamson)  (ii) CO₂ + NaOH, then H⁺",
+    "(i) aqueous KOH  (ii) Zn dust"],
+  "pyq-2024-6": [
+    "(i) bromobenzene, then Na in dry ether  (ii) heat with Ag powder",
+    "(i) CH₃Cl with AlCl₃  (ii) heat with Ag powder",
+    "(i) bromobenzene, then Na in dry ether  (ii) aqueous KOH",
+    "(i) heat with soda lime  (ii) Zn dust and water to give ethane"],
+  "pyq-2024-8i": [
+    ["(a) the ether has no O–H  (b) I⁻ attacks the smaller methyl carbon (SN2)", "(a) ether mein O–H nahi  (b) I⁻ chhote methyl carbon par hamla karta hai (SN2)"],
+    ["(a) the ether has no O–H  (b) ethyl iodide is unstable", "(a) ether mein O–H nahi  (b) ethyl iodide unstable hai"],
+    ["(a) the ether is a stronger acid  (b) I⁻ attacks the smaller methyl carbon (SN2)", "(a) ether zyada strong acid hai  (b) I⁻ chhote methyl carbon par hamla karta hai (SN2)"],
+    ["(a) sodium does not dissolve in ether  (b) methyl forms a very stable carbocation", "(a) sodium ether mein nahi ghulta  (b) methyl bahut stable carbocation banata hai"]],
+  "pyq-2024-8iiOR": [
+    "A = butan-2-ol, B = butanone, C = 2-methylbutan-2-ol",
+    "A = butan-1-ol, B = butanal, C = pentan-2-ol",
+    "A = butan-2-ol, B = butanone, C = pentan-2-one",
+    "A = 2-methylpropan-1-ol, B = 2-methylpropanal, C = 3-methylbutan-2-ol"],
+  "pyq-2024-10": [
+    ["(i) resonance and bulk of the ring  (ii) to stop further oxidation to acid", "(i) ring ka resonance aur size  (ii) aage acid mein oxidation rokne ke liye"],
+    ["(i) benzaldehyde has more α hydrogens  (ii) to stop further oxidation to acid", "(i) benzaldehyde mein zyada α hydrogen  (ii) aage acid mein oxidation rokne ke liye"],
+    ["(i) resonance and bulk of the ring  (ii) ethanal would turn back into ethanol by itself", "(i) ring ka resonance aur size  (ii) ethanal apne aap wapas ethanol ban jata"],
+    ["(i) the ring pulls no electrons and gives none  (ii) ethanal is explosive", "(i) ring na electron leti hai na deti hai  (ii) ethanal visphotak hai"]],
+  "pyq-2024-13": [
+    ["(a) diazonium salt + phenol  (b) C₂H₅NH₂ + CH₃COCl  (ii) aniline ties up AlCl₃", "(a) diazonium salt + phenol  (b) C₂H₅NH₂ + CH₃COCl  (ii) aniline AlCl₃ ko baandh leta hai"],
+    ["(a) diazonium salt + CuCl  (b) C₂H₅NH₂ + CH₃COCl  (ii) aniline ties up AlCl₃", "(a) diazonium salt + CuCl  (b) C₂H₅NH₂ + CH₃COCl  (ii) aniline AlCl₃ ko baandh leta hai"],
+    ["(a) diazonium salt + phenol  (b) C₂H₅NH₂ + CH₃Cl  (ii) aniline has no benzene ring", "(a) diazonium salt + phenol  (b) C₂H₅NH₂ + CH₃Cl  (ii) aniline mein benzene ring nahi"],
+    ["(a) phenol + CHCl₃  (b) C₂H₅NH₂ + HNO₂  (ii) aniline is an acid", "(a) phenol + CHCl₃  (b) C₂H₅NH₂ + HNO₂  (ii) aniline acid hai"]],
+  "pyq-2024-14": [
+    ["vitamin D; milk curdles (denaturation); glucose + fructose, which are reducing", "vitamin D; doodh phat jata hai (denaturation); glucose + fructose, jo reducing hain"],
+    ["vitamin A; milk curdles (denaturation); glucose + fructose, which are reducing", "vitamin A; doodh phat jata hai (denaturation); glucose + fructose, jo reducing hain"],
+    ["vitamin D; milk turns clear (mutarotation); glucose + fructose, which are reducing", "vitamin D; doodh saaf ho jata hai (mutarotation); glucose + fructose, jo reducing hain"],
+    ["vitamin C; milk curdles (denaturation); glucose + galactose", "vitamin C; doodh phat jata hai (denaturation); glucose + galactose"]],
+  "pyq-2024-16": [
+    "ethanal; ethanal oxime; silver mirror",
+    "ethanol; ethyl hydroxylamine; no change",
+    "ethanal; ethanal hydrazone; red precipitate of Cu₂O",
+    "epoxyethane; ethanal oxime; silver mirror"],
+  "pyq-2024-17i": [
+    "(a) C₂H₅Cl, C₂H₅CN, C₂H₅CONH₂  (b) benzene, toluene, benzoic acid",
+    "(a) C₂H₅Cl, C₂H₅CN, C₂H₅NH₂  (b) benzene, toluene, benzoic acid",
+    "(a) C₂H₅Cl, C₂H₅NC, C₂H₅CONH₂  (b) benzene, chlorobenzene, phenol",
+    "(a) C₂H₄, C₂H₅CN, CH₃CONH₂  (b) cyclohexanol, toluene, benzaldehyde"],
+  "pyq-2024-17iiOR": [
+    "(a) iodoform test  (b) Tollens' reagent  (c) Lucas reagent",
+    "(a) Na metal  (b) Tollens' reagent  (c) Lucas reagent",
+    "(a) iodoform test  (b) Na₂CO₃ solution  (c) Lucas reagent",
+    "(a) Lucas reagent  (b) litmus paper  (c) iodoform test with 2-methylpropan-2-ol positive"],
+  "pyq-2024-19": [
+    "A = benzaldehyde, B = benzyl alcohol, C = sodium benzoate; (a) toluene, benzoic acid (b) propanone, oxime",
+    "A = benzaldehyde, B = phenol, C = sodium benzoate; (a) toluene, benzoic acid (b) propanone, oxime",
+    "A = acetophenone, B = benzyl alcohol, C = sodium phenoxide; (a) toluene, benzoic acid (b) propanone, oxime",
+    "A = benzaldehyde, B = benzyl alcohol, C = sodium benzoate; (a) chlorobenzene, phenol (b) propanal, oxime"],
+  // ---------- 2023 ----------
+  "pyq-2023-1Ai": ["aldehyde; carboxylic acid", "ketone; carboxylic acid", "carboxylic acid; aldehyde", "ether; aldehyde"],
+  "pyq-2023-1Aiv": ["propane; Clemmensen", "propan-2-ol; Clemmensen", "propane; Rosenmund", "propene; Wolff–Kishner"],
+  "pyq-2023-1C": [
+    "phenol: azo dye; insulin: globular protein",
+    "phenol: globular protein; insulin: azo dye",
+    "phenol: hexadentate ligand; insulin: globular protein",
+    "phenol: azo dye; insulin: hexane + heptane"],
+  "pyq-2023-4": [
+    "(i) C₂H₅OH  (ii) C₆H₅NH₂",
+    "(i) C₂H₄  (ii) C₆H₅NH₂",
+    "(i) C₂H₅OH  (ii) C₆H₅CN",
+    "(i) C₂H₅OC₂H₅  (ii) C₆H₆"],
+  "pyq-2023-5": [
+    ["(i) the large ring of arylamine resists water  (ii) N is less electronegative than O", "(i) arylamine ka bada ring paani se door rehta hai  (ii) N, O se kam electronegative hai"],
+    ["(i) arylamine has no nitrogen lone pair at all  (ii) N is less electronegative than O", "(i) arylamine mein nitrogen ka lone pair hota hi nahi  (ii) N, O se kam electronegative hai"],
+    ["(i) the large ring of arylamine resists water  (ii) N is more electronegative than O", "(i) arylamine ka bada ring paani se door rehta hai  (ii) N, O se zyada electronegative hai"],
+    ["(i) alkylamines are ionic solids  (ii) methyl alcohol has no lone pair", "(i) alkylamine ionic solid hain  (ii) methyl alcohol mein lone pair nahi"]],
+  "pyq-2023-8i": [
+    "(a) HCHO + CH₃MgBr, then H₃O⁺  (b) C₂H₅ONa + C₂H₅Br",
+    "(a) CH₃CHO + CH₃MgBr, then H₃O⁺  (b) C₂H₅ONa + C₂H₅Br",
+    "(a) HCHO + CH₃MgBr, then H₃O⁺  (b) C₂H₅ONa + CH₃Br",
+    "(a) CH₃COCH₃ + CH₃MgBr, then H₃O⁺  (b) C₂H₅ONa + H₂O"],
+  "pyq-2023-8iiOR": [
+    "A = ethanol, B = diethyl ether, C = propanenitrile, D = propanoic acid",
+    "A = methoxymethane, B = diethyl ether, C = propanenitrile, D = propanoic acid",
+    "A = ethanol, B = ethene, C = ethanenitrile, D = ethanoic acid",
+    "A = ethanol, B = diethyl ether, C = ethyl isocyanide, D = ethanoic acid"],
+  "pyq-2023-10": [
+    "A = benzoic acid, B = benzoyl chloride, C = benzaldehyde, D = benzoin",
+    "A = benzoic acid, B = benzoyl chloride, C = benzyl alcohol, D = benzoin",
+    "A = phthalic acid, B = chlorobenzene, C = benzene, D = biphenyl",
+    "A = benzoic acid, B = benzoyl chloride, C = benzaldehyde, D = benzyl benzoate"],
+  "pyq-2023-13": [
+    "(i) diazonium salt + CuCl/HCl  (ii) 2RX + 2Na (dry ether)  (iii) RBr + NaI (acetone)",
+    "(i) diazonium salt + Cu powder with NaOH  (ii) ArX + RX + 2Na  (iii) RBr + AgF",
+    "(i) diazonium salt + H₂O  (ii) 2RX + 2Na (dry ether)  (iii) RBr + NaI (acetone)",
+    "(i) diazonium salt + CuCl/HCl  (ii) RX + Mg (dry ether)  (iii) RBr + KCN"],
+  "pyq-2023-14": [
+    ["maltose / sucrose; protein loses its folded shape; vitamin C / vitamin A", "maltose / sucrose; protein apna mudha aakaar kho deta hai; vitamin C / vitamin A"],
+    ["sucrose / maltose; protein loses its folded shape; vitamin C / vitamin A", "sucrose / maltose; protein apna mudha aakaar kho deta hai; vitamin C / vitamin A"],
+    ["maltose / sucrose; every peptide bond breaks; vitamin C / vitamin A", "maltose / sucrose; har peptide bond toot jata hai; vitamin C / vitamin A"],
+    ["maltose / sucrose; protein loses its folded shape; vitamin K / vitamin B₁", "maltose / sucrose; protein apna mudha aakaar kho deta hai; vitamin K / vitamin B₁"]],
+  "pyq-2023-16": [
+    ["resonance in phenoxide; ethanol gives a CH₃CO compound; ethers form explosive peroxides", "phenoxide mein resonance; ethanol CH₃CO compound deta hai; ether visphotak peroxide banate hain"],
+    ["resonance in alkoxide; ethanol gives a CH₃CO compound; ethers form explosive peroxides", "alkoxide mein resonance; ethanol CH₃CO compound deta hai; ether visphotak peroxide banate hain"],
+    ["resonance in phenoxide; methanol is not an alcohol; ethers form explosive peroxides", "phenoxide mein resonance; methanol alcohol nahi hai; ether visphotak peroxide banate hain"],
+    ["resonance in phenoxide; ethanol gives a CH₃CO compound; ethers turn into water", "phenoxide mein resonance; ethanol CH₃CO compound deta hai; ether paani ban jate hain"]],
+  "pyq-2023-17i": [
+    "(a) CH₃CONH₂, CH₃NH₂, CH₃NC  (b) CH₃CN, C₂H₅NH₂, C₂H₅OH",
+    "(a) CH₃CONH₂, C₂H₅NH₂, C₂H₅NC  (b) CH₃CN, C₂H₅NH₂, C₂H₅OH",
+    "(a) CH₃CONH₂, CH₃NH₂, CH₃CN  (b) CH₃NC, (CH₃)₂NH, CH₃OH",
+    "(a) CH₃COONH₄, CH₄, CHCl₃  (b) CH₃CN, CH₃COOH, CH₃CHO"],
+  "pyq-2023-17iiOR": [
+    "(a) AgCN  (b) NaNO₂ + HCl, 273–278 K  (c) warm with water",
+    "(a) KCN  (b) NaNO₂ + HCl, 273–278 K  (c) warm with water",
+    "(a) AgCN  (b) NaNO₃ + H₂SO₄  (c) warm with water",
+    "(a) AgCN  (b) NaNO₂ + HCl, 273–278 K  (c) H₃PO₂"],
+  "pyq-2023-19": [
+    "HVZ gives 2-bromopropanoic acid; aldol gives but-2-enal on heating; urotropine is (CH₂)₆N₄",
+    "HVZ gives 3-bromopropanoic acid; aldol gives but-2-enal on heating; urotropine is (CH₂)₆N₄",
+    "HVZ gives 2-bromopropanoic acid; aldol gives ethanol and ethanoic acid; urotropine is (CH₂)₆N₄",
+    "HVZ gives 2-bromopropanoic acid; aldol gives but-2-enal on heating; urotropine is CH₂=NH"]
+};
+
+// ISC Class 12 Chemistry 2022 Semester 2: organic questions. Loaded after pyq-options.js.
+
+pyq("2022s2", "1(iii)", 1, "co-redox",
+  ["Benzaldehyde undergoes ______ substitution at ______ position.", "Benzaldehyde ______ substitution ______ position par karta hai."],
+  [["Electrophilic; meta.", "Electrophilic; meta."],
+   ["The CHO group pulls electrons out of the ring, mostly from the ortho and para positions, so the electrophile goes meta.", "CHO group ring se electron kheenchta hai, zyaadatar ortho aur para se, isliye electrophile meta par jata hai."]],
+  [["The CHO group is electron withdrawing.", "CHO group electron kheenchne wala hai.", arom("CHO"), "–R, –I"],
+   ["Ortho and para positions become poorer in electrons.", "Ortho aur para par electron kam ho jate hain.", arom("CHO", "δ+", "δ+"), "o, p: δ+"],
+   ["So the electrophile attacks the meta position.", "Isliye electrophile meta par hamla karta hai.", arom("CHO", "", "", "NO₂"), "m-nitrobenzaldehyde"]]);
+
+pyq("2022s2", "2(ii)", 1, "co-aldol",
+  ["Benzaldehyde heated with alcoholic potassium cyanide gives:<br>(a) C₆H₅CH(OH)CN (b) C₆H₅CH(OH)COC₆H₅ (c) C₆H₅CH(OH)COOH (d) C₆H₅CH(OH)CH(OH)C₆H₅",
+   "Benzaldehyde ko alcoholic potassium cyanide ke saath garam karne par milta hai:<br>(a) C₆H₅CH(OH)CN (b) C₆H₅CH(OH)COC₆H₅ (c) C₆H₅CH(OH)COOH (d) C₆H₅CH(OH)CH(OH)C₆H₅"],
+  [["(b) Benzoin, C₆H₅CH(OH)COC₆H₅.", "(b) Benzoin, C₆H₅CH(OH)COC₆H₅."],
+   ["2C₆H₅CHO —alc. KCN→ C₆H₅CH(OH)COC₆H₅ (benzoin condensation)", "2C₆H₅CHO —alc. KCN→ C₆H₅CH(OH)COC₆H₅ (benzoin condensation)"]],
+  [["Two molecules of benzaldehyde are needed.", "Benzaldehyde ke do molecule chahiye.", apart("C₆H₅CHO C₆H₅CHO"), "2C₆H₅CHO"],
+   ["Cyanide helps them join carbon to carbon, and then leaves.", "Cyanide unhe carbon se carbon jodne mein madad karta hai, phir nikal jata hai.", row("C₆H₅ CHOH CO C₆H₅"), "benzoin"]]);
+
+pyq("2022s2", "2(iii)", 1, "am-tests",
+  ["Ethylamine reacts with nitrous acid to form:<br>(a) Methyl alcohol (b) Ethyl alcohol (c) Ethane (d) Ethyl nitrite",
+   "Ethylamine nitrous acid se banata hai:<br>(a) Methyl alcohol (b) Ethyl alcohol (c) Ethane (d) Ethyl nitrite"],
+  [["(b) Ethyl alcohol.", "(b) Ethyl alcohol."], ["C₂H₅NH₂ + HNO₂ → C₂H₅OH + N₂ + H₂O", "C₂H₅NH₂ + HNO₂ → C₂H₅OH + N₂ + H₂O"]],
+  [["A primary aliphatic amine gives a very unstable diazonium ion.", "Primary aliphatic amine bahut unstable diazonium ion deta hai.", row("CH₃ CH₂ N₂⁺"), "C₂H₅N₂⁺"],
+   ["Nitrogen leaves at once and water adds.", "Nitrogen turant nikalti hai aur paani judta hai.", row("CH₃ CH₂ OH"), "C₂H₅OH + N₂↑"]]);
+
+pyq("2022s2", "4", 2, "co-aldol",
+  ["Write equations to illustrate: (a) aldol condensation (b) HVZ reaction.", "Equation likho: (a) aldol condensation (b) HVZ reaction."],
+  [["(a) 2CH₃CHO —dil. NaOH→ CH₃CH(OH)CH₂CHO —heat→ CH₃CH=CHCHO + H₂O", "(a) 2CH₃CHO —dil. NaOH→ CH₃CH(OH)CH₂CHO —heat→ CH₃CH=CHCHO + H₂O"],
+   ["(b) RCH₂COOH —(1) Br₂/red P (2) H₂O→ RCH(Br)COOH + HBr", "(b) RCH₂COOH —(1) Br₂/red P (2) H₂O→ RCH(Br)COOH + HBr"]],
+  [["(a) Dilute alkali removes an α hydrogen from ethanal.", "(a) Dilute alkali ethanal se α hydrogen nikalta hai.", row("CH₂⁻ CH O", "-="), "enolate"],
+   ["It attacks a second ethanal and forms a β-hydroxy aldehyde.", "Woh doosre ethanal par hamla karke β-hydroxy aldehyde banata hai.", row("CH₃ CHOH CH₂ CHO"), "aldol"],
+   ["Heating removes water.", "Garam karne par paani nikalta hai.", row("CH₃ CH CH CHO", "-=-"), "but-2-enal"],
+   ["(b) HVZ puts a halogen on the α carbon of a carboxylic acid.", "(b) HVZ carboxylic acid ke α carbon par halogen lagata hai.", row("R CHBr CO OH"), "α-bromo acid"]]);
+
+pyq("2022s2", "4 OR", 2, "co-acidrxn",
+  ["Convert, giving equations: (a) acetone to iodoform (b) acetic acid to methane.", "Equation ke saath badlo: (a) acetone se iodoform (b) acetic acid se methane."],
+  [["(a) CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃ + CH₃COONa + 3NaI + 3H₂O", "(a) CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃ + CH₃COONa + 3NaI + 3H₂O"],
+   ["(b) CH₃COOH —NaOH→ CH₃COONa —NaOH + CaO, heat→ CH₄ + Na₂CO₃", "(b) CH₃COOH —NaOH→ CH₃COONa —NaOH + CaO, heat→ CH₄ + Na₂CO₃"]],
+  [["(a) Three iodine atoms replace the hydrogens of one methyl group.", "(a) Ek methyl ke teeno hydrogen iodine se badalte hain.", row("CH₃ CO CI₃"), "CH₃COCI₃"],
+   ["Alkali breaks off CI₃ as iodoform.", "Alkali CI₃ ko iodoform bana kar tod deta hai.", apart("CH₃COONa CHI₃"), "CHI₃↓ yellow"],
+   ["(b) The acid is turned into its sodium salt.", "(b) Acid ko sodium salt banao.", row("CH₃ CO ONa"), "CH₃COONa"],
+   ["Soda lime removes the carboxylate carbon.", "Soda lime carboxylate wala carbon nikal deta hai.", apart("CH₄ Na₂CO₃"), "CH₄ + Na₂CO₃"]]);
+
+pyq("2022s2", "5", 2, "bio-protein",
+  ["What is a peptide bond? Illustrate its formation with an example.", "Peptide bond kya hai? Ek example se uska banna dikhao."],
+  [["The amide linkage –CO–NH– formed between the COOH of one amino acid and the NH₂ of another, with loss of water.", "Ek amino acid ke COOH aur doosre ke NH₂ ke beech paani nikal kar bana amide linkage –CO–NH–."],
+   ["H₂NCH₂COOH + H₂NCH(CH₃)COOH → H₂NCH₂CONHCH(CH₃)COOH + H₂O (glycylalanine)", "H₂NCH₂COOH + H₂NCH(CH₃)COOH → H₂NCH₂CONHCH(CH₃)COOH + H₂O (glycylalanine)"]],
+  [["Glycine offers its COOH, alanine its NH₂.", "Glycine apna COOH deta hai, alanine apna NH₂.", apart("Gly–COOH H₂N–Ala"), "glycine + alanine"],
+   ["Water is removed and the two join.", "Paani nikalta hai aur dono jud jate hain.", row("H₂NCH₂ CO NH CHCH₃ COOH"), "–CO–NH– peptide bond"]]);
+
+pyq("2022s2", "6", 2, "am-tests",
+  ["CH₃NH₂ + CHCl₃ + 3KOH(alc.) —heat→ ______ + 3KCl + 3H₂O. (a) Complete the reaction. (b) Name it.", "CH₃NH₂ + CHCl₃ + 3KOH(alc.) —heat→ ______ + 3KCl + 3H₂O. (a) Reaction poora karo. (b) Naam batao."],
+  [["(a) CH₃NC, methyl isocyanide", "(a) CH₃NC, methyl isocyanide"], ["(b) Carbylamine reaction (a test for primary amines)", "(b) Carbylamine reaction (primary amine ka test)"]],
+  [["Chloroform and alkali give dichlorocarbene, which the amine attacks.", "Chloroform aur alkali se dichlorocarbene banta hai, jis par amine hamla karta hai.", apart("CH₃NH₂ CCl₂"), ":CCl₂", [["p0", "p1"]]],
+   ["Two HCl are removed.", "Do HCl nikalte hain.", row("CH₃ N C", "-#"), "CH₃NC"]]);
+
+pyq("2022s2", "7", 2, "phenol",
+  ["(i) Name a compound that can be used as an antiseptic as well as a disinfectant. (ii) What are artificial sweetening agents? Give one example.", "(i) Ek compound jo antiseptic bhi ho aur disinfectant bhi. (ii) Artificial sweetening agent kya hain? Ek example do."],
+  [["(i) Phenol: about 0.2% solution is antiseptic, about 1% is disinfectant.", "(i) Phenol: lagbhag 0.2% solution antiseptic, lagbhag 1% disinfectant."],
+   ["(ii) Substances that sweeten food without being sugar, adding few or no calories, e.g. saccharin, aspartame.", "(ii) Cheeni na hote hue khaana meetha karne wale padarth, bahut kam ya zero calorie, jaise saccharin, aspartame."]],
+  [["(i) The strength of the solution decides the use of phenol.", "(i) Solution ki taakat phenol ka use tay karti hai.", arom("OH"), "0.2%: antiseptic, 1%: disinfectant"],
+   ["(ii) Saccharin and aspartame taste far sweeter than sucrose.", "(ii) Saccharin aur aspartame sucrose se kahin zyada meethe hain.", apart("Saccharin Aspartame"), "artificial sweeteners"]]);
+
+pyq("2022s2", "9", 3, "am-tests",
+  ["Give a balanced equation for: (i) aniline and bromine water (ii) ethylamine and ethyl bromide.", "Balanced equation do: (i) aniline aur bromine water (ii) ethylamine aur ethyl bromide."],
+  [["(i) C₆H₅NH₂ + 3Br₂ → 2,4,6-tribromoaniline + 3HBr", "(i) C₆H₅NH₂ + 3Br₂ → 2,4,6-tribromoaniline + 3HBr"],
+   ["(ii) C₂H₅NH₂ + C₂H₅Br → (C₂H₅)₂NH + HBr (with more halide, (C₂H₅)₃N and the quaternary salt also form)", "(ii) C₂H₅NH₂ + C₂H₅Br → (C₂H₅)₂NH + HBr (zyada halide se (C₂H₅)₃N aur quaternary salt bhi bante hain)"]],
+  [["(i) The strongly activated ring takes three bromine atoms.", "(i) Bahut activated ring teen bromine leti hai.", arom("NH₂", "Br", "Br", "Br"), "white ppt"],
+   ["(ii) The nitrogen lone pair attacks the carbon of ethyl bromide.", "(ii) Nitrogen ka lone pair ethyl bromide ke carbon par hamla karta hai.", apart("C₂H₅NH₂ C₂H₅ Br"), "alkylation", [["p0", "p1"]]],
+   ["A secondary amine forms.", "Secondary amine banta hai.", row("C₂H₅ NH C₂H₅"), "(C₂H₅)₂NH"]]);
+
+pyq("2022s2", "10", 3, "co-redox",
+  ["Give one chemical test to distinguish: (i) formaldehyde and acetaldehyde (ii) benzaldehyde and acetic acid.", "Ek chemical test se pehchano: (i) formaldehyde aur acetaldehyde (ii) benzaldehyde aur acetic acid."],
+  [["(i) Iodoform test: acetaldehyde gives yellow CHI₃, formaldehyde does not.", "(i) Iodoform test: acetaldehyde peela CHI₃ deta hai, formaldehyde nahi."],
+   ["(ii) NaHCO₃: acetic acid gives effervescence of CO₂, benzaldehyde does not.", "(ii) NaHCO₃: acetic acid se CO₂ ke bulbule, benzaldehyde se nahi."]],
+  [["(i) Acetaldehyde has the CH₃CO group.", "(i) Acetaldehyde mein CH₃CO group hai.", row("CH₃ CH O", "-="), "CHI₃↓"],
+   ["Formaldehyde has no methyl group.", "Formaldehyde mein methyl nahi.", row("H CH O", "-="), "no CHI₃"],
+   ["(ii) Only the acid releases CO₂.", "(ii) Sirf acid CO₂ nikalta hai.", row("CH₃ CO OH"), "CO₂↑"],
+   ["The aldehyde shows no bubbles.", "Aldehyde se bulbule nahi.", arom("CHO"), "no reaction"]]);
+
+Object.assign(PYQ_OPTIONS, {
+  "pyq-2022s2-1iii": ["electrophilic; meta", "nucleophilic; meta", "electrophilic; ortho and para", "nucleophilic; ortho and para"],
+  "pyq-2022s2-4": [
+    "(a) 2CH₃CHO with dil. NaOH  (b) acid + Br₂ with red P, then water",
+    "(a) 2HCHO with conc. NaOH  (b) acid + Br₂ with red P, then water",
+    "(a) 2CH₃CHO with dil. NaOH  (b) acid + SOCl₂",
+    "(a) C₆H₅CHO with alc. KCN  (b) sodium salt of acid heated with soda lime"],
+  "pyq-2022s2-4OR": [
+    "(a) I₂ with NaOH  (b) NaOH, then heat with soda lime",
+    "(a) I₂ with NaOH  (b) LiAlH₄",
+    "(a) KI solution alone  (b) NaOH, then heat with soda lime",
+    "(a) HI with red P  (b) conc. H₂SO₄, heat"],
+  "pyq-2022s2-5": [
+    ["–CO–NH– formed between two amino acids with loss of water", "do amino acid ke beech paani nikal kar bana –CO–NH–"],
+    ["–C–O–C– formed between two sugars with loss of water", "do sugar ke beech paani nikal kar bana –C–O–C–"],
+    ["–CO–NH– formed between two amino acids with loss of CO₂", "do amino acid ke beech CO₂ nikal kar bana –CO–NH–"],
+    ["a hydrogen bond between two peptide chains", "do peptide chain ke beech hydrogen bond"]],
+  "pyq-2022s2-6": ["CH₃NC; carbylamine reaction", "CH₃CN; carbylamine reaction", "CH₃NC; Reimer–Tiemann reaction", "CH₃Cl; Hofmann reaction"],
+  "pyq-2022s2-7": [
+    ["phenol; sweeteners without sugar, such as saccharin", "phenol; cheeni ke bina meetha karne wale, jaise saccharin"],
+    ["ethanol; sweeteners without sugar, such as saccharin", "ethanol; cheeni ke bina meetha karne wale, jaise saccharin"],
+    ["phenol; natural sugars such as sucrose", "phenol; natural sugar jaise sucrose"],
+    ["aspirin; food preservatives such as sodium benzoate", "aspirin; food preservative jaise sodium benzoate"]],
+  "pyq-2022s2-9": [
+    "(i) 2,4,6-tribromoaniline  (ii) (C₂H₅)₂NH",
+    "(i) m-bromoaniline  (ii) (C₂H₅)₂NH",
+    "(i) 2,4,6-tribromoaniline  (ii) C₂H₅CONHC₂H₅",
+    "(i) bromobenzene  (ii) C₄H₁₀"],
+  "pyq-2022s2-10": [
+    "(i) iodoform test  (ii) NaHCO₃ solution",
+    "(i) Tollens' reagent  (ii) NaHCO₃ solution",
+    "(i) iodoform test  (ii) 2,4-DNP only on acetic acid",
+    "(i) NaHCO₃ solution  (ii) iodoform test"]
+});
+
 function runLab(CHAPTER) {
 // Draws one chapter's mixing lab from the global CHAPTER object.
 (() => {
@@ -4004,12 +4489,21 @@ function mountTopic(id) {
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
 }
 
-// previous year paper: the animation is built when the answer is first opened, so it can measure the screen
+// previous year paper: the answer opens only after the student answers; the animation is built then, so it can measure the screen
 function mountPyq() {
-  document.querySelectorAll("#app details.solve").forEach(d => d.addEventListener("toggle", () => {
-    const box = d.querySelector("figure[data-lesson]");
-    if (d.open && !box.children.length) teacher(box);
-  }));
+  document.querySelectorAll("#app .attempt").forEach(a => {
+    const options = a.querySelectorAll(".opt"), right = +a.dataset.right, solve = a.nextElementSibling;
+    options.forEach(b => b.onclick = () => {
+      const ok = +b.dataset.n === right;
+      options.forEach(o => { o.disabled = true; });
+      b.classList.add(ok ? "right" : "wrong");
+      options[right].classList.add("right");
+      a.querySelector(".verdict").textContent = ok ? tr("Correct.", "Sahi.") : tr("Not quite. The correct option is marked.", "Sahi nahi. Sahi option mark kiya hai.");
+      solve.hidden = false;
+      const box = solve.querySelector("figure[data-lesson]");
+      if (!box.children.length) teacher(box);
+    });
+  });
 }
 
 // full mixing lab of one unit; `links` maps old page names to site chapters
@@ -4081,7 +4575,7 @@ function mountMap() {
 // leaving a chapter stops the voice
 addEventListener("hashchange", () => { activeLesson?.(); activeLesson = null; window.speechSynthesis?.cancel(); });
 
-return { TOPICS, LESSONS, DEEP, CH, PYQ, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place

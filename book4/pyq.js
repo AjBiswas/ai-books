@@ -3,10 +3,16 @@
 // Needs tr(), LESSONS, row(), apart(), arom() (pack.js).
 // pyq(year, number, marks, topic, [question en, hi], [[answer en, hi]...], [[step en, hi, molecule, board, arrows?]...], [note en, hi]?)
 const PYQ = [];
+// Papers in the order of their chapters. Add new ones at the end, so existing chapter addresses stay the same.
+// `year` in pyq() is the paper id here.
+const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
+  [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"]];
+const paperName = id => PAPERS.find(p => p[0] === id)[1];
 function pyq(year, no, marks, topic, q, ans, steps, note) {
   const key = `pyq-${year}-${no.replace(/\W+/g, "")}`;
-  PYQ.push({ key, year, no, marks, topic, q, ans, note });
-  LESSONS[key] = { title: `ISC ${year}, ${tr("Question", "Sawaal")} ${no}`, beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+  const n = PYQ.filter(p => p.year === year).length + 1;   // shown to the student; `no` is the paper's own number
+  PYQ.push({ key, year, no, n, marks, topic, q, ans, note });
+  LESSONS[key] = { title: `${paperName(year)}, ${tr("Question", "Sawaal")} ${n}`, beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
 }
 
 // ====================================================================== 2025

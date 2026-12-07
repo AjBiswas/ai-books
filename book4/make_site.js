@@ -23,12 +23,12 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
 ${read("site-mount.js")}
-return { TOPICS, LESSONS, DEEP, CH, PYQ, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place
@@ -65,8 +65,9 @@ UNITS.forEach((u, part) => {
   chapters.push({ kind: u[4] === "mechanisms" ? "mech" : "lab", id: u[4], part });
 });
 chapters.push({ kind: "map", id: "map", part: UNITS.length });
-const YEARS = [...new Set(hi.PYQ.map(p => p.year))].sort((a, b) => b - a);
-YEARS.forEach(y => chapters.push({ kind: "pyq", id: y, part: UNITS.length + 1 }));
+hi.PAPERS.filter(([id]) => hi.PYQ.some(p => p.year === id)).forEach(([id]) => chapters.push({ kind: "pyq", id, part: UNITS.length + 1 }));
+if (hi.PYQ.some(p => !hi.PAPERS.some(([id]) => id === p.year))) throw new Error("a question belongs to no paper");
+const paperName = id => hi.PAPERS.find(p => p[0] === id)[1];
 const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12"]];
 if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
 
@@ -101,7 +102,7 @@ function head(c) {
   if (c.kind === "lab") return { t: [`Mixing lab: ${u[1]}`, `Mixing lab: ${u[2]}`], d: [`${labCount(c.id)} experiments: pick a compound, add anything`, `${labCount(c.id)} experiments: compound chuno, kuch bhi milao`] };
   if (c.kind === "pyq") {
     const n = hi.PYQ.filter(p => p.year === c.id).length;
-    return { t: [`ISC ${c.id}: organic questions`, `ISC ${c.id}: organic sawaal`], d: [`${n} questions, each with answer and step-by-step animation`, `${n} sawaal, har ek ke jawab aur step-by-step animation ke saath`] };
+    return { t: [`${paperName(c.id)}: organic questions`, `${paperName(c.id)}: organic sawaal`], d: [`${n} questions, each with answer and step-by-step animation`, `${n} sawaal, har ek ke jawab aur step-by-step animation ke saath`] };
   }
   return { t: ["Conversion map", "Conversion map"], d: ["From any compound to any other, reagent by reagent", "Kisi bhi compound se doosra, reagent ke saath"] };
 }
@@ -142,19 +143,44 @@ function notesBody(c) {
   };
 }
 
+// Every question is answered by choosing an option; only then do the answer and explanation open.
+// Questions with options in the paper keep them (after the last "<br>(a)"); the others use pyq-options.js.
+const optionLine = text => text.includes("<br>(a)") ? text.lastIndexOf("<br>(a)") : text.length;
+const printed = text => text.slice(optionLine(text) + 4).split(/\([a-d]\)/).map(s => s.trim()).filter(Boolean);
+function attempt(p) {
+  const stem = `<p>${bi(...p.q.map(t => t.slice(0, optionLine(t))))}</p>`;
+  let options, right;
+  if (p.q[0].includes("<br>(a)")) {
+    const e = printed(p.q[0]), h = printed(p.q[1]);
+    options = e.map((o, n) => [o, h[n]]);
+    right = "abcd".indexOf((p.ans[0][0].match(/^\(([a-d])\)/) || [])[1]);
+  } else {
+    const own = (hi.PYQ_OPTIONS[p.key] || []).map(o => Array.isArray(o) ? o : [o, o]);
+    right = [...p.key].reduce((s, c) => s + c.charCodeAt(0), 0) % 4;   // the correct one is written first; move it
+    options = own.slice(1);
+    options.splice(right, 0, own[0]);
+  }
+  if (options.length !== 4 || options.some(o => !o || !o[0] || !o[1]) || new Set(options.map(o => o[0])).size !== 4 || right < 0)
+    throw new Error(p.key + ": needs four different options and a correct one");
+  return `${stem}
+<div class="attempt" data-right="${right}">${options.map((o, n) => `<button type="button" class="opt" data-n="${n}">(${"abcd"[n]}) ${bi(o[0], o[1])}</button>`).join("")}
+<p class="verdict" aria-live="polite"></p></div>`;
+}
+
 function pyqBody(c) {
   const list = hi.PYQ.filter(p => p.year === c.id);
   return {
-    story: `<p>${bi(`The organic questions of the ISC Class 12 Chemistry paper of ${c.id}. Try each one first, then open the answer and watch it happen step by step. Answers and explanations are written for this book; they are not an official marking scheme.`, `ISC Class 12 Chemistry ${c.id} paper ke organic sawaal. Pehle khud try karo, phir jawab kholo aur step by step hota dekho. Jawab aur explanation is kitab ke liye likhe gaye hain; yeh official marking scheme nahi hai.`)}</p>`,
+    story: `<p>${bi(`The organic questions of the Chemistry paper ${paperName(c.id)}. Choose an option first; the explanation and the step-by-step animation open after that. Where the paper asks for a written answer, the options are made for this book. Answers and explanations are written for this book; they are not an official marking scheme.`, `Chemistry paper ${paperName(c.id)} ke organic sawaal. Pehle ek option chuno; uske baad explanation aur step-by-step animation khulega. Jahan paper likha hua jawab maangta hai, wahan options is kitab ke liye banaye gaye hain. Jawab aur explanation is kitab ke liye likhe gaye hain; yeh official marking scheme nahi hai.`)}</p>`,
     body: list.map(p => `
-<h2>${bi("Question", "Sawaal")} ${p.no} <small>[${p.marks} ${bi(p.marks > 1 ? "marks" : "mark", "marks")}]</small></h2>
-<p>${bi(p.q[0], p.q[1])}</p>
-<details class="solve"><summary>${bi("Show answer, explanation and animation", "Jawab, explanation aur animation dikhao")}</summary>
+<h2>${bi("Question", "Sawaal")} ${p.n} <small>[${p.marks} ${bi(p.marks > 1 ? "marks" : "mark", "marks")}]</small></h2>
+${attempt(p)}
+<div class="solve" hidden>
+<h3>${bi("Answer and explanation", "Jawab aur explanation")}</h3>
 <ul class="deep">${p.ans.map(a => `<li>${bi(a[0], a[1])}</li>`).join("")}</ul>
 ${p.note ? `<p class="tip">${bi(p.note[0], p.note[1])}</p>` : ""}
 <figure data-lesson="${p.key}"></figure>
 <p><a href="${fileOf("topic", p.topic)}">${bi("Revise this topic: " + en.TOPICS[p.topic].title, "Yeh topic dohrao: " + hi.TOPICS[p.topic].title)}</a></p>
-</details>`).join(""),
+</div>`).join(""),
     mount: "Chem.get().mountPyq();"
   };
 }
