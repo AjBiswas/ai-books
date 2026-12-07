@@ -23,7 +23,7 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
