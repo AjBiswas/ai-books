@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 61 · Rabin-Karp: number se milao</title>
+<title>Ch 61 · Rabin-Karp: match by number</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 61 · String matching</div>
-  <h1>Rabin-Karp: number se milao</h1>
-  <div class="story"><p>Har khidki ka ek "number" banao. Number alag to shabd pakka alag, akshar milane ki zarurat nahi.</p></div>
+  <div class="eyebrow">Chapter 61 · <span class="l-en">String matching</span><span class="l-hi">String matching</span></div>
+  <h1><span class="l-en">Rabin-Karp: match by number</span><span class="l-hi">Rabin-Karp: number se milao</span></h1>
+  <div class="story"><p class="l-en">Make a "number" for each window. Different numbers mean different words for sure, so no need to match letters.</p><p class="l-hi">Har khidki ka ek "number" banao. Number alag to shabd pakka alag, akshar milane ki zarurat nahi.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Pattern ka hash nikaalo.</li>
-    <li><b>2</b>Text ki khidki ka hash nikalte hue khiskao.</li>
-    <li><b>3</b>Hash mile tabhi akshar jaancho.</li>
+    <li><b>1</b><span class="l-en">Compute the hash of the pattern.</span><span class="l-hi">Pattern ka hash nikaalo.</span></li>
+    <li><b>2</b><span class="l-en">Compute the window hash as you slide.</span><span class="l-hi">Text ki khidki ka hash nikalte hue khiskao.</span></li>
+    <li><b>3</b><span class="l-en">Check letters only when the hashes match.</span><span class="l-hi">Hash mile tabhi akshar jaancho.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,17 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>rabin.py</span></div><pre class="pycode">def rabin_karp(text, pat, mod=101):
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>rabin.py</span></div><pre class="pycode">def rabin_karp(text, pat, mod=101):
+    m = len(pat)
+    h = lambda s: sum(ord(c) for c in s) % mod     # easy hash
+    want = h(pat)
+    for i in range(len(text) - m + 1):
+        if h(text[i:i+m]) == want:
+            if text[i:i+m] == pat:
+                return i
+    return -1
+
+print(rabin_karp("CABBAC", "BBA"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>rabin.py</span></div><pre class="pycode">def rabin_karp(text, pat, mod=101):
     m = len(pat)
     h = lambda s: sum(ord(c) for c in s) % mod     # aasan hash
     want = h(pat)
@@ -45,17 +55,18 @@
                 return i
     return -1
 
-print(rabin_karp("CABBAC", "BBA"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2</pre></div>
+print(rabin_karp("CABBAC", "BBA"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Rolling hash ke saath aam taur par O(n + m). Upar ka aasan hash har khidki dobara jodta hai: O(n × m).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Hash same hone ka matlab string same hona nahi. Hamesha jaancho.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">With a rolling hash, usually O(n + m). The easy hash above re-adds each window: O(n × m).</p><p class="l-hi">Rolling hash ke saath aam taur par O(n + m). Upar ka aasan hash har khidki dobara jodta hai: O(n × m).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Same hash does not mean same string. Always check.</p><p class="l-hi">Hash same hone ka matlab string same hona nahi. Hamesha jaancho.</p></div>
 
-<nav class="pager"><a href="ch60.html">KMP: dobara mat padho</a></nav>
+<nav class="pager"><a href="ch60.html"><span class="l-en">KMP: do not read again</span><span class="l-hi">KMP: dobara mat padho</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

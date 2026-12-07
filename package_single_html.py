@@ -104,7 +104,7 @@ HOME = """<div class="page wide">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
-  <li><span class="cn">4</span><a class="ct" href="#b4-index">DSA khel khel mein<span>61 chapters in Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">4</span><a class="ct" href="#b4-index">DSA khel khel mein<span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
   <li><span class="cn">5</span><a class="ct" href="https://ajbiswas.github.io/ai-books/book4/">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 36 animated topics and a mixing lab, English and Hinglish; not yet checked by a teacher (opens online)</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
@@ -113,7 +113,7 @@ pages["home"] = ("AI Books", HOME, "")
 css = read(os.path.join(ROOT, "book2", "book.css")) + read(os.path.join(ROOT, "book3", "python.css")) + read(os.path.join(ROOT, "dsa", "dsa.css"))
 js = read(os.path.join(ROOT, "book2", "book.js")) + "\n" + read(os.path.join(ROOT, "book3", "python.js"))   # shared runtime + Book 3 tracer/runner
 js += "".join("\n" + read(os.path.join(ROOT, "dsa", n + ".js")) for n in
-              ("engine", "l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"))   # Book 4
+              ("engine", "en", "l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"))   # Book 4
 fonts = inline_fonts()
 
 parts = ["""<!doctype html>

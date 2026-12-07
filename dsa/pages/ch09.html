@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 09 · Chaalaki wale tareeke</div>
-  <h1>Two pointers</h1>
-  <div class="story"><p>Do dost sorted line ke do sire se chalte hain, aisa joda dhundhne jinki umar ka jod 17 ho.</p></div>
+  <div class="eyebrow">Chapter 09 · <span class="l-en">Clever patterns</span><span class="l-hi">Chaalaki wale tareeke</span></div>
+  <h1><span class="l-en">Two pointers</span><span class="l-hi">Two pointers</span></h1>
+  <div class="story"><p class="l-en">Two friends start from the two ends of a sorted line, looking for a pair whose ages add to 17.</p><p class="l-hi">Do dost sorted line ke do sire se chalte hain, aisa joda dhundhne jinki umar ka jod 17 ho.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Ek pointer chhote sire par, ek bade sire par.</li>
-    <li><b>2</b>Jod kam hai to chhote wala aage.</li>
-    <li><b>3</b>Jod zyada hai to bade wala peeche.</li>
+    <li><b>1</b><span class="l-en">One pointer at the small end, one at the big end.</span><span class="l-hi">Ek pointer chhote sire par, ek bade sire par.</span></li>
+    <li><b>2</b><span class="l-en">If the sum is too small, move the small one forward.</span><span class="l-hi">Jod kam hai to chhote wala aage.</span></li>
+    <li><b>3</b><span class="l-en">If the sum is too big, move the big one back.</span><span class="l-hi">Jod zyada hai to bade wala peeche.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,7 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>twopointer.py</span></div><pre class="pycode">def pair_sum(a, target):        # a sorted hai
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>twopointer.py</span></div><pre class="pycode">def pair_sum(a, target):        # a is sorted
     i, j = 0, len(a) - 1
     while i &lt; j:
         s = a[i] + a[j]
@@ -47,17 +47,30 @@
             j -= 1
     return None
 
-print(pair_sum([1, 3, 4, 6, 8, 11], 10))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">(2, 3)</pre></div>
+print(pair_sum([1, 3, 4, 6, 8, 11], 10))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">(2, 3)</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>twopointer.py</span></div><pre class="pycode">def pair_sum(a, target):        # a sorted hai
+    i, j = 0, len(a) - 1
+    while i &lt; j:
+        s = a[i] + a[j]
+        if s == target:
+            return i, j
+        if s &lt; target:
+            i += 1
+        else:
+            j -= 1
+    return None
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n). Har jodi try karte to O(n²) lagta.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Ye trick sorted data par chalti hai.</p></div>
+print(pair_sum([1, 3, 4, 6, 8, 11], 10))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">(2, 3)</pre></div></div>
 
-<nav class="pager"><a href="ch08.html">Binary search</a><a href="ch10.html">Sliding window</a></nav>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n). Trying every pair would be O(n²).</p><p class="l-hi">O(n). Har jodi try karte to O(n²) lagta.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">This trick works on sorted data.</p><p class="l-hi">Ye trick sorted data par chalti hai.</p></div>
+
+<nav class="pager"><a href="ch08.html"><span class="l-en">Binary search</span><span class="l-hi">Binary search</span></a><a href="ch10.html"><span class="l-en">Sliding window</span><span class="l-hi">Sliding window</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

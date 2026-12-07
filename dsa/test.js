@@ -3,6 +3,10 @@ const assert = require("assert");
 const { execFileSync } = require("child_process");
 global.DSA = require("./engine.js");
 ["l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"].forEach((f) => require("./" + f + ".js"));
+require("./en.js");
+// Hinglish words that must not survive into the English text ("a", "se"-like short words are checked as whole words)
+const HINGLISH = /\b(hai|hain|nahi|aur|mein|gaya|wala|se|ko|ka|ki|ke|par|kya|ab|karo|jao|sabse|pehle|dhundh\w*)\b/i;
+const missing = new Set();
 
 const ids = new Set();
 let total = 0;
@@ -23,6 +27,14 @@ function check(l, input) {
     });
     f.e.forEach((e) => assert(nodes.has(e.a) && nodes.has(e.b), where + " edge " + e.id));
     f.t.forEach((t) => assert(Number.isFinite(t.x + t.y) && !/undefined|NaN/.test(t.v), where + " label " + t.v));
+  });
+  frames.forEach((f) => {
+    const e = DSA.sayEn(l.id, f.say);
+    if (e === null || HINGLISH.test(e)) missing.add(l.id + " | " + f.say);
+    [...f.t.map((x) => x.v), ...f.n.flatMap((x) => [x.v, x.sub])].forEach((v) => {
+      const shown = DSA.label(v);
+      if (typeof shown === "string" && HINGLISH.test(shown)) missing.add(l.id + " label | " + shown);
+    });
   });
   total += frames.length;
   return frames;
@@ -46,6 +58,13 @@ for (const l of DSA.lessons) {
     assert.fail(l.id + " python: " + e.stderr);
   }
 }
+
+for (const l of DSA.lessons) {
+  const e = DSA.en.lessons[l.id];
+  assert(e && e.title && e.story && e.points.length === l.points.length && e.speed && e.trap && e.quiz[1].length === 3, l.id + ": English text incomplete");
+  DSA.codeLines(l.code).forEach((c) => { if (c.text.includes("#") && HINGLISH.test(DSA.codeEn(c.text).split("#")[1])) missing.add(l.id + " comment | " + c.text.split("#")[1]); });
+}
+assert.strictEqual(missing.size, 0, "no English for:\n" + [...missing].slice(0, 60).join("\n"));
 
 // the animations must reach the right answers
 const last = (id, input) => { const l = DSA.lessons.find((x) => x.id === id); const f = l.run(input || l.input); return f[f.length - 1]; };

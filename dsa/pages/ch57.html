@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 57 · Dynamic programming</div>
-  <h1>Longest increasing subsequence</h1>
-  <div class="story"><p>Line se kuch bachche chuno (kram mat badlo) ki unki lambai badhti jaye. Zyada se zyada kitne?</p></div>
+  <div class="eyebrow">Chapter 57 · <span class="l-en">Dynamic programming</span><span class="l-hi">Dynamic programming</span></div>
+  <h1><span class="l-en">Longest increasing subsequence</span><span class="l-hi">Longest increasing subsequence</span></h1>
+  <div class="story"><p class="l-en">Pick some children from a line (keep the order) so heights keep rising. How many at most?</p><p class="l-hi">Line se kuch bachche chuno (kram mat badlo) ki unki lambai badhti jaye. Zyada se zyada kitne?</p></div>
   <ul class="objectives">
-    <li><b>1</b><code>dp[i]</code> = i par khatam hone wali sabse lambi badhti line.</li>
-    <li><b>2</b>Pehle ke har chhote number se jud sakte ho.</li>
-    <li><b>3</b>Sabse bada dp jawab hai.</li>
+    <li><b>1</b><span class="l-en"><code>dp[i]</code> = longest rising line ending at i.</span><span class="l-hi"><code>dp[i]</code> = i par khatam hone wali sabse lambi badhti line.</span></li>
+    <li><b>2</b><span class="l-en">You can join after any smaller earlier number.</span><span class="l-hi">Pehle ke har chhote number se jud sakte ho.</span></li>
+    <li><b>3</b><span class="l-en">The biggest dp is the answer.</span><span class="l-hi">Sabse bada dp jawab hai.</span></li>
   </ul>
 </section>
 
@@ -45,15 +45,16 @@
 
 print(lis([3, 1, 4, 2, 6, 5]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">3</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Ye tareeka O(n²). Binary search wala O(n log n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Aakhri dp[-1] lautana. Jawab max(dp) hai.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">This way is O(n²). With binary search it is O(n log n).</p><p class="l-hi">Ye tareeka O(n²). Binary search wala O(n log n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Returning dp[-1]. The answer is max(dp).</p><p class="l-hi">Aakhri dp[-1] lautana. Jawab max(dp) hai.</p></div>
 
-<nav class="pager"><a href="ch56.html">Longest common subsequence</a><a href="ch58.html">Grid mein raaste ginna</a></nav>
+<nav class="pager"><a href="ch56.html"><span class="l-en">Longest common subsequence</span><span class="l-hi">Longest common subsequence</span></a><a href="ch58.html"><span class="l-en">Counting paths in a grid</span><span class="l-hi">Grid mein raaste ginna</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

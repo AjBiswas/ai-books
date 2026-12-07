@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 36 · Ped (trees)</div>
-  <h1>Heap (priority queue)</h1>
-  <div class="story"><p>Hospital: jiski haalat sabse gambhir, use pehle dekhte hain, chahe woh baad mein aaya ho.</p></div>
+  <div class="eyebrow">Chapter 36 · <span class="l-en">Trees</span><span class="l-hi">Ped (trees)</span></div>
+  <h1><span class="l-en">Heap (priority queue)</span><span class="l-hi">Heap (priority queue)</span></h1>
+  <div class="story"><p class="l-en">A hospital: the most serious patient is seen first, even if they came later.</p><p class="l-hi">Hospital: jiski haalat sabse gambhir, use pehle dekhte hain, chahe woh baad mein aaya ho.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>Min heap</b>: maa hamesha bachchon se chhoti.</li>
-    <li><b>2</b>Daalo aakhir mein, phir upar chadhao.</li>
-    <li><b>3</b>Sabse chhota nikaalo: aakhri ko upar rakho aur neeche utaro.</li>
+    <li><b>1</b><span class="l-en"><b>Min heap</b>: a parent is always smaller than its children.</span><span class="l-hi"><b>Min heap</b>: maa hamesha bachchon se chhoti.</span></li>
+    <li><b>2</b><span class="l-en">Insert at the end, then bubble it up.</span><span class="l-hi">Daalo aakhir mein, phir upar chadhao.</span></li>
+    <li><b>3</b><span class="l-en">Remove the smallest: put the last on top and sink it down.</span><span class="l-hi">Sabse chhota nikaalo: aakhri ko upar rakho aur neeche utaro.</span></li>
   </ul>
 </section>
 
@@ -35,23 +35,30 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>heap.py</span></div><pre class="pycode">import heapq
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>heap.py</span></div><pre class="pycode">import heapq
+h = []
+for x in [8, 5, 9, 2, 7]:
+    heapq.heappush(h, x)      # climbs up inside
+print(heapq.heappop(h))       # the smallest
+print(h[0])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2
+5</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>heap.py</span></div><pre class="pycode">import heapq
 h = []
 for x in [8, 5, 9, 2, 7]:
     heapq.heappush(h, x)      # andar upar chadhta hai
 print(heapq.heappop(h))       # sabse chhota
 print(h[0])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2
-5</pre></div>
+5</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>push aur pop O(log n). Sabse chhota dekhna O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Heap poori sorted nahi hoti. Sirf upar wala sabse chhota hai.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">push and pop are O(log n). Seeing the smallest is O(1).</p><p class="l-hi">push aur pop O(log n). Sabse chhota dekhna O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">A heap is not fully sorted. Only the top one is the smallest.</p><p class="l-hi">Heap poori sorted nahi hoti. Sirf upar wala sabse chhota hai.</p></div>
 
-<nav class="pager"><a href="ch35.html">AVL tree: santulan</a><a href="ch37.html">Trie: shabdon ka ped</a></nav>
+<nav class="pager"><a href="ch35.html"><span class="l-en">AVL tree: balance</span><span class="l-hi">AVL tree: santulan</span></a><a href="ch37.html"><span class="l-en">Trie: a tree of words</span><span class="l-hi">Trie: shabdon ka ped</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

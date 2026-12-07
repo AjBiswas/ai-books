@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 23 · Stack aur queue</div>
-  <h1>Stack</h1>
-  <div class="story"><p>Thaliyon ka dher. Nayi thali upar rakhte ho aur upar se hi uthate ho.</p></div>
+  <div class="eyebrow">Chapter 23 · <span class="l-en">Stacks and queues</span><span class="l-hi">Stack aur queue</span></div>
+  <h1><span class="l-en">Stack</span><span class="l-hi">Stack</span></h1>
+  <div class="story"><p class="l-en">A pile of plates. You put a new plate on top and take from the top.</p><p class="l-hi">Thaliyon ka dher. Nayi thali upar rakhte ho aur upar se hi uthate ho.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>LIFO</b>: jo aakhir mein aaya, pehle jayega.</li>
-    <li><b>2</b><code>push</code> = upar rakhna, <code>pop</code> = upar se uthana.</li>
-    <li><b>3</b>Undo button aur browser ka back button aise hi chalte hain.</li>
+    <li><b>1</b><span class="l-en"><b>LIFO</b>: last in, first out.</span><span class="l-hi"><b>LIFO</b>: jo aakhir mein aaya, pehle jayega.</span></li>
+    <li><b>2</b><span class="l-en"><code>push</code> = put on top, <code>pop</code> = take from top.</span><span class="l-hi"><code>push</code> = upar rakhna, <code>pop</code> = upar se uthana.</span></li>
+    <li><b>3</b><span class="l-en">Undo and the browser back button work like this.</span><span class="l-hi">Undo button aur browser ka back button aise hi chalte hain.</span></li>
   </ul>
 </section>
 
@@ -45,15 +45,16 @@ print(stack.pop())</pre><div class="pybar"></div><div class="pyout-label">Output
 C
 B</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>push, pop, peek sab O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Khaali stack par pop karne se error. Pehle check karo.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">push, pop and peek are all O(1).</p><p class="l-hi">push, pop, peek sab O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Popping an empty stack is an error. Check first.</p><p class="l-hi">Khaali stack par pop karne se error. Pehle check karo.</p></div>
 
-<nav class="pager"><a href="ch22.html">Gol chakkar pakdo (slow aur fast)</a><a href="ch24.html">Brackets sahi hain?</a></nav>
+<nav class="pager"><a href="ch22.html"><span class="l-en">Catch the loop (slow and fast)</span><span class="l-hi">Gol chakkar pakdo (slow aur fast)</span></a><a href="ch24.html"><span class="l-en">Are the brackets correct?</span><span class="l-hi">Brackets sahi hain?</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

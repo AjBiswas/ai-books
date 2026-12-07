@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 07 · Dhundhna</div>
-  <h1>Linear search</h1>
-  <div class="story"><p>Bag mein laal pencil dhundhni hai. Ek ek karke sab nikaalo jab tak mil na jaye.</p></div>
+  <div class="eyebrow">Chapter 07 · <span class="l-en">Searching</span><span class="l-hi">Dhundhna</span></div>
+  <h1><span class="l-en">Linear search</span><span class="l-hi">Linear search</span></h1>
+  <div class="story"><p class="l-en">You want the red pencil in your bag. Take things out one by one until you find it.</p><p class="l-hi">Bag mein laal pencil dhundhni hai. Ek ek karke sab nikaalo jab tak mil na jaye.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Shuru se chalo.</li>
-    <li><b>2</b>Har dibba check karo.</li>
-    <li><b>3</b>Mil gaya to ruk jao. Khatam ho gaya to hai hi nahi.</li>
+    <li><b>1</b><span class="l-en">Start at the beginning.</span><span class="l-hi">Shuru se chalo.</span></li>
+    <li><b>2</b><span class="l-en">Check each box.</span><span class="l-hi">Har dibba check karo.</span></li>
+    <li><b>3</b><span class="l-en">Stop when you find it. If you reach the end, it is not there.</span><span class="l-hi">Mil gaya to ruk jao. Khatam ho gaya to hai hi nahi.</span></li>
   </ul>
 </section>
 
@@ -43,15 +43,16 @@
 
 print(search([4, 9, 2, 7], 2))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Sabse bura haal: sab check karne pade, O(n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Nahi milne par kya lautana hai, ye bhoolna mat. Yahan -1.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Worst case you check everything: O(n).</p><p class="l-hi">Sabse bura haal: sab check karne pade, O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Do not forget what to return when it is not found. Here it is -1.</p><p class="l-hi">Nahi milne par kya lautana hai, ye bhoolna mat. Yahan -1.</p></div>
 
-<nav class="pager"><a href="ch06.html">Bits: 0 aur 1 ka khel</a><a href="ch08.html">Binary search</a></nav>
+<nav class="pager"><a href="ch06.html"><span class="l-en">Bits: the game of 0 and 1</span><span class="l-hi">Bits: 0 aur 1 ka khel</span></a><a href="ch08.html"><span class="l-en">Binary search</span><span class="l-hi">Binary search</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

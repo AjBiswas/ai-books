@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 19 · Sorting</div>
-  <h1>Heap sort</h1>
-  <div class="story"><p>Pahaadi ka raja: sabse bada upar baithta hai. Use utaar kar line ke aakhir mein bhejo, phir naya raja chuno.</p></div>
+  <div class="eyebrow">Chapter 19 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Heap sort</span><span class="l-hi">Heap sort</span></h1>
+  <div class="story"><p class="l-en">King of the hill: the biggest sits on top. Send it to the end of the line, then pick a new king.</p><p class="l-hi">Pahaadi ka raja: sabse bada upar baithta hai. Use utaar kar line ke aakhir mein bhejo, phir naya raja chuno.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Pehle array ko <b>max heap</b> banao (maa dono bachchon se badi).</li>
-    <li><b>2</b>Upar wala aakhri se swap.</li>
-    <li><b>3</b>Baaki heap ko theek karo. Dohrao.</li>
+    <li><b>1</b><span class="l-en">First turn the array into a <b>max heap</b> (a parent is bigger than both children).</span><span class="l-hi">Pehle array ko <b>max heap</b> banao (maa dono bachchon se badi).</span></li>
+    <li><b>2</b><span class="l-en">Swap the top with the last.</span><span class="l-hi">Upar wala aakhri se swap.</span></li>
+    <li><b>3</b><span class="l-en">Repair the rest of the heap. Repeat.</span><span class="l-hi">Baaki heap ko theek karo. Dohrao.</span></li>
   </ul>
 </section>
 
@@ -55,15 +55,16 @@ def heap_sort(a):
 
 print(heap_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n log n) hamesha, extra jagah O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Swap ke baad heap ka size chhota karna zaroori, warna sorted hissa bigad jayega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Always O(n log n), extra space O(1).</p><p class="l-hi">O(n log n) hamesha, extra jagah O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Shrink the heap after the swap, or the sorted part gets spoiled.</p><p class="l-hi">Swap ke baad heap ka size chhota karna zaroori, warna sorted hissa bigad jayega.</p></div>
 
-<nav class="pager"><a href="ch18.html">Counting sort</a><a href="ch20.html">Linked list: judna aur hatna</a></nav>
+<nav class="pager"><a href="ch18.html"><span class="l-en">Counting sort</span><span class="l-hi">Counting sort</span></a><a href="ch20.html"><span class="l-en">Linked list: joining and removing</span><span class="l-hi">Linked list: judna aur hatna</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 25 · Stack aur queue</div>
-  <h1>Queue</h1>
-  <div class="story"><p>Ticket ki line. Jo pehle aaya use pehle ticket.</p></div>
+  <div class="eyebrow">Chapter 25 · <span class="l-en">Stacks and queues</span><span class="l-hi">Stack aur queue</span></div>
+  <h1><span class="l-en">Queue</span><span class="l-hi">Queue</span></h1>
+  <div class="story"><p class="l-en">A ticket line. Whoever came first gets a ticket first.</p><p class="l-hi">Ticket ki line. Jo pehle aaya use pehle ticket.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>FIFO</b>: pehle aao, pehle jao.</li>
-    <li><b>2</b><code>enqueue</code> peeche, <code>dequeue</code> aage se.</li>
-    <li><b>3</b>Python mein <code>deque</code> use karo.</li>
+    <li><b>1</b><span class="l-en"><b>FIFO</b>: first in, first out.</span><span class="l-hi"><b>FIFO</b>: pehle aao, pehle jao.</span></li>
+    <li><b>2</b><span class="l-en"><code>enqueue</code> at the back, <code>dequeue</code> from the front.</span><span class="l-hi"><code>enqueue</code> peeche, <code>dequeue</code> aage se.</span></li>
+    <li><b>3</b><span class="l-en">In Python use <code>deque</code>.</span><span class="l-hi">Python mein <code>deque</code> use karo.</span></li>
   </ul>
 </section>
 
@@ -44,15 +44,16 @@ print(q.popleft())
 print(q.popleft())</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">Riya
 Aman</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>deque mein dono kaam O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>List ka pop(0) O(n) hai, kyunki sab khiskte hain.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Both are O(1) with deque.</p><p class="l-hi">deque mein dono kaam O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">A list's pop(0) is O(n), because everything shifts.</p><p class="l-hi">List ka pop(0) O(n) hai, kyunki sab khiskte hain.</p></div>
 
-<nav class="pager"><a href="ch24.html">Brackets sahi hain?</a><a href="ch26.html">Circular queue</a></nav>
+<nav class="pager"><a href="ch24.html"><span class="l-en">Are the brackets correct?</span><span class="l-hi">Brackets sahi hain?</span></a><a href="ch26.html"><span class="l-en">Circular queue</span><span class="l-hi">Circular queue</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

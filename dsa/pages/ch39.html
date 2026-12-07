@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 39 · Ped (trees)</div>
-  <h1>Fenwick tree (BIT)</h1>
-  <div class="story"><p>Har khaana kuch padosiyon ka jod sambhalta hai: koi 1 ka, koi 2 ka, koi 4 ka.</p></div>
+  <div class="eyebrow">Chapter 39 · <span class="l-en">Trees</span><span class="l-hi">Ped (trees)</span></div>
+  <h1><span class="l-en">Fenwick tree (BIT)</span><span class="l-hi">Fenwick tree (BIT)</span></h1>
+  <div class="story"><p class="l-en">Each box looks after the sum of a few neighbours: some of 1, some of 2, some of 4.</p><p class="l-hi">Har khaana kuch padosiyon ka jod sambhalta hai: koi 1 ka, koi 2 ka, koi 4 ka.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Index 1 se shuru.</li>
-    <li><b>2</b><code>i &amp; -i</code> batata hai khaana kitne numbers sambhalta hai.</li>
-    <li><b>3</b>Prefix jod: peeche koodte jao. Update: aage koodte jao.</li>
+    <li><b>1</b><span class="l-en">Index starts at 1.</span><span class="l-hi">Index 1 se shuru.</span></li>
+    <li><b>2</b><span class="l-en"><code>i &amp; -i</code> tells how many numbers a box covers.</span><span class="l-hi"><code>i &amp; -i</code> batata hai khaana kitne numbers sambhalta hai.</span></li>
+    <li><b>3</b><span class="l-en">Prefix sum: jump backwards. Update: jump forwards.</span><span class="l-hi">Prefix jod: peeche koodte jao. Update: aage koodte jao.</span></li>
   </ul>
 </section>
 
@@ -54,15 +54,16 @@ for i, v in enumerate([3, 2, 5, 1, 4, 2, 6, 3], 1):
     add(i, v)
 print(prefix(7))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">23</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Dono kaam O(log n). Code segment tree se chhota.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>0 index use kiya to i &amp; -i = 0 aur loop kabhi khatam nahi hoga.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Both jobs are O(log n). The code is shorter than a segment tree.</p><p class="l-hi">Dono kaam O(log n). Code segment tree se chhota.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Use index 0 and i &amp; -i is 0, so the loop never ends.</p><p class="l-hi">0 index use kiya to i &amp; -i = 0 aur loop kabhi khatam nahi hoga.</p></div>
 
-<nav class="pager"><a href="ch38.html">Segment tree</a><a href="ch40.html">Graph kya hai</a></nav>
+<nav class="pager"><a href="ch38.html"><span class="l-en">Segment tree</span><span class="l-hi">Segment tree</span></a><a href="ch40.html"><span class="l-en">What is a graph?</span><span class="l-hi">Graph kya hai</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

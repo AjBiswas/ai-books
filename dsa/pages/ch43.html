@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 43 · Graphs</div>
-  <h1>Topological sort</h1>
-  <div class="story"><p>Kapde pehno: pehle moze phir joote. Kuch kaam doosron se pehle zaroori hain.</p></div>
+  <div class="eyebrow">Chapter 43 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Topological sort</span><span class="l-hi">Topological sort</span></h1>
+  <div class="story"><p class="l-en">Getting dressed: socks first, then shoes. Some jobs must come before others.</p><p class="l-hi">Kapde pehno: pehle moze phir joote. Kuch kaam doosron se pehle zaroori hain.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Teer wala graph bina chakkar ke (DAG).</li>
-    <li><b>2</b>Jiske upar koi teer nahi (indegree 0) woh pehle.</li>
-    <li><b>3</b>Use hatao, naye 0 wale line mein lagao.</li>
+    <li><b>1</b><span class="l-en">A graph with arrows and no loops (DAG).</span><span class="l-hi">Teer wala graph bina chakkar ke (DAG).</span></li>
+    <li><b>2</b><span class="l-en">Whoever has no incoming arrow (indegree 0) goes first.</span><span class="l-hi">Jiske upar koi teer nahi (indegree 0) woh pehle.</span></li>
+    <li><b>3</b><span class="l-en">Remove it, line up the new zeros.</span><span class="l-hi">Use hatao, naye 0 wale line mein lagao.</span></li>
   </ul>
 </section>
 
@@ -36,8 +36,8 @@
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>topo.py</span></div><pre class="pycode">from collections import deque
-g = {"uthna": ["nahana", "bistar"], "nahana": ["kapde"], "bistar": ["school"],
-     "kapde": ["school"], "school": []}
+g = {"wake": ["bath", "bed"], "bath": ["dress"], "bed": ["school"],
+     "dress": ["school"], "school": []}
 indeg = {u: 0 for u in g}
 for u in g:
     for v in g[u]:
@@ -49,21 +49,22 @@ while q:
     for v in g[u]:
         indeg[v] -= 1
         if indeg[v] == 0:
-            q.append(v)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">uthna
-nahana
-bistar
-kapde
+            q.append(v)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">wake
+bath
+bed
+dress
 school</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(V + E).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Chakkar wale graph mein topological order hota hi nahi.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(V + E).</p><p class="l-hi">O(V + E).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">A graph with a loop has no topological order.</p><p class="l-hi">Chakkar wale graph mein topological order hota hi nahi.</p></div>
 
-<nav class="pager"><a href="ch42.html">DFS: gehraai tak</a><a href="ch44.html">Dijkstra: sabse chhota raasta</a></nav>
+<nav class="pager"><a href="ch42.html"><span class="l-en">DFS: go deep</span><span class="l-hi">DFS: gehraai tak</span></a><a href="ch44.html"><span class="l-en">Dijkstra: shortest path</span><span class="l-hi">Dijkstra: sabse chhota raasta</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

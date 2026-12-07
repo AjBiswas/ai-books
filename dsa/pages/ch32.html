@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 32 · Binary tree ghoomna (DFS)</title>
+<title>Ch 32 · Walking a binary tree (DFS)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 32 · Ped (trees)</div>
-  <h1>Binary tree ghoomna (DFS)</h1>
-  <div class="story"><p>Family tree: sabse upar daada, neeche unke bachche. Sabse milne ke teen tareeke hain.</p></div>
+  <div class="eyebrow">Chapter 32 · <span class="l-en">Trees</span><span class="l-hi">Ped (trees)</span></div>
+  <h1><span class="l-en">Walking a binary tree (DFS)</span><span class="l-hi">Binary tree ghoomna (DFS)</span></h1>
+  <div class="story"><p class="l-en">A family tree: grandfather on top, children below. There are three ways to visit everyone.</p><p class="l-hi">Family tree: sabse upar daada, neeche unke bachche. Sabse milne ke teen tareeke hain.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Har node ke zyada se zyada 2 bachche.</li>
-    <li><b>2</b><b>Preorder</b>: khud, baayaan, daayaan.</li>
-    <li><b>3</b><b>Inorder</b>: baayaan, khud, daayaan. <b>Postorder</b>: baayaan, daayaan, khud.</li>
+    <li><b>1</b><span class="l-en">Each node has at most 2 children.</span><span class="l-hi">Har node ke zyada se zyada 2 bachche.</span></li>
+    <li><b>2</b><span class="l-en"><b>Preorder</b>: self, left, right.</span><span class="l-hi"><b>Preorder</b>: khud, baayaan, daayaan.</span></li>
+    <li><b>3</b><span class="l-en"><b>Inorder</b>: left, self, right. <b>Postorder</b>: left, right, self.</span><span class="l-hi"><b>Inorder</b>: baayaan, khud, daayaan. <b>Postorder</b>: baayaan, daayaan, khud.</span></li>
   </ul>
 </section>
 
@@ -81,15 +81,16 @@ preorder(root); inorder(root); postorder(root)</pre><div class="pybar"></div><di
 3
 1</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Har node ek baar: O(n). Stack O(height).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Khaali node (None) check bhoolna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Each node once: O(n). Stack O(height).</p><p class="l-hi">Har node ek baar: O(n). Stack O(height).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Forgetting to check for an empty node (None).</p><p class="l-hi">Khaali node (None) check bhoolna.</p></div>
 
-<nav class="pager"><a href="ch31.html">Saare subsets banana</a><a href="ch33.html">Level order (BFS on tree)</a></nav>
+<nav class="pager"><a href="ch31.html"><span class="l-en">Making all subsets</span><span class="l-hi">Saare subsets banana</span></a><a href="ch33.html"><span class="l-en">Level order (BFS on a tree)</span><span class="l-hi">Level order (BFS on tree)</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

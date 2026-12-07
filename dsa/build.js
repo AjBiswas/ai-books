@@ -6,6 +6,7 @@ const { execFileSync } = require("child_process");
 global.DSA = require("./engine.js");
 const FILES = ["l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"];
 FILES.forEach((f) => require("./" + f + ".js"));
+require("./en.js");
 
 const ROOT = path.dirname(__dirname);
 const OUT = path.join(__dirname, "pages");   // not book4/: that folder is the Organic Chemistry Lab
@@ -27,10 +28,15 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 const LANG = `<div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>`;
 const scene = (n, title) => `<div class="scene-title"><span class="sn">${n}</span><h2>${title}</h2></div>`;
 const quiz = {};
+function pyex(id, code, out) {
+  return `<div class="pyex" data-run="1"><div class="pyfile"><span>${id}.py</span></div><pre class="pycode">${esc(code.replace(/^\n+/, ""))}</pre><div class="pybar"></div>${out ? `<div class="pyout-label">Output</div><pre class="pyout">${esc(out)}</pre>` : '<pre class="pyout" hidden></pre>'}</div>`;
+}
 
 lessons.forEach((l, i) => {
   const part = parts.indexOf(l.part);
   const code = DSA.codeLines(l.code).map((c) => c.text).join("\n");
+  const e = DSA.en.lessons[l.id], partEn = DSA.en.parts[l.part] || l.part;
+  const codeEn = code.split("\n").map(DSA.codeEn).join("\n");
   const out = execFileSync("python", ["-c", code], { encoding: "utf8", env: { ...process.env, PYTHONIOENCODING: "utf-8" } }).replace(/\r/g, "").trimEnd();
   const prev = lessons[i - 1], next = lessons[i + 1];
   const html = `<!doctype html>
@@ -38,7 +44,7 @@ lessons.forEach((l, i) => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch ${i + 1} · ${l.title}</title>
+<title>Ch ${i + 1} · ${e.title}</title>
 ${FONTS}
 <link rel="stylesheet" href="python.css">
 <link rel="stylesheet" href="../dsa.css">
@@ -50,11 +56,11 @@ ${FONTS}
   ${LANG}
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter ${nn(i)} · ${l.part}</div>
-  <h1>${l.title}</h1>
-  <div class="story"><p>${l.story}</p></div>
+  <div class="eyebrow">Chapter ${nn(i)} · ${bi(partEn, l.part)}</div>
+  <h1>${bi(e.title, l.title)}</h1>
+  <div class="story"><p class="l-en">${e.story}</p><p class="l-hi">${l.story}</p></div>
   <ul class="objectives">
-${l.points.map((p, k) => `    <li><b>${k + 1}</b>${p}</li>`).join("\n")}
+${l.points.map((p, k) => `    <li><b>${k + 1}</b>${bi(e.points[k], p)}</li>`).join("\n")}
   </ul>
 </section>
 
@@ -64,17 +70,18 @@ ${scene(1, bi("Watch it move", "Chalte hue dekho"))}
 <figure class="scene" id="scA"></figure>
 
 ${scene(2, bi("Run the code", "Code khud chalao"))}
-<div class="pyex" data-run="1"><div class="pyfile"><span>${l.id}.py</span></div><pre class="pycode">${esc(code.replace(/^\n+/, ""))}</pre><div class="pybar"></div>${out ? `<div class="pyout-label">Output</div><pre class="pyout">${esc(out)}</pre>` : '<pre class="pyout" hidden></pre>'}</div>
+${code === codeEn ? pyex(l.id, code, out) : `<div class="l-en">${pyex(l.id, codeEn, out)}</div><div class="l-hi">${pyex(l.id, code, out)}</div>`}
 
-<div class="callout harness"><span class="tag">${bi("How fast?", "Kitna tez?")}</span><p>${l.speed}</p></div>
-<div class="callout behaviour"><span class="tag">${bi("Common mistake", "Aam galti")}</span><p>${l.trap}</p></div>
+<div class="callout harness"><span class="tag">${bi("How fast?", "Kitna tez?")}</span><p class="l-en">${e.speed}</p><p class="l-hi">${l.speed}</p></div>
+<div class="callout behaviour"><span class="tag">${bi("Common mistake", "Aam galti")}</span><p class="l-en">${e.trap}</p><p class="l-hi">${l.trap}</p></div>
 
-<nav class="pager">${prev ? `<a href="ch${nn(i - 1)}.html">${prev.title}</a>` : `<a href="index.html">${bi("Contents", "Vishay-suchi")}</a>`}${next ? `<a href="ch${nn(i + 1)}.html">${next.title}</a>` : ""}</nav>
+<nav class="pager">${prev ? `<a href="ch${nn(i - 1)}.html">${bi(DSA.en.lessons[prev.id].title, prev.title)}</a>` : `<a href="index.html">${bi("Contents", "Vishay-suchi")}</a>`}${next ? `<a href="ch${nn(i + 1)}.html">${bi(DSA.en.lessons[next.id].title, next.title)}</a>` : ""}</nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 ${FILES.map((f) => `<script src="../${f}.js"></script>`).join("\n")}
 <script>
 DSA.mount("scA", ${JSON.stringify(l.id)});
@@ -84,14 +91,13 @@ if (window.Book && Book.pyex) Book.pyex();
 </html>
 `;
   fs.writeFileSync(path.join(OUT, `ch${nn(i)}.html`), html);
-  const right = l.quiz[1][0];
-  quiz[`b4-ch${nn(i)}`] = [{ q: [l.quiz[0], l.quiz[0]], o: l.quiz[1].map((o) => [o, o]), a: 0,
-    w: [`Answer: ${right}`, `Sahi jawab: ${right}`] }];
+  quiz[`b4-ch${nn(i)}`] = [{ q: [e.quiz[0], l.quiz[0]], o: l.quiz[1].map((o, k) => [e.quiz[1][k], o]), a: 0,
+    w: [`Answer: ${e.quiz[1][0]}`, `Sahi jawab: ${l.quiz[1][0]}`] }];
 });
 
-const list = parts.map((p, k) => `<section class="part"><h2><span class="pn">Part ${ROMAN[k]}</span>${p}</h2><ol class="chapters">
+const list = parts.map((p, k) => `<section class="part"><h2><span class="pn">Part ${ROMAN[k]}</span>${bi(DSA.en.parts[p] || p, p)}</h2><ol class="chapters">
 ${lessons.map((l, i) => [l, i]).filter(([l]) => l.part === p).map(([l, i]) =>
-  `<li><span class="cn">${nn(i)}</span><a class="ct" href="ch${nn(i)}.html">${l.title}<span>${l.points[0].replace(/<[^>]+>/g, "")}</span></a><span class="st ready">${bi("Ready", "Taiyaar")}</span></li>`).join("\n")}
+  `<li><span class="cn">${nn(i)}</span><a class="ct" href="ch${nn(i)}.html">${bi(DSA.en.lessons[l.id].title, l.title)}<span>${bi(DSA.en.lessons[l.id].points[0].replace(/<[^>]+>/g, ""), l.points[0].replace(/<[^>]+>/g, ""))}</span></a><span class="st ready">${bi("Ready", "Taiyaar")}</span></li>`).join("\n")}
 </ol></section>`).join("\n");
 
 fs.writeFileSync(path.join(OUT, "index.html"), `<title>DSA khel khel mein</title>
@@ -109,9 +115,9 @@ ${FONTS}
 <header class="cover">
   <div class="cover-grid">
     <div>
-      <div class="eyebrow">${bi(`With Haron as your mentor · ${lessons.length} chapters · in Hinglish`, `Haron aapka mentor · ${lessons.length} chapters · Hinglish mein`)}</div>
-      <h1>DSA khel khel mein</h1>
-      <p class="lede">${bi("Data structures and algorithms with a story, a moving picture and small Python code for every idea. The lessons are written in Hinglish.", "Data structures aur algorithms: har idea ke liye ek kahani, chalti hui tasveer aur chhota sa Python code.")}</p>
+      <div class="eyebrow">${bi(`With Haron as your mentor · ${lessons.length} chapters · English and Hinglish`, `Haron aapka mentor · ${lessons.length} chapters · English aur Hinglish`)}</div>
+      <h1>${bi("DSA, the playful way", "DSA khel khel mein")}</h1>
+      <p class="lede">${bi("Data structures and algorithms with a story, a moving picture and small Python code for every idea.", "Data structures aur algorithms: har idea ke liye ek kahani, chalti hui tasveer aur chhota sa Python code.")}</p>
     </div>
     <svg viewBox="0 0 120 140" role="img" aria-label="Haron the robot"><use href="#tokku"/></svg>
   </div>

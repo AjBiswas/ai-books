@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 58 · Grid mein raaste ginna</title>
+<title>Ch 58 · Counting paths in a grid</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 58 · Dynamic programming</div>
-  <h1>Grid mein raaste ginna</h1>
-  <div class="story"><p>Chinti upar baayein kone se neeche daayein jaana chahti hai. Sirf daayein ya neeche. Kitne raaste?</p></div>
+  <div class="eyebrow">Chapter 58 · <span class="l-en">Dynamic programming</span><span class="l-hi">Dynamic programming</span></div>
+  <h1><span class="l-en">Counting paths in a grid</span><span class="l-hi">Grid mein raaste ginna</span></h1>
+  <div class="story"><p class="l-en">An ant wants to go from the top left corner to the bottom right, only right or down. How many paths?</p><p class="l-hi">Chinti upar baayein kone se neeche daayein jaana chahti hai. Sirf daayein ya neeche. Kitne raaste?</p></div>
   <ul class="objectives">
-    <li><b>1</b>Pehli line aur pehla column: sirf 1 raasta.</li>
-    <li><b>2</b>Baaki: upar se aane wale + baayein se aane wale.</li>
-    <li><b>3</b>Aakhri khaana jawab.</li>
+    <li><b>1</b><span class="l-en">First row and first column: only 1 path.</span><span class="l-hi">Pehli line aur pehla column: sirf 1 raasta.</span></li>
+    <li><b>2</b><span class="l-en">Others: paths from above + paths from the left.</span><span class="l-hi">Baaki: upar se aane wale + baayein se aane wale.</span></li>
+    <li><b>3</b><span class="l-en">The last box is the answer.</span><span class="l-hi">Aakhri khaana jawab.</span></li>
   </ul>
 </section>
 
@@ -42,15 +42,16 @@ for r in range(1, R):
         dp[r][c] = dp[r-1][c] + dp[r][c-1]
 print(dp[-1][-1])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">15</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(R × C).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Pehli line ko 0 chhod dena. Sab 0 hi aayega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(R × C).</p><p class="l-hi">O(R × C).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Leaving the first row as 0. Then everything stays 0.</p><p class="l-hi">Pehli line ko 0 chhod dena. Sab 0 hi aayega.</p></div>
 
-<nav class="pager"><a href="ch57.html">Longest increasing subsequence</a><a href="ch59.html">Pattern dhundhna: seedha tareeka</a></nav>
+<nav class="pager"><a href="ch57.html"><span class="l-en">Longest increasing subsequence</span><span class="l-hi">Longest increasing subsequence</span></a><a href="ch59.html"><span class="l-en">Finding a pattern: the plain way</span><span class="l-hi">Pattern dhundhna: seedha tareeka</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

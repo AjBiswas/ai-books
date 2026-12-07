@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 20 · Linked list: judna aur hatna</title>
+<title>Ch 20 · Linked list: joining and removing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 20 · Linked list</div>
-  <h1>Linked list: judna aur hatna</h1>
-  <div class="story"><p>Khazane ki khoj: har parchi par saman aur agli parchi ka pata likha hai.</p></div>
+  <div class="eyebrow">Chapter 20 · <span class="l-en">Linked list</span><span class="l-hi">Linked list</span></div>
+  <h1><span class="l-en">Linked list: joining and removing</span><span class="l-hi">Linked list: judna aur hatna</span></h1>
+  <div class="story"><p class="l-en">A treasure hunt: every slip holds an item and the address of the next slip.</p><p class="l-hi">Khazane ki khoj: har parchi par saman aur agli parchi ka pata likha hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Har <b>node</b> = value + agle ka pata (<code>next</code>).</li>
-    <li><b>2</b>Beech mein daalna: bas do teer badlo.</li>
-    <li><b>3</b>Hatana: pichle ka teer agle ke agle par.</li>
+    <li><b>1</b><span class="l-en">Each <b>node</b> = a value + the address of the next one (<code>next</code>).</span><span class="l-hi">Har <b>node</b> = value + agle ka pata (<code>next</code>).</span></li>
+    <li><b>2</b><span class="l-en">To insert in the middle, just change two arrows.</span><span class="l-hi">Beech mein daalna: bas do teer badlo.</span></li>
+    <li><b>3</b><span class="l-en">To remove, point the previous arrow past the removed node.</span><span class="l-hi">Hatana: pichle ka teer agle ke agle par.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,22 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>linked.py</span></div><pre class="pycode">class Node:
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>linked.py</span></div><pre class="pycode">class Node:
+    def __init__(self, val, nxt=None):
+        self.val, self.next = val, nxt
+
+head = Node(10, Node(20, Node(40)))
+p = head.next
+new = Node(30)
+new.next = p.next
+p.next = new
+head.next = head.next.next              # remove 20
+
+while head:
+    print(head.val)
+    head = head.next</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">10
+30
+40</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>linked.py</span></div><pre class="pycode">class Node:
     def __init__(self, val, nxt=None):
         self.val, self.next = val, nxt
 
@@ -50,17 +65,18 @@ while head:
     print(head.val)
     head = head.next</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">10
 30
-40</pre></div>
+40</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Teer badalna O(1). Lekin kisi jagah tak chalkar jaana O(n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Pehle new.next set karo, phir p.next. Ulta kiya to aage ki list kho jayegi.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Changing arrows is O(1). Walking to a place is O(n).</p><p class="l-hi">Teer badalna O(1). Lekin kisi jagah tak chalkar jaana O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Set new.next first, then p.next. The other way round loses the rest of the list.</p><p class="l-hi">Pehle new.next set karo, phir p.next. Ulta kiya to aage ki list kho jayegi.</p></div>
 
-<nav class="pager"><a href="ch19.html">Heap sort</a><a href="ch21.html">Linked list ulti karo</a></nav>
+<nav class="pager"><a href="ch19.html"><span class="l-en">Heap sort</span><span class="l-hi">Heap sort</span></a><a href="ch21.html"><span class="l-en">Reverse a linked list</span><span class="l-hi">Linked list ulti karo</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

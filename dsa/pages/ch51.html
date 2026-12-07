@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 51 · Greedy</div>
-  <h1>Huffman coding</h1>
-  <div class="story"><p>Jo shabd roz bolte ho uska chhota naam rakhte ho. Zyada aane wale akshar ko chhota code do.</p></div>
+  <div class="eyebrow">Chapter 51 · <span class="l-en">Greedy</span><span class="l-hi">Greedy</span></div>
+  <h1><span class="l-en">Huffman coding</span><span class="l-hi">Huffman coding</span></h1>
+  <div class="story"><p class="l-en">You give a short nickname to a word you say daily. Give frequent letters short codes.</p><p class="l-hi">Jo shabd roz bolte ho uska chhota naam rakhte ho. Zyada aane wale akshar ko chhota code do.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Har akshar kitni baar aata hai gino.</li>
-    <li><b>2</b>Do sabse chhote jodkar ek node banao.</li>
-    <li><b>3</b>Baayein = 0, daayein = 1.</li>
+    <li><b>1</b><span class="l-en">Count how often each letter appears.</span><span class="l-hi">Har akshar kitni baar aata hai gino.</span></li>
+    <li><b>2</b><span class="l-en">Join the two smallest into one node.</span><span class="l-hi">Do sabse chhote jodkar ek node banao.</span></li>
+    <li><b>3</b><span class="l-en">Left = 0, right = 1.</span><span class="l-hi">Baayein = 0, daayein = 1.</span></li>
   </ul>
 </section>
 
@@ -57,15 +57,16 @@ A 100
 B 101
 E 11</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n log n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Har baar dobara sabse chhote do chunne hain, naye node ko bhi shaamil karke.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n log n).</p><p class="l-hi">O(n log n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Choose the two smallest again each time, including the new node.</p><p class="l-hi">Har baar dobara sabse chhote do chunne hain, naye node ko bhi shaamil karke.</p></div>
 
-<nav class="pager"><a href="ch50.html">Greedy: zyada se zyada kaam</a><a href="ch52.html">DP kya hai: Fibonacci</a></nav>
+<nav class="pager"><a href="ch50.html"><span class="l-en">Greedy: as many shows as possible</span><span class="l-hi">Greedy: zyada se zyada kaam</span></a><a href="ch52.html"><span class="l-en">What is DP: Fibonacci</span><span class="l-hi">DP kya hai: Fibonacci</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

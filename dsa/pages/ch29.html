@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 29 · Recursion</div>
-  <h1>Tower of Hanoi</h1>
-  <div class="story"><p>Teen khambe aur gol chakke. Sab chakke doosre khambe par le jao, bada kabhi chhote ke upar nahi.</p></div>
+  <div class="eyebrow">Chapter 29 · <span class="l-en">Recursion</span><span class="l-hi">Recursion</span></div>
+  <h1><span class="l-en">Tower of Hanoi</span><span class="l-hi">Tower of Hanoi</span></h1>
+  <div class="story"><p class="l-en">Three pegs and round discs. Move all discs to another peg, never a big one on a small one.</p><p class="l-hi">Teen khambe aur gol chakke. Sab chakke doosre khambe par le jao, bada kabhi chhote ke upar nahi.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Upar ke n-1 chakke beech wale khambe par rakho.</li>
-    <li><b>2</b>Sabse bada manzil par le jao.</li>
-    <li><b>3</b>n-1 chakke uske upar le aao. Yehi recursion hai.</li>
+    <li><b>1</b><span class="l-en">Move the top n-1 discs to the middle peg.</span><span class="l-hi">Upar ke n-1 chakke beech wale khambe par rakho.</span></li>
+    <li><b>2</b><span class="l-en">Move the biggest to the goal.</span><span class="l-hi">Sabse bada manzil par le jao.</span></li>
+    <li><b>3</b><span class="l-en">Bring the n-1 discs on top of it. That is recursion.</span><span class="l-hi">n-1 chakke uske upar le aao. Yehi recursion hai.</span></li>
   </ul>
 </section>
 
@@ -50,15 +50,16 @@ B -&gt; A
 B -&gt; C
 A -&gt; C</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>2ⁿ - 1 chaal: O(2ⁿ). 64 chakkon mein arabon saal.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>mid aur dst ka kram ulta likh dena.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">2ⁿ - 1 moves: O(2ⁿ). With 64 discs it takes billions of years.</p><p class="l-hi">2ⁿ - 1 chaal: O(2ⁿ). 64 chakkon mein arabon saal.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Writing mid and dst in the wrong order.</p><p class="l-hi">mid aur dst ka kram ulta likh dena.</p></div>
 
-<nav class="pager"><a href="ch28.html">Recursion</a><a href="ch30.html">Backtracking: 4 queens</a></nav>
+<nav class="pager"><a href="ch28.html"><span class="l-en">Recursion</span><span class="l-hi">Recursion</span></a><a href="ch30.html"><span class="l-en">Backtracking: 4 queens</span><span class="l-hi">Backtracking: 4 queens</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

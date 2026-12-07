@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 16 · Sorting</div>
-  <h1>Merge sort</h1>
-  <div class="story"><p>Badi copy jaanchni hai: aadhi dost ko do. Woh bhi aadhi aage deta hai. Phir sorted dher milate jao.</p></div>
+  <div class="eyebrow">Chapter 16 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Merge sort</span><span class="l-hi">Merge sort</span></h1>
+  <div class="story"><p class="l-en">A big pile of notebooks to arrange: give half to a friend, who passes half on. Then merge the sorted piles.</p><p class="l-hi">Badi copy jaanchni hai: aadhi dost ko do. Woh bhi aadhi aage deta hai. Phir sorted dher milate jao.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>Todo</b>: aadha aadha jab tak ek ek bache.</li>
-    <li><b>2</b><b>Jodo</b>: do sorted hisson ke aage wale dekho, chhota pehle lo.</li>
-    <li><b>3</b>Ise divide and conquer kehte hain.</li>
+    <li><b>1</b><span class="l-en"><b>Split</b>: halve until single items remain.</span><span class="l-hi"><b>Todo</b>: aadha aadha jab tak ek ek bache.</span></li>
+    <li><b>2</b><span class="l-en"><b>Merge</b>: compare the front of two sorted parts, take the smaller first.</span><span class="l-hi"><b>Jodo</b>: do sorted hisson ke aage wale dekho, chhota pehle lo.</span></li>
+    <li><b>3</b><span class="l-en">This is called divide and conquer.</span><span class="l-hi">Ise divide and conquer kehte hain.</span></li>
   </ul>
 </section>
 
@@ -49,15 +49,16 @@
 
 print(merge_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n log n) hamesha. Extra jagah O(n). (Is code mein pop(0) seekhne ke liye hai, asli code index use karta hai.)</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Aakhir mein bache hue elements jodna bhool jaana.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Always O(n log n). Extra space O(n). (pop(0) here is for learning; real code uses an index.)</p><p class="l-hi">O(n log n) hamesha. Extra jagah O(n). (Is code mein pop(0) seekhne ke liye hai, asli code index use karta hai.)</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Forgetting to add the leftover elements at the end.</p><p class="l-hi">Aakhir mein bache hue elements jodna bhool jaana.</p></div>
 
-<nav class="pager"><a href="ch15.html">Insertion sort</a><a href="ch17.html">Quick sort</a></nav>
+<nav class="pager"><a href="ch15.html"><span class="l-en">Insertion sort</span><span class="l-hi">Insertion sort</span></a><a href="ch17.html"><span class="l-en">Quick sort</span><span class="l-hi">Quick sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

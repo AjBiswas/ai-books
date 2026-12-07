@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 17 · Sorting</div>
-  <h1>Quick sort</h1>
-  <div class="story"><p>Ek bachche ko captain (pivot) banao. Usse chhote baayein, bade daayein. Captain ki jagah pakki.</p></div>
+  <div class="eyebrow">Chapter 17 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Quick sort</span><span class="l-hi">Quick sort</span></h1>
+  <div class="story"><p class="l-en">Make one child the captain (pivot). Shorter ones go left, taller ones right. The captain's place is now final.</p><p class="l-hi">Ek bachche ko captain (pivot) banao. Usse chhote baayein, bade daayein. Captain ki jagah pakki.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Aakhri number ko <b>pivot</b> lo.</li>
-    <li><b>2</b>Chhoton ko aage ikattha karo.</li>
-    <li><b>3</b>Pivot beech mein. Ab dono taraf yehi karo.</li>
+    <li><b>1</b><span class="l-en">Take the last number as the <b>pivot</b>.</span><span class="l-hi">Aakhri number ko <b>pivot</b> lo.</span></li>
+    <li><b>2</b><span class="l-en">Collect the smaller ones in front.</span><span class="l-hi">Chhoton ko aage ikattha karo.</span></li>
+    <li><b>3</b><span class="l-en">Put the pivot between them. Do the same on both sides.</span><span class="l-hi">Pivot beech mein. Ab dono taraf yehi karo.</span></li>
   </ul>
 </section>
 
@@ -52,15 +52,16 @@
 
 print(quick_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Aam taur par O(n log n). Har baar kharab pivot mila to O(n²).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Sorted data par aakhri element ko pivot lena sabse bura case hai. Random pivot lo.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Usually O(n log n). With a bad pivot every time, O(n²).</p><p class="l-hi">Aam taur par O(n log n). Har baar kharab pivot mila to O(n²).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Using the last element as pivot on sorted data is the worst case. Pick a random pivot.</p><p class="l-hi">Sorted data par aakhri element ko pivot lena sabse bura case hai. Random pivot lo.</p></div>
 
-<nav class="pager"><a href="ch16.html">Merge sort</a><a href="ch18.html">Counting sort</a></nav>
+<nav class="pager"><a href="ch16.html"><span class="l-en">Merge sort</span><span class="l-hi">Merge sort</span></a><a href="ch18.html"><span class="l-en">Counting sort</span><span class="l-hi">Counting sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

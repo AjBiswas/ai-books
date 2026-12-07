@@ -3,26 +3,26 @@ Object.assign(window.QUIZ, {
  "b4-ch01": [
   {
    "q": [
-    "Algorithm kya hota hai?",
+    "What is an algorithm?",
     "Algorithm kya hota hai?"
    ],
    "o": [
     [
-     "Kaam karne ke kadam",
+     "The steps to do a job",
      "Kaam karne ke kadam"
     ],
     [
-     "Computer ka ek part",
+     "A part of a computer",
      "Computer ka ek part"
     ],
     [
-     "Ek tarah ka dibba",
+     "A kind of box",
      "Ek tarah ka dibba"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Kaam karne ke kadam",
+    "Answer: The steps to do a job",
     "Sahi jawab: Kaam karne ke kadam"
    ]
   }
@@ -30,12 +30,12 @@ Object.assign(window.QUIZ, {
  "b4-ch02": [
   {
    "q": [
-    "1000 cheezon par do loop ek ke andar ek. Lagbhag kitne kadam?",
+    "Two loops, one inside the other, over 1000 items. About how many steps?",
     "1000 cheezon par do loop ek ke andar ek. Lagbhag kitne kadam?"
    ],
    "o": [
     [
-     "10 lakh",
+     "1 million",
      "10 lakh"
     ],
     [
@@ -49,7 +49,7 @@ Object.assign(window.QUIZ, {
    ],
    "a": 0,
    "w": [
-    "Answer: 10 lakh",
+    "Answer: 1 million",
     "Sahi jawab: 10 lakh"
    ]
   }
@@ -57,7 +57,7 @@ Object.assign(window.QUIZ, {
  "b4-ch03": [
   {
    "q": [
-    "a = [5, 6, 7]. a[1] kya hai?",
+    "a = [5, 6, 7]. What is a[1]?",
     "a = [5, 6, 7]. a[1] kya hai?"
    ],
    "o": [
@@ -84,7 +84,7 @@ Object.assign(window.QUIZ, {
  "b4-ch04": [
   {
    "q": [
-    "Inmein palindrome kaunsa hai?",
+    "Which of these is a palindrome?",
     "Inmein palindrome kaunsa hai?"
    ],
    "o": [
@@ -111,7 +111,7 @@ Object.assign(window.QUIZ, {
  "b4-ch05": [
   {
    "q": [
-    "Upar wali matrix mein m[1][2] kya hai?",
+    "In the matrix above, what is m[1][2]?",
     "Upar wali matrix mein m[1][2] kya hai?"
    ],
    "o": [
@@ -138,7 +138,7 @@ Object.assign(window.QUIZ, {
  "b4-ch06": [
   {
    "q": [
-    "5 ko binary mein kaise likhenge?",
+    "How is 5 written in binary?",
     "5 ko binary mein kaise likhenge?"
    ],
    "o": [
@@ -165,26 +165,26 @@ Object.assign(window.QUIZ, {
  "b4-ch07": [
   {
    "q": [
-    "Linear search ke liye data sorted hona zaroori hai?",
+    "Must the data be sorted for linear search?",
     "Linear search ke liye data sorted hona zaroori hai?"
    ],
    "o": [
     [
-     "Nahi",
+     "No",
      "Nahi"
     ],
     [
-     "Haan",
+     "Yes",
      "Haan"
     ],
     [
-     "Sirf chhote data mein",
+     "Only for small data",
      "Sirf chhote data mein"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Nahi",
+    "Answer: No",
     "Sahi jawab: Nahi"
    ]
   }
@@ -192,26 +192,26 @@ Object.assign(window.QUIZ, {
  "b4-ch08": [
   {
    "q": [
-    "Binary search ki sabse zaroori shart?",
+    "What is the one thing binary search needs?",
     "Binary search ki sabse zaroori shart?"
    ],
    "o": [
     [
-     "Data sorted ho",
+     "Sorted data",
      "Data sorted ho"
     ],
     [
-     "Data chhota ho",
+     "Small data",
      "Data chhota ho"
     ],
     [
-     "Sab number alag hon",
+     "All numbers different",
      "Sab number alag hon"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Data sorted ho",
+    "Answer: Sorted data",
     "Sahi jawab: Data sorted ho"
    ]
   }
@@ -219,26 +219,26 @@ Object.assign(window.QUIZ, {
  "b4-ch09": [
   {
    "q": [
-    "Jod target se kam hai. Kya karein?",
+    "The sum is less than the target. What now?",
     "Jod target se kam hai. Kya karein?"
    ],
    "o": [
     [
-     "Chhote wala pointer aage",
+     "Move the small-end pointer forward",
      "Chhote wala pointer aage"
     ],
     [
-     "Bade wala pointer peeche",
+     "Move the big-end pointer back",
      "Bade wala pointer peeche"
     ],
     [
-     "Ruk jao",
+     "Stop",
      "Ruk jao"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Chhote wala pointer aage",
+    "Answer: Move the small-end pointer forward",
     "Sahi jawab: Chhote wala pointer aage"
    ]
   }
@@ -246,26 +246,26 @@ Object.assign(window.QUIZ, {
  "b4-ch10": [
   {
    "q": [
-    "Window khiskne par kya karte hain?",
+    "What do we do when the window slides?",
     "Window khiskne par kya karte hain?"
    ],
    "o": [
     [
-     "Naya jodo, purana ghatao",
+     "Add the new, subtract the old",
      "Naya jodo, purana ghatao"
     ],
     [
-     "Poora jod dobara karo",
+     "Add the whole window again",
      "Poora jod dobara karo"
     ],
     [
-     "Sirf naya jodo",
+     "Only add the new",
      "Sirf naya jodo"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Naya jodo, purana ghatao",
+    "Answer: Add the new, subtract the old",
     "Sahi jawab: Naya jodo, purana ghatao"
    ]
   }
@@ -273,7 +273,7 @@ Object.assign(window.QUIZ, {
  "b4-ch11": [
   {
    "q": [
-    "a = [2, 2, 2]. Prefix array?",
+    "a = [2, 2, 2]. What is the prefix array?",
     "a = [2, 2, 2]. Prefix array?"
    ],
    "o": [
@@ -300,7 +300,7 @@ Object.assign(window.QUIZ, {
  "b4-ch12": [
   {
    "q": [
-    "Table size 5 hai. Key 17 kahan jayegi?",
+    "Table size is 5. Where does key 17 go?",
     "Table size 5 hai. Key 17 kahan jayegi?"
    ],
    "o": [
@@ -327,26 +327,26 @@ Object.assign(window.QUIZ, {
  "b4-ch13": [
   {
    "q": [
-    "Pehle chakkar ke baad kya pakka hota hai?",
+    "What is fixed after the first round?",
     "Pehle chakkar ke baad kya pakka hota hai?"
    ],
    "o": [
     [
-     "Sabse bada aakhir mein",
+     "The biggest is at the end",
      "Sabse bada aakhir mein"
     ],
     [
-     "Sabse chhota shuru mein",
+     "The smallest is at the start",
      "Sabse chhota shuru mein"
     ],
     [
-     "Kuch nahi",
+     "Nothing",
      "Kuch nahi"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Sabse bada aakhir mein",
+    "Answer: The biggest is at the end",
     "Sahi jawab: Sabse bada aakhir mein"
    ]
   }
@@ -354,12 +354,12 @@ Object.assign(window.QUIZ, {
  "b4-ch14": [
   {
    "q": [
-    "Har chakkar mein kitne swap?",
+    "How many swaps in each round?",
     "Har chakkar mein kitne swap?"
    ],
    "o": [
     [
-     "Zyada se zyada 1",
+     "At most 1",
      "Zyada se zyada 1"
     ],
     [
@@ -367,13 +367,13 @@ Object.assign(window.QUIZ, {
      "n"
     ],
     [
-     "Koi had nahi",
+     "No limit",
      "Koi had nahi"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Zyada se zyada 1",
+    "Answer: At most 1",
     "Sahi jawab: Zyada se zyada 1"
    ]
   }
@@ -381,26 +381,26 @@ Object.assign(window.QUIZ, {
  "b4-ch15": [
   {
    "q": [
-    "Insertion sort sabse tez kab?",
+    "When is insertion sort fastest?",
     "Insertion sort sabse tez kab?"
    ],
    "o": [
     [
-     "Data lagbhag sorted ho",
+     "Data is nearly sorted",
      "Data lagbhag sorted ho"
     ],
     [
-     "Data ulta ho",
+     "Data is reversed",
      "Data ulta ho"
     ],
     [
-     "Data bahut bada ho",
+     "Data is very big",
      "Data bahut bada ho"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Data lagbhag sorted ho",
+    "Answer: Data is nearly sorted",
     "Sahi jawab: Data lagbhag sorted ho"
    ]
   }
@@ -408,7 +408,7 @@ Object.assign(window.QUIZ, {
  "b4-ch16": [
   {
    "q": [
-    "Merge sort ka time?",
+    "Time of merge sort?",
     "Merge sort ka time?"
    ],
    "o": [
@@ -435,26 +435,26 @@ Object.assign(window.QUIZ, {
  "b4-ch17": [
   {
    "q": [
-    "Partition ke baad pivot kahan hota hai?",
+    "Where is the pivot after partition?",
     "Partition ke baad pivot kahan hota hai?"
    ],
    "o": [
     [
-     "Apni final jagah par",
+     "In its final place",
      "Apni final jagah par"
     ],
     [
-     "Hamesha beech mein",
+     "Always in the middle",
      "Hamesha beech mein"
     ],
     [
-     "Hamesha aakhir mein",
+     "Always at the end",
      "Hamesha aakhir mein"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Apni final jagah par",
+    "Answer: In its final place",
     "Sahi jawab: Apni final jagah par"
    ]
   }
@@ -462,26 +462,26 @@ Object.assign(window.QUIZ, {
  "b4-ch18": [
   {
    "q": [
-    "Counting sort kab accha hai?",
+    "When is counting sort a good choice?",
     "Counting sort kab accha hai?"
    ],
    "o": [
     [
-     "Values ki range chhoti ho",
+     "The range of values is small",
      "Values ki range chhoti ho"
     ],
     [
-     "Data strings ho",
+     "The data is strings",
      "Data strings ho"
     ],
     [
-     "Range bahut badi ho",
+     "The range is huge",
      "Range bahut badi ho"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Values ki range chhoti ho",
+    "Answer: The range of values is small",
     "Sahi jawab: Values ki range chhoti ho"
    ]
   }
@@ -489,26 +489,26 @@ Object.assign(window.QUIZ, {
  "b4-ch19": [
   {
    "q": [
-    "Max heap mein sabse upar kya?",
+    "What is on top of a max heap?",
     "Max heap mein sabse upar kya?"
    ],
    "o": [
     [
-     "Sabse bada",
+     "The biggest",
      "Sabse bada"
     ],
     [
-     "Sabse chhota",
+     "The smallest",
      "Sabse chhota"
     ],
     [
-     "Beech wala",
+     "The middle one",
      "Beech wala"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Sabse bada",
+    "Answer: The biggest",
     "Sahi jawab: Sabse bada"
    ]
   }
@@ -516,26 +516,26 @@ Object.assign(window.QUIZ, {
  "b4-ch20": [
   {
    "q": [
-    "Linked list ka 5th element kaise milta hai?",
+    "How do you get the 5th element of a linked list?",
     "Linked list ka 5th element kaise milta hai?"
    ],
    "o": [
     [
-     "Head se chalkar",
+     "Walk from the head",
      "Head se chalkar"
     ],
     [
-     "Seedha index se",
+     "Directly by index",
      "Seedha index se"
     ],
     [
-     "Binary search se",
+     "By binary search",
      "Binary search se"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Head se chalkar",
+    "Answer: Walk from the head",
     "Sahi jawab: Head se chalkar"
    ]
   }
@@ -543,7 +543,7 @@ Object.assign(window.QUIZ, {
  "b4-ch21": [
   {
    "q": [
-    "Ulta karne ke baad naya head kaun?",
+    "After reversing, which is the new head?",
     "Ulta karne ke baad naya head kaun?"
    ],
    "o": [
@@ -556,7 +556,7 @@ Object.assign(window.QUIZ, {
      "cur"
     ],
     [
-     "Purana head",
+     "The old head",
      "Purana head"
     ]
    ],
@@ -570,26 +570,26 @@ Object.assign(window.QUIZ, {
  "b4-ch22": [
   {
    "q": [
-    "slow aur fast mil gaye. Matlab?",
+    "slow and fast met. What does it mean?",
     "slow aur fast mil gaye. Matlab?"
    ],
    "o": [
     [
-     "List mein chakkar hai",
+     "The list has a loop",
      "List mein chakkar hai"
     ],
     [
-     "List khatam",
+     "The list ended",
      "List khatam"
     ],
     [
-     "List sorted hai",
+     "The list is sorted",
      "List sorted hai"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: List mein chakkar hai",
+    "Answer: The list has a loop",
     "Sahi jawab: List mein chakkar hai"
    ]
   }
@@ -597,7 +597,7 @@ Object.assign(window.QUIZ, {
  "b4-ch23": [
   {
    "q": [
-    "1, 2, 3 push kiye. Pehla pop kya dega?",
+    "You pushed 1, 2, 3. What does the first pop give?",
     "1, 2, 3 push kiye. Pehla pop kya dega?"
    ],
    "o": [
@@ -624,26 +624,26 @@ Object.assign(window.QUIZ, {
  "b4-ch24": [
   {
    "q": [
-    "\"([)]\" sahi hai?",
+    "Is \"([)]\" correct?",
     "\"([)]\" sahi hai?"
    ],
    "o": [
     [
-     "Nahi",
+     "No",
      "Nahi"
     ],
     [
-     "Haan",
+     "Yes",
      "Haan"
     ],
     [
-     "Kabhi kabhi",
+     "Sometimes",
      "Kabhi kabhi"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Nahi",
+    "Answer: No",
     "Sahi jawab: Nahi"
    ]
   }
@@ -651,7 +651,7 @@ Object.assign(window.QUIZ, {
  "b4-ch25": [
   {
    "q": [
-    "Queue ka niyam?",
+    "What is the rule of a queue?",
     "Queue ka niyam?"
    ],
    "o": [
@@ -678,7 +678,7 @@ Object.assign(window.QUIZ, {
  "b4-ch26": [
   {
    "q": [
-    "size 4, index 3 ke baad agla?",
+    "size is 4. What comes after index 3?",
     "size 4, index 3 ke baad agla?"
    ],
    "o": [
@@ -705,7 +705,7 @@ Object.assign(window.QUIZ, {
  "b4-ch27": [
   {
    "q": [
-    "[2, 1, 3] mein 1 ka agla bada?",
+    "In [2, 1, 3], what is the next greater of 1?",
     "[2, 1, 3] mein 1 ka agla bada?"
    ],
    "o": [
@@ -732,26 +732,26 @@ Object.assign(window.QUIZ, {
  "b4-ch28": [
   {
    "q": [
-    "Base case ka kaam?",
+    "What is the job of the base case?",
     "Base case ka kaam?"
    ],
    "o": [
     [
-     "Recursion rokna",
+     "To stop the recursion",
      "Recursion rokna"
     ],
     [
-     "Speed badhana",
+     "To add speed",
      "Speed badhana"
     ],
     [
-     "Print karna",
+     "To print",
      "Print karna"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Recursion rokna",
+    "Answer: To stop the recursion",
     "Sahi jawab: Recursion rokna"
    ]
   }
@@ -759,7 +759,7 @@ Object.assign(window.QUIZ, {
  "b4-ch29": [
   {
    "q": [
-    "3 chakkon ke liye kitni chaal?",
+    "How many moves for 3 discs?",
     "3 chakkon ke liye kitni chaal?"
    ],
    "o": [
@@ -786,26 +786,26 @@ Object.assign(window.QUIZ, {
  "b4-ch30": [
   {
    "q": [
-    "Backtracking kya karta hai?",
+    "What does backtracking do?",
     "Backtracking kya karta hai?"
    ],
    "o": [
     [
-     "Galat chaal wapas leta hai",
+     "Takes back a wrong move",
      "Galat chaal wapas leta hai"
     ],
     [
-     "Sirf ek raasta try karta hai",
+     "Tries only one path",
      "Sirf ek raasta try karta hai"
     ],
     [
-     "Data sort karta hai",
+     "Sorts data",
      "Data sort karta hai"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Galat chaal wapas leta hai",
+    "Answer: Takes back a wrong move",
     "Sahi jawab: Galat chaal wapas leta hai"
    ]
   }
@@ -813,7 +813,7 @@ Object.assign(window.QUIZ, {
  "b4-ch31": [
   {
    "q": [
-    "4 cheezon ke kitne subsets?",
+    "How many subsets do 4 things have?",
     "4 cheezon ke kitne subsets?"
    ],
    "o": [
@@ -840,26 +840,26 @@ Object.assign(window.QUIZ, {
  "b4-ch32": [
   {
    "q": [
-    "Inorder mein khud ko kab dekhte hain?",
+    "In inorder, when do we visit the node itself?",
     "Inorder mein khud ko kab dekhte hain?"
    ],
    "o": [
     [
-     "Baayein ke baad, daayein se pehle",
+     "After left, before right",
      "Baayein ke baad, daayein se pehle"
     ],
     [
-     "Sabse pehle",
+     "First",
      "Sabse pehle"
     ],
     [
-     "Sabse aakhir",
+     "Last",
      "Sabse aakhir"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Baayein ke baad, daayein se pehle",
+    "Answer: After left, before right",
     "Sahi jawab: Baayein ke baad, daayein se pehle"
    ]
   }
@@ -867,7 +867,7 @@ Object.assign(window.QUIZ, {
  "b4-ch33": [
   {
    "q": [
-    "Level order mein kaunsa structure?",
+    "Which structure does level order use?",
     "Level order mein kaunsa structure?"
    ],
    "o": [
@@ -894,26 +894,26 @@ Object.assign(window.QUIZ, {
  "b4-ch34": [
   {
    "q": [
-    "BST mein 25 daalna hai, root 50 hai. Kidhar?",
+    "You insert 25 and the root is 50. Which way?",
     "BST mein 25 daalna hai, root 50 hai. Kidhar?"
    ],
    "o": [
     [
-     "Baayein",
+     "Left",
      "Baayein"
     ],
     [
-     "Daayein",
+     "Right",
      "Daayein"
     ],
     [
-     "Root badlo",
+     "Change the root",
      "Root badlo"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Baayein",
+    "Answer: Left",
     "Sahi jawab: Baayein"
    ]
   }
@@ -921,7 +921,7 @@ Object.assign(window.QUIZ, {
  "b4-ch35": [
   {
    "q": [
-    "10, 20, 30 daalne ke baad root?",
+    "After inserting 10, 20, 30, what is the root?",
     "10, 20, 30 daalne ke baad root?"
    ],
    "o": [
@@ -948,26 +948,26 @@ Object.assign(window.QUIZ, {
  "b4-ch36": [
   {
    "q": [
-    "Min heap ke top par kya?",
+    "What is on top of a min heap?",
     "Min heap ke top par kya?"
    ],
    "o": [
     [
-     "Sabse chhota",
+     "The smallest",
      "Sabse chhota"
     ],
     [
-     "Sabse bada",
+     "The biggest",
      "Sabse bada"
     ],
     [
-     "Sabse naya",
+     "The newest",
      "Sabse naya"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Sabse chhota",
+    "Answer: The smallest",
     "Sahi jawab: Sabse chhota"
    ]
   }
@@ -975,7 +975,7 @@ Object.assign(window.QUIZ, {
  "b4-ch37": [
   {
    "q": [
-    "cat aur car kitne node share karte hain (root chhodkar)?",
+    "How many nodes do cat and car share (not counting the root)?",
     "cat aur car kitne node share karte hain (root chhodkar)?"
    ],
    "o": [
@@ -1002,26 +1002,26 @@ Object.assign(window.QUIZ, {
  "b4-ch38": [
   {
    "q": [
-    "Ek value badli. Kitne node badlenge?",
+    "One value changed. How many nodes change?",
     "Ek value badli. Kitne node badlenge?"
    ],
    "o": [
     [
-     "Leaf se root tak wale",
+     "Those from the leaf to the root",
      "Leaf se root tak wale"
     ],
     [
-     "Saare",
+     "All",
      "Saare"
     ],
     [
-     "Sirf leaf",
+     "Only the leaf",
      "Sirf leaf"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Leaf se root tak wale",
+    "Answer: Those from the leaf to the root",
     "Sahi jawab: Leaf se root tak wale"
    ]
   }
@@ -1029,7 +1029,7 @@ Object.assign(window.QUIZ, {
  "b4-ch39": [
   {
    "q": [
-    "6 &amp; -6 kitna hai?",
+    "What is 6 &amp; -6?",
     "6 &amp; -6 kitna hai?"
    ],
    "o": [
@@ -1056,7 +1056,7 @@ Object.assign(window.QUIZ, {
  "b4-ch40": [
   {
    "q": [
-    "Facebook dosti kaisa graph hai?",
+    "What kind of graph is Facebook friendship?",
     "Facebook dosti kaisa graph hai?"
    ],
    "o": [
@@ -1083,7 +1083,7 @@ Object.assign(window.QUIZ, {
  "b4-ch41": [
   {
    "q": [
-    "BFS mein kaunsa structure?",
+    "Which structure does BFS use?",
     "BFS mein kaunsa structure?"
    ],
    "o": [
@@ -1110,26 +1110,26 @@ Object.assign(window.QUIZ, {
  "b4-ch42": [
   {
    "q": [
-    "DFS pehle kya karta hai?",
+    "What does DFS do first?",
     "DFS pehle kya karta hai?"
    ],
    "o": [
     [
-     "Gehraai mein jaata hai",
+     "Goes deep",
      "Gehraai mein jaata hai"
     ],
     [
-     "Saare padosi dekhta hai",
+     "Looks at all neighbours",
      "Saare padosi dekhta hai"
     ],
     [
-     "Sort karta hai",
+     "Sorts",
      "Sort karta hai"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Gehraai mein jaata hai",
+    "Answer: Goes deep",
     "Sahi jawab: Gehraai mein jaata hai"
    ]
   }
@@ -1137,26 +1137,26 @@ Object.assign(window.QUIZ, {
  "b4-ch43": [
   {
    "q": [
-    "Pehle kaun aata hai?",
+    "Who comes first?",
     "Pehle kaun aata hai?"
    ],
    "o": [
     [
-     "Jiski indegree 0",
+     "The one with indegree 0",
      "Jiski indegree 0"
     ],
     [
-     "Jiske sabse zyada teer",
+     "The one with most arrows",
      "Jiske sabse zyada teer"
     ],
     [
-     "Koi bhi",
+     "Anyone",
      "Koi bhi"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Jiski indegree 0",
+    "Answer: The one with indegree 0",
     "Sahi jawab: Jiski indegree 0"
    ]
   }
@@ -1164,16 +1164,16 @@ Object.assign(window.QUIZ, {
  "b4-ch44": [
   {
    "q": [
-    "Dijkstra agla node kaise chunta hai?",
+    "How does Dijkstra pick the next node?",
     "Dijkstra agla node kaise chunta hai?"
    ],
    "o": [
     [
-     "Sabse kam doori wala",
+     "Smallest distance",
      "Sabse kam doori wala"
     ],
     [
-     "Alphabet se",
+     "By alphabet",
      "Alphabet se"
     ],
     [
@@ -1183,7 +1183,7 @@ Object.assign(window.QUIZ, {
    ],
    "a": 0,
    "w": [
-    "Answer: Sabse kam doori wala",
+    "Answer: Smallest distance",
     "Sahi jawab: Sabse kam doori wala"
    ]
   }
@@ -1191,7 +1191,7 @@ Object.assign(window.QUIZ, {
  "b4-ch45": [
   {
    "q": [
-    "Kitne round chahiye (V node)?",
+    "How many rounds are needed (V nodes)?",
     "Kitne round chahiye (V node)?"
    ],
    "o": [
@@ -1218,12 +1218,12 @@ Object.assign(window.QUIZ, {
  "b4-ch46": [
   {
    "q": [
-    "Sabse bahar wala loop kaunsa?",
+    "Which loop is outermost?",
     "Sabse bahar wala loop kaunsa?"
    ],
    "o": [
     [
-     "k (beech ka node)",
+     "k (the middle node)",
      "k (beech ka node)"
     ],
     [
@@ -1237,7 +1237,7 @@ Object.assign(window.QUIZ, {
    ],
    "a": 0,
    "w": [
-    "Answer: k (beech ka node)",
+    "Answer: k (the middle node)",
     "Sahi jawab: k (beech ka node)"
    ]
   }
@@ -1245,26 +1245,26 @@ Object.assign(window.QUIZ, {
  "b4-ch47": [
   {
    "q": [
-    "A aur D same group mein hain, kaise pata?",
+    "How do you know A and D are in one group?",
     "A aur D same group mein hain, kaise pata?"
    ],
    "o": [
     [
-     "Dono ka find same",
+     "Both have the same find",
      "Dono ka find same"
     ],
     [
-     "Dono padosi hain",
+     "They are neighbours",
      "Dono padosi hain"
     ],
     [
-     "Naam se",
+     "By name",
      "Naam se"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Dono ka find same",
+    "Answer: Both have the same find",
     "Sahi jawab: Dono ka find same"
    ]
   }
@@ -1272,7 +1272,7 @@ Object.assign(window.QUIZ, {
  "b4-ch48": [
   {
    "q": [
-    "6 node ke MST mein kitni edges?",
+    "How many edges in the MST of 6 nodes?",
     "6 node ke MST mein kitni edges?"
    ],
    "o": [
@@ -1299,26 +1299,26 @@ Object.assign(window.QUIZ, {
  "b4-ch49": [
   {
    "q": [
-    "Prim aur Kruskal dono kya banate hain?",
+    "What do Prim and Kruskal both build?",
     "Prim aur Kruskal dono kya banate hain?"
    ],
    "o": [
     [
-     "Minimum spanning tree",
+     "A minimum spanning tree",
      "Minimum spanning tree"
     ],
     [
-     "Sabse chhota raasta",
+     "A shortest path",
      "Sabse chhota raasta"
     ],
     [
-     "Sorted list",
+     "A sorted list",
      "Sorted list"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Minimum spanning tree",
+    "Answer: A minimum spanning tree",
     "Sahi jawab: Minimum spanning tree"
    ]
   }
@@ -1326,26 +1326,26 @@ Object.assign(window.QUIZ, {
  "b4-ch50": [
   {
    "q": [
-    "Shows kis hisaab se sort kiye?",
+    "How did we sort the shows?",
     "Shows kis hisaab se sort kiye?"
    ],
    "o": [
     [
-     "Khatam hone ke time",
+     "By end time",
      "Khatam hone ke time"
     ],
     [
-     "Shuru hone ke time",
+     "By start time",
      "Shuru hone ke time"
     ],
     [
-     "Lambai",
+     "By length",
      "Lambai"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Khatam hone ke time",
+    "Answer: By end time",
     "Sahi jawab: Khatam hone ke time"
    ]
   }
@@ -1353,26 +1353,26 @@ Object.assign(window.QUIZ, {
  "b4-ch51": [
   {
    "q": [
-    "Sabse zyada aane wale akshar ka code?",
+    "What code does the most frequent letter get?",
     "Sabse zyada aane wale akshar ka code?"
    ],
    "o": [
     [
-     "Chhota",
+     "A short one",
      "Chhota"
     ],
     [
-     "Lamba",
+     "A long one",
      "Lamba"
     ],
     [
-     "Sabka barabar",
+     "Same as the others",
      "Sabka barabar"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Chhota",
+    "Answer: A short one",
     "Sahi jawab: Chhota"
    ]
   }
@@ -1380,26 +1380,26 @@ Object.assign(window.QUIZ, {
  "b4-ch52": [
   {
    "q": [
-    "DP ka mool mantra?",
+    "What is the main idea of DP?",
     "DP ka mool mantra?"
    ],
    "o": [
     [
-     "Ek baar nikalo, yaad rakho",
+     "Work it out once, remember it",
      "Ek baar nikalo, yaad rakho"
     ],
     [
-     "Har baar dobara nikalo",
+     "Work it out every time",
      "Har baar dobara nikalo"
     ],
     [
-     "Sab sort karo",
+     "Sort everything",
      "Sab sort karo"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Ek baar nikalo, yaad rakho",
+    "Answer: Work it out once, remember it",
     "Sahi jawab: Ek baar nikalo, yaad rakho"
    ]
   }
@@ -1407,7 +1407,7 @@ Object.assign(window.QUIZ, {
  "b4-ch53": [
   {
    "q": [
-    "[-3, -1, -2] ka jawab?",
+    "What is the answer for [-3, -1, -2]?",
     "[-3, -1, -2] ka jawab?"
    ],
    "o": [
@@ -1434,7 +1434,7 @@ Object.assign(window.QUIZ, {
  "b4-ch54": [
   {
    "q": [
-    "Sikke 1, 5, 6. 10 rupaye ke liye?",
+    "Coins 1, 5, 6. How many for 10 rupees?",
     "Sikke 1, 5, 6. 10 rupaye ke liye?"
    ],
    "o": [
@@ -1461,26 +1461,26 @@ Object.assign(window.QUIZ, {
  "b4-ch55": [
   {
    "q": [
-    "0/1 ka matlab?",
+    "What does 0/1 mean?",
     "0/1 ka matlab?"
    ],
    "o": [
     [
-     "Cheez poori lo ya mat lo",
+     "Take a thing fully or not at all",
      "Cheez poori lo ya mat lo"
     ],
     [
-     "Aadhi bhi le sakte ho",
+     "You may take half",
      "Aadhi bhi le sakte ho"
     ],
     [
-     "Kitni baar bhi lo",
+     "Take it any number of times",
      "Kitni baar bhi lo"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Cheez poori lo ya mat lo",
+    "Answer: Take a thing fully or not at all",
     "Sahi jawab: Cheez poori lo ya mat lo"
    ]
   }
@@ -1488,7 +1488,7 @@ Object.assign(window.QUIZ, {
  "b4-ch56": [
   {
    "q": [
-    "\"ABC\" aur \"AC\" ka LCS?",
+    "LCS of \"ABC\" and \"AC\"?",
     "\"ABC\" aur \"AC\" ka LCS?"
    ],
    "o": [
@@ -1515,7 +1515,7 @@ Object.assign(window.QUIZ, {
  "b4-ch57": [
   {
    "q": [
-    "[5, 4, 3] ka LIS?",
+    "LIS of [5, 4, 3]?",
     "[5, 4, 3] ka LIS?"
    ],
    "o": [
@@ -1542,7 +1542,7 @@ Object.assign(window.QUIZ, {
  "b4-ch58": [
   {
    "q": [
-    "2 × 2 grid mein kitne raaste?",
+    "How many paths in a 2 × 2 grid?",
     "2 × 2 grid mein kitne raaste?"
    ],
    "o": [
@@ -1569,26 +1569,26 @@ Object.assign(window.QUIZ, {
  "b4-ch59": [
   {
    "q": [
-    "Mismatch par ye tareeka kya karta hai?",
+    "What does this method do on a mismatch?",
     "Mismatch par ye tareeka kya karta hai?"
    ],
    "o": [
     [
-     "Pattern ek ghar khiskata hai",
+     "Shifts the pattern one step",
      "Pattern ek ghar khiskata hai"
     ],
     [
-     "Ruk jaata hai",
+     "Stops",
      "Ruk jaata hai"
     ],
     [
-     "Ulta chalta hai",
+     "Goes backwards",
      "Ulta chalta hai"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Pattern ek ghar khiskata hai",
+    "Answer: Shifts the pattern one step",
     "Sahi jawab: Pattern ek ghar khiskata hai"
    ]
   }
@@ -1596,26 +1596,26 @@ Object.assign(window.QUIZ, {
  "b4-ch60": [
   {
    "q": [
-    "KMP ka fayda?",
+    "What is the benefit of KMP?",
     "KMP ka fayda?"
    ],
    "o": [
     [
-     "Text mein peeche nahi jaata",
+     "It never goes back in the text",
      "Text mein peeche nahi jaata"
     ],
     [
-     "Sorting karta hai",
+     "It sorts",
      "Sorting karta hai"
     ],
     [
-     "Memory bilkul nahi leta",
+     "It uses no memory",
      "Memory bilkul nahi leta"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Text mein peeche nahi jaata",
+    "Answer: It never goes back in the text",
     "Sahi jawab: Text mein peeche nahi jaata"
    ]
   }
@@ -1623,26 +1623,26 @@ Object.assign(window.QUIZ, {
  "b4-ch61": [
   {
    "q": [
-    "Hash mil gaya. Ab?",
+    "The hash matched. Now what?",
     "Hash mil gaya. Ab?"
    ],
    "o": [
     [
-     "Akshar milakar jaancho",
+     "Check the letters",
      "Akshar milakar jaancho"
     ],
     [
-     "Turant jawab do",
+     "Answer at once",
      "Turant jawab do"
     ],
     [
-     "Chhod do",
+     "Skip it",
      "Chhod do"
     ]
    ],
    "a": 0,
    "w": [
-    "Answer: Akshar milakar jaancho",
+    "Answer: Check the letters",
     "Sahi jawab: Akshar milakar jaancho"
    ]
   }

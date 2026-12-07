@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 54 · Dynamic programming</div>
-  <h1>Coin change</h1>
-  <div class="story"><p>Dukandaar ko 11 rupaye lautane hain, kam se kam sikkon mein. Sikke: 1, 5, 6.</p></div>
+  <div class="eyebrow">Chapter 54 · <span class="l-en">Dynamic programming</span><span class="l-hi">Dynamic programming</span></div>
+  <h1><span class="l-en">Coin change</span><span class="l-hi">Coin change</span></h1>
+  <div class="story"><p class="l-en">A shopkeeper must return 11 rupees with the fewest coins. Coins: 1, 5, 6.</p><p class="l-hi">Dukandaar ko 11 rupaye lautane hain, kam se kam sikkon mein. Sikke: 1, 5, 6.</p></div>
   <ul class="objectives">
-    <li><b>1</b><code>dp[x]</code> = x rupaye ke liye kam se kam sikke.</li>
-    <li><b>2</b>Har sikke ko aakhri sikka maan kar dekho.</li>
-    <li><b>3</b><code>dp[x] = 1 + min(dp[x - sikka])</code></li>
+    <li><b>1</b><span class="l-en"><code>dp[x]</code> = fewest coins for x rupees.</span><span class="l-hi"><code>dp[x]</code> = x rupaye ke liye kam se kam sikke.</span></li>
+    <li><b>2</b><span class="l-en">Try each coin as the last coin.</span><span class="l-hi">Har sikke ko aakhri sikka maan kar dekho.</span></li>
+    <li><b>3</b><span class="l-en"><code>dp[x] = 1 + min(dp[x - coin])</code></span><span class="l-hi"><code>dp[x] = 1 + min(dp[x - sikka])</code></span></li>
   </ul>
 </section>
 
@@ -46,15 +46,16 @@
 
 print(coins_needed([1, 5, 6], 11))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(amount × sikkon ki ginti).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Greedy (pehle bada sikka) yahan 6+1+1+1+1+1 = 6 sikke deta hai. Sahi jawab 5+6 = 2.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(amount × number of coins).</p><p class="l-hi">O(amount × sikkon ki ginti).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Greedy (biggest coin first) gives 6+1+1+1+1+1 = 6 coins here. The right answer is 5+6 = 2.</p><p class="l-hi">Greedy (pehle bada sikka) yahan 6+1+1+1+1+1 = 6 sikke deta hai. Sahi jawab 5+6 = 2.</p></div>
 
-<nav class="pager"><a href="ch53.html">Kadane: sabse bada tukda</a><a href="ch55.html">0/1 Knapsack</a></nav>
+<nav class="pager"><a href="ch53.html"><span class="l-en">Kadane: the best stretch</span><span class="l-hi">Kadane: sabse bada tukda</span></a><a href="ch55.html"><span class="l-en">0/1 Knapsack</span><span class="l-hi">0/1 Knapsack</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

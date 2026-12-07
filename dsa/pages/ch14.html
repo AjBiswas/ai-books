@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 14 · Sorting</div>
-  <h1>Selection sort</h1>
-  <div class="story"><p>Line mein bachche. Sabse chhote ko bulao aur pehle khada karo. Phir bache hue mein se agla.</p></div>
+  <div class="eyebrow">Chapter 14 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Selection sort</span><span class="l-hi">Selection sort</span></h1>
+  <div class="story"><p class="l-en">Children in a line. Call the shortest and put them first. Then the next shortest from the rest.</p><p class="l-hi">Line mein bachche. Sabse chhote ko bulao aur pehle khada karo. Phir bache hue mein se agla.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Bache hue mein <b>sabse chhota</b> dhundho.</li>
-    <li><b>2</b>Use aage wali khaali jagah se badlo.</li>
-    <li><b>3</b>Yehi dohrao.</li>
+    <li><b>1</b><span class="l-en">Find the <b>smallest</b> of what is left.</span><span class="l-hi">Bache hue mein <b>sabse chhota</b> dhundho.</span></li>
+    <li><b>2</b><span class="l-en">Swap it into the next free place.</span><span class="l-hi">Use aage wali khaali jagah se badlo.</span></li>
+    <li><b>3</b><span class="l-en">Repeat.</span><span class="l-hi">Yehi dohrao.</span></li>
   </ul>
 </section>
 
@@ -47,15 +47,16 @@
 
 print(selection_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Hamesha O(n²), data pehle se sorted ho tab bhi.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Swap andar wale loop ke baad karo, andar nahi.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Always O(n²), even when the data is already sorted.</p><p class="l-hi">Hamesha O(n²), data pehle se sorted ho tab bhi.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Swap after the inner loop, not inside it.</p><p class="l-hi">Swap andar wale loop ke baad karo, andar nahi.</p></div>
 
-<nav class="pager"><a href="ch13.html">Bubble sort</a><a href="ch15.html">Insertion sort</a></nav>
+<nav class="pager"><a href="ch13.html"><span class="l-en">Bubble sort</span><span class="l-hi">Bubble sort</span></a><a href="ch15.html"><span class="l-en">Insertion sort</span><span class="l-hi">Insertion sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

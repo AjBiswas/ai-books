@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 22 · Gol chakkar pakdo (slow aur fast)</title>
+<title>Ch 22 · Catch the loop (slow and fast)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 22 · Linked list</div>
-  <h1>Gol chakkar pakdo (slow aur fast)</h1>
-  <div class="story"><p>Gol track par tez daudne wala dheeme wale ko dobara pakad hi leta hai. Seedhi sadak par kabhi nahi.</p></div>
+  <div class="eyebrow">Chapter 22 · <span class="l-en">Linked list</span><span class="l-hi">Linked list</span></div>
+  <h1><span class="l-en">Catch the loop (slow and fast)</span><span class="l-hi">Gol chakkar pakdo (slow aur fast)</span></h1>
+  <div class="story"><p class="l-en">On a round track the fast runner catches the slow one again. On a straight road, never.</p><p class="l-hi">Gol track par tez daudne wala dheeme wale ko dobara pakad hi leta hai. Seedhi sadak par kabhi nahi.</p></div>
   <ul class="objectives">
-    <li><b>1</b><code>slow</code> ek kadam, <code>fast</code> do kadam.</li>
-    <li><b>2</b>Dono mile to chakkar hai.</li>
-    <li><b>3</b>fast aakhir tak pahunch gaya to chakkar nahi. Ise Floyd ka tareeka kehte hain.</li>
+    <li><b>1</b><span class="l-en"><code>slow</code> takes one step, <code>fast</code> takes two.</span><span class="l-hi"><code>slow</code> ek kadam, <code>fast</code> do kadam.</span></li>
+    <li><b>2</b><span class="l-en">If they meet, there is a loop.</span><span class="l-hi">Dono mile to chakkar hai.</span></li>
+    <li><b>3</b><span class="l-en">If fast reaches the end, there is no loop. This is Floyd's method.</span><span class="l-hi">fast aakhir tak pahunch gaya to chakkar nahi. Ise Floyd ka tareeka kehte hain.</span></li>
   </ul>
 </section>
 
@@ -46,15 +46,16 @@
 
 print(has_cycle([1, 2, 3, 4, 2], 0))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n) time, O(1) jagah.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>fast.next check kiye bina do kadam lene par error aata hai.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n) time, O(1) space.</p><p class="l-hi">O(n) time, O(1) jagah.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Taking two steps without checking fast.next gives an error.</p><p class="l-hi">fast.next check kiye bina do kadam lene par error aata hai.</p></div>
 
-<nav class="pager"><a href="ch21.html">Linked list ulti karo</a><a href="ch23.html">Stack</a></nav>
+<nav class="pager"><a href="ch21.html"><span class="l-en">Reverse a linked list</span><span class="l-hi">Linked list ulti karo</span></a><a href="ch23.html"><span class="l-en">Stack</span><span class="l-hi">Stack</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 56 · Dynamic programming</div>
-  <h1>Longest common subsequence</h1>
-  <div class="story"><p>Do doston ki gaano ki list. Dono mein same kram mein kitne gaane hain?</p></div>
+  <div class="eyebrow">Chapter 56 · <span class="l-en">Dynamic programming</span><span class="l-hi">Dynamic programming</span></div>
+  <h1><span class="l-en">Longest common subsequence</span><span class="l-hi">Longest common subsequence</span></h1>
+  <div class="story"><p class="l-en">Two friends have song lists. How many songs appear in both in the same order?</p><p class="l-hi">Do doston ki gaano ki list. Dono mein same kram mein kitne gaane hain?</p></div>
   <ul class="objectives">
-    <li><b>1</b>Akshar mile: tirchhe wale + 1.</li>
-    <li><b>2</b>Nahi mile: upar aur baayein mein bada.</li>
-    <li><b>3</b>Aakhri khaane mein jawab.</li>
+    <li><b>1</b><span class="l-en">Letters match: diagonal + 1.</span><span class="l-hi">Akshar mile: tirchhe wale + 1.</span></li>
+    <li><b>2</b><span class="l-en">They differ: the bigger of up and left.</span><span class="l-hi">Nahi mile: upar aur baayein mein bada.</span></li>
+    <li><b>3</b><span class="l-en">The answer is in the last box.</span><span class="l-hi">Aakhri khaane mein jawab.</span></li>
   </ul>
 </section>
 
@@ -47,15 +47,16 @@
 
 print(lcs("ACDB", "ADB"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">3</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(m × n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Subsequence lagataar hona zaroori nahi. Substring hota hai.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(m × n).</p><p class="l-hi">O(m × n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">A subsequence need not be continuous. A substring must be.</p><p class="l-hi">Subsequence lagataar hona zaroori nahi. Substring hota hai.</p></div>
 
-<nav class="pager"><a href="ch55.html">0/1 Knapsack</a><a href="ch57.html">Longest increasing subsequence</a></nav>
+<nav class="pager"><a href="ch55.html"><span class="l-en">0/1 Knapsack</span><span class="l-hi">0/1 Knapsack</span></a><a href="ch57.html"><span class="l-en">Longest increasing subsequence</span><span class="l-hi">Longest increasing subsequence</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 15 · Sorting</div>
-  <h1>Insertion sort</h1>
-  <div class="story"><p>Taash ke patte haath mein lagate ho: naya patta uthaya aur sahi jagah ghusa diya.</p></div>
+  <div class="eyebrow">Chapter 15 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Insertion sort</span><span class="l-hi">Insertion sort</span></h1>
+  <div class="story"><p class="l-en">Like arranging playing cards in your hand: pick a new card and slip it into the right place.</p><p class="l-hi">Taash ke patte haath mein lagate ho: naya patta uthaya aur sahi jagah ghusa diya.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Baayaan hissa hamesha sorted.</li>
-    <li><b>2</b>Agla patta uthao.</li>
-    <li><b>3</b>Bade patton ko daayein khiskao aur use wahan rakho.</li>
+    <li><b>1</b><span class="l-en">The left part is always sorted.</span><span class="l-hi">Baayaan hissa hamesha sorted.</span></li>
+    <li><b>2</b><span class="l-en">Pick the next card.</span><span class="l-hi">Agla patta uthao.</span></li>
+    <li><b>3</b><span class="l-en">Shift the bigger cards right and drop it there.</span><span class="l-hi">Bade patton ko daayein khiskao aur use wahan rakho.</span></li>
   </ul>
 </section>
 
@@ -45,15 +45,16 @@
 
 print(insertion_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Bura haal O(n²). Lagbhag sorted data par O(n), bahut tez.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>j &gt; 0 check bhoologe to index -1 se a ka aakhri element utha lega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Worst case O(n²). On nearly sorted data O(n), very fast.</p><p class="l-hi">Bura haal O(n²). Lagbhag sorted data par O(n), bahut tez.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Forget the j &gt; 0 check and index -1 picks the last element of a.</p><p class="l-hi">j &gt; 0 check bhoologe to index -1 se a ka aakhri element utha lega.</p></div>
 
-<nav class="pager"><a href="ch14.html">Selection sort</a><a href="ch16.html">Merge sort</a></nav>
+<nav class="pager"><a href="ch14.html"><span class="l-en">Selection sort</span><span class="l-hi">Selection sort</span></a><a href="ch16.html"><span class="l-en">Merge sort</span><span class="l-hi">Merge sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

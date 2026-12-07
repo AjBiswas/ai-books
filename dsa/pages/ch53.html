@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 53 · Kadane: sabse bada tukda</title>
+<title>Ch 53 · Kadane: the best stretch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 53 · Dynamic programming</div>
-  <h1>Kadane: sabse bada tukda</h1>
-  <div class="story"><p>Game mein points milte aur katte hain. Lagataar kaunse rounds mein sabse zyada kamaya?</p></div>
+  <div class="eyebrow">Chapter 53 · <span class="l-en">Dynamic programming</span><span class="l-hi">Dynamic programming</span></div>
+  <h1><span class="l-en">Kadane: the best stretch</span><span class="l-hi">Kadane: sabse bada tukda</span></h1>
+  <div class="story"><p class="l-en">In a game you win and lose points. In which rounds in a row did you earn the most?</p><p class="l-hi">Game mein points milte aur katte hain. Lagataar kaunse rounds mein sabse zyada kamaya?</p></div>
   <ul class="objectives">
-    <li><b>1</b>Har jagah poochho: purana saath le chaloon ya yahin se naya shuru?</li>
-    <li><b>2</b><code>cur = max(x, cur + x)</code></li>
-    <li><b>3</b>Sabse bada cur yaad rakho.</li>
+    <li><b>1</b><span class="l-en">At each spot ask: carry the old run, or start fresh here?</span><span class="l-hi">Har jagah poochho: purana saath le chaloon ya yahin se naya shuru?</span></li>
+    <li><b>2</b><span class="l-en"><code>cur = max(x, cur + x)</code></span><span class="l-hi"><code>cur = max(x, cur + x)</code></span></li>
+    <li><b>3</b><span class="l-en">Remember the biggest cur.</span><span class="l-hi">Sabse bada cur yaad rakho.</span></li>
   </ul>
 </section>
 
@@ -44,15 +44,16 @@
 
 print(kadane([-2, 1, -3, 4, -1, 2, 1, -5, 4]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">6</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n) time, O(1) jagah.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>best ko 0 se shuru karna. Saare negative hon to jawab galat.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n) time, O(1) space.</p><p class="l-hi">O(n) time, O(1) jagah.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Starting best at 0. If all numbers are negative the answer is wrong.</p><p class="l-hi">best ko 0 se shuru karna. Saare negative hon to jawab galat.</p></div>
 
-<nav class="pager"><a href="ch52.html">DP kya hai: Fibonacci</a><a href="ch54.html">Coin change</a></nav>
+<nav class="pager"><a href="ch52.html"><span class="l-en">What is DP: Fibonacci</span><span class="l-hi">DP kya hai: Fibonacci</span></a><a href="ch54.html"><span class="l-en">Coin change</span><span class="l-hi">Coin change</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

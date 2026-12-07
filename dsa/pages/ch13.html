@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 13 · Sorting</div>
-  <h1>Bubble sort</h1>
-  <div class="story"><p>Paani mein bulbule upar jaate hain. Yahan sabse bada number har chakkar mein aakhir tak pahunch jaata hai.</p></div>
+  <div class="eyebrow">Chapter 13 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Bubble sort</span><span class="l-hi">Bubble sort</span></h1>
+  <div class="story"><p class="l-en">Bubbles rise in water. Here the biggest number reaches the end in every round.</p><p class="l-hi">Paani mein bulbule upar jaate hain. Yahan sabse bada number har chakkar mein aakhir tak pahunch jaata hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Padosi do ko dekho.</li>
-    <li><b>2</b>Ulte kram mein hain to adla badli karo.</li>
-    <li><b>3</b>Har chakkar ke baad ek number pakki jagah par.</li>
+    <li><b>1</b><span class="l-en">Look at two neighbours.</span><span class="l-hi">Padosi do ko dekho.</span></li>
+    <li><b>2</b><span class="l-en">If they are in the wrong order, swap them.</span><span class="l-hi">Ulte kram mein hain to adla badli karo.</span></li>
+    <li><b>3</b><span class="l-en">After each round one number is in its final place.</span><span class="l-hi">Har chakkar ke baad ek number pakki jagah par.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,16 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>bubble.py</span></div><pre class="pycode">def bubble_sort(a):
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>bubble.py</span></div><pre class="pycode">def bubble_sort(a):
+    n = len(a)
+    for end in range(n - 1, 0, -1):
+        for i in range(end):
+            if a[i] &gt; a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+        # a[end] is now final
+    return a
+
+print(bubble_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>bubble.py</span></div><pre class="pycode">def bubble_sort(a):
     n = len(a)
     for end in range(n - 1, 0, -1):
         for i in range(end):
@@ -44,17 +53,18 @@
         # a[end] ab pakka
     return a
 
-print(bubble_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
+print(bubble_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n²). Seekhne ke liye accha, bade data ke liye dheema.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Andar wala loop end tak hi chalao, warna a[i + 1] list ke bahar jayega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n²). Good for learning, slow for big data.</p><p class="l-hi">O(n²). Seekhne ke liye accha, bade data ke liye dheema.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Run the inner loop only up to end, or a[i + 1] goes outside the list.</p><p class="l-hi">Andar wala loop end tak hi chalao, warna a[i + 1] list ke bahar jayega.</p></div>
 
-<nav class="pager"><a href="ch12.html">Hash table</a><a href="ch14.html">Selection sort</a></nav>
+<nav class="pager"><a href="ch12.html"><span class="l-en">Hash table</span><span class="l-hi">Hash table</span></a><a href="ch14.html"><span class="l-en">Selection sort</span><span class="l-hi">Selection sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

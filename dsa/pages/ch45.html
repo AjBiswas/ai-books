@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 45 · Bellman-Ford: minus wale raaste</title>
+<title>Ch 45 · Bellman-Ford: roads with minus cost</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 45 · Graphs</div>
-  <h1>Bellman-Ford: minus wale raaste</h1>
-  <div class="story"><p>Kuch raaste par chalne se paise milte hain (minus kharcha). Har sadak ko baar baar jaancho.</p></div>
+  <div class="eyebrow">Chapter 45 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Bellman-Ford: roads with minus cost</span><span class="l-hi">Bellman-Ford: minus wale raaste</span></h1>
+  <div class="story"><p class="l-en">Some roads pay you to walk them (minus cost). Check every road again and again.</p><p class="l-hi">Kuch raaste par chalne se paise milte hain (minus kharcha). Har sadak ko baar baar jaancho.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Saari edges ko <b>V-1 baar</b> jaancho.</li>
-    <li><b>2</b>Har baar sasta mile to update.</li>
-    <li><b>3</b>Uske baad bhi sasta ho to <b>negative cycle</b> hai.</li>
+    <li><b>1</b><span class="l-en">Check all edges <b>V-1 times</b>.</span><span class="l-hi">Saari edges ko <b>V-1 baar</b> jaancho.</span></li>
+    <li><b>2</b><span class="l-en">Update whenever you find something cheaper.</span><span class="l-hi">Har baar sasta mile to update.</span></li>
+    <li><b>3</b><span class="l-en">If it still gets cheaper after that, there is a <b>negative cycle</b>.</span><span class="l-hi">Uske baad bhi sasta ho to <b>negative cycle</b> hai.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,16 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>bellman.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",5), ("B","D",3), ("C","B",-3), ("C","D",4)]
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>bellman.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",5), ("B","D",3), ("C","B",-3), ("C","D",4)]
+dist = {u: float("inf") for u in "ABCD"}
+dist["A"] = 0
+for round in range(3):                       # V - 1
+    for u, v, w in edges:
+        if dist[u] + w &lt; dist[v]:
+            dist[v] = dist[u] + w
+for u, v, w in edges:
+    assert dist[u] + w &gt;= dist[v]            # no negative cycle
+print(dist)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">{'A': 0, 'B': 2, 'C': 5, 'D': 5}</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>bellman.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",5), ("B","D",3), ("C","B",-3), ("C","D",4)]
 dist = {u: float("inf") for u in "ABCD"}
 dist["A"] = 0
 for round in range(3):                       # V - 1
@@ -44,17 +53,18 @@ for round in range(3):                       # V - 1
             dist[v] = dist[u] + w
 for u, v, w in edges:
     assert dist[u] + w &gt;= dist[v]            # negative cycle nahi
-print(dist)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">{'A': 0, 'B': 2, 'C': 5, 'D': 5}</pre></div>
+print(dist)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">{'A': 0, 'B': 2, 'C': 5, 'D': 5}</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(V × E). Dijkstra se dheema par minus sambhal leta hai.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Sirf ek round chalana. Jawab adhoora rahega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(V × E). Slower than Dijkstra but handles minus.</p><p class="l-hi">O(V × E). Dijkstra se dheema par minus sambhal leta hai.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Running only one round. The answer stays incomplete.</p><p class="l-hi">Sirf ek round chalana. Jawab adhoora rahega.</p></div>
 
-<nav class="pager"><a href="ch44.html">Dijkstra: sabse chhota raasta</a><a href="ch46.html">Floyd-Warshall: har jodi ka raasta</a></nav>
+<nav class="pager"><a href="ch44.html"><span class="l-en">Dijkstra: shortest path</span><span class="l-hi">Dijkstra: sabse chhota raasta</span></a><a href="ch46.html"><span class="l-en">Floyd-Warshall: all pairs</span><span class="l-hi">Floyd-Warshall: har jodi ka raasta</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

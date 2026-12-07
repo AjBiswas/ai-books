@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 34 · Ped (trees)</div>
-  <h1>Binary search tree</h1>
-  <div class="story"><p>Library ka niyam: chhote number baayein, bade daayein. Har mod par aadhi library chhoot jaati hai.</p></div>
+  <div class="eyebrow">Chapter 34 · <span class="l-en">Trees</span><span class="l-hi">Ped (trees)</span></div>
+  <h1><span class="l-en">Binary search tree</span><span class="l-hi">Binary search tree</span></h1>
+  <div class="story"><p class="l-en">A library rule: smaller numbers on the left, bigger on the right. At every turn you skip half the library.</p><p class="l-hi">Library ka niyam: chhote number baayein, bade daayein. Har mod par aadhi library chhoot jaati hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Baayein subtree ke sab chhote, daayein ke sab bade.</li>
-    <li><b>2</b>Daalna aur dhundhna: bada to daayein, chhota to baayein.</li>
-    <li><b>3</b>Inorder ghoomo to sorted list milti hai.</li>
+    <li><b>1</b><span class="l-en">All in the left subtree are smaller, all in the right are bigger.</span><span class="l-hi">Baayein subtree ke sab chhote, daayein ke sab bade.</span></li>
+    <li><b>2</b><span class="l-en">To insert or find: bigger goes right, smaller goes left.</span><span class="l-hi">Daalna aur dhundhna: bada to daayein, chhota to baayein.</span></li>
+    <li><b>3</b><span class="l-en">An inorder walk gives a sorted list.</span><span class="l-hi">Inorder ghoomo to sorted list milti hai.</span></li>
   </ul>
 </section>
 
@@ -58,15 +58,16 @@ for x in [50, 30, 70, 20, 40]:
     root = insert(root, x)
 print(find(root, 40))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Santulit ped mein O(log n). Sorted data daala to ped line ban jaata hai: O(n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>insert ka lautaya node wapas n.l ya n.r mein na rakhna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(log n) in a balanced tree. Insert sorted data and the tree becomes a line: O(n).</p><p class="l-hi">Santulit ped mein O(log n). Sorted data daala to ped line ban jaata hai: O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Not storing the node that insert returns back into n.l or n.r.</p><p class="l-hi">insert ka lautaya node wapas n.l ya n.r mein na rakhna.</p></div>
 
-<nav class="pager"><a href="ch33.html">Level order (BFS on tree)</a><a href="ch35.html">AVL tree: santulan</a></nav>
+<nav class="pager"><a href="ch33.html"><span class="l-en">Level order (BFS on a tree)</span><span class="l-hi">Level order (BFS on tree)</span></a><a href="ch35.html"><span class="l-en">AVL tree: balance</span><span class="l-hi">AVL tree: santulan</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

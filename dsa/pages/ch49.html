@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 49 · Prim: ped ko ugao</title>
+<title>Ch 49 · Prim: grow the tree</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 49 · Graphs</div>
-  <h1>Prim: ped ko ugao</h1>
-  <div class="story"><p>Ek ghar se taar shuru karo. Har baar sabse paas wala naya ghar jodo.</p></div>
+  <div class="eyebrow">Chapter 49 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Prim: grow the tree</span><span class="l-hi">Prim: ped ko ugao</span></h1>
+  <div class="story"><p class="l-en">Start the wire from one house. Each time connect the nearest new house.</p><p class="l-hi">Ek ghar se taar shuru karo. Har baar sabse paas wala naya ghar jodo.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Ek node se shuru.</li>
-    <li><b>2</b>Jude hue hisse se bahar jaati sabse sasti edge chuno.</li>
-    <li><b>3</b>Sab jud jaayein tab ruko.</li>
+    <li><b>1</b><span class="l-en">Start from one node.</span><span class="l-hi">Ek node se shuru.</span></li>
+    <li><b>2</b><span class="l-en">Pick the cheapest edge leaving the connected part.</span><span class="l-hi">Jude hue hisse se bahar jaati sabse sasti edge chuno.</span></li>
+    <li><b>3</b><span class="l-en">Stop when all are connected.</span><span class="l-hi">Sab jud jaayein tab ruko.</span></li>
   </ul>
 </section>
 
@@ -46,15 +46,16 @@ while len(inside) &lt; 6:
     total += w
 print(total)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">13</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Heap ke saath O(E log V). Upar ka seedha code O(V × E).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Aisi edge lena jiske dono sire pehle se andar hon.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">With a heap, O(E log V). The plain code above is O(V × E).</p><p class="l-hi">Heap ke saath O(E log V). Upar ka seedha code O(V × E).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Taking an edge whose two ends are already inside.</p><p class="l-hi">Aisi edge lena jiske dono sire pehle se andar hon.</p></div>
 
-<nav class="pager"><a href="ch48.html">Kruskal: sasta jaal (MST)</a><a href="ch50.html">Greedy: zyada se zyada kaam</a></nav>
+<nav class="pager"><a href="ch48.html"><span class="l-en">Kruskal: the cheap network (MST)</span><span class="l-hi">Kruskal: sasta jaal (MST)</span></a><a href="ch50.html"><span class="l-en">Greedy: as many shows as possible</span><span class="l-hi">Greedy: zyada se zyada kaam</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

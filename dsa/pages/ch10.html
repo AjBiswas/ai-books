@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 10 · Chaalaki wale tareeke</div>
-  <h1>Sliding window</h1>
-  <div class="story"><p>Train ki khidki se 3 ped dikhte hain. Train chali: ek ped gaya, ek naya aaya. Dobara teeno ginne ki zarurat nahi.</p></div>
+  <div class="eyebrow">Chapter 10 · <span class="l-en">Clever patterns</span><span class="l-hi">Chaalaki wale tareeke</span></div>
+  <h1><span class="l-en">Sliding window</span><span class="l-hi">Sliding window</span></h1>
+  <div class="story"><p class="l-en">From a train window you see 3 trees. The train moves: one tree leaves, a new one appears. No need to count all three again.</p><p class="l-hi">Train ki khidki se 3 ped dikhte hain. Train chali: ek ped gaya, ek naya aaya. Dobara teeno ginne ki zarurat nahi.</p></div>
   <ul class="objectives">
-    <li><b>1</b>k lagataar cheezon ka sabse bada jod chahiye.</li>
-    <li><b>2</b>Pehli window ka jod nikaalo.</li>
-    <li><b>3</b>Khidki khiskao: naya jodo, purana ghatao.</li>
+    <li><b>1</b><span class="l-en">We want the biggest sum of k items in a row.</span><span class="l-hi">k lagataar cheezon ka sabse bada jod chahiye.</span></li>
+    <li><b>2</b><span class="l-en">Find the sum of the first window.</span><span class="l-hi">Pehli window ka jod nikaalo.</span></li>
+    <li><b>3</b><span class="l-en">Slide it: add the new one, subtract the old one.</span><span class="l-hi">Khidki khiskao: naya jodo, purana ghatao.</span></li>
   </ul>
 </section>
 
@@ -45,15 +45,16 @@
 
 print(max_window([2, 1, 5, 1, 3, 2], 3))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">9</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n). Har window dobara jodte to O(n × k).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Purana element a[i - k] hai, a[i - k - 1] nahi.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n). Adding every window again would be O(n × k).</p><p class="l-hi">O(n). Har window dobara jodte to O(n × k).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">The item that leaves is a[i - k], not a[i - k - 1].</p><p class="l-hi">Purana element a[i - k] hai, a[i - k - 1] nahi.</p></div>
 
-<nav class="pager"><a href="ch09.html">Two pointers</a><a href="ch11.html">Prefix sum</a></nav>
+<nav class="pager"><a href="ch09.html"><span class="l-en">Two pointers</span><span class="l-hi">Two pointers</span></a><a href="ch11.html"><span class="l-en">Prefix sum</span><span class="l-hi">Prefix sum</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

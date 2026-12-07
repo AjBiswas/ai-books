@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 5 · Matrix: 2D array</title>
+<title>Ch 5 · Matrix: a 2D array</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 05 · Shuruaat</div>
-  <h1>Matrix: 2D array</h1>
-  <div class="story"><p>Chess board ya cinema ki seatein: pehle line number, phir seat number.</p></div>
+  <div class="eyebrow">Chapter 05 · <span class="l-en">Basics</span><span class="l-hi">Shuruaat</span></div>
+  <h1><span class="l-en">Matrix: a 2D array</span><span class="l-hi">Matrix: 2D array</span></h1>
+  <div class="story"><p class="l-en">A chess board or cinema seats: first the row number, then the seat number.</p><p class="l-hi">Chess board ya cinema ki seatein: pehle line number, phir seat number.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Matrix = array ke andar arrays.</li>
-    <li><b>2</b><code>m[r][c]</code> matlab r wali line, c wala khaana.</li>
-    <li><b>3</b>Poori matrix ghoomne ke liye do loop.</li>
+    <li><b>1</b><span class="l-en">A matrix is arrays inside an array.</span><span class="l-hi">Matrix = array ke andar arrays.</span></li>
+    <li><b>2</b><span class="l-en"><code>m[r][c]</code> means row r, column c.</span><span class="l-hi"><code>m[r][c]</code> matlab r wali line, c wala khaana.</span></li>
+    <li><b>3</b><span class="l-en">To visit the whole matrix, use two loops.</span><span class="l-hi">Poori matrix ghoomne ke liye do loop.</span></li>
   </ul>
 </section>
 
@@ -44,15 +44,16 @@ for r in range(3):
         total += m[r][c]
 print(total)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">45</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>R lines aur C khaane: O(R × C).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>m[r][c] mein pehle line (row) aati hai, phir column. Ulta mat likhna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">R rows and C columns: O(R × C).</p><p class="l-hi">R lines aur C khaane: O(R × C).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">In m[r][c] the row comes first, then the column. Do not swap them.</p><p class="l-hi">m[r][c] mein pehle line (row) aati hai, phir column. Ulta mat likhna.</p></div>
 
-<nav class="pager"><a href="ch04.html">String aur palindrome</a><a href="ch06.html">Bits: 0 aur 1 ka khel</a></nav>
+<nav class="pager"><a href="ch04.html"><span class="l-en">Strings and palindromes</span><span class="l-hi">String aur palindrome</span></a><a href="ch06.html"><span class="l-en">Bits: the game of 0 and 1</span><span class="l-hi">Bits: 0 aur 1 ka khel</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

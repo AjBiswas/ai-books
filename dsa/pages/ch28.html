@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 28 · Recursion</div>
-  <h1>Recursion</h1>
-  <div class="story"><p>Gudiya ke andar chhoti gudiya, uske andar aur chhoti. Sabse chhoti par ruk jaate ho.</p></div>
+  <div class="eyebrow">Chapter 28 · <span class="l-en">Recursion</span><span class="l-hi">Recursion</span></div>
+  <h1><span class="l-en">Recursion</span><span class="l-hi">Recursion</span></h1>
+  <div class="story"><p class="l-en">A doll inside a doll, and a smaller one inside that. You stop at the smallest.</p><p class="l-hi">Gudiya ke andar chhoti gudiya, uske andar aur chhoti. Sabse chhoti par ruk jaate ho.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Function <b>khud ko</b> chhote sawaal ke saath bulata hai.</li>
-    <li><b>2</b><b>Base case</b>: yahan rukna hai.</li>
-    <li><b>3</b>Har call stack par jamti hai, jawab ulte kram mein lautte hain.</li>
+    <li><b>1</b><span class="l-en">A function <b>calls itself</b> with a smaller question.</span><span class="l-hi">Function <b>khud ko</b> chhote sawaal ke saath bulata hai.</span></li>
+    <li><b>2</b><span class="l-en"><b>Base case</b>: where it must stop.</span><span class="l-hi"><b>Base case</b>: yahan rukna hai.</span></li>
+    <li><b>3</b><span class="l-en">Calls pile up on a stack, answers return in reverse order.</span><span class="l-hi">Har call stack par jamti hai, jawab ulte kram mein lautte hain.</span></li>
   </ul>
 </section>
 
@@ -43,15 +43,16 @@
 
 print(fact(4))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">24</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>fact(n) mein n calls: O(n) time aur O(n) stack.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Base case bhoole to calls kabhi nahi rukti: RecursionError.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">fact(n) makes n calls: O(n) time and O(n) stack.</p><p class="l-hi">fact(n) mein n calls: O(n) time aur O(n) stack.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Without a base case the calls never stop: RecursionError.</p><p class="l-hi">Base case bhoole to calls kabhi nahi rukti: RecursionError.</p></div>
 
-<nav class="pager"><a href="ch27.html">Agla bada number (monotonic stack)</a><a href="ch29.html">Tower of Hanoi</a></nav>
+<nav class="pager"><a href="ch27.html"><span class="l-en">Next greater number (monotonic stack)</span><span class="l-hi">Agla bada number (monotonic stack)</span></a><a href="ch29.html"><span class="l-en">Tower of Hanoi</span><span class="l-hi">Tower of Hanoi</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 21 · Linked list ulti karo</title>
+<title>Ch 21 · Reverse a linked list</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 21 · Linked list</div>
-  <h1>Linked list ulti karo</h1>
-  <div class="story"><p>Bachchon ki line mein sab aage wale ka kandha pakde hain. Ab sabko peechhe wale ka pakadna hai.</p></div>
+  <div class="eyebrow">Chapter 21 · <span class="l-en">Linked list</span><span class="l-hi">Linked list</span></div>
+  <h1><span class="l-en">Reverse a linked list</span><span class="l-hi">Linked list ulti karo</span></h1>
+  <div class="story"><p class="l-en">Children in a line each hold the shoulder in front. Now each must hold the one behind.</p><p class="l-hi">Bachchon ki line mein sab aage wale ka kandha pakde hain. Ab sabko peechhe wale ka pakadna hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Teen ungliyan: <code>prev</code>, <code>cur</code>, <code>nxt</code>.</li>
-    <li><b>2</b>Agle ko yaad rakho, phir teer palto.</li>
-    <li><b>3</b>Dono ko ek kadam aage.</li>
+    <li><b>1</b><span class="l-en">Three fingers: <code>prev</code>, <code>cur</code>, <code>nxt</code>.</span><span class="l-hi">Teen ungliyan: <code>prev</code>, <code>cur</code>, <code>nxt</code>.</span></li>
+    <li><b>2</b><span class="l-en">Remember the next one, then turn the arrow around.</span><span class="l-hi">Agle ko yaad rakho, phir teer palto.</span></li>
+    <li><b>3</b><span class="l-en">Move both one step forward.</span><span class="l-hi">Dono ko ek kadam aage.</span></li>
   </ul>
 </section>
 
@@ -50,15 +50,16 @@ def reverse(head):
 r = reverse(Node(1, Node(2, Node(3))))
 print(r.val, r.next.val, r.next.next.val)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">3 2 1</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n) time, O(1) extra jagah.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>nxt save kiye bina teer palta to baaki list kho gayi.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n) time, O(1) extra space.</p><p class="l-hi">O(n) time, O(1) extra jagah.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Turn the arrow without saving nxt and the rest of the list is lost.</p><p class="l-hi">nxt save kiye bina teer palta to baaki list kho gayi.</p></div>
 
-<nav class="pager"><a href="ch20.html">Linked list: judna aur hatna</a><a href="ch22.html">Gol chakkar pakdo (slow aur fast)</a></nav>
+<nav class="pager"><a href="ch20.html"><span class="l-en">Linked list: joining and removing</span><span class="l-hi">Linked list: judna aur hatna</span></a><a href="ch22.html"><span class="l-en">Catch the loop (slow and fast)</span><span class="l-hi">Gol chakkar pakdo (slow aur fast)</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

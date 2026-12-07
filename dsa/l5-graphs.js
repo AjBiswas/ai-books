@@ -137,8 +137,8 @@ dfs("A")
     points: ["Teer wala graph bina chakkar ke (DAG).", "Jiske upar koi teer nahi (indegree 0) woh pehle.", "Use hatao, naye 0 wale line mein lagao."],
     code: `
 from collections import deque
-g = {"uthna": ["nahana", "bistar"], "nahana": ["kapde"], "bistar": ["school"],
-     "kapde": ["school"], "school": []}
+g = {"wake": ["bath", "bed"], "bath": ["dress"], "bed": ["school"],
+     "dress": ["school"], "school": []}
 indeg = {u: 0 for u in g}
 for u in g:
     for v in g[u]:
@@ -156,8 +156,8 @@ while q:
     trap: "Chakkar wale graph mein topological order hota hi nahi.",
     quiz: ["Pehle kaun aata hai?", ["Jiski indegree 0", "Jiske sabse zyada teer", "Koi bhi"]],
     run: function () {
-      var f = F(), pos = { uthna: [0, 70], nahana: [130, 0], bistar: [130, 140], kapde: [260, 0], school: [390, 70] };
-      var edges = [["uthna", "nahana"], ["uthna", "bistar"], ["nahana", "kapde"], ["bistar", "school"], ["kapde", "school"]];
+      var f = F(), pos = { wake: [0, 70], bath: [130, 0], bed: [130, 140], dress: [260, 0], school: [390, 70] };
+      var edges = [["wake", "bath"], ["wake", "bed"], ["bath", "dress"], ["bed", "school"], ["dress", "school"]];
       var indeg = {}, done = {}, q = [], order = [];
       Object.keys(pos).forEach(function (k) { indeg[k] = 0; });
       edges.forEach(function (e) { indeg[e[1]]++; });

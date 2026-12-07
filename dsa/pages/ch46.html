@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 46 · Floyd-Warshall: har jodi ka raasta</title>
+<title>Ch 46 · Floyd-Warshall: all pairs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 46 · Graphs</div>
-  <h1>Floyd-Warshall: har jodi ka raasta</h1>
-  <div class="story"><p>Har shahar se har shahar ki doori ki table. Poochho: kisi teesre shahar se hokar jaana sasta hai?</p></div>
+  <div class="eyebrow">Chapter 46 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Floyd-Warshall: all pairs</span><span class="l-hi">Floyd-Warshall: har jodi ka raasta</span></h1>
+  <div class="story"><p class="l-en">A table of distances from every city to every city. Ask: is it cheaper to go through a third city?</p><p class="l-hi">Har shahar se har shahar ki doori ki table. Poochho: kisi teesre shahar se hokar jaana sasta hai?</p></div>
   <ul class="objectives">
-    <li><b>1</b>Table <code>d[i][j]</code>.</li>
-    <li><b>2</b>Beech ka node k ek ek karke try karo.</li>
-    <li><b>3</b><code>d[i][k] + d[k][j]</code> chhota ho to likh do.</li>
+    <li><b>1</b><span class="l-en">A table <code>d[i][j]</code>.</span><span class="l-hi">Table <code>d[i][j]</code>.</span></li>
+    <li><b>2</b><span class="l-en">Try each middle node k one by one.</span><span class="l-hi">Beech ka node k ek ek karke try karo.</span></li>
+    <li><b>3</b><span class="l-en">If <code>d[i][k] + d[k][j]</code> is smaller, write it.</span><span class="l-hi"><code>d[i][k] + d[k][j]</code> chhota ho to likh do.</span></li>
   </ul>
 </section>
 
@@ -47,15 +47,16 @@ for k in range(4):
                 d[i][j] = d[i][k] + d[k][j]
 print(d)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[[0, 3, 5, 6], [5, 0, 2, 3], [3, 6, 0, 1], [2, 5, 7, 0]]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(V³). Chhote graph ke liye.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>k wala loop sabse bahar hona chahiye.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(V³). For small graphs.</p><p class="l-hi">O(V³). Chhote graph ke liye.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">The k loop must be the outermost.</p><p class="l-hi">k wala loop sabse bahar hona chahiye.</p></div>
 
-<nav class="pager"><a href="ch45.html">Bellman-Ford: minus wale raaste</a><a href="ch47.html">Union-Find</a></nav>
+<nav class="pager"><a href="ch45.html"><span class="l-en">Bellman-Ford: roads with minus cost</span><span class="l-hi">Bellman-Ford: minus wale raaste</span></a><a href="ch47.html"><span class="l-en">Union-Find</span><span class="l-hi">Union-Find</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

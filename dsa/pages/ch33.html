@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 33 · Level order (BFS on tree)</title>
+<title>Ch 33 · Level order (BFS on a tree)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 33 · Ped (trees)</div>
-  <h1>Level order (BFS on tree)</h1>
-  <div class="story"><p>School assembly: pehle principal, phir saare teacher, phir saare bachche. Ek manzil ek baar.</p></div>
+  <div class="eyebrow">Chapter 33 · <span class="l-en">Trees</span><span class="l-hi">Ped (trees)</span></div>
+  <h1><span class="l-en">Level order (BFS on a tree)</span><span class="l-hi">Level order (BFS on tree)</span></h1>
+  <div class="story"><p class="l-en">School assembly: first the principal, then all teachers, then all children. One level at a time.</p><p class="l-hi">School assembly: pehle principal, phir saare teacher, phir saare bachche. Ek manzil ek baar.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Upar se neeche, har level baayein se daayein.</li>
-    <li><b>2</b><b>Queue</b> use hoti hai.</li>
-    <li><b>3</b>Node nikaalo, uske bachche queue mein daalo.</li>
+    <li><b>1</b><span class="l-en">Top to bottom, each level left to right.</span><span class="l-hi">Upar se neeche, har level baayein se daayein.</span></li>
+    <li><b>2</b><span class="l-en">It uses a <b>queue</b>.</span><span class="l-hi"><b>Queue</b> use hoti hai.</span></li>
+    <li><b>3</b><span class="l-en">Take a node out, put its children in the queue.</span><span class="l-hi">Node nikaalo, uske bachche queue mein daalo.</span></li>
   </ul>
 </section>
 
@@ -56,15 +56,16 @@ while q:
 6
 7</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Queue ki jagah stack use kiya to level order nahi banega.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n).</p><p class="l-hi">O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Use a stack instead of a queue and you do not get level order.</p><p class="l-hi">Queue ki jagah stack use kiya to level order nahi banega.</p></div>
 
-<nav class="pager"><a href="ch32.html">Binary tree ghoomna (DFS)</a><a href="ch34.html">Binary search tree</a></nav>
+<nav class="pager"><a href="ch32.html"><span class="l-en">Walking a binary tree (DFS)</span><span class="l-hi">Binary tree ghoomna (DFS)</span></a><a href="ch34.html"><span class="l-en">Binary search tree</span><span class="l-hi">Binary search tree</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

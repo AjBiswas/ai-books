@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 40 · Graph kya hai</title>
+<title>Ch 40 · What is a graph?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 40 · Graphs</div>
-  <h1>Graph kya hai</h1>
-  <div class="story"><p>Dost aur dosti: har dost ek bindu, har dosti ek line.</p></div>
+  <div class="eyebrow">Chapter 40 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">What is a graph?</span><span class="l-hi">Graph kya hai</span></h1>
+  <div class="story"><p class="l-en">Friends and friendships: each friend is a dot, each friendship a line.</p><p class="l-hi">Dost aur dosti: har dost ek bindu, har dosti ek line.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>Node</b> = bindu, <b>edge</b> = jodne wali line.</li>
-    <li><b>2</b>Edge par teer (directed) ya number (weight) ho sakta hai.</li>
-    <li><b>3</b>Computer mein aam taur par <b>adjacency list</b> rakhte hain.</li>
+    <li><b>1</b><span class="l-en"><b>Node</b> = dot, <b>edge</b> = the line joining dots.</span><span class="l-hi"><b>Node</b> = bindu, <b>edge</b> = jodne wali line.</span></li>
+    <li><b>2</b><span class="l-en">An edge can have an arrow (directed) or a number (weight).</span><span class="l-hi">Edge par teer (directed) ya number (weight) ho sakta hai.</span></li>
+    <li><b>3</b><span class="l-en">Computers usually store an <b>adjacency list</b>.</span><span class="l-hi">Computer mein aam taur par <b>adjacency list</b> rakhte hain.</span></li>
   </ul>
 </section>
 
@@ -43,15 +43,16 @@ for u, v in edges:
     g.setdefault(v, []).append(u)
 print(g["B"])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">['A', 'C', 'D']</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Adjacency list ki jagah O(V + E). Matrix ki O(V²).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Undirected graph mein edge dono taraf jodna bhoolna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">An adjacency list takes O(V + E) space. A matrix takes O(V²).</p><p class="l-hi">Adjacency list ki jagah O(V + E). Matrix ki O(V²).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">In an undirected graph, forgetting to add the edge both ways.</p><p class="l-hi">Undirected graph mein edge dono taraf jodna bhoolna.</p></div>
 
-<nav class="pager"><a href="ch39.html">Fenwick tree (BIT)</a><a href="ch41.html">BFS: lehron ki tarah</a></nav>
+<nav class="pager"><a href="ch39.html"><span class="l-en">Fenwick tree (BIT)</span><span class="l-hi">Fenwick tree (BIT)</span></a><a href="ch41.html"><span class="l-en">BFS: like ripples</span><span class="l-hi">BFS: lehron ki tarah</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 26 · Stack aur queue</div>
-  <h1>Circular queue</h1>
-  <div class="story"><p>Gol jhoola: aakhri seat ke baad phir pehli seat aati hai. Koi seat bekaar nahi.</p></div>
+  <div class="eyebrow">Chapter 26 · <span class="l-en">Stacks and queues</span><span class="l-hi">Stack aur queue</span></div>
+  <h1><span class="l-en">Circular queue</span><span class="l-hi">Circular queue</span></h1>
+  <div class="story"><p class="l-en">A merry-go-round: after the last seat comes the first again. No seat is wasted.</p><p class="l-hi">Gol jhoola: aakhri seat ke baad phir pehli seat aati hai. Koi seat bekaar nahi.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Fix size ki array.</li>
-    <li><b>2</b>Index <code>% size</code> se ghoom kar 0 par aata hai.</li>
-    <li><b>3</b><code>head</code> = aage wala, <code>count</code> = kitne hain.</li>
+    <li><b>1</b><span class="l-en">A fixed-size array.</span><span class="l-hi">Fix size ki array.</span></li>
+    <li><b>2</b><span class="l-en"><code>% size</code> wraps the index back to 0.</span><span class="l-hi">Index <code>% size</code> se ghoom kar 0 par aata hai.</span></li>
+    <li><b>3</b><span class="l-en"><code>head</code> = the front one, <code>count</code> = how many.</span><span class="l-hi"><code>head</code> = aage wala, <code>count</code> = kitne hain.</span></li>
   </ul>
 </section>
 
@@ -58,15 +58,16 @@ for v in [1, 2, 3, 4]:
     enqueue(v)
 print(dequeue(), enqueue(5), q)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">1 True [5, 2, 3, 4]</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Sab O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>head == tail se khaali aur bhari mein farak nahi pata chalta. Isliye count rakho.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Everything is O(1).</p><p class="l-hi">Sab O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">head == tail cannot tell empty from full. So keep a count.</p><p class="l-hi">head == tail se khaali aur bhari mein farak nahi pata chalta. Isliye count rakho.</p></div>
 
-<nav class="pager"><a href="ch25.html">Queue</a><a href="ch27.html">Agla bada number (monotonic stack)</a></nav>
+<nav class="pager"><a href="ch25.html"><span class="l-en">Queue</span><span class="l-hi">Queue</span></a><a href="ch27.html"><span class="l-en">Next greater number (monotonic stack)</span><span class="l-hi">Agla bada number (monotonic stack)</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

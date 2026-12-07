@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 12 · Chaalaki wale tareeke</div>
-  <h1>Hash table</h1>
-  <div class="story"><p>School mein roll number se almari milti hai. Roll number 23 hai to almari seedha 23 % 5 = 3.</p></div>
+  <div class="eyebrow">Chapter 12 · <span class="l-en">Clever patterns</span><span class="l-hi">Chaalaki wale tareeke</span></div>
+  <h1><span class="l-en">Hash table</span><span class="l-hi">Hash table</span></h1>
+  <div class="story"><p class="l-en">At school your roll number picks your locker. Roll number 23 goes straight to locker 23 % 5 = 3.</p><p class="l-hi">School mein roll number se almari milti hai. Roll number 23 hai to almari seedha 23 % 5 = 3.</p></div>
   <ul class="objectives">
-    <li><b>1</b><b>Hash function</b> key ko almari number banata hai.</li>
-    <li><b>2</b>Ek almari mein do aa jayein to <b>collision</b>.</li>
-    <li><b>3</b>Collision mein wahin ek chhoti list bana dete hain. Python ka <code>dict</code> bhi hashing use karta hai.</li>
+    <li><b>1</b><span class="l-en">A <b>hash function</b> turns a key into a locker number.</span><span class="l-hi"><b>Hash function</b> key ko almari number banata hai.</span></li>
+    <li><b>2</b><span class="l-en">Two keys in one locker is a <b>collision</b>.</span><span class="l-hi">Ek almari mein do aa jayein to <b>collision</b>.</span></li>
+    <li><b>3</b><span class="l-en">On a collision we keep a small list there. Python's <code>dict</code> uses hashing too.</span><span class="l-hi">Collision mein wahin ek chhoti list bana dete hain. Python ka <code>dict</code> bhi hashing use karta hai.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,7 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>hash.py</span></div><pre class="pycode">table = [[] for _ in range(5)]
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>hash.py</span></div><pre class="pycode">table = [[] for _ in range(5)]
 
 def put(key):
     slot = key % 5
@@ -44,17 +44,27 @@ def put(key):
 for k in [12, 7, 23, 10]:
     put(k)
 
-print(23 in table[23 % 5])       # dhundhna</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
+print(23 in table[23 % 5])       # searching</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>hash.py</span></div><pre class="pycode">table = [[] for _ in range(5)]
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Aam taur par daalna aur dhundhna O(1). Sab ek hi almari mein gaye to O(n).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Collision ho hi nahi sakta, ye sochna. Hamesha uska intezaam rakho.</p></div>
+def put(key):
+    slot = key % 5
+    table[slot].append(key)
 
-<nav class="pager"><a href="ch11.html">Prefix sum</a><a href="ch13.html">Bubble sort</a></nav>
+for k in [12, 7, 23, 10]:
+    put(k)
+
+print(23 in table[23 % 5])       # dhundhna</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Putting and finding are usually O(1). If all keys land in one locker, O(n).</p><p class="l-hi">Aam taur par daalna aur dhundhna O(1). Sab ek hi almari mein gaye to O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Thinking collisions cannot happen. Always plan for them.</p><p class="l-hi">Collision ho hi nahi sakta, ye sochna. Hamesha uska intezaam rakho.</p></div>
+
+<nav class="pager"><a href="ch11.html"><span class="l-en">Prefix sum</span><span class="l-hi">Prefix sum</span></a><a href="ch13.html"><span class="l-en">Bubble sort</span><span class="l-hi">Bubble sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

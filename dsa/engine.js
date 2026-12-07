@@ -99,6 +99,37 @@ var DSA = (function () {
   function text(v, x, y, id) { return { t: [{ id: id || "note", x: x || 0, y: y || 0, v: v }] }; }
 
   function add(l) { lessons.push(l); }
+
+  /* ---------- English (filled by en.js; the lesson files are Hinglish) ---------- */
+  var en = { lessons: {}, parts: {}, labels: [], comments: {} };
+  function translate(pairs, s) {
+    for (var i = 0; i < pairs.length; i++) {
+      var re = "^" + pairs[i][0].split("{}").map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("([\\s\\S]*?)") + "$";
+      var m = String(s).match(new RegExp(re));
+      if (!m) continue;
+      var next = 1;
+      return pairs[i][1].replace(/\{(\d?)\}/g, function (all, k) { return m[k || next++]; });
+    }
+    return null;
+  }
+  function label(v) {
+    if (typeof v !== "string") return v;
+    var out = translate(en.labels, v);
+    return out === null ? v : out;
+  }
+  function sayEn(id, s) { return translate(en.lessons[id].say, s); }
+  // the same code with its comments in English (cut at "#", so line numbers and tags stay put)
+  function codeEn(text) {
+    var at = text.indexOf("#");
+    if (at < 0) return text;
+    var comment = text.slice(at + 1).trim(), out = comment;
+    Object.keys(en.comments).sort(function (a, b) { return b.length - a.length; }).some(function (k) {
+      if (comment.indexOf(k) < 0) return false;
+      out = comment.replace(k, en.comments[k]);
+      return true;
+    });
+    return text.slice(0, at) + "# " + out;
+  }
   function parseNums(s, max) {
     var a = String(s).split(/[,\s]+/).filter(Boolean).map(Number);
     if (!a.length || a.length > (max || 10) || a.some(function (x) { return !Number.isInteger(x) || x < -999 || x > 999; })) return null;
@@ -152,6 +183,7 @@ var DSA = (function () {
       });
     }
     return function (f) {
+      var tr = window.Book.lang() === "hi" ? function (v) { return v; } : label;
       var at = {};
       f.n.forEach(function (n) { at[n.id] = n; });
       sync("n", f.n, function (d) {
@@ -164,8 +196,8 @@ var DSA = (function () {
       }, function (g, d) {
         g.setAttribute("class", "nd " + d.s);
         g.style.transform = "translate(" + d.x + "px," + d.y + "px)";
-        g.children[1].textContent = d.v;
-        g.children[2].textContent = d.sub == null ? "" : d.sub;
+        g.children[1].textContent = tr(d.v);
+        g.children[2].textContent = d.sub == null ? "" : tr(d.sub);
       });
       sync("e", f.e.filter(function (e) { return at[e.a] && at[e.b]; }), function () {
         var g = svg(layers.e, "g");
@@ -188,7 +220,7 @@ var DSA = (function () {
       sync("t", f.t, function () { return svg(layers.t, "text", { "class": "tx" }); }, function (g, d) {
         g.style.transform = "translate(" + d.x + "px," + d.y + "px)";
         g.setAttribute("text-anchor", d.mid ? "middle" : "start");
-        g.textContent = d.v;
+        g.textContent = tr(d.v);
       });
     };
   }
@@ -202,12 +234,13 @@ var DSA = (function () {
       if (player) player.stop();
       var frames = l.run(input), box = bounds(frames);
       fig.innerHTML = '<div class="tracer dsa"><div class="dsa-stage"></div><div class="tr-code">' + lines.map(function (c, k) {
-        return '<div class="tr-line"><span class="tr-n">' + (k + 1) + "</span><code>" + (esc(c.text) || " ") + "</code></div>";
+        var other = codeEn(c.text), shown = other === c.text ? esc(c.text) || " " : '<span class="l-en">' + esc(other) + '</span><span class="l-hi">' + esc(c.text) + "</span>";
+        return '<div class="tr-line"><span class="tr-n">' + (k + 1) + "</span><code>" + shown + "</code></div>";
       }).join("") + "</div></div>";
-      var root = svg(fig.querySelector(".dsa-stage"), "svg", { viewBox: box.join(" "), role: "img", "aria-label": l.title });
+      var root = svg(fig.querySelector(".dsa-stage"), "svg", { viewBox: box.join(" "), role: "img", "aria-label": en.lessons[id].title });
       root.style.maxWidth = box[2] * 1.15 + "px";
       var paint = painter(root, figId + "-arrow"), code = fig.querySelector(".tr-code");
-      player = window.Book.scene(fig, frames.map(function (f) { return [esc(f.say), esc(f.say)]; }), function (i) {
+      player = window.Book.scene(fig, frames.map(function (f) { return [esc(sayEn(id, f.say) || f.say), esc(f.say)]; }), function (i) {
         var f = frames[i];
         paint(f);
         [].forEach.call(code.children, function (row, k) { row.classList.toggle("cur", lines[k].tags.indexOf(f.tag) >= 0); });
@@ -219,20 +252,23 @@ var DSA = (function () {
     if (!l.input) return;
     var form = document.createElement("form");
     form.className = "dsa-own";
-    form.innerHTML = '<label><span>Apna data</span><input type="text" inputmode="text"></label><button type="submit">Banao</button><p role="alert"></p>';
+    form.innerHTML = '<label><span class="l-en">Your data</span><span class="l-hi">Apna data</span><input type="text" inputmode="text"></label>' +
+      '<button type="submit"><span class="l-en">Build</span><span class="l-hi">Banao</span></button><p role="alert"></p>';
     var input = form.querySelector("input");
     input.value = l.input.join(", ");
     form.onsubmit = function (e) {
       e.preventDefault();
       var a = parseNums(input.value, l.max);
       var bad = !a || (l.check && !l.check(a));
-      form.querySelector("p").textContent = bad ? (l.hint || "1 se " + (l.max || 10) + " tak poore number likho (-999 se 999).") : "";
+      form.querySelector("p").innerHTML = bad ? '<span class="l-en">' + (en.lessons[id].hint || "Type 1 to " + (l.max || 10) + " whole numbers (-999 to 999).") +
+        '</span><span class="l-hi">' + (l.hint || "1 se " + (l.max || 10) + " tak poore number likho (-999 se 999).") + "</span>" : "";
       if (!bad) draw(a);
     };
     fig.parentNode.insertBefore(form, fig.nextSibling);
   }
 
   return { add: add, lessons: lessons, film: film, items: items, row: row, graph: graph, tree: tree, heapTree: heapTree,
-    grid: grid, text: text, codeLines: codeLines, parseNums: parseNums, mount: mount };
+    grid: grid, text: text, codeLines: codeLines, parseNums: parseNums, mount: mount,
+    en: en, label: label, sayEn: sayEn, codeEn: codeEn };
 })();
 if (typeof module !== "undefined") module.exports = DSA;

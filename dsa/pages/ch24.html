@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 24 · Brackets sahi hain?</title>
+<title>Ch 24 · Are the brackets correct?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 24 · Stack aur queue</div>
-  <h1>Brackets sahi hain?</h1>
-  <div class="story"><p>Dabbe ke andar dabba. Jo dabba sabse aakhir mein khola, use sabse pehle band karna hai.</p></div>
+  <div class="eyebrow">Chapter 24 · <span class="l-en">Stacks and queues</span><span class="l-hi">Stack aur queue</span></div>
+  <h1><span class="l-en">Are the brackets correct?</span><span class="l-hi">Brackets sahi hain?</span></h1>
+  <div class="story"><p class="l-en">A box inside a box. The box you opened last must be closed first.</p><p class="l-hi">Dabbe ke andar dabba. Jo dabba sabse aakhir mein khola, use sabse pehle band karna hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Khulne wala bracket: stack mein daalo.</li>
-    <li><b>2</b>Band hone wala: upar wala uska jodi hona chahiye.</li>
-    <li><b>3</b>Aakhir mein stack khaali ho.</li>
+    <li><b>1</b><span class="l-en">Opening bracket: put it on the stack.</span><span class="l-hi">Khulne wala bracket: stack mein daalo.</span></li>
+    <li><b>2</b><span class="l-en">Closing bracket: the top must be its partner.</span><span class="l-hi">Band hone wala: upar wala uska jodi hona chahiye.</span></li>
+    <li><b>3</b><span class="l-en">At the end the stack must be empty.</span><span class="l-hi">Aakhir mein stack khaali ho.</span></li>
   </ul>
 </section>
 
@@ -47,15 +47,16 @@
 
 print(valid("{[()()]}"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n) time, O(n) jagah.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Aakhir mein stack khaali hai ya nahi, ye check bhoolna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n) time, O(n) space.</p><p class="l-hi">O(n) time, O(n) jagah.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Forgetting to check that the stack is empty at the end.</p><p class="l-hi">Aakhir mein stack khaali hai ya nahi, ye check bhoolna.</p></div>
 
-<nav class="pager"><a href="ch23.html">Stack</a><a href="ch25.html">Queue</a></nav>
+<nav class="pager"><a href="ch23.html"><span class="l-en">Stack</span><span class="l-hi">Stack</span></a><a href="ch25.html"><span class="l-en">Queue</span><span class="l-hi">Queue</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

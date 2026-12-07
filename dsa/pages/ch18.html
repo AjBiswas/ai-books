@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 18 · Sorting</div>
-  <h1>Counting sort</h1>
-  <div class="story"><p>Rang wali goliyan hain. Har rang kitni baar aaya gino, phir ginti ke hisaab se wapas lagao.</p></div>
+  <div class="eyebrow">Chapter 18 · <span class="l-en">Sorting</span><span class="l-hi">Sorting</span></div>
+  <h1><span class="l-en">Counting sort</span><span class="l-hi">Counting sort</span></h1>
+  <div class="story"><p class="l-en">You have coloured marbles. Count how often each colour appears, then lay them out by the counts.</p><p class="l-hi">Rang wali goliyan hain. Har rang kitni baar aaya gino, phir ginti ke hisaab se wapas lagao.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Compare bilkul nahi karte.</li>
-    <li><b>2</b>Har value ki ginti rakho.</li>
-    <li><b>3</b>Chhoti value se shuru karke likhte jao.</li>
+    <li><b>1</b><span class="l-en">No comparing at all.</span><span class="l-hi">Compare bilkul nahi karte.</span></li>
+    <li><b>2</b><span class="l-en">Keep a count of every value.</span><span class="l-hi">Har value ki ginti rakho.</span></li>
+    <li><b>3</b><span class="l-en">Write them out from the smallest value.</span><span class="l-hi">Chhoti value se shuru karke likhte jao.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,7 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>counting.py</span></div><pre class="pycode">def counting_sort(a):              # 0 se 9 tak ke number
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>counting.py</span></div><pre class="pycode">def counting_sort(a):              # numbers from 0 to 9
     count = [0] * 10
     for x in a:
         count[x] += 1
@@ -44,17 +44,27 @@
         out += [value] * count[value]
     return out
 
-print(counting_sort([4, 2, 2, 8, 3]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[2, 2, 3, 4, 8]</pre></div>
+print(counting_sort([4, 2, 2, 8, 3]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[2, 2, 3, 4, 8]</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>counting.py</span></div><pre class="pycode">def counting_sort(a):              # 0 se 9 tak ke number
+    count = [0] * 10
+    for x in a:
+        count[x] += 1
+    out = []
+    for value in range(10):
+        out += [value] * count[value]
+    return out
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n + k), jahan k values ki range hai. Chhoti range par bahut tez.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Range bahut badi ho (jaise 0 se 100 crore) to memory barbaad.</p></div>
+print(counting_sort([4, 2, 2, 8, 3]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[2, 2, 3, 4, 8]</pre></div></div>
 
-<nav class="pager"><a href="ch17.html">Quick sort</a><a href="ch19.html">Heap sort</a></nav>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(n + k), where k is the range of values. Very fast for a small range.</p><p class="l-hi">O(n + k), jahan k values ki range hai. Chhoti range par bahut tez.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">A huge range (say 0 to 1 billion) wastes memory.</p><p class="l-hi">Range bahut badi ho (jaise 0 se 100 crore) to memory barbaad.</p></div>
+
+<nav class="pager"><a href="ch17.html"><span class="l-en">Quick sort</span><span class="l-hi">Quick sort</span></a><a href="ch19.html"><span class="l-en">Heap sort</span><span class="l-hi">Heap sort</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

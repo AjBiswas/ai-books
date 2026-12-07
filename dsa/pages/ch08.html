@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 08 · Dhundhna</div>
-  <h1>Binary search</h1>
-  <div class="story"><p>Dictionary mein shabd dhundhte ho to beech se kholte ho. Phir aadhi kitaab chhod dete ho.</p></div>
+  <div class="eyebrow">Chapter 08 · <span class="l-en">Searching</span><span class="l-hi">Dhundhna</span></div>
+  <h1><span class="l-en">Binary search</span><span class="l-hi">Binary search</span></h1>
+  <div class="story"><p class="l-en">To find a word in a dictionary you open the middle. Then you drop half of the book.</p><p class="l-hi">Dictionary mein shabd dhundhte ho to beech se kholte ho. Phir aadhi kitaab chhod dete ho.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Data <b>sorted</b> hona chahiye.</li>
-    <li><b>2</b>Beech wala dekho.</li>
-    <li><b>3</b>Chahiye wala bada hai to baayaan aadha phenk do, chhota hai to daayaan.</li>
+    <li><b>1</b><span class="l-en">The data must be <b>sorted</b>.</span><span class="l-hi">Data <b>sorted</b> hona chahiye.</span></li>
+    <li><b>2</b><span class="l-en">Look at the middle one.</span><span class="l-hi">Beech wala dekho.</span></li>
+    <li><b>3</b><span class="l-en">If your target is bigger, throw away the left half; if smaller, the right half.</span><span class="l-hi">Chahiye wala bada hai to baayaan aadha phenk do, chhota hai to daayaan.</span></li>
   </ul>
 </section>
 
@@ -49,15 +49,16 @@
 
 print(binary_search([1, 3, 5, 7, 9, 11], 9))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">4</pre></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Har kadam par data aadha: O(log n). 10 lakh cheezon mein sirf lagbhag 20 kadam.</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Unsorted data par ye galat jawab deta hai.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Each step halves the data: O(log n). In 1 million items it takes only about 20 steps.</p><p class="l-hi">Har kadam par data aadha: O(log n). 10 lakh cheezon mein sirf lagbhag 20 kadam.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">On unsorted data it gives wrong answers.</p><p class="l-hi">Unsorted data par ye galat jawab deta hai.</p></div>
 
-<nav class="pager"><a href="ch07.html">Linear search</a><a href="ch09.html">Two pointers</a></nav>
+<nav class="pager"><a href="ch07.html"><span class="l-en">Linear search</span><span class="l-hi">Linear search</span></a><a href="ch09.html"><span class="l-en">Two pointers</span><span class="l-hi">Two pointers</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

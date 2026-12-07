@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 11 · Chaalaki wale tareeke</div>
-  <h1>Prefix sum</h1>
-  <div class="story"><p>Roz gullak mein paise daalte ho aur har din ka total likhte ho. Beech ke dinon ki bachat bas ek ghatav se nikal aati hai.</p></div>
+  <div class="eyebrow">Chapter 11 · <span class="l-en">Clever patterns</span><span class="l-hi">Chaalaki wale tareeke</span></div>
+  <h1><span class="l-en">Prefix sum</span><span class="l-hi">Prefix sum</span></h1>
+  <div class="story"><p class="l-en">You put money in a piggy bank daily and note the total each day. Savings of any stretch of days is then one subtraction.</p><p class="l-hi">Roz gullak mein paise daalte ho aur har din ka total likhte ho. Beech ke dinon ki bachat bas ek ghatav se nikal aati hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b><code>p[i]</code> = pehle i cheezon ka jod.</li>
-    <li><b>2</b>Ek baar banao.</li>
-    <li><b>3</b>l se r tak ka jod = <code>p[r+1] - p[l]</code>.</li>
+    <li><b>1</b><span class="l-en"><code>p[i]</code> = sum of the first i items.</span><span class="l-hi"><code>p[i]</code> = pehle i cheezon ka jod.</span></li>
+    <li><b>2</b><span class="l-en">Build it once.</span><span class="l-hi">Ek baar banao.</span></li>
+    <li><b>3</b><span class="l-en">Sum from l to r = <code>p[r+1] - p[l]</code>.</span><span class="l-hi">l se r tak ka jod = <code>p[r+1] - p[l]</code>.</span></li>
   </ul>
 </section>
 
@@ -35,24 +35,32 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>prefix.py</span></div><pre class="pycode">def build(a):
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>prefix.py</span></div><pre class="pycode">def build(a):
     p = [0]
     for x in a:
         p.append(p[-1] + x)
     return p
 
 p = build([3, 1, 4, 1, 5])
-print(p[4] - p[1])               # index 1 se 3</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">6</pre></div>
+print(p[4] - p[1])               # index 1 to 3</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">6</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>prefix.py</span></div><pre class="pycode">def build(a):
+    p = [0]
+    for x in a:
+        p.append(p[-1] + x)
+    return p
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Banane mein O(n). Uske baad har sawaal O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>p mein shuru ka 0 mat bhoolo, warna formula bigad jayega.</p></div>
+p = build([3, 1, 4, 1, 5])
+print(p[4] - p[1])               # index 1 se 3</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">6</pre></div></div>
 
-<nav class="pager"><a href="ch10.html">Sliding window</a><a href="ch12.html">Hash table</a></nav>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">Building takes O(n). After that each question is O(1).</p><p class="l-hi">Banane mein O(n). Uske baad har sawaal O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Do not forget the starting 0 in p, or the formula breaks.</p><p class="l-hi">p mein shuru ka 0 mat bhoolo, warna formula bigad jayega.</p></div>
+
+<nav class="pager"><a href="ch10.html"><span class="l-en">Sliding window</span><span class="l-hi">Sliding window</span></a><a href="ch12.html"><span class="l-en">Hash table</span><span class="l-hi">Hash table</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

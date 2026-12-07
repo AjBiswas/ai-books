@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ch 48 · Kruskal: sasta jaal (MST)</title>
+<title>Ch 48 · Kruskal: the cheap network (MST)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 48 · Graphs</div>
-  <h1>Kruskal: sasta jaal (MST)</h1>
-  <div class="story"><p>Gaon ke gharon ko kam se kam taar se jodna hai.</p></div>
+  <div class="eyebrow">Chapter 48 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Kruskal: the cheap network (MST)</span><span class="l-hi">Kruskal: sasta jaal (MST)</span></h1>
+  <div class="story"><p class="l-en">Connect the houses of a village with the least wire.</p><p class="l-hi">Gaon ke gharon ko kam se kam taar se jodna hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b>Edges ko sasti se mehngi sort karo.</li>
-    <li><b>2</b>Jo chakkar na banaye use le lo.</li>
-    <li><b>3</b>Chakkar pakadne ke liye Union-Find.</li>
+    <li><b>1</b><span class="l-en">Sort edges from cheap to costly.</span><span class="l-hi">Edges ko sasti se mehngi sort karo.</span></li>
+    <li><b>2</b><span class="l-en">Take each one that makes no loop.</span><span class="l-hi">Jo chakkar na banaye use le lo.</span></li>
+    <li><b>3</b><span class="l-en">Use Union-Find to catch loops.</span><span class="l-hi">Chakkar pakadne ke liye Union-Find.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,25 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>kruskal.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>kruskal.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
+         ("C","E",8), ("D","E",2), ("D","F",6), ("E","F",3)]
+
+parent = {c: c for c in "ABCDEF"}
+
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]    # shorten the path
+        x = parent[x]
+    return x
+
+total = 0
+for u, v, w in sorted(edges, key=lambda e: e[2]):
+    a, b = find(u), find(v)
+    if a != b:
+        parent[b] = a
+        total += w
+    # otherwise it makes a loop, skip
+print(total)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">13</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>kruskal.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
          ("C","E",8), ("D","E",2), ("D","F",6), ("E","F",3)]
 
 parent = {c: c for c in "ABCDEF"}
@@ -53,17 +71,18 @@ for u, v, w in sorted(edges, key=lambda e: e[2]):
         parent[b] = a
         total += w
     # warna chakkar banta, chhodo
-print(total)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">13</pre></div>
+print(total)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">13</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Sort ke kaaran O(E log E).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Chakkar check na karna.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">O(E log E) because of sorting.</p><p class="l-hi">Sort ke kaaran O(E log E).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Not checking for loops.</p><p class="l-hi">Chakkar check na karna.</p></div>
 
-<nav class="pager"><a href="ch47.html">Union-Find</a><a href="ch49.html">Prim: ped ko ugao</a></nav>
+<nav class="pager"><a href="ch47.html"><span class="l-en">Union-Find</span><span class="l-hi">Union-Find</span></a><a href="ch49.html"><span class="l-en">Prim: grow the tree</span><span class="l-hi">Prim: ped ko ugao</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>

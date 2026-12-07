@@ -19,13 +19,13 @@
   <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
 </div>
 <section class="opener col">
-  <div class="eyebrow">Chapter 47 · Graphs</div>
-  <h1>Union-Find</h1>
-  <div class="story"><p>School mein groups: do bachche dost bane to dono ke group ek ho gaye. Group ka leader pooch kar pata chalta hai.</p></div>
+  <div class="eyebrow">Chapter 47 · <span class="l-en">Graphs</span><span class="l-hi">Graphs</span></div>
+  <h1><span class="l-en">Union-Find</span><span class="l-hi">Union-Find</span></h1>
+  <div class="story"><p class="l-en">Groups in school: when two children become friends, their groups become one. Ask for the leader to know the group.</p><p class="l-hi">School mein groups: do bachche dost bane to dono ke group ek ho gaye. Group ka leader pooch kar pata chalta hai.</p></div>
   <ul class="objectives">
-    <li><b>1</b><code>find(x)</code>: group ka leader.</li>
-    <li><b>2</b><code>union(a, b)</code>: ek leader doosre ke neeche.</li>
-    <li><b>3</b>Same leader matlab same group.</li>
+    <li><b>1</b><span class="l-en"><code>find(x)</code>: the leader of the group.</span><span class="l-hi"><code>find(x)</code>: group ka leader.</span></li>
+    <li><b>2</b><span class="l-en"><code>union(a, b)</code>: one leader goes under the other.</span><span class="l-hi"><code>union(a, b)</code>: ek leader doosre ke neeche.</span></li>
+    <li><b>3</b><span class="l-en">Same leader means same group.</span><span class="l-hi">Same leader matlab same group.</span></li>
   </ul>
 </section>
 
@@ -35,7 +35,24 @@
 <figure class="scene" id="scA"></figure>
 
 <div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
-<div class="pyex" data-run="1"><div class="pyfile"><span>dsu.py</span></div><pre class="pycode">parent = {c: c for c in "ABCDEF"}
+<div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>dsu.py</span></div><pre class="pycode">parent = {c: c for c in "ABCDEF"}
+
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]    # shorten the path
+        x = parent[x]
+    return x
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb:
+        return False
+    parent[rb] = ra
+    return True
+
+for a, b in ["AB", "CD", "EF", "BD", "AC"]:
+    union(a, b)
+print(find("D") == find("A"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div></div><div class="l-hi"><div class="pyex" data-run="1"><div class="pyfile"><span>dsu.py</span></div><pre class="pycode">parent = {c: c for c in "ABCDEF"}
 
 def find(x):
     while parent[x] != x:
@@ -52,17 +69,18 @@ def union(a, b):
 
 for a, b in ["AB", "CD", "EF", "BD", "AC"]:
     union(a, b)
-print(find("D") == find("A"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
+print(find("D") == find("A"))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div></div>
 
-<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Raasta chhota karne aur size se jodne par lagbhag O(1).</p></div>
-<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>parent[b] = a likhna, leaders ki jagah. Group toot jayenge.</p></div>
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p class="l-en">With path shortening and joining by size, almost O(1).</p><p class="l-hi">Raasta chhota karne aur size se jodne par lagbhag O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p class="l-en">Writing parent[b] = a instead of using the leaders. Groups break.</p><p class="l-hi">parent[b] = a likhna, leaders ki jagah. Group toot jayenge.</p></div>
 
-<nav class="pager"><a href="ch46.html">Floyd-Warshall: har jodi ka raasta</a><a href="ch48.html">Kruskal: sasta jaal (MST)</a></nav>
+<nav class="pager"><a href="ch46.html"><span class="l-en">Floyd-Warshall: all pairs</span><span class="l-hi">Floyd-Warshall: har jodi ka raasta</span></a><a href="ch48.html"><span class="l-en">Kruskal: the cheap network (MST)</span><span class="l-hi">Kruskal: sasta jaal (MST)</span></a></nav>
 </article>
 </div>
 <script src="book.js"></script>
 <script src="python.js"></script>
 <script src="../engine.js"></script>
+<script src="../en.js"></script>
 <script src="../l1-basics.js"></script>
 <script src="../l2-sorting.js"></script>
 <script src="../l3-linear.js"></script>
