@@ -34,3 +34,7 @@
   .tracer.dsa .tr-code { max-height: 10rem; font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) { .nd, .tx { transition: none; } }
+.practice { margin: 0 0 1rem; border-left: 3px solid var(--rule); padding-left: 0.9rem; }
+.practice p { margin: 0 0 0.4rem; }
+.practice summary { cursor: pointer; font: 600 0.9rem var(--font-display); color: var(--ink-2); padding: 0.3rem 0; }
+.practice summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

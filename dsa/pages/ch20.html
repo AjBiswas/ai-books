@@ -34,7 +34,12 @@
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">List 1 → 2 → 3. You remove 2. What changes?</span><span class="l-hi">List 1 → 2 → 3. 2 hatana hai. Kya badlega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">The next of 1 now points to 3.</span><span class="l-hi">1 ka next ab 3 ko dikhayega.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">To insert X after node p, which arrow do you set first?</span><span class="l-hi">Node p ke baad X daalna hai. Pehle kaunsa teer lagaoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">X.next = p.next, and only then p.next = X. The other order loses the rest of the list.</span><span class="l-hi">X.next = p.next, uske baad p.next = X. Ulta kiya to baaki list kho jayegi.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>linked.py</span></div><pre class="pycode">class Node:
     def __init__(self, val, nxt=None):
         self.val, self.next = val, nxt

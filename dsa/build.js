@@ -7,6 +7,7 @@ global.DSA = require("./engine.js");
 const FILES = ["l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"];
 FILES.forEach((f) => require("./" + f + ".js"));
 require("./en.js");
+const MORE = require("./more.js");
 
 const ROOT = path.dirname(__dirname);
 const OUT = path.join(__dirname, "pages");   // not book4/: that folder is the Organic Chemistry Lab
@@ -28,6 +29,9 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 const LANG = `<div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>`;
 const scene = (n, title) => `<div class="scene-title"><span class="sn">${n}</span><h2>${title}</h2></div>`;
 const quiz = {};
+const pair = (o) => (Array.isArray(o) ? o : [o, o]).map(esc);
+const practice = (list) => list.map(([qe, qh, ae, ah], i) =>
+  `<div class="practice"><p><b>${i + 1}.</b> ${bi(esc(qe), esc(qh))}</p><details><summary>${bi("Show answer", "Jawab dekho")}</summary><p>${bi(esc(ae), esc(ah))}</p></details></div>`).join("\n");
 function pyex(id, code, out) {
   return `<div class="pyex" data-run="1"><div class="pyfile"><span>${id}.py</span></div><pre class="pycode">${esc(code.replace(/^\n+/, ""))}</pre><div class="pybar"></div>${out ? `<div class="pyout-label">Output</div><pre class="pyout">${esc(out)}</pre>` : '<pre class="pyout" hidden></pre>'}</div>`;
 }
@@ -69,7 +73,11 @@ ${l.points.map((p, k) => `    <li><b>${k + 1}</b>${bi(e.points[k], p)}</li>`).jo
 ${scene(1, bi("Watch it move", "Chalte hue dekho"))}
 <figure class="scene" id="scA"></figure>
 
-${scene(2, bi("Run the code", "Code khud chalao"))}
+${scene(2, bi("Your turn", "Ab tum karo"))}
+<p>${bi("Think first, or write it on paper. Then open the answer.", "Pehle socho, ya kagaz par likho. Phir jawab kholo.")}</p>
+${practice(MORE[l.id].practice)}
+
+${scene(3, bi("Run the code", "Code khud chalao"))}
 ${code === codeEn ? pyex(l.id, code, out) : `<div class="l-en">${pyex(l.id, codeEn, out)}</div><div class="l-hi">${pyex(l.id, code, out)}</div>`}
 
 <div class="callout harness"><span class="tag">${bi("How fast?", "Kitna tez?")}</span><p class="l-en">${e.speed}</p><p class="l-hi">${l.speed}</p></div>
@@ -92,7 +100,11 @@ if (window.Book && Book.pyex) Book.pyex();
 `;
   fs.writeFileSync(path.join(OUT, `ch${nn(i)}.html`), html);
   quiz[`b4-ch${nn(i)}`] = [{ q: [e.quiz[0], l.quiz[0]], o: l.quiz[1].map((o, k) => [e.quiz[1][k], o]), a: 0,
-    w: [`Answer: ${e.quiz[1][0]}`, `Sahi jawab: ${l.quiz[1][0]}`] }];
+    w: [`Answer: ${e.quiz[1][0]}`, `Sahi jawab: ${l.quiz[1][0]}`] },
+    ...MORE[l.id].quiz.map(([qe, qh, options]) => {
+      const o = options.map(pair);
+      return { q: [esc(qe), esc(qh)], o, a: 0, w: [`Answer: ${o[0][0]}`, `Sahi jawab: ${o[0][1]}`] };
+    })];
 });
 
 const list = parts.map((p, k) => `<section class="part"><h2><span class="pn">Part ${ROMAN[k]}</span>${bi(DSA.en.parts[p] || p, p)}</h2><ol class="chapters">
@@ -133,4 +145,4 @@ ${list}
 <script src="book.js"></script>
 `);
 fs.writeFileSync(path.join(OUT, "quiz_b4.js"), "/* Made by dsa/build.js */\nObject.assign(window.QUIZ, " + JSON.stringify(quiz, null, 1) + ");\n");
-console.log(`book4: ${lessons.length} chapters`);
+console.log(`DSA: ${lessons.length} chapters`);

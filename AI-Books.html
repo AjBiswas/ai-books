@@ -733,6 +733,10 @@ pre { border: 0; border-radius: 16px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 
   .tracer.dsa .tr-code { max-height: 10rem; font-size: 0.72rem; }
 }
 @media (prefers-reduced-motion: reduce) { .nd, .tx { transition: none; } }
+.practice { margin: 0 0 1rem; border-left: 3px solid var(--rule); padding-left: 0.9rem; }
+.practice p { margin: 0 0 0.4rem; }
+.practice summary { cursor: pointer; font: 600 0.9rem var(--font-display); color: var(--ink-2); padding: 0.3rem 0; }
+.practice summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* Organic Chemistry inside the single-file site. Everything is scoped to .chem so the other books keep their look. */
 .chem button:not(.bar-btn):not([data-setlang]):not(.quiz button):not(.donebar button) {
   font: inherit; font-family: var(--font-display); font-size: .95rem; color: var(--ink); background: var(--fig-bg);
@@ -17376,7 +17380,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Run the toy code on [4, 8, 1]. What gets printed?</span><span class="l-hi">Khilone wala code [4, 8, 1] par chalao. Kya print hoga?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">8. biggest starts at 4, changes to 8, and 1 does not beat it.</span><span class="l-hi">8. biggest 4 se shuru, 8 ban jata hai, aur 1 use hara nahi pata.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">For [7, 3, 9, 5], how many times does biggest change inside the loop?</span><span class="l-hi">[7, 3, 9, 5] mein loop ke andar biggest kitni baar badalta hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Once, when it sees 9.</span><span class="l-hi">Ek baar, jab 9 milta hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>intro.py</span></div><pre class="pycode">toys = [7, 3, 9, 5]            # data structure: a list
 biggest = toys[0]
 for t in toys:                 # algorithm: look one by one
@@ -17420,7 +17429,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">n = 10. How many times does the inner line run in two nested loops?</span><span class="l-hi">n = 10. Do nested loop mein andar wali line kitni baar chalegi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">100 times (10 × 10).</span><span class="l-hi">100 baar (10 × 10).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">16 sorted items, halving each time. How many halvings until 1 is left?</span><span class="l-hi">16 items, har baar aadha. 1 bachne tak kitni baar aadha karna padega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4: 16, 8, 4, 2, 1.</span><span class="l-hi">4 baar: 16, 8, 4, 2, 1.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>bigo.py</span></div><pre class="pycode">import math
 n = 8
 print(1)                         # O(1)
@@ -17462,7 +17476,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [10, 20, 30, 40]. What is a[3]?</span><span class="l-hi">a = [10, 20, 30, 40]. a[3] kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">40, because counting starts at 0.</span><span class="l-hi">40, kyunki ginti 0 se shuru hoti hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">You insert at index 0 of an array with 5 items. How many items move?</span><span class="l-hi">5 items wali array ke index 0 par daalna hai. Kitne items khisakenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">All 5.</span><span class="l-hi">Paanchon.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>array.py</span></div><pre class="pycode">a = [10, 20, 30, 40]
 print(a[2])                 # jump straight there
 a.append(None)              # one empty place
@@ -17510,7 +17529,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Is "abca" a palindrome? At which pair does it fail?</span><span class="l-hi">"abca" palindrome hai? Kis jodi par fail hota hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">No. a and a match, then b and c differ.</span><span class="l-hi">Nahi. a aur a mil gaye, phir b aur c alag nikle.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which pairs are compared for "abba"?</span><span class="l-hi">"abba" mein kaunsi jodiyan compare hongi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">a with a, then b with b. Both match, so it is a palindrome.</span><span class="l-hi">a se a, phir b se b. Dono mile, to palindrome hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>string.py</span></div><pre class="pycode">def is_palindrome(s):
     i, j = 0, len(s) - 1
     while i &lt; j:
@@ -17553,7 +17577,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">m = [[1,2,3],[4,5,6],[7,8,9]]. Add m[0][0] + m[1][1] + m[2][2].</span><span class="l-hi">m = [[1,2,3],[4,5,6],[7,8,9]]. m[0][0] + m[1][1] + m[2][2] jodo.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">1 + 5 + 9 = 15, the diagonal.</span><span class="l-hi">1 + 5 + 9 = 15, yeh tirchi line hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How many boxes are visited in a 3 × 4 matrix?</span><span class="l-hi">3 × 4 matrix mein kitne dibbe dekhne padenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">12.</span><span class="l-hi">12.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>matrix.py</span></div><pre class="pycode">m = [[1, 2, 3],
      [4, 5, 6],
      [7, 8, 9]]
@@ -17594,7 +17623,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Write 12 in binary.</span><span class="l-hi">12 ko binary mein likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">1100 (8 + 4).</span><span class="l-hi">1100 (8 + 4).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What does count_ones(7) return?</span><span class="l-hi">count_ones(7) kya dega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3, because 7 is 111.</span><span class="l-hi">3, kyunki 7 = 111.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>bits.py</span></div><pre class="pycode">def count_ones(n):
     count = 0
     while n:
@@ -17635,7 +17669,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [4, 9, 2, 7]. How many boxes are checked to find 7?</span><span class="l-hi">a = [4, 9, 2, 7]. 7 dhundhne mein kitne dibbe dekhne padenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4, all of them.</span><span class="l-hi">4, saare.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What does search([4, 9, 2, 7], 5) return?</span><span class="l-hi">search([4, 9, 2, 7], 5) kya dega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">-1, because 5 is not there.</span><span class="l-hi">-1, kyunki 5 hai hi nahi.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>linear.py</span></div><pre class="pycode">def search(a, target):
     for i in range(len(a)):
         if a[i] == target:
@@ -17675,7 +17714,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [1, 3, 5, 7, 9, 11], target 9. Which value is looked at first?</span><span class="l-hi">a = [1, 3, 5, 7, 9, 11], target 9. Sabse pehle kaunsi value dekhi jayegi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">5 (index 2).</span><span class="l-hi">5 (index 2).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Same list, target 3. Which values are looked at, in order?</span><span class="l-hi">Wahi list, target 3. Kaunsi values is order mein dekhi jayengi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">5, then 1, then 3.</span><span class="l-hi">5, phir 1, phir 3.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>binary.py</span></div><pre class="pycode">def binary_search(a, target):
     lo, hi = 0, len(a) - 1
     while lo &lt;= hi:
@@ -17721,7 +17765,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [1, 3, 4, 6, 8, 11], target 10. First sum is 12. Which pointer moves?</span><span class="l-hi">a = [1, 3, 4, 6, 8, 11], target 10. Pehla jod 12 hai. Kaunsa pointer hilega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">The big end moves back, from 11 to 8.</span><span class="l-hi">Bade wala sira peeche aayega, 11 se 8 par.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which pair is finally found?</span><span class="l-hi">Aakhir mein kaunsi jodi milegi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4 and 6.</span><span class="l-hi">4 aur 6.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>twopointer.py</span></div><pre class="pycode">def pair_sum(a, target):        # a is sorted
     i, j = 0, len(a) - 1
     while i &lt; j:
@@ -17779,7 +17828,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [4, 2, 7], k = 2. What is the biggest window sum?</span><span class="l-hi">a = [4, 2, 7], k = 2. Sabse bada window sum?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">9 (2 + 7). The first window was 6.</span><span class="l-hi">9 (2 + 7). Pehla window 6 tha.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">The window [2, 1, 5] slides and 1 comes in. What is the new sum?</span><span class="l-hi">Window [2, 1, 5] aage khiska aur 1 andar aaya. Naya sum?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">8 + 1 - 2 = 7.</span><span class="l-hi">8 + 1 - 2 = 7.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>window.py</span></div><pre class="pycode">def max_window(a, k):
     s = sum(a[:k])
     best = s
@@ -17821,7 +17875,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [3, 1, 4, 1, 5]. Write the prefix array.</span><span class="l-hi">a = [3, 1, 4, 1, 5]. Prefix array likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[0, 3, 4, 8, 9, 14].</span><span class="l-hi">[0, 3, 4, 8, 9, 14].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Using it, what is the sum from index 2 to 4?</span><span class="l-hi">Usse index 2 se 4 tak ka sum nikalo.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">p[5] - p[2] = 14 - 4 = 10.</span><span class="l-hi">p[5] - p[2] = 14 - 4 = 10.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>prefix.py</span></div><pre class="pycode">def build(a):
     p = [0]
     for x in a:
@@ -17869,7 +17928,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Table size 5. Which slot gets key 10?</span><span class="l-hi">Table size 5. Key 10 kis slot mein?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Slot 0, because 10 % 5 = 0.</span><span class="l-hi">Slot 0, kyunki 10 % 5 = 0.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">12 and 7 are already in. Now add 17. What is in slot 2?</span><span class="l-hi">12 aur 7 pehle se hain. Ab 17 daalo. Slot 2 mein kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[12, 7, 17], all three collide.</span><span class="l-hi">[12, 7, 17], teeno takra gaye.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>hash.py</span></div><pre class="pycode">table = [[] for _ in range(5)]
 
 def put(key):
@@ -17921,7 +17985,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">[4, 1, 3, 2]: write the array after the first round.</span><span class="l-hi">[4, 1, 3, 2]: pehle round ke baad array likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 3, 2, 4]. 4 has bubbled to the end.</span><span class="l-hi">[1, 3, 2, 4]. 4 bulbule ki tarah aakhir mein pahunch gaya.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">And after the second round?</span><span class="l-hi">Aur doosre round ke baad?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 2, 3, 4].</span><span class="l-hi">[1, 2, 3, 4].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>bubble.py</span></div><pre class="pycode">def bubble_sort(a):
     n = len(a)
     for end in range(n - 1, 0, -1):
@@ -17973,7 +18042,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">[5, 2, 8, 1]: write the array after the first round.</span><span class="l-hi">[5, 2, 8, 1]: pehle round ke baad array likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 2, 8, 5]. 1 and 5 swapped places.</span><span class="l-hi">[1, 2, 8, 5]. 1 aur 5 ne jagah badli.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">After the second round?</span><span class="l-hi">Doosre round ke baad?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 2, 8, 5], unchanged: 2 was already the smallest left.</span><span class="l-hi">[1, 2, 8, 5], koi badlav nahi: 2 pehle se sahi jagah tha.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>selection.py</span></div><pre class="pycode">def selection_sort(a):
     n = len(a)
     for i in range(n):
@@ -18017,7 +18091,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Left part [2, 5, 8] is sorted. Insert 3. How many cards shift?</span><span class="l-hi">Baayan hissa [2, 5, 8] sorted hai. 3 daalo. Kitne card khisakenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2 cards: 8 and 5.</span><span class="l-hi">2 card: 8 aur 5.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What is the result?</span><span class="l-hi">Result kya hoga?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 3, 5, 8].</span><span class="l-hi">[2, 3, 5, 8].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>insertion.py</span></div><pre class="pycode">def insertion_sort(a):
     for i in range(1, len(a)):
         j = i
@@ -18059,7 +18138,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Merge [2, 7] and [3, 4]. Write the result.</span><span class="l-hi">[2, 7] aur [3, 4] ko merge karo.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 3, 4, 7].</span><span class="l-hi">[2, 3, 4, 7].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How many times do you halve 8 items to reach single items?</span><span class="l-hi">8 items ko akela karne tak kitni baar aadha karoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3 times: 8, 4, 2, 1.</span><span class="l-hi">3 baar: 8, 4, 2, 1.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>merge.py</span></div><pre class="pycode">def merge_sort(a):
     if len(a) &lt;= 1:
         return a
@@ -18105,7 +18189,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">[5, 2, 8, 1, 4], pivot 4. Write the array after one partition (use the lesson's method).</span><span class="l-hi">[5, 2, 8, 1, 4], pivot 4. Ek partition ke baad array likho (lesson wale tareeke se).</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 1, 4, 5, 8].</span><span class="l-hi">[2, 1, 4, 5, 8].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which parts are sorted next?</span><span class="l-hi">Ab kaunse hisse sort honge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 1] on the left and [5, 8] on the right.</span><span class="l-hi">Baayen [2, 1] aur daayen [5, 8].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>quick.py</span></div><pre class="pycode">def quick_sort(a, lo=0, hi=None):
     if hi is None:
         hi = len(a) - 1
@@ -18154,7 +18243,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">a = [3, 1, 3, 0]. What are the counts of 0, 1, 2, 3?</span><span class="l-hi">a = [3, 1, 3, 0]. 0, 1, 2, 3 ki ginti batao.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">1, 1, 0, 2.</span><span class="l-hi">1, 1, 0, 2.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Write the sorted output.</span><span class="l-hi">Sorted output likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[0, 1, 3, 3].</span><span class="l-hi">[0, 1, 3, 3].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>counting.py</span></div><pre class="pycode">def counting_sort(a):              # numbers from 0 to 9
     count = [0] * 10
     for x in a:
@@ -18206,7 +18300,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">The max heap is [9, 5, 8, 1, 2, 3]. Which two values are swapped first?</span><span class="l-hi">Max heap [9, 5, 8, 1, 2, 3] hai. Pehle kaunsi do values swap hongi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">9 (top) and 3 (last).</span><span class="l-hi">9 (upar) aur 3 (aakhri).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Index of the children of index 1?</span><span class="l-hi">Index 1 ke bachche kis index par?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3 and 4 (2i + 1 and 2i + 2).</span><span class="l-hi">3 aur 4 (2i + 1 aur 2i + 2).</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>heapsort.py</span></div><pre class="pycode">def sift(a, i, n):
     while 2 * i + 1 &lt; n:
         c = 2 * i + 1
@@ -18258,7 +18357,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">List 1 → 2 → 3. You remove 2. What changes?</span><span class="l-hi">List 1 → 2 → 3. 2 hatana hai. Kya badlega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">The next of 1 now points to 3.</span><span class="l-hi">1 ka next ab 3 ko dikhayega.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">To insert X after node p, which arrow do you set first?</span><span class="l-hi">Node p ke baad X daalna hai. Pehle kaunsa teer lagaoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">X.next = p.next, and only then p.next = X. The other order loses the rest of the list.</span><span class="l-hi">X.next = p.next, uske baad p.next = X. Ulta kiya to baaki list kho jayegi.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>linked.py</span></div><pre class="pycode">class Node:
     def __init__(self, val, nxt=None):
         self.val, self.next = val, nxt
@@ -18322,7 +18426,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">1 → 2 → 3. After the first loop turn, what are prev and cur?</span><span class="l-hi">1 → 2 → 3. Loop ke pehle chakkar ke baad prev aur cur kya hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">prev is node 1, cur is node 2.</span><span class="l-hi">prev node 1 hai, cur node 2.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">At that moment, where does node 1 point?</span><span class="l-hi">Us waqt node 1 kise dikhata hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">To None. It is the new tail.</span><span class="l-hi">None ko. Ab wahi poonch hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>reverse.py</span></div><pre class="pycode">class Node:
     def __init__(self, val, nxt=None):
         self.val, self.next = val, nxt
@@ -18369,7 +18478,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">next_of = [1, 2, 3, 4, 2], start 0. Where are slow and fast after one turn?</span><span class="l-hi">next_of = [1, 2, 3, 4, 2], shuru 0. Ek chakkar ke baad slow aur fast kahan?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">slow at 1, fast at 2.</span><span class="l-hi">slow 1 par, fast 2 par.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">At which node do they meet?</span><span class="l-hi">Dono kis node par milte hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">At node 3, on the third turn.</span><span class="l-hi">Node 3 par, teesre chakkar mein.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>cycle.py</span></div><pre class="pycode">def has_cycle(next_of, head):
     slow = fast = head
     while fast is not None and next_of[fast] is not None:
@@ -18412,7 +18526,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">push A, push B, pop, push C. What is on top?</span><span class="l-hi">push A, push B, pop, push C. Upar kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">C. The stack is [A, C].</span><span class="l-hi">C. Stack [A, C] hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Now pop twice. What comes out?</span><span class="l-hi">Ab do baar pop karo. Kya niklega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">C first, then A.</span><span class="l-hi">Pehle C, phir A.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>stack.py</span></div><pre class="pycode">stack = []
 stack.append("A")
 stack.append("B")
@@ -18454,7 +18573,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Check "{[]}". What is on the stack after reading "{["?</span><span class="l-hi">"{[" padhne ke baad stack mein kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">{ and [, with [ on top.</span><span class="l-hi">{ aur [, jisme [ upar hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Is "(()" correct? Why?</span><span class="l-hi">"(()" sahi hai? Kyun?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">No. One ( is left on the stack at the end.</span><span class="l-hi">Nahi. Aakhir mein ek ( stack mein bach jata hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>brackets.py</span></div><pre class="pycode">def valid(s):
     pair = {")": "(", "]": "[", "}": "{"}
     stack = []
@@ -18498,7 +18622,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">enqueue 1, 2, 3, dequeue once, enqueue 4. Write the queue.</span><span class="l-hi">1, 2, 3 daalo, ek baar nikalo, phir 4 daalo. Queue likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 3, 4].</span><span class="l-hi">[2, 3, 4].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Who comes out next?</span><span class="l-hi">Agla kaun niklega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2.</span><span class="l-hi">2.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>queue.py</span></div><pre class="pycode">from collections import deque
 q = deque()
 q.append("Riya")
@@ -18539,7 +18668,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">size 4, head = 2, count = 1. In which index does the next value go?</span><span class="l-hi">size 4, head = 2, count = 1. Agli value kis index mein jayegi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">(2 + 1) % 4 = 3.</span><span class="l-hi">(2 + 1) % 4 = 3.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">size 4, head = 3, count = 2. And now?</span><span class="l-hi">size 4, head = 3, count = 2. Ab?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">(3 + 2) % 4 = 1.</span><span class="l-hi">(3 + 2) % 4 = 1.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>circular.py</span></div><pre class="pycode">size, q = 4, [None] * 4
 head = count = 0
 
@@ -18594,7 +18728,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Find the next greater for each item of [5, 3, 4].</span><span class="l-hi">[5, 3, 4] ke har item ka next greater batao.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[-1, 4, -1].</span><span class="l-hi">[-1, 4, -1].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">In [1, 2, 3], how big does the stack ever get?</span><span class="l-hi">[1, 2, 3] mein stack sabse bada kitna hota hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Just 1: each new number answers the one before.</span><span class="l-hi">Bas 1: har naya number pichhle ka jawab de deta hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>monostack.py</span></div><pre class="pycode">def next_greater(a):
     ans = [-1] * len(a)
     stack = []
@@ -18637,7 +18776,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">What is fact(3)? Write the calls.</span><span class="l-hi">fact(3) kitna hai? Calls likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">fact(3) calls fact(2), which calls fact(1). Answer 6.</span><span class="l-hi">fact(3) ne fact(2) bulaya, usne fact(1). Jawab 6.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How many calls of fact happen for fact(4)?</span><span class="l-hi">fact(4) ke liye fact kitni baar chalta hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4 calls: 4, 3, 2, 1.</span><span class="l-hi">4 baar: 4, 3, 2, 1.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>recursion.py</span></div><pre class="pycode">def fact(n):
     if n &lt;= 1:
         return 1
@@ -18677,7 +18821,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">2 discs, from A to C. Write the moves.</span><span class="l-hi">2 disc, A se C. Chaalein likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A → B, A → C, B → C.</span><span class="l-hi">A → B, A → C, B → C.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How many moves for 4 discs?</span><span class="l-hi">4 disc ke liye kitni chaalein?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">15 (2⁴ - 1).</span><span class="l-hi">15 (2⁴ - 1).</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>hanoi.py</span></div><pre class="pycode">def hanoi(n, src, dst, mid):
     if n == 0:
         return
@@ -18724,7 +18873,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">A queen is at row 0, column 0. Which columns are safe in row 1?</span><span class="l-hi">Row 0, column 0 par rani hai. Row 1 mein kaunse column safe hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Columns 2 and 3.</span><span class="l-hi">Column 2 aur 3.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">The code prints [1, 3, 0, 2]. Where is the queen of row 2?</span><span class="l-hi">Code [1, 3, 0, 2] print karta hai. Row 2 ki rani kahan hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Column 0.</span><span class="l-hi">Column 0.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>nqueens.py</span></div><pre class="pycode">def solve(row, cols, n=4):
     if row == n:
         return cols
@@ -18784,7 +18938,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Write all subsets of [1, 2].</span><span class="l-hi">[1, 2] ke saare subsets likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 2], [1], [2], []. Four of them.</span><span class="l-hi">[1, 2], [1], [2], []. Kul chaar.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">For [1, 2, 3], which subset does the code print first and which last?</span><span class="l-hi">[1, 2, 3] mein code pehle aur aakhir mein kaunsa subset print karta hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">First [1, 2, 3], last [].</span><span class="l-hi">Pehle [1, 2, 3], aakhir mein [].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>subsets.py</span></div><pre class="pycode">def subsets(a, i=0, cur=[]):
     if i == len(a):
         print(cur)
@@ -18832,7 +18991,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Tree: 1 has children 2 and 3; 2 has 4 and 5; 3 has 6 and 7. Write the inorder.</span><span class="l-hi">Tree: 1 ke bachche 2, 3; 2 ke 4, 5; 3 ke 6, 7. Inorder likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4 2 5 1 6 3 7.</span><span class="l-hi">4 2 5 1 6 3 7.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Same tree: write the postorder.</span><span class="l-hi">Wahi tree: postorder likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4 5 2 6 7 3 1.</span><span class="l-hi">4 5 2 6 7 3 1.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>traversal.py</span></div><pre class="pycode">class Node:
     def __init__(self, v, l=None, r=None):
         self.v, self.l, self.r = v, l, r
@@ -18910,7 +19074,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Same tree 1 to 7. After taking out 1, what is in the queue?</span><span class="l-hi">Wahi 1 se 7 wala tree. 1 nikalne ke baad queue mein kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[2, 3].</span><span class="l-hi">[2, 3].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">After taking out 2?</span><span class="l-hi">2 nikalne ke baad?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[3, 4, 5].</span><span class="l-hi">[3, 4, 5].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>levelorder.py</span></div><pre class="pycode">class Node:
     def __init__(self, v, l=None, r=None):
         self.v, self.l, self.r = v, l, r
@@ -18963,7 +19132,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Tree has 50, 30, 70, 20, 40. Where does 60 go?</span><span class="l-hi">Tree mein 50, 30, 70, 20, 40 hain. 60 kahan jayega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Left child of 70.</span><span class="l-hi">70 ka baayan bachcha.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How do you find the smallest value?</span><span class="l-hi">Sabse chhoti value kaise dhundhoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Keep going left until you cannot. Here it is 20.</span><span class="l-hi">Baayen chalte jao jab tak ja sako. Yahan 20 milega.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>bst.py</span></div><pre class="pycode">class Node:
     def __init__(self, v):
         self.v, self.l, self.r = v, None, None
@@ -19018,7 +19192,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Insert 30, 20, 10. What is the root after fixing?</span><span class="l-hi">30, 20, 10 daalo. Theek karne ke baad root kaun?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">20, after a right rotation.</span><span class="l-hi">20, right rotation ke baad.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">A node has left height 3 and right height 1. Is it balanced?</span><span class="l-hi">Node ki baayin height 3, daayin 1. Santulit hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">No, the difference is 2.</span><span class="l-hi">Nahi, farak 2 hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>avl.py</span></div><pre class="pycode">class Node:
     def __init__(self, v):
         self.v, self.l, self.r, self.h = v, None, None, 1
@@ -19108,7 +19287,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Min heap gets 8, 5, 9, 2, 7. You pop once. What is on top now?</span><span class="l-hi">Min heap mein 8, 5, 9, 2, 7 daale. Ek pop ke baad upar kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">5 (2 came out).</span><span class="l-hi">5 (2 nikal gaya).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Now push 1. Where does it end up?</span><span class="l-hi">Ab 1 daalo. Woh kahan pahunchega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">It climbs all the way to the top.</span><span class="l-hi">Chadhte chadhte sabse upar.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>heap.py</span></div><pre class="pycode">import heapq
 h = []
 for x in [8, 5, 9, 2, 7]:
@@ -19154,7 +19338,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Insert cat, car, cow. How many letter nodes are there?</span><span class="l-hi">cat, car, cow daalo. Kitne akshar-node banenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">6: c, a, t, r, o, w.</span><span class="l-hi">6: c, a, t, r, o, w.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What does starts_with("co") give?</span><span class="l-hi">starts_with("co") kya dega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">True, because of cow.</span><span class="l-hi">True, cow ki wajah se.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>trie.py</span></div><pre class="pycode">root = {}
 
 def insert(word):
@@ -19206,7 +19395,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Numbers [5, 3, 8, 6]. What is the root value?</span><span class="l-hi">Numbers [5, 3, 8, 6]. Root ki value?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">22, the total.</span><span class="l-hi">22, sabka jod.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Change 8 to 1. What is the root now?</span><span class="l-hi">8 ko 1 kar do. Ab root?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">15.</span><span class="l-hi">15.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>segment.py</span></div><pre class="pycode">a = [5, 3, 8, 6]
 n = len(a)
 t = [0] * n + a
@@ -19288,7 +19482,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Values [3, 2, 5, 1, ...]. What does box 4 hold?</span><span class="l-hi">Values [3, 2, 5, 1, ...]. Box 4 mein kya hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">11, the sum of the first four (4 &amp; -4 = 4).</span><span class="l-hi">11, pehle chaar ka jod (4 &amp; -4 = 4).</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which boxes are added for prefix(7)?</span><span class="l-hi">prefix(7) ke liye kaunse box judte hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Boxes 7, 6 and 4.</span><span class="l-hi">Box 7, 6 aur 4.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>fenwick.py</span></div><pre class="pycode">n = 8
 tree = [0] * (n + 1)
 
@@ -19339,7 +19538,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Edges A-B, A-C, B-C, B-D. Who are B's neighbours?</span><span class="l-hi">Edges A-B, A-C, B-C, B-D. B ke padosi kaun?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A, C and D.</span><span class="l-hi">A, C aur D.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">An undirected graph has 8 edges. How many entries are in all adjacency lists together?</span><span class="l-hi">Bina teer wale graph mein 8 edges hain. Saari adjacency lists mein kul kitni entries?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">16, each edge is written twice.</span><span class="l-hi">16, har edge do baar likhi jati hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>graph.py</span></div><pre class="pycode">edges = [("A","B"), ("A","C"), ("B","C"), ("B","D"),
          ("C","E"), ("D","E"), ("D","F"), ("E","F")]
 g = {}
@@ -19379,7 +19583,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">In the lesson graph, in what order does BFS from A print?</span><span class="l-hi">Lesson wale graph mein A se BFS kis order mein print karega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A B C D E F.</span><span class="l-hi">A B C D E F.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What is the fewest number of edges from A to F?</span><span class="l-hi">A se F tak kam se kam kitni edges?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3, for example A, B, D, F.</span><span class="l-hi">3, jaise A, B, D, F.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>bfs.py</span></div><pre class="pycode">g = {"A": "BC", "B": "ACD", "C": "ABE", "D": "BEF", "E": "CDF", "F": "DE"}
 
 from collections import deque
@@ -19431,7 +19640,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">In the lesson graph, in what order does DFS from A print?</span><span class="l-hi">Lesson wale graph mein A se DFS kis order mein print karega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A B C E D F.</span><span class="l-hi">A B C E D F.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">After reaching F, what happens?</span><span class="l-hi">F par pahunchne ke baad kya hota hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">No unvisited neighbour, so it goes back up.</span><span class="l-hi">Koi naya padosi nahi, to wapas upar jata hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>dfs.py</span></div><pre class="pycode">g = {"A": "BC", "B": "ACD", "C": "ABE", "D": "BEF", "E": "CDF", "F": "DE"}
 
 seen = set()
@@ -19497,7 +19711,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">In the lesson, write the full order that is printed.</span><span class="l-hi">Lesson mein poora print hone wala order likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">wake, bath, bed, dress, school.</span><span class="l-hi">wake, bath, bed, dress, school.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">How many arrows come into school at the start?</span><span class="l-hi">Shuru mein school mein kitne teer aate hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2: from bed and from dress.</span><span class="l-hi">2: bed se aur dress se.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>topo.py</span></div><pre class="pycode">from collections import deque
 g = {"wake": ["bath", "bed"], "bath": ["dress"], "bed": ["school"],
      "dress": ["school"], "school": []}
@@ -19549,7 +19768,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">A-B costs 4, A-C 2, B-C 1. What is the shortest distance A to B?</span><span class="l-hi">A-B 4, A-C 2, B-C 1. A se B ki sabse chhoti doori?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3, going through C.</span><span class="l-hi">3, C se hokar.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">With B-D = 5, what is the distance to D?</span><span class="l-hi">B-D = 5 ho to D tak doori?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3 + 5 = 8.</span><span class="l-hi">3 + 5 = 8.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>dijkstra.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
          ("C","E",8), ("D","E",2), ("D","F",6), ("E","F",3)]
 
@@ -19603,7 +19827,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">A-B 4, A-C 5, C-B -3. What is the final distance to B?</span><span class="l-hi">A-B 4, A-C 5, C-B -3. B tak aakhri doori?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2, because 5 - 3 beats 4.</span><span class="l-hi">2, kyunki 5 - 3, 4 se sasta hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">B-D costs 3. What is the distance to D?</span><span class="l-hi">B-D 3 hai. D tak doori?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2 + 3 = 5.</span><span class="l-hi">2 + 3 = 5.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>bellman.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",5), ("B","D",3), ("C","B",-3), ("C","D",4)]
 dist = {u: float("inf") for u in "ABCD"}
 dist["A"] = 0
@@ -19655,7 +19884,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">0→1 costs 3 and 1→2 costs 2. There is no direct 0→2. What is d[0][2] through 1?</span><span class="l-hi">0→1 = 3, 1→2 = 2, seedha 0→2 nahi. 1 se hokar d[0][2]?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">5.</span><span class="l-hi">5.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">1→2 costs 2 and 2→3 costs 1. What is d[1][3]?</span><span class="l-hi">1→2 = 2, 2→3 = 1. d[1][3]?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3.</span><span class="l-hi">3.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>floyd.py</span></div><pre class="pycode">INF = float("inf")
 d = [[0,   3,   INF, 7],
      [8,   0,   2,   INF],
@@ -19699,7 +19933,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Join A-B, C-D, E-F, B-D. How many groups are there?</span><span class="l-hi">A-B, C-D, E-F, B-D jodo. Kitne group bache?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2: {A, B, C, D} and {E, F}.</span><span class="l-hi">2: {A, B, C, D} aur {E, F}.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Now union(A, C). What happens?</span><span class="l-hi">Ab union(A, C). Kya hoga?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Nothing: they already share a leader, so it returns False.</span><span class="l-hi">Kuch nahi: leader pehle se ek hai, False lautega.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>dsu.py</span></div><pre class="pycode">parent = {c: c for c in "ABCDEF"}
 
 def find(x):
@@ -19767,7 +20006,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Edges B-C 1, A-C 2, A-B 4 are checked in that order. Which one is skipped?</span><span class="l-hi">B-C 1, A-C 2, A-B 4 isi kram mein dekhe. Kaunsa chhootega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A-B, it would make a loop.</span><span class="l-hi">A-B, kyunki loop ban jata.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">What is the total cost in the lesson's graph?</span><span class="l-hi">Lesson wale graph ka kul kharch?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">13 (1 + 2 + 2 + 3 + 5).</span><span class="l-hi">13 (1 + 2 + 2 + 3 + 5).</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>kruskal.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
          ("C","E",8), ("D","E",2), ("D","F",6), ("E","F",3)]
 
@@ -19837,7 +20081,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Start at A. A-B costs 4, A-C costs 2. Which edge first?</span><span class="l-hi">A se shuru. A-B 4, A-C 2. Pehli edge kaunsi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A-C.</span><span class="l-hi">A-C.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">B-C costs 1. What is picked next?</span><span class="l-hi">B-C 1 hai. Agli edge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">B-C, the cheapest edge leaving {A, C}.</span><span class="l-hi">B-C, {A, C} se bahar jane wali sabse sasti.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>prim.py</span></div><pre class="pycode">edges = [("A","B",4), ("A","C",2), ("B","C",1), ("B","D",5),
          ("C","E",8), ("D","E",2), ("D","F",6), ("E","F",3)]
 
@@ -19880,7 +20129,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Shows (1,3), (2,5), (4,7). Which are picked?</span><span class="l-hi">Shows (1,3), (2,5), (4,7). Kaunse chunoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">(1,3) and (4,7). (2,5) clashes.</span><span class="l-hi">(1,3) aur (4,7). (2,5) takrata hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">In the lesson's six shows, how many get picked?</span><span class="l-hi">Lesson ke chhe shows mein kitne chune jate hain?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3: (1,3), (4,7), (8,10).</span><span class="l-hi">3: (1,3), (4,7), (8,10).</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>activity.py</span></div><pre class="pycode">shows = [(1, 3), (2, 5), (4, 7), (6, 8), (5, 9), (8, 10)]
 end, picked = 0, []
 for s, e in sorted(shows, key=lambda x: x[1]):
@@ -19928,7 +20182,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Counts A5, B9, C12, D13, E16. Which two are joined first?</span><span class="l-hi">Ginti A5, B9, C12, D13, E16. Pehle kaunse do judenge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">A and B, giving 14.</span><span class="l-hi">A aur B, jod 14.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which two are joined next?</span><span class="l-hi">Uske baad kaunse do?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">C and D (12 + 13 = 25), now the two smallest.</span><span class="l-hi">C aur D (12 + 13 = 25), ab sabse chhote yahi hain.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>huffman.py</span></div><pre class="pycode">import heapq
 freq = {"A": 5, "B": 9, "C": 12, "D": 13, "E": 16}
 h = [(f, c, c) for c, f in freq.items()]
@@ -19982,7 +20241,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Fibonacci: 0, 1, 1, 2, 3, 5. What are the next two?</span><span class="l-hi">Fibonacci: 0, 1, 1, 2, 3, 5. Agle do?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">8 and 13.</span><span class="l-hi">8 aur 13.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Which two table values make dp[6]?</span><span class="l-hi">dp[6] kin do values se banta hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">dp[5] + dp[4] = 5 + 3 = 8.</span><span class="l-hi">dp[5] + dp[4] = 5 + 3 = 8.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>fib.py</span></div><pre class="pycode">def fib(n):
     dp = [0, 1]
     for i in range(2, n + 1):
@@ -20022,7 +20286,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">What is the best stretch sum of [2, -5, 3]?</span><span class="l-hi">[2, -5, 3] mein sabse bada lagataar sum?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3, just the last number.</span><span class="l-hi">3, sirf aakhri number.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">cur = -2 and the next number is 4. What is the new cur?</span><span class="l-hi">cur = -2 aur agla number 4. Naya cur?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4: start fresh, since 4 beats -2 + 4 = 2.</span><span class="l-hi">4: nayi shuruaat, kyunki 4, -2 + 4 = 2 se bada hai.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>kadane.py</span></div><pre class="pycode">def kadane(a):
     cur = best = a[0]
     for x in a[1:]:
@@ -20063,7 +20332,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Coins 1, 5, 6. Fewest coins for 7 rupees?</span><span class="l-hi">Sikke 1, 5, 6. 7 rupaye ke liye kam se kam?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2 coins: 6 + 1.</span><span class="l-hi">2 sikke: 6 + 1.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">For 10 rupees, what goes wrong if you always take the biggest coin?</span><span class="l-hi">10 rupaye par hamesha bada sikka lene se kya galti hoti hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">6 + 1 + 1 + 1 + 1 is 5 coins. 5 + 5 is only 2.</span><span class="l-hi">6 + 1 + 1 + 1 + 1 = 5 sikke. 5 + 5 sirf 2.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>coin.py</span></div><pre class="pycode">def coins_needed(coins, amount):
     INF = float("inf")
     dp = [0] + [INF] * amount
@@ -20106,7 +20380,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Things (weight, joy): (1,1), (3,4), (4,5). Bag 5 kg. Which do you take?</span><span class="l-hi">Cheezein (wazan, khushi): (1,1), (3,4), (4,5). Basta 5 kg. Kya loge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">(1,1) and (4,5): weight 5, joy 6. That beats (1,1) with (3,4), which gives only 5.</span><span class="l-hi">(1,1) aur (4,5): wazan 5, khushi 6. (1,1) + (3,4) se sirf 5 milti.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Same things, bag 3 kg. Best joy?</span><span class="l-hi">Wahi cheezein, basta 3 kg. Sabse zyada khushi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4, take only (3,4).</span><span class="l-hi">4, sirf (3,4) lo.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>knapsack.py</span></div><pre class="pycode">items = [(1, 1), (3, 4), (4, 5)]          # (weight, joy)
 W = 5
 dp = [[0] * (W + 1) for _ in range(len(items) + 1)]
@@ -20156,7 +20435,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">LCS length of "CAT" and "CUT"?</span><span class="l-hi">"CAT" aur "CUT" ki LCS lambai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2: C and T.</span><span class="l-hi">2: C aur T.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">The letters match and the diagonal box holds 2. What do you write?</span><span class="l-hi">Akshar mile aur tirche dibbe mein 2 hai. Kya likhoge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3.</span><span class="l-hi">3.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>lcs.py</span></div><pre class="pycode">def lcs(a, b):
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
     for i in range(1, len(a) + 1):
@@ -20200,7 +20484,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">LIS length of [1, 5, 2, 3]?</span><span class="l-hi">[1, 5, 2, 3] ki LIS lambai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">3: 1, 2, 3.</span><span class="l-hi">3: 1, 2, 3.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">For the same list, write the dp array.</span><span class="l-hi">Usi list ka dp array likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[1, 2, 2, 3].</span><span class="l-hi">[1, 2, 2, 3].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>lis.py</span></div><pre class="pycode">def lis(a):
     dp = [1] * len(a)
     for i in range(len(a)):
@@ -20242,7 +20531,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">How many paths in a 3 × 3 grid (only right and down)?</span><span class="l-hi">3 × 3 grid mein kitne raaste (sirf daayen aur neeche)?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">6.</span><span class="l-hi">6.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Above a box is 4, left of it is 6. What goes in it?</span><span class="l-hi">Dibbe ke upar 4, baayen 6. Usme kya aayega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">10.</span><span class="l-hi">10.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>paths.py</span></div><pre class="pycode">R, C = 3, 5
 dp = [[1] * C for _ in range(R)]
 for r in range(1, R):
@@ -20281,7 +20575,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Text "HELLO", pattern "LL". Which index is returned?</span><span class="l-hi">Text "HELLO", pattern "LL". Kaunsa index milega?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2.</span><span class="l-hi">2.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Text of 10 letters, pattern of 3. How many starting points?</span><span class="l-hi">10 akshar ka text, 3 ka pattern. Kitne shuruaati point?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">8 (10 - 3 + 1).</span><span class="l-hi">8 (10 - 3 + 1).</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>naive.py</span></div><pre class="pycode">def find(text, pat):
     for start in range(len(text) - len(pat) + 1):
         j = 0
@@ -20335,7 +20634,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Write the lps table of "ABAB".</span><span class="l-hi">"ABAB" ki lps table likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[0, 0, 1, 2].</span><span class="l-hi">[0, 0, 1, 2].</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Write the lps table of "AAAA".</span><span class="l-hi">"AAAA" ki lps table likho.</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">[0, 1, 2, 3].</span><span class="l-hi">[0, 1, 2, 3].</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>kmp.py</span></div><pre class="pycode">def kmp(text, pat):
     lps, k = [0] * len(pat), 0
     for i in range(1, len(pat)):
@@ -20386,7 +20690,12 @@ if (window.Book && Book.pyex) Book.pyex();
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">With the lesson's easy hash, do "AB" and "BA" get the same number?</span><span class="l-hi">Lesson wale aasaan hash se "AB" aur "BA" ka number ek hoga?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">Yes. The letters are only added, so order is lost.</span><span class="l-hi">Haan. Akshar sirf jude hain, to kram kho jata hai.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">In "CABBAC", where is "BBA" found?</span><span class="l-hi">"CABBAC" mein "BBA" kahan milta hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">At index 2.</span><span class="l-hi">Index 2 par.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>rabin.py</span></div><pre class="pycode">def rabin_karp(text, pat, mod=101):
     m = len(pat)
     h = lambda s: sum(ord(c) for c in s) % mod     # easy hash
@@ -38495,6 +38804,56 @@ Object.assign(window.QUIZ, {
     "Answer: The steps to do a job",
     "Sahi jawab: Kaam karne ke kadam"
    ]
+  },
+  {
+   "q": [
+    "A list of marks is a...",
+    "Marks ki list kya hai?"
+   ],
+   "o": [
+    [
+     "Data structure",
+     "Data structure"
+    ],
+    [
+     "Algorithm",
+     "Algorithm"
+    ],
+    [
+     "Computer",
+     "Computer"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Data structure",
+    "Sahi jawab: Data structure"
+   ]
+  },
+  {
+   "q": [
+    "Finding the biggest mark step by step is a...",
+    "Sabse bada number ek-ek karke dhundhna kya hai?"
+   ],
+   "o": [
+    [
+     "Algorithm",
+     "Algorithm"
+    ],
+    [
+     "Data structure",
+     "Data structure"
+    ],
+    [
+     "Variable",
+     "Variable"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Algorithm",
+    "Sahi jawab: Algorithm"
+   ]
   }
  ],
  "b4-ch02": [
@@ -38521,6 +38880,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 1 million",
     "Sahi jawab: 10 lakh"
+   ]
+  },
+  {
+   "q": [
+    "Which grows slowest?",
+    "Sabse dheere kaunsa badhta hai?"
+   ],
+   "o": [
+    [
+     "O(log n)",
+     "O(log n)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(log n)",
+    "Sahi jawab: O(log n)"
+   ]
+  },
+  {
+   "q": [
+    "Reading a[5] from a list takes...",
+    "List se a[5] padhne mein kitna samay?"
+   ],
+   "o": [
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(1)",
+    "Sahi jawab: O(1)"
    ]
   }
  ],
@@ -38549,6 +38958,56 @@ Object.assign(window.QUIZ, {
     "Answer: 6",
     "Sahi jawab: 6"
    ]
+  },
+  {
+   "q": [
+    "What is the first index of an array?",
+    "Array ka pehla index kya hai?"
+   ],
+   "o": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "-5",
+     "-5"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 0",
+    "Sahi jawab: 0"
+   ]
+  },
+  {
+   "q": [
+    "Where is adding the cheapest?",
+    "Kahan jodna sabse sasta hai?"
+   ],
+   "o": [
+    [
+     "At the end",
+     "Aakhir mein"
+    ],
+    [
+     "At the start",
+     "Shuru mein"
+    ],
+    [
+     "In the middle",
+     "Beech mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: At the end",
+    "Sahi jawab: Aakhir mein"
+   ]
   }
  ],
  "b4-ch04": [
@@ -38575,6 +39034,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: level",
     "Sahi jawab: level"
+   ]
+  },
+  {
+   "q": [
+    "Where do the two fingers start?",
+    "Dono ungliyan kahan se shuru hoti hain?"
+   ],
+   "o": [
+    [
+     "Start and end",
+     "Shuru aur aakhir"
+    ],
+    [
+     "Both at the start",
+     "Dono shuru mein"
+    ],
+    [
+     "Both in the middle",
+     "Dono beech mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Start and end",
+    "Sahi jawab: Shuru aur aakhir"
+   ]
+  },
+  {
+   "q": [
+    "The first and last letters differ. What now?",
+    "Pehla aur aakhri akshar alag hain. Ab?"
+   ],
+   "o": [
+    [
+     "Stop: not a palindrome",
+     "Ruko: palindrome nahi"
+    ],
+    [
+     "Move inwards",
+     "Andar badho"
+    ],
+    [
+     "Start again",
+     "Dobara shuru karo"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Stop: not a palindrome",
+    "Sahi jawab: Ruko: palindrome nahi"
    ]
   }
  ],
@@ -38603,6 +39112,56 @@ Object.assign(window.QUIZ, {
     "Answer: 6",
     "Sahi jawab: 6"
    ]
+  },
+  {
+   "q": [
+    "In m[r][c], what is r?",
+    "m[r][c] mein r kya hai?"
+   ],
+   "o": [
+    [
+     "Row",
+     "Row (aadi line)"
+    ],
+    [
+     "Column",
+     "Column (khadi line)"
+    ],
+    [
+     "Value",
+     "Value"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Row",
+    "Sahi jawab: Row (aadi line)"
+   ]
+  },
+  {
+   "q": [
+    "Time to visit an n × n matrix?",
+    "n × n matrix poori dekhne ka time?"
+   ],
+   "o": [
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(1)",
+     "O(1)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n²)",
+    "Sahi jawab: O(n²)"
+   ]
   }
  ],
  "b4-ch06": [
@@ -38629,6 +39188,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 101",
     "Sahi jawab: 101"
+   ]
+  },
+  {
+   "q": [
+    "What is 8 &amp; 1?",
+    "8 &amp; 1 kitna hai?"
+   ],
+   "o": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "8",
+     "8"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 0",
+    "Sahi jawab: 0"
+   ]
+  },
+  {
+   "q": [
+    "What is 20 &gt;&gt; 1?",
+    "20 &gt;&gt; 1 kitna hai?"
+   ],
+   "o": [
+    [
+     "10",
+     "10"
+    ],
+    [
+     "40",
+     "40"
+    ],
+    [
+     "19",
+     "19"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 10",
+    "Sahi jawab: 10"
    ]
   }
  ],
@@ -38657,6 +39266,56 @@ Object.assign(window.QUIZ, {
     "Answer: No",
     "Sahi jawab: Nahi"
    ]
+  },
+  {
+   "q": [
+    "Worst case time of linear search?",
+    "Linear search ka sabse bura time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(log n)",
+     "O(log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
+   ]
+  },
+  {
+   "q": [
+    "The target is the first item. How many checks?",
+    "Target pehla hi item hai. Kitne check?"
+   ],
+   "o": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "All of them",
+     "Saare"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 1",
+    "Sahi jawab: 1"
+   ]
   }
  ],
  "b4-ch08": [
@@ -38683,6 +39342,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Sorted data",
     "Sahi jawab: Data sorted ho"
+   ]
+  },
+  {
+   "q": [
+    "Middle is smaller than the target. Which half stays?",
+    "Beech wala target se chhota hai. Kaunsa aadha bachega?"
+   ],
+   "o": [
+    [
+     "Right",
+     "Daayan"
+    ],
+    [
+     "Left",
+     "Baayan"
+    ],
+    [
+     "Both",
+     "Dono"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Right",
+    "Sahi jawab: Daayan"
+   ]
+  },
+  {
+   "q": [
+    "Time of binary search?",
+    "Binary search ka time?"
+   ],
+   "o": [
+    [
+     "O(log n)",
+     "O(log n)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(log n)",
+    "Sahi jawab: O(log n)"
    ]
   }
  ],
@@ -38711,6 +39420,56 @@ Object.assign(window.QUIZ, {
     "Answer: Move the small-end pointer forward",
     "Sahi jawab: Chhote wala pointer aage"
    ]
+  },
+  {
+   "q": [
+    "What does the array need to be?",
+    "Array kaisi honi chahiye?"
+   ],
+   "o": [
+    [
+     "Sorted",
+     "Sorted"
+    ],
+    [
+     "Empty",
+     "Khali"
+    ],
+    [
+     "All positive",
+     "Saare positive"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Sorted",
+    "Sahi jawab: Sorted"
+   ]
+  },
+  {
+   "q": [
+    "When do we give up?",
+    "Haar kab maante hain?"
+   ],
+   "o": [
+    [
+     "When the pointers meet",
+     "Jab dono pointer mil jayein"
+    ],
+    [
+     "After the first sum",
+     "Pehle jod ke baad"
+    ],
+    [
+     "Never",
+     "Kabhi nahi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: When the pointers meet",
+    "Sahi jawab: Jab dono pointer mil jayein"
+   ]
   }
  ],
  "b4-ch10": [
@@ -38737,6 +39496,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Add the new, subtract the old",
     "Sahi jawab: Naya jodo, purana ghatao"
+   ]
+  },
+  {
+   "q": [
+    "Why is sliding faster than adding again?",
+    "Khiskana dobara jodne se tez kyun?"
+   ],
+   "o": [
+    [
+     "Only two numbers change",
+     "Sirf do number badalte hain"
+    ],
+    [
+     "It skips numbers",
+     "Number chhod deta hai"
+    ],
+    [
+     "It sorts first",
+     "Pehle sort karta hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Only two numbers change",
+    "Sahi jawab: Sirf do number badalte hain"
+   ]
+  },
+  {
+   "q": [
+    "Time of the sliding window method?",
+    "Sliding window ka time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n × k)",
+     "O(n × k)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
    ]
   }
  ],
@@ -38765,6 +39574,56 @@ Object.assign(window.QUIZ, {
     "Answer: [0, 2, 4, 6]",
     "Sahi jawab: [0, 2, 4, 6]"
    ]
+  },
+  {
+   "q": [
+    "After building, how fast is one range sum?",
+    "Banne ke baad ek range sum kitna tez?"
+   ],
+   "o": [
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(log n)",
+     "O(log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(1)",
+    "Sahi jawab: O(1)"
+   ]
+  },
+  {
+   "q": [
+    "What is p[0]?",
+    "p[0] kya hota hai?"
+   ],
+   "o": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "a[0]",
+     "a[0]"
+    ],
+    [
+     "1",
+     "1"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 0",
+    "Sahi jawab: 0"
+   ]
   }
  ],
  "b4-ch12": [
@@ -38791,6 +39650,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Slot 2",
     "Sahi jawab: Slot 2"
+   ]
+  },
+  {
+   "q": [
+    "Two keys land in one slot. This is called...",
+    "Do keys ek hi slot mein aayin. Ise kya kehte hain?"
+   ],
+   "o": [
+    [
+     "Collision",
+     "Collision"
+    ],
+    [
+     "Rotation",
+     "Rotation"
+    ],
+    [
+     "Recursion",
+     "Recursion"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Collision",
+    "Sahi jawab: Collision"
+   ]
+  },
+  {
+   "q": [
+    "Average time to find a key in a good hash table?",
+    "Achhi hash table mein key dhundhne ka average time?"
+   ],
+   "o": [
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(1)",
+    "Sahi jawab: O(1)"
    ]
   }
  ],
@@ -38819,6 +39728,56 @@ Object.assign(window.QUIZ, {
     "Answer: The biggest is at the end",
     "Sahi jawab: Sabse bada aakhir mein"
    ]
+  },
+  {
+   "q": [
+    "Bubble sort compares which items?",
+    "Bubble sort kinko compare karta hai?"
+   ],
+   "o": [
+    [
+     "Neighbours",
+     "Padosi"
+    ],
+    [
+     "First and last",
+     "Pehla aur aakhri"
+    ],
+    [
+     "Random ones",
+     "Koi bhi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Neighbours",
+    "Sahi jawab: Padosi"
+   ]
+  },
+  {
+   "q": [
+    "Usual time of bubble sort?",
+    "Bubble sort ka aam time?"
+   ],
+   "o": [
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(log n)",
+     "O(log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n²)",
+    "Sahi jawab: O(n²)"
+   ]
   }
  ],
  "b4-ch14": [
@@ -38845,6 +39804,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: At most 1",
     "Sahi jawab: Zyada se zyada 1"
+   ]
+  },
+  {
+   "q": [
+    "What does each round look for?",
+    "Har round kya dhundhta hai?"
+   ],
+   "o": [
+    [
+     "The smallest left",
+     "Bache hue mein sabse chhota"
+    ],
+    [
+     "The middle one",
+     "Beech wala"
+    ],
+    [
+     "A pair",
+     "Ek jodi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The smallest left",
+    "Sahi jawab: Bache hue mein sabse chhota"
+   ]
+  },
+  {
+   "q": [
+    "Is it faster on already sorted data?",
+    "Pehle se sorted data par tez hota hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only for small n",
+     "Sirf chhote n par"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ],
@@ -38873,6 +39882,56 @@ Object.assign(window.QUIZ, {
     "Answer: Data is nearly sorted",
     "Sahi jawab: Data lagbhag sorted ho"
    ]
+  },
+  {
+   "q": [
+    "Which part is always sorted?",
+    "Kaunsa hissa hamesha sorted rehta hai?"
+   ],
+   "o": [
+    [
+     "The left",
+     "Baayan"
+    ],
+    [
+     "The right",
+     "Daayan"
+    ],
+    [
+     "None",
+     "Koi nahi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The left",
+    "Sahi jawab: Baayan"
+   ]
+  },
+  {
+   "q": [
+    "Time on already sorted data?",
+    "Pehle se sorted data par time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n log n)",
+     "O(n log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
+   ]
   }
  ],
  "b4-ch16": [
@@ -38899,6 +39958,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: O(n log n)",
     "Sahi jawab: O(n log n)"
+   ]
+  },
+  {
+   "q": [
+    "Merge needs the two parts to be...",
+    "Merge ke liye dono hisse kaise hone chahiye?"
+   ],
+   "o": [
+    [
+     "Sorted",
+     "Sorted"
+    ],
+    [
+     "Equal",
+     "Barabar"
+    ],
+    [
+     "Empty",
+     "Khali"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Sorted",
+    "Sahi jawab: Sorted"
+   ]
+  },
+  {
+   "q": [
+    "The idea of splitting, solving and joining is called...",
+    "Todo, hal karo, jodo: is idea ka naam?"
+   ],
+   "o": [
+    [
+     "Divide and conquer",
+     "Divide and conquer"
+    ],
+    [
+     "Greedy",
+     "Greedy"
+    ],
+    [
+     "Hashing",
+     "Hashing"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Divide and conquer",
+    "Sahi jawab: Divide and conquer"
    ]
   }
  ],
@@ -38927,6 +40036,56 @@ Object.assign(window.QUIZ, {
     "Answer: In its final place",
     "Sahi jawab: Apni final jagah par"
    ]
+  },
+  {
+   "q": [
+    "Average time of quick sort?",
+    "Quick sort ka average time?"
+   ],
+   "o": [
+    [
+     "O(n log n)",
+     "O(n log n)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n log n)",
+    "Sahi jawab: O(n log n)"
+   ]
+  },
+  {
+   "q": [
+    "Already sorted data with the last item as pivot gives...",
+    "Sorted data aur aakhri item pivot ho to?"
+   ],
+   "o": [
+    [
+     "The slow case, O(n²)",
+     "Dheema case, O(n²)"
+    ],
+    [
+     "The fastest case",
+     "Sabse tez case"
+    ],
+    [
+     "An error always",
+     "Hamesha error"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The slow case, O(n²)",
+    "Sahi jawab: Dheema case, O(n²)"
+   ]
   }
  ],
  "b4-ch18": [
@@ -38953,6 +40112,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: The range of values is small",
     "Sahi jawab: Values ki range chhoti ho"
+   ]
+  },
+  {
+   "q": [
+    "Does counting sort compare two items?",
+    "Counting sort do items compare karta hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only once",
+     "Sirf ek baar"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "What is a bad input for it?",
+    "Iske liye bura input kaunsa?"
+   ],
+   "o": [
+    [
+     "Few numbers with a huge range",
+     "Thode number par bahut badi range"
+    ],
+    [
+     "Many repeated small numbers",
+     "Bahut saare chhote repeat number"
+    ],
+    [
+     "Sorted small numbers",
+     "Sorted chhote number"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Few numbers with a huge range",
+    "Sahi jawab: Thode number par bahut badi range"
    ]
   }
  ],
@@ -38981,6 +40190,56 @@ Object.assign(window.QUIZ, {
     "Answer: The biggest",
     "Sahi jawab: Sabse bada"
    ]
+  },
+  {
+   "q": [
+    "Time of heap sort?",
+    "Heap sort ka time?"
+   ],
+   "o": [
+    [
+     "O(n log n)",
+     "O(n log n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n log n)",
+    "Sahi jawab: O(n log n)"
+   ]
+  },
+  {
+   "q": [
+    "Where does the biggest go after the first swap?",
+    "Pehle swap ke baad sabse bada kahan jata hai?"
+   ],
+   "o": [
+    [
+     "To the end",
+     "Aakhir mein"
+    ],
+    [
+     "To the start",
+     "Shuru mein"
+    ],
+    [
+     "To the middle",
+     "Beech mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: To the end",
+    "Sahi jawab: Aakhir mein"
+   ]
   }
  ],
  "b4-ch20": [
@@ -39007,6 +40266,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Walk from the head",
     "Sahi jawab: Head se chalkar"
+   ]
+  },
+  {
+   "q": [
+    "What does each node hold?",
+    "Har node mein kya hota hai?"
+   ],
+   "o": [
+    [
+     "A value and the next address",
+     "Value aur agle ka address"
+    ],
+    [
+     "Only a value",
+     "Sirf value"
+    ],
+    [
+     "An index number",
+     "Index number"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: A value and the next address",
+    "Sahi jawab: Value aur agle ka address"
+   ]
+  },
+  {
+   "q": [
+    "Adding at the head takes...",
+    "Head par jodne mein kitna time?"
+   ],
+   "o": [
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(1)",
+    "Sahi jawab: O(1)"
    ]
   }
  ],
@@ -39035,6 +40344,56 @@ Object.assign(window.QUIZ, {
     "Answer: prev",
     "Sahi jawab: prev"
    ]
+  },
+  {
+   "q": [
+    "Why save nxt before turning the arrow?",
+    "Teer ghumane se pehle nxt kyun bachate hain?"
+   ],
+   "o": [
+    [
+     "Or the rest of the list is lost",
+     "Warna baaki list kho jati hai"
+    ],
+    [
+     "To count nodes",
+     "Node ginne ke liye"
+    ],
+    [
+     "To sort",
+     "Sort karne ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Or the rest of the list is lost",
+    "Sahi jawab: Warna baaki list kho jati hai"
+   ]
+  },
+  {
+   "q": [
+    "Extra memory used by this method?",
+    "Is tareeke mein extra memory?"
+   ],
+   "o": [
+    [
+     "O(1)",
+     "O(1)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(1)",
+    "Sahi jawab: O(1)"
+   ]
   }
  ],
  "b4-ch22": [
@@ -39061,6 +40420,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: The list has a loop",
     "Sahi jawab: List mein chakkar hai"
+   ]
+  },
+  {
+   "q": [
+    "The list ends in None. Can slow and fast meet again?",
+    "List None par khatam hoti hai. Kya slow aur fast dobara milenge?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only if long",
+     "Sirf lambi ho to"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "How many steps does fast take each turn?",
+    "fast har chakkar kitne kadam chalta hai?"
+   ],
+   "o": [
+    [
+     "2",
+     "2"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "3",
+     "3"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 2",
+    "Sahi jawab: 2"
    ]
   }
  ],
@@ -39089,6 +40498,56 @@ Object.assign(window.QUIZ, {
     "Answer: 3",
     "Sahi jawab: 3"
    ]
+  },
+  {
+   "q": [
+    "Which one works like a stack?",
+    "Stack ki tarah kaun kaam karta hai?"
+   ],
+   "o": [
+    [
+     "A pile of plates",
+     "Plates ka dher"
+    ],
+    [
+     "A ticket line",
+     "Ticket ki line"
+    ],
+    [
+     "A phone book",
+     "Phone book"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: A pile of plates",
+    "Sahi jawab: Plates ka dher"
+   ]
+  },
+  {
+   "q": [
+    "What does peek do?",
+    "peek kya karta hai?"
+   ],
+   "o": [
+    [
+     "Looks at the top, removes nothing",
+     "Upar wala dekhta hai, hatata nahi"
+    ],
+    [
+     "Removes the top",
+     "Upar wala hatata hai"
+    ],
+    [
+     "Empties the stack",
+     "Stack khali karta hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Looks at the top, removes nothing",
+    "Sahi jawab: Upar wala dekhta hai, hatata nahi"
+   ]
   }
  ],
  "b4-ch24": [
@@ -39115,6 +40574,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: No",
     "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "The first letter is \")\". What happens?",
+    "Pehla hi akshar \")\" hai. Kya hoga?"
+   ],
+   "o": [
+    [
+     "Wrong at once",
+     "Turant galat"
+    ],
+    [
+     "It is pushed",
+     "Push ho jayega"
+    ],
+    [
+     "It is skipped",
+     "Chhod diya jayega"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Wrong at once",
+    "Sahi jawab: Turant galat"
+   ]
+  },
+  {
+   "q": [
+    "Which structure does the check use?",
+    "Yeh jaanch kaunsa structure use karti hai?"
+   ],
+   "o": [
+    [
+     "Stack",
+     "Stack"
+    ],
+    [
+     "Queue",
+     "Queue"
+    ],
+    [
+     "Tree",
+     "Tree"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Stack",
+    "Sahi jawab: Stack"
    ]
   }
  ],
@@ -39143,6 +40652,56 @@ Object.assign(window.QUIZ, {
     "Answer: FIFO",
     "Sahi jawab: FIFO"
    ]
+  },
+  {
+   "q": [
+    "Which one works like a queue?",
+    "Queue ki tarah kaun kaam karta hai?"
+   ],
+   "o": [
+    [
+     "A ticket line",
+     "Ticket ki line"
+    ],
+    [
+     "A pile of plates",
+     "Plates ka dher"
+    ],
+    [
+     "Undo",
+     "Undo"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: A ticket line",
+    "Sahi jawab: Ticket ki line"
+   ]
+  },
+  {
+   "q": [
+    "Which Python method takes from the front of a deque?",
+    "deque ke aage se nikalne wala method?"
+   ],
+   "o": [
+    [
+     "popleft()",
+     "popleft()"
+    ],
+    [
+     "pop()",
+     "pop()"
+    ],
+    [
+     "append()",
+     "append()"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: popleft()",
+    "Sahi jawab: popleft()"
+   ]
   }
  ],
  "b4-ch26": [
@@ -39169,6 +40728,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 0",
     "Sahi jawab: 0"
+   ]
+  },
+  {
+   "q": [
+    "When is the queue full?",
+    "Queue kab bhari hoti hai?"
+   ],
+   "o": [
+    [
+     "count == size",
+     "count == size"
+    ],
+    [
+     "head == 0",
+     "head == 0"
+    ],
+    [
+     "count == 0",
+     "count == 0"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: count == size",
+    "Sahi jawab: count == size"
+   ]
+  },
+  {
+   "q": [
+    "What is the benefit of wrapping around?",
+    "Ghoom kar shuru mein aane ka fayda?"
+   ],
+   "o": [
+    [
+     "Freed places are used again",
+     "Khali jagah dobara kaam aati hai"
+    ],
+    [
+     "It sorts the data",
+     "Data sort ho jata hai"
+    ],
+    [
+     "The array grows",
+     "Array badi hoti hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Freed places are used again",
+    "Sahi jawab: Khali jagah dobara kaam aati hai"
    ]
   }
  ],
@@ -39197,6 +40806,56 @@ Object.assign(window.QUIZ, {
     "Answer: 3",
     "Sahi jawab: 3"
    ]
+  },
+  {
+   "q": [
+    "What does -1 in the answer mean?",
+    "Jawab mein -1 ka matlab?"
+   ],
+   "o": [
+    [
+     "No bigger number to the right",
+     "Daayen koi bada number nahi"
+    ],
+    [
+     "An error",
+     "Error"
+    ],
+    [
+     "The smallest number",
+     "Sabse chhota number"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No bigger number to the right",
+    "Sahi jawab: Daayen koi bada number nahi"
+   ]
+  },
+  {
+   "q": [
+    "Total time of this method?",
+    "Is tareeke ka kul time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(log n)",
+     "O(log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
+   ]
   }
  ],
  "b4-ch28": [
@@ -39223,6 +40882,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: To stop the recursion",
     "Sahi jawab: Recursion rokna"
+   ]
+  },
+  {
+   "q": [
+    "No base case. What happens?",
+    "Base case nahi hai. Kya hoga?"
+   ],
+   "o": [
+    [
+     "It calls until an error",
+     "Error aane tak bulata rahega"
+    ],
+    [
+     "It returns 0",
+     "0 lautayega"
+    ],
+    [
+     "It runs once",
+     "Ek baar chalega"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: It calls until an error",
+    "Sahi jawab: Error aane tak bulata rahega"
+   ]
+  },
+  {
+   "q": [
+    "Which call finishes first?",
+    "Sabse pehle kaunsi call poori hoti hai?"
+   ],
+   "o": [
+    [
+     "The last one made",
+     "Jo sabse aakhir mein bani"
+    ],
+    [
+     "The first one made",
+     "Jo sabse pehle bani"
+    ],
+    [
+     "All together",
+     "Sab ek saath"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The last one made",
+    "Sahi jawab: Jo sabse aakhir mein bani"
    ]
   }
  ],
@@ -39251,6 +40960,56 @@ Object.assign(window.QUIZ, {
     "Answer: 7",
     "Sahi jawab: 7"
    ]
+  },
+  {
+   "q": [
+    "Can a big disc sit on a small one?",
+    "Bada disc chhote par rakh sakte hain?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only at the end",
+     "Sirf aakhir mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "Add one disc. The moves become about...",
+    "Ek disc badhao. Chaalein lagbhag?"
+   ],
+   "o": [
+    [
+     "Double",
+     "Dugni"
+    ],
+    [
+     "One more",
+     "Ek zyada"
+    ],
+    [
+     "Same",
+     "Utni hi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Double",
+    "Sahi jawab: Dugni"
+   ]
   }
  ],
  "b4-ch30": [
@@ -39277,6 +41036,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Takes back a wrong move",
     "Sahi jawab: Galat chaal wapas leta hai"
+   ]
+  },
+  {
+   "q": [
+    "No safe column in this row. What now?",
+    "Is row mein koi safe column nahi. Ab?"
+   ],
+   "o": [
+    [
+     "Go back and move the previous queen",
+     "Peeche jao, pichhli rani hatao"
+    ],
+    [
+     "Put it anyway",
+     "Phir bhi rakh do"
+    ],
+    [
+     "Skip the row",
+     "Row chhod do"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Go back and move the previous queen",
+    "Sahi jawab: Peeche jao, pichhli rani hatao"
+   ]
+  },
+  {
+   "q": [
+    "Can two queens share a diagonal?",
+    "Do raniyan ek tirchi line par ho sakti hain?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only in the corner",
+     "Sirf kone mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ],
@@ -39305,6 +41114,56 @@ Object.assign(window.QUIZ, {
     "Answer: 16",
     "Sahi jawab: 16"
    ]
+  },
+  {
+   "q": [
+    "How many choices per element?",
+    "Har element ke liye kitne raaste?"
+   ],
+   "o": [
+    [
+     "2",
+     "2"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "3",
+     "3"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 2",
+    "Sahi jawab: 2"
+   ]
+  },
+  {
+   "q": [
+    "How many subsets does an empty list have?",
+    "Khali list ke kitne subsets?"
+   ],
+   "o": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "2",
+     "2"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 1",
+    "Sahi jawab: 1"
+   ]
   }
  ],
  "b4-ch32": [
@@ -39331,6 +41190,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: After left, before right",
     "Sahi jawab: Baayein ke baad, daayein se pehle"
+   ]
+  },
+  {
+   "q": [
+    "Which order visits the root first?",
+    "Kis order mein root sabse pehle aata hai?"
+   ],
+   "o": [
+    [
+     "Preorder",
+     "Preorder"
+    ],
+    [
+     "Inorder",
+     "Inorder"
+    ],
+    [
+     "Postorder",
+     "Postorder"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Preorder",
+    "Sahi jawab: Preorder"
+   ]
+  },
+  {
+   "q": [
+    "Which order visits the root last?",
+    "Kis order mein root sabse aakhir mein?"
+   ],
+   "o": [
+    [
+     "Postorder",
+     "Postorder"
+    ],
+    [
+     "Preorder",
+     "Preorder"
+    ],
+    [
+     "Inorder",
+     "Inorder"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Postorder",
+    "Sahi jawab: Postorder"
    ]
   }
  ],
@@ -39359,6 +41268,56 @@ Object.assign(window.QUIZ, {
     "Answer: Queue",
     "Sahi jawab: Queue"
    ]
+  },
+  {
+   "q": [
+    "Another name for level order?",
+    "Level order ka doosra naam?"
+   ],
+   "o": [
+    [
+     "BFS",
+     "BFS"
+    ],
+    [
+     "DFS",
+     "DFS"
+    ],
+    [
+     "Heap sort",
+     "Heap sort"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: BFS",
+    "Sahi jawab: BFS"
+   ]
+  },
+  {
+   "q": [
+    "Which is visited first?",
+    "Pehle kaun dekha jata hai?"
+   ],
+   "o": [
+    [
+     "The root",
+     "Root"
+    ],
+    [
+     "The leftmost leaf",
+     "Sabse baayan patta"
+    ],
+    [
+     "The last leaf",
+     "Aakhri patta"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The root",
+    "Sahi jawab: Root"
+   ]
   }
  ],
  "b4-ch34": [
@@ -39385,6 +41344,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Left",
     "Sahi jawab: Baayein"
+   ]
+  },
+  {
+   "q": [
+    "Which walk gives sorted order?",
+    "Kis walk se sorted list milti hai?"
+   ],
+   "o": [
+    [
+     "Inorder",
+     "Inorder"
+    ],
+    [
+     "Preorder",
+     "Preorder"
+    ],
+    [
+     "Postorder",
+     "Postorder"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Inorder",
+    "Sahi jawab: Inorder"
+   ]
+  },
+  {
+   "q": [
+    "Insert 1, 2, 3, 4, 5 into an empty BST. It looks like...",
+    "Khali BST mein 1, 2, 3, 4, 5 daalo. Kaisa dikhega?"
+   ],
+   "o": [
+    [
+     "A straight line",
+     "Seedhi line"
+    ],
+    [
+     "A balanced tree",
+     "Santulit tree"
+    ],
+    [
+     "A circle",
+     "Gola"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: A straight line",
+    "Sahi jawab: Seedhi line"
    ]
   }
  ],
@@ -39413,6 +41422,56 @@ Object.assign(window.QUIZ, {
     "Answer: 20",
     "Sahi jawab: 20"
    ]
+  },
+  {
+   "q": [
+    "Why keep a tree balanced?",
+    "Tree santulit kyun rakhte hain?"
+   ],
+   "o": [
+    [
+     "So search stays O(log n)",
+     "Taaki search O(log n) rahe"
+    ],
+    [
+     "To use less memory",
+     "Kam memory ke liye"
+    ],
+    [
+     "To allow repeats",
+     "Repeat ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: So search stays O(log n)",
+    "Sahi jawab: Taaki search O(log n) rahe"
+   ]
+  },
+  {
+   "q": [
+    "What fixes an unbalanced node?",
+    "Bigde node ko kya theek karta hai?"
+   ],
+   "o": [
+    [
+     "Rotation",
+     "Rotation"
+    ],
+    [
+     "Hashing",
+     "Hashing"
+    ],
+    [
+     "Sorting",
+     "Sorting"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Rotation",
+    "Sahi jawab: Rotation"
+   ]
   }
  ],
  "b4-ch36": [
@@ -39439,6 +41498,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: The smallest",
     "Sahi jawab: Sabse chhota"
+   ]
+  },
+  {
+   "q": [
+    "Time to push into a heap of n items?",
+    "n items ke heap mein push ka time?"
+   ],
+   "o": [
+    [
+     "O(log n)",
+     "O(log n)"
+    ],
+    [
+     "O(1) always",
+     "O(1) always"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(log n)",
+    "Sahi jawab: O(log n)"
+   ]
+  },
+  {
+   "q": [
+    "Which job suits a heap?",
+    "Heap kis kaam ke liye achha?"
+   ],
+   "o": [
+    [
+     "Serving the most urgent first",
+     "Sabse zaroori ko pehle dena"
+    ],
+    [
+     "Finding any word",
+     "Koi bhi shabd dhundhna"
+    ],
+    [
+     "Reversing a list",
+     "List ulti karna"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Serving the most urgent first",
+    "Sahi jawab: Sabse zaroori ko pehle dena"
    ]
   }
  ],
@@ -39467,6 +41576,56 @@ Object.assign(window.QUIZ, {
     "Answer: 2",
     "Sahi jawab: 2"
    ]
+  },
+  {
+   "q": [
+    "What is the end mark for?",
+    "End mark kis liye hai?"
+   ],
+   "o": [
+    [
+     "To show a full word ends here",
+     "Yahan poora shabd khatam hota hai"
+    ],
+    [
+     "To delete the word",
+     "Shabd mitane ke liye"
+    ],
+    [
+     "To count letters",
+     "Akshar ginne ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: To show a full word ends here",
+    "Sahi jawab: Yahan poora shabd khatam hota hai"
+   ]
+  },
+  {
+   "q": [
+    "Search time depends mostly on...",
+    "Search ka time mukhya roop se kis par?"
+   ],
+   "o": [
+    [
+     "The word's length",
+     "Shabd ki lambai"
+    ],
+    [
+     "The number of words",
+     "Shabdon ki ginti"
+    ],
+    [
+     "The alphabet order",
+     "Akshar ke kram"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The word's length",
+    "Sahi jawab: Shabd ki lambai"
+   ]
   }
  ],
  "b4-ch38": [
@@ -39493,6 +41652,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Those from the leaf to the root",
     "Sahi jawab: Leaf se root tak wale"
+   ]
+  },
+  {
+   "q": [
+    "What does an upper node hold here?",
+    "Yahan upar wale node mein kya hai?"
+   ],
+   "o": [
+    [
+     "Sum of its children",
+     "Bachchon ka jod"
+    ],
+    [
+     "Its index",
+     "Uska index"
+    ],
+    [
+     "The first value only",
+     "Sirf pehli value"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Sum of its children",
+    "Sahi jawab: Bachchon ka jod"
+   ]
+  },
+  {
+   "q": [
+    "Time of one update?",
+    "Ek update ka time?"
+   ],
+   "o": [
+    [
+     "O(log n)",
+     "O(log n)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(log n)",
+    "Sahi jawab: O(log n)"
    ]
   }
  ],
@@ -39521,6 +41730,56 @@ Object.assign(window.QUIZ, {
     "Answer: 2",
     "Sahi jawab: 2"
    ]
+  },
+  {
+   "q": [
+    "Where does a Fenwick index start?",
+    "Fenwick ka index kahan se shuru?"
+   ],
+   "o": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "-1"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 1",
+    "Sahi jawab: 1"
+   ]
+  },
+  {
+   "q": [
+    "How do you move during an update?",
+    "Update mein kaise badhte hain?"
+   ],
+   "o": [
+    [
+     "i += i &amp; -i",
+     "i += i &amp; -i"
+    ],
+    [
+     "i -= i &amp; -i",
+     "i -= i &amp; -i"
+    ],
+    [
+     "i += 1",
+     "i += 1"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: i += i &amp; -i",
+    "Sahi jawab: i += i &amp; -i"
+   ]
   }
  ],
  "b4-ch40": [
@@ -39547,6 +41806,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Undirected",
     "Sahi jawab: Undirected"
+   ]
+  },
+  {
+   "q": [
+    "Road lengths on a map are stored as...",
+    "Map par sadak ki lambai kya hai?"
+   ],
+   "o": [
+    [
+     "Weights",
+     "Weight"
+    ],
+    [
+     "Nodes",
+     "Node"
+    ],
+    [
+     "Loops",
+     "Loop"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Weights",
+    "Sahi jawab: Weight"
+   ]
+  },
+  {
+   "q": [
+    "Following someone online is usually a...",
+    "Online kisi ko follow karna aam taur par?"
+   ],
+   "o": [
+    [
+     "Directed edge",
+     "Teer wali edge"
+    ],
+    [
+     "Undirected edge",
+     "Bina teer wali edge"
+    ],
+    [
+     "Node",
+     "Node"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Directed edge",
+    "Sahi jawab: Teer wali edge"
    ]
   }
  ],
@@ -39575,6 +41884,56 @@ Object.assign(window.QUIZ, {
     "Answer: Queue",
     "Sahi jawab: Queue"
    ]
+  },
+  {
+   "q": [
+    "Why keep a visited set?",
+    "visited set kyun rakhte hain?"
+   ],
+   "o": [
+    [
+     "So no node is done twice",
+     "Taaki koi node do baar na ho"
+    ],
+    [
+     "To sort nodes",
+     "Node sort karne ke liye"
+    ],
+    [
+     "To store weights",
+     "Weight rakhne ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: So no node is done twice",
+    "Sahi jawab: Taaki koi node do baar na ho"
+   ]
+  },
+  {
+   "q": [
+    "BFS visits which first?",
+    "BFS pehle kise dekhta hai?"
+   ],
+   "o": [
+    [
+     "Nearer nodes",
+     "Paas wale node"
+    ],
+    [
+     "Farthest nodes",
+     "Sabse door wale"
+    ],
+    [
+     "Random nodes",
+     "Koi bhi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Nearer nodes",
+    "Sahi jawab: Paas wale node"
+   ]
   }
  ],
  "b4-ch42": [
@@ -39601,6 +41960,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Goes deep",
     "Sahi jawab: Gehraai mein jaata hai"
+   ]
+  },
+  {
+   "q": [
+    "Which structure can replace recursion here?",
+    "Yahan recursion ki jagah kya use ho sakta hai?"
+   ],
+   "o": [
+    [
+     "Stack",
+     "Stack"
+    ],
+    [
+     "Queue",
+     "Queue"
+    ],
+    [
+     "Heap",
+     "Heap"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Stack",
+    "Sahi jawab: Stack"
+   ]
+  },
+  {
+   "q": [
+    "Does BFS or DFS promise the shortest path without weights?",
+    "Bina weight ke sabse chhota raasta kaun pakka deta hai?"
+   ],
+   "o": [
+    [
+     "BFS",
+     "BFS"
+    ],
+    [
+     "DFS",
+     "DFS"
+    ],
+    [
+     "Neither",
+     "Koi nahi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: BFS",
+    "Sahi jawab: BFS"
    ]
   }
  ],
@@ -39629,6 +42038,56 @@ Object.assign(window.QUIZ, {
     "Answer: The one with indegree 0",
     "Sahi jawab: Jiski indegree 0"
    ]
+  },
+  {
+   "q": [
+    "Can a graph with a loop be sorted this way?",
+    "Loop wale graph ka topological sort ho sakta hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only small ones",
+     "Sirf chhote ka"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "A real use of topological sort?",
+    "Iska asli upyog?"
+   ],
+   "o": [
+    [
+     "Ordering tasks that depend on each other",
+     "Ek doosre par tike kaam ka kram"
+    ],
+    [
+     "Finding a word",
+     "Shabd dhundhna"
+    ],
+    [
+     "Adding numbers",
+     "Number jodna"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Ordering tasks that depend on each other",
+    "Sahi jawab: Ek doosre par tike kaam ka kram"
+   ]
   }
  ],
  "b4-ch44": [
@@ -39655,6 +42114,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Smallest distance",
     "Sahi jawab: Sabse kam doori wala"
+   ]
+  },
+  {
+   "q": [
+    "Which edges break Dijkstra?",
+    "Kaunsi edges par Dijkstra fail hota hai?"
+   ],
+   "o": [
+    [
+     "Negative ones",
+     "Minus wali"
+    ],
+    [
+     "Big ones",
+     "Badi wali"
+    ],
+    [
+     "Equal ones",
+     "Barabar wali"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Negative ones",
+    "Sahi jawab: Minus wali"
+   ]
+  },
+  {
+   "q": [
+    "Which structure gives the nearest node quickly?",
+    "Sabse paas wala node jaldi kaun deta hai?"
+   ],
+   "o": [
+    [
+     "Min heap",
+     "Min heap"
+    ],
+    [
+     "Stack",
+     "Stack"
+    ],
+    [
+     "Trie",
+     "Trie"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Min heap",
+    "Sahi jawab: Min heap"
    ]
   }
  ],
@@ -39683,6 +42192,56 @@ Object.assign(window.QUIZ, {
     "Answer: V - 1",
     "Sahi jawab: V - 1"
    ]
+  },
+  {
+   "q": [
+    "Something still gets cheaper after V-1 rounds. It means...",
+    "V-1 round ke baad bhi sasta ho raha hai. Matlab?"
+   ],
+   "o": [
+    [
+     "A negative cycle",
+     "Negative cycle"
+    ],
+    [
+     "Too few nodes",
+     "Node kam hain"
+    ],
+    [
+     "The answer is ready",
+     "Jawab taiyaar hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: A negative cycle",
+    "Sahi jawab: Negative cycle"
+   ]
+  },
+  {
+   "q": [
+    "Compared with Dijkstra, Bellman-Ford is...",
+    "Dijkstra ke mukable Bellman-Ford?"
+   ],
+   "o": [
+    [
+     "Slower but handles minus costs",
+     "Dheema, par minus cost sambhalta hai"
+    ],
+    [
+     "Faster in all cases",
+     "Har haal mein tez"
+    ],
+    [
+     "Only for trees",
+     "Sirf tree ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Slower but handles minus costs",
+    "Sahi jawab: Dheema, par minus cost sambhalta hai"
+   ]
   }
  ],
  "b4-ch46": [
@@ -39709,6 +42268,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: k (the middle node)",
     "Sahi jawab: k (beech ka node)"
+   ]
+  },
+  {
+   "q": [
+    "Time of Floyd-Warshall with V nodes?",
+    "V nodes par Floyd-Warshall ka time?"
+   ],
+   "o": [
+    [
+     "O(V³)",
+     "O(V³)"
+    ],
+    [
+     "O(V)",
+     "O(V)"
+    ],
+    [
+     "O(log V)",
+     "O(log V)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(V³)",
+    "Sahi jawab: O(V³)"
+   ]
+  },
+  {
+   "q": [
+    "What does it find?",
+    "Yeh kya nikalta hai?"
+   ],
+   "o": [
+    [
+     "Shortest paths between all pairs",
+     "Har jodi ke beech sabse chhota raasta"
+    ],
+    [
+     "A spanning tree",
+     "Spanning tree"
+    ],
+    [
+     "A sorted order",
+     "Sorted kram"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Shortest paths between all pairs",
+    "Sahi jawab: Har jodi ke beech sabse chhota raasta"
    ]
   }
  ],
@@ -39737,6 +42346,56 @@ Object.assign(window.QUIZ, {
     "Answer: Both have the same find",
     "Sahi jawab: Dono ka find same"
    ]
+  },
+  {
+   "q": [
+    "What does find return?",
+    "find kya lautata hai?"
+   ],
+   "o": [
+    [
+     "The group's leader",
+     "Group ka leader"
+    ],
+    [
+     "The group's size",
+     "Group ka size"
+    ],
+    [
+     "The last member",
+     "Aakhri member"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The group's leader",
+    "Sahi jawab: Group ka leader"
+   ]
+  },
+  {
+   "q": [
+    "Why shorten the path in find?",
+    "find mein raasta chhota kyun karte hain?"
+   ],
+   "o": [
+    [
+     "The next find is faster",
+     "Agla find tez hota hai"
+    ],
+    [
+     "To split the group",
+     "Group todne ke liye"
+    ],
+    [
+     "To sort members",
+     "Members sort karne ke liye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The next find is faster",
+    "Sahi jawab: Agla find tez hota hai"
+   ]
   }
  ],
  "b4-ch48": [
@@ -39763,6 +42422,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 5",
     "Sahi jawab: 5"
+   ]
+  },
+  {
+   "q": [
+    "What is done first?",
+    "Sabse pehle kya karte hain?"
+   ],
+   "o": [
+    [
+     "Sort edges by cost",
+     "Edges ko kharch se sort karo"
+    ],
+    [
+     "Pick the costliest",
+     "Sabse mehnga chuno"
+    ],
+    [
+     "Run BFS",
+     "BFS chalao"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Sort edges by cost",
+    "Sahi jawab: Edges ko kharch se sort karo"
+   ]
+  },
+  {
+   "q": [
+    "Can a spanning tree have a loop?",
+    "Spanning tree mein loop ho sakta hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only one",
+     "Sirf ek"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ],
@@ -39791,6 +42500,56 @@ Object.assign(window.QUIZ, {
     "Answer: A minimum spanning tree",
     "Sahi jawab: Minimum spanning tree"
    ]
+  },
+  {
+   "q": [
+    "Prim only considers edges that...",
+    "Prim sirf kin edges ko dekhta hai?"
+   ],
+   "o": [
+    [
+     "Go from inside to outside",
+     "Andar se bahar jati hain"
+    ],
+    [
+     "Are inside the tree",
+     "Tree ke andar hain"
+    ],
+    [
+     "Are the costliest",
+     "Sabse mehngi hain"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Go from inside to outside",
+    "Sahi jawab: Andar se bahar jati hain"
+   ]
+  },
+  {
+   "q": [
+    "How does Prim differ from Kruskal?",
+    "Prim, Kruskal se kaise alag?"
+   ],
+   "o": [
+    [
+     "It grows one connected tree",
+     "Ek hi juda hua tree badhata hai"
+    ],
+    [
+     "It gives a costlier tree",
+     "Mehnga tree deta hai"
+    ],
+    [
+     "It needs no weights",
+     "Weight nahi chahiye"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: It grows one connected tree",
+    "Sahi jawab: Ek hi juda hua tree badhata hai"
+   ]
   }
  ],
  "b4-ch50": [
@@ -39817,6 +42576,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: By end time",
     "Sahi jawab: Khatam hone ke time"
+   ]
+  },
+  {
+   "q": [
+    "Why pick the show that ends first?",
+    "Jo pehle khatam ho use kyun chunte hain?"
+   ],
+   "o": [
+    [
+     "It leaves the most time for others",
+     "Baakiyon ke liye sabse zyada samay bachta hai"
+    ],
+    [
+     "It is the shortest always",
+     "Woh hamesha sabse chhota hota hai"
+    ],
+    [
+     "It starts first always",
+     "Woh hamesha pehle shuru hota hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: It leaves the most time for others",
+    "Sahi jawab: Baakiyon ke liye sabse zyada samay bachta hai"
+   ]
+  },
+  {
+   "q": [
+    "Does greedy give the best answer for every problem?",
+    "Kya greedy har sawaal ka best jawab deta hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only with sorting",
+     "Sirf sorting ke saath"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ],
@@ -39845,6 +42654,56 @@ Object.assign(window.QUIZ, {
     "Answer: A short one",
     "Sahi jawab: Chhota"
    ]
+  },
+  {
+   "q": [
+    "Which structure finds the two smallest?",
+    "Do sabse chhote kaun dhundhta hai?"
+   ],
+   "o": [
+    [
+     "Min heap",
+     "Min heap"
+    ],
+    [
+     "Stack",
+     "Stack"
+    ],
+    [
+     "Queue",
+     "Queue"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Min heap",
+    "Sahi jawab: Min heap"
+   ]
+  },
+  {
+   "q": [
+    "Can one letter's code be the start of another's?",
+    "Ek akshar ka code doosre ki shuruaat ho sakta hai?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only for vowels",
+     "Sirf vowels mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
   }
  ],
  "b4-ch52": [
@@ -39871,6 +42730,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Work it out once, remember it",
     "Sahi jawab: Ek baar nikalo, yaad rakho"
+   ]
+  },
+  {
+   "q": [
+    "Time of fib with a table?",
+    "Table wale fib ka time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(2ⁿ)",
+     "O(2ⁿ)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
+   ]
+  },
+  {
+   "q": [
+    "Plain recursion is slow because...",
+    "Seedhi recursion dheemi kyun?"
+   ],
+   "o": [
+    [
+     "It repeats the same work",
+     "Wahi kaam baar baar karti hai"
+    ],
+    [
+     "It uses numbers",
+     "Number use karti hai"
+    ],
+    [
+     "It sorts",
+     "Sort karti hai"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: It repeats the same work",
+    "Sahi jawab: Wahi kaam baar baar karti hai"
    ]
   }
  ],
@@ -39899,6 +42808,56 @@ Object.assign(window.QUIZ, {
     "Answer: -1",
     "Sahi jawab: -1"
    ]
+  },
+  {
+   "q": [
+    "All numbers are positive. The answer is...",
+    "Saare number positive hain. Jawab?"
+   ],
+   "o": [
+    [
+     "The sum of all",
+     "Sabka jod"
+    ],
+    [
+     "The biggest one",
+     "Sabse bada"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The sum of all",
+    "Sahi jawab: Sabka jod"
+   ]
+  },
+  {
+   "q": [
+    "Time of Kadane?",
+    "Kadane ka time?"
+   ],
+   "o": [
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n log n)",
+     "O(n log n)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n)",
+    "Sahi jawab: O(n)"
+   ]
   }
  ],
  "b4-ch54": [
@@ -39925,6 +42884,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 2",
     "Sahi jawab: 2"
+   ]
+  },
+  {
+   "q": [
+    "What is dp[0]?",
+    "dp[0] kya hai?"
+   ],
+   "o": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "1",
+     "1"
+    ],
+    [
+     "Infinity",
+     "Anant"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 0",
+    "Sahi jawab: 0"
+   ]
+  },
+  {
+   "q": [
+    "Coins only 5. Can you make 3 rupees?",
+    "Sirf 5 ka sikka hai. 3 rupaye ban sakte hain?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "With 1 coin",
+     "1 sikke se"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ],
@@ -39953,6 +42962,56 @@ Object.assign(window.QUIZ, {
     "Answer: Take a thing fully or not at all",
     "Sahi jawab: Cheez poori lo ya mat lo"
    ]
+  },
+  {
+   "q": [
+    "A thing is heavier than the bag. What do we copy?",
+    "Cheez basta se bhari hai. Kya copy karte hain?"
+   ],
+   "o": [
+    [
+     "The box above",
+     "Upar wala dibba"
+    ],
+    [
+     "Zero",
+     "Zero"
+    ],
+    [
+     "The thing's joy",
+     "Cheez ki khushi"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The box above",
+    "Sahi jawab: Upar wala dibba"
+   ]
+  },
+  {
+   "q": [
+    "Can you take half of a thing here?",
+    "Yahan aadhi cheez le sakte hain?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only the last",
+     "Sirf aakhri"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
   }
  ],
  "b4-ch56": [
@@ -39979,6 +43038,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 2",
     "Sahi jawab: 2"
+   ]
+  },
+  {
+   "q": [
+    "Must the letters of a subsequence be side by side?",
+    "Subsequence ke akshar saath saath hone chahiye?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only the first two",
+     "Sirf pehle do"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
+   ]
+  },
+  {
+   "q": [
+    "Must their order stay the same?",
+    "Unka kram wahi rehna chahiye?"
+   ],
+   "o": [
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Only in one word",
+     "Sirf ek shabd mein"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Yes",
+    "Sahi jawab: Haan"
    ]
   }
  ],
@@ -40007,6 +43116,56 @@ Object.assign(window.QUIZ, {
     "Answer: 1",
     "Sahi jawab: 1"
    ]
+  },
+  {
+   "q": [
+    "What does every dp box start with?",
+    "Har dp dibba kis se shuru hota hai?"
+   ],
+   "o": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "-1",
+     "-1"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 1",
+    "Sahi jawab: 1"
+   ]
+  },
+  {
+   "q": [
+    "Time of this method?",
+    "Is tareeke ka time?"
+   ],
+   "o": [
+    [
+     "O(n²)",
+     "O(n²)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(1)",
+     "O(1)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n²)",
+    "Sahi jawab: O(n²)"
+   ]
   }
  ],
  "b4-ch58": [
@@ -40033,6 +43192,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: 2",
     "Sahi jawab: 2"
+   ]
+  },
+  {
+   "q": [
+    "How many paths in a 1 × 7 grid?",
+    "1 × 7 grid mein kitne raaste?"
+   ],
+   "o": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "7",
+     "7"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: 1",
+    "Sahi jawab: 1"
+   ]
+  },
+  {
+   "q": [
+    "Which moves are allowed?",
+    "Kaunsi chaalein chal sakte hain?"
+   ],
+   "o": [
+    [
+     "Right and down",
+     "Daayen aur neeche"
+    ],
+    [
+     "Any direction",
+     "Koi bhi disha"
+    ],
+    [
+     "Only down",
+     "Sirf neeche"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Right and down",
+    "Sahi jawab: Daayen aur neeche"
    ]
   }
  ],
@@ -40061,6 +43270,56 @@ Object.assign(window.QUIZ, {
     "Answer: Shifts the pattern one step",
     "Sahi jawab: Pattern ek ghar khiskata hai"
    ]
+  },
+  {
+   "q": [
+    "The pattern is not in the text. The code returns...",
+    "Pattern text mein nahi hai. Code kya lautata hai?"
+   ],
+   "o": [
+    [
+     "-1",
+     "-1"
+    ],
+    [
+     "0",
+     "0"
+    ],
+    [
+     "None",
+     "None"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: -1",
+    "Sahi jawab: -1"
+   ]
+  },
+  {
+   "q": [
+    "Worst case time (text n, pattern m)?",
+    "Sabse bura time (text n, pattern m)?"
+   ],
+   "o": [
+    [
+     "O(n × m)",
+     "O(n × m)"
+    ],
+    [
+     "O(n)",
+     "O(n)"
+    ],
+    [
+     "O(1)",
+     "O(1)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n × m)",
+    "Sahi jawab: O(n × m)"
+   ]
   }
  ],
  "b4-ch60": [
@@ -40088,6 +43347,56 @@ Object.assign(window.QUIZ, {
     "Answer: It never goes back in the text",
     "Sahi jawab: Text mein peeche nahi jaata"
    ]
+  },
+  {
+   "q": [
+    "lps is built from...",
+    "lps kis se banti hai?"
+   ],
+   "o": [
+    [
+     "The pattern only",
+     "Sirf pattern se"
+    ],
+    [
+     "The text only",
+     "Sirf text se"
+    ],
+    [
+     "Both",
+     "Dono se"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: The pattern only",
+    "Sahi jawab: Sirf pattern se"
+   ]
+  },
+  {
+   "q": [
+    "Total time of KMP (text n, pattern m)?",
+    "KMP ka kul time (text n, pattern m)?"
+   ],
+   "o": [
+    [
+     "O(n + m)",
+     "O(n + m)"
+    ],
+    [
+     "O(n × m)",
+     "O(n × m)"
+    ],
+    [
+     "O(n²)",
+     "O(n²)"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: O(n + m)",
+    "Sahi jawab: O(n + m)"
+   ]
   }
  ],
  "b4-ch61": [
@@ -40114,6 +43423,56 @@ Object.assign(window.QUIZ, {
    "w": [
     "Answer: Check the letters",
     "Sahi jawab: Akshar milakar jaancho"
+   ]
+  },
+  {
+   "q": [
+    "Two different strings with the same hash are called...",
+    "Alag string par same hash: ise kya kehte hain?"
+   ],
+   "o": [
+    [
+     "Collision",
+     "Collision"
+    ],
+    [
+     "Rotation",
+     "Rotation"
+    ],
+    [
+     "Recursion",
+     "Recursion"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: Collision",
+    "Sahi jawab: Collision"
+   ]
+  },
+  {
+   "q": [
+    "The hashes differ. Do we check the letters?",
+    "Hash alag hain. Akshar check karenge?"
+   ],
+   "o": [
+    [
+     "No",
+     "Nahi"
+    ],
+    [
+     "Yes",
+     "Haan"
+    ],
+    [
+     "Only the first",
+     "Sirf pehla"
+    ]
+   ],
+   "a": 0,
+   "w": [
+    "Answer: No",
+    "Sahi jawab: Nahi"
    ]
   }
  ]

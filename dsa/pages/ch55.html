@@ -34,7 +34,12 @@
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Things (weight, joy): (1,1), (3,4), (4,5). Bag 5 kg. Which do you take?</span><span class="l-hi">Cheezein (wazan, khushi): (1,1), (3,4), (4,5). Basta 5 kg. Kya loge?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">(1,1) and (4,5): weight 5, joy 6. That beats (1,1) with (3,4), which gives only 5.</span><span class="l-hi">(1,1) aur (4,5): wazan 5, khushi 6. (1,1) + (3,4) se sirf 5 milti.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">Same things, bag 3 kg. Best joy?</span><span class="l-hi">Wahi cheezein, basta 3 kg. Sabse zyada khushi?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">4, take only (3,4).</span><span class="l-hi">4, sirf (3,4) lo.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="l-en"><div class="pyex" data-run="1"><div class="pyfile"><span>knapsack.py</span></div><pre class="pycode">items = [(1, 1), (3, 4), (4, 5)]          # (weight, joy)
 W = 5
 dp = [[0] * (W + 1) for _ in range(len(items) + 1)]

@@ -34,7 +34,12 @@
 <div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
 <figure class="scene" id="scA"></figure>
 
-<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Your turn</span><span class="l-hi">Ab tum karo</span></h2></div>
+<p><span class="l-en">Think first, or write it on paper. Then open the answer.</span><span class="l-hi">Pehle socho, ya kagaz par likho. Phir jawab kholo.</span></p>
+<div class="practice"><p><b>1.</b> <span class="l-en">Coins 1, 5, 6. Fewest coins for 7 rupees?</span><span class="l-hi">Sikke 1, 5, 6. 7 rupaye ke liye kam se kam?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">2 coins: 6 + 1.</span><span class="l-hi">2 sikke: 6 + 1.</span></p></details></div>
+<div class="practice"><p><b>2.</b> <span class="l-en">For 10 rupees, what goes wrong if you always take the biggest coin?</span><span class="l-hi">10 rupaye par hamesha bada sikka lene se kya galti hoti hai?</span></p><details><summary><span class="l-en">Show answer</span><span class="l-hi">Jawab dekho</span></summary><p><span class="l-en">6 + 1 + 1 + 1 + 1 is 5 coins. 5 + 5 is only 2.</span><span class="l-hi">6 + 1 + 1 + 1 + 1 = 5 sikke. 5 + 5 sirf 2.</span></p></details></div>
+
+<div class="scene-title"><span class="sn">3</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
 <div class="pyex" data-run="1"><div class="pyfile"><span>coin.py</span></div><pre class="pycode">def coins_needed(coins, amount):
     INF = float("inf")
     dp = [0] + [INF] * amount

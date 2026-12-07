@@ -66,6 +66,20 @@ for (const l of DSA.lessons) {
 }
 assert.strictEqual(missing.size, 0, "no English for:\n" + [...missing].slice(0, 60).join("\n"));
 
+// practice and extra quiz: two of each per lesson, three different options, no blank text
+const MORE = require("./more.js");
+assert.deepStrictEqual(Object.keys(MORE).sort(), [...ids].sort(), "more.js ids");
+for (const [id, m] of Object.entries(MORE)) {
+  assert(m.practice.length === 2 && m.practice.every((p) => p.length === 4 && p.every(Boolean)), id + " practice");
+  assert.strictEqual(m.quiz.length, 2, id + " extra quiz");
+  for (const [en, hi, o] of m.quiz) {
+    assert(en && hi && o.length === 3, id + " quiz shape");
+    assert.strictEqual(new Set(o.map(String)).size, 3, id + " repeated option: " + en);
+  }
+  const english = [...m.practice.flatMap((p) => [p[0], p[2]]), ...m.quiz.flatMap((q) => [q[0], ...q[2].map((o) => [o].flat()[0])])];
+  english.forEach((s) => assert(!HINGLISH.test(s.replace(/"[^"]*"/g, "")), id + " Hinglish in English: " + s));
+}
+
 // the animations must reach the right answers
 const last = (id, input) => { const l = DSA.lessons.find((x) => x.id === id); const f = l.run(input || l.input); return f[f.length - 1]; };
 for (const id of ["bubble", "selection", "insertion", "quick"]) assert.match(last(id, [5, 2, 8, 1, 9, 3]).say, /1, 2, 3, 5, 8, 9/, id);
