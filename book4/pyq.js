@@ -7,7 +7,11 @@ const PYQ = [];
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
   [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"],
-  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"], ["j23-25jan2", "JEE Main 2023, 25 January Shift 2"], ["j23-29jan1", "JEE Main 2023, 29 January Shift 1"]];
+  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"], ["j23-25jan2", "JEE Main 2023, 25 January Shift 2"], ["j23-29jan1", "JEE Main 2023, 29 January Shift 1"],
+  ["j23-29jan2", "JEE Main 2023, 29 January Shift 2"], ["j23-30jan1", "JEE Main 2023, 30 January Shift 1"],
+  ["j22-29jun1", "JEE Main 2022, 29 June Shift 1"], ["j22-29jun2", "JEE Main 2022, 29 June Shift 2"],
+  ["j23-24jan1", "JEE Main 2023, 24 January Shift 1"], ["j23-24jan2", "JEE Main 2023, 24 January Shift 2"],
+  ["j23-08apr1", "JEE Main 2023, 8 April Shift 1"], ["j23-08apr2", "JEE Main 2023, 8 April Shift 2"]];
 const paperName = id => PAPERS.find(p => p[0] === id)[1];
 // A multiple choice question (JEE): q = [en, hi], options as strings, right = 0..3, why = [[en, hi]...]
 function mcqQ(paper, no, topic, q, opts, right, why, steps, note, optsHi) {

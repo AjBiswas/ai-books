@@ -4209,7 +4209,11 @@ const PYQ = [];
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
   [2020, "ISC 2020"], [2019, "ISC 2019"], [2018, "ISC 2018"],
-  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"], ["j23-25jan2", "JEE Main 2023, 25 January Shift 2"], ["j23-29jan1", "JEE Main 2023, 29 January Shift 1"]];
+  ["j23-25jan1", "JEE Main 2023, 25 January Shift 1"], ["j23-25jan2", "JEE Main 2023, 25 January Shift 2"], ["j23-29jan1", "JEE Main 2023, 29 January Shift 1"],
+  ["j23-29jan2", "JEE Main 2023, 29 January Shift 2"], ["j23-30jan1", "JEE Main 2023, 30 January Shift 1"],
+  ["j22-29jun1", "JEE Main 2022, 29 June Shift 1"], ["j22-29jun2", "JEE Main 2022, 29 June Shift 2"],
+  ["j23-24jan1", "JEE Main 2023, 24 January Shift 1"], ["j23-24jan2", "JEE Main 2023, 24 January Shift 2"],
+  ["j23-08apr1", "JEE Main 2023, 8 April Shift 1"], ["j23-08apr2", "JEE Main 2023, 8 April Shift 2"]];
 const paperName = id => PAPERS.find(p => p[0] === id)[1];
 // A multiple choice question (JEE): q = [en, hi], options as strings, right = 0..3, why = [[en, hi]...]
 function mcqQ(paper, no, topic, q, opts, right, why, steps, note, optsHi) {
@@ -5734,6 +5738,546 @@ mcqQ(P, "28", "b-purify", ["On a 6 cm TLC plate the baseline is 0.5 cm above the
   [s("Rf = (3.5 − 0.5) / (6 − 0.5 − 0.5) = 3.0 / 5.0 = 0.6 = 6 × 10⁻¹")],
   [["Measure both distances from the baseline, not from the bottom of the plate.", "Dono doori baseline se naapo, plate ke neeche se nahi.", apart("baseline"), "start line"],
    ["Compound moved 3.0 cm, solvent 5.0 cm.", "Compound 3.0 cm chala, solvent 5.0 cm.", apart("3.0 5.0"), "Rf = 0.6"]]);
+}
+
+// JEE Main 2023, 29 January Shift 2: organic questions.
+// Q15 is left out: none of the printed structures matches the reaction.
+{
+const P = "j23-29jan2", s = t => [t, t];
+
+mcqQ(P, "2", "x-everyday", ["A doctor prescribed the drug Equanil to a patient. The patient was likely to have symptoms of:", "Doctor ne patient ko Equanil di. Patient ko sambhavtah kis cheez ke lakshan the?"],
+  ["Hyperacidity", "Anxiety and stress", "Depression and hypertension", "Stomach ulcers"], 2,
+  [["Equanil is a tranquiliser. NCERT lists it for controlling depression and hypertension.", "Equanil tranquiliser hai. NCERT ise depression aur hypertension ke liye batata hai."]],
+  [["Antacids and antihistamines treat acidity and ulcers.", "Acidity aur ulcer ka ilaj antacid aur antihistamine se.", apart("antacid"), "not Equanil"],
+   ["Tranquilisers act on the nervous system. Equanil is one of them.", "Tranquiliser nervous system par asar karte hain. Equanil unme se ek.", apart("Equanil brain", 2), "tranquiliser"]],
+  ["Option (b) is close, since tranquilisers also relieve anxiety and stress. The expected answer is the NCERT line about Equanil: depression and hypertension.", "Option (b) bhi paas hai, kyunki tranquiliser anxiety aur stress bhi ghatate hain. Ummeed wala jawab NCERT ki Equanil wali line hai: depression aur hypertension."]);
+
+mcqQ(P, "3", "am-basics", ["Propanamide reacts with Br₂/KOH(aq) to give:", "Propanamide, Br₂/KOH(aq) se kya deta hai?"],
+  ["Propylamine", "Ethyl nitrile", "Propanenitrile", "Ethylamine"], 3,
+  [["Hofmann bromamide reaction: the amine has one carbon less than the amide.", "Hofmann bromamide reaction: amine mein amide se ek carbon kam."]],
+  [["Propanamide has three carbons.", "Propanamide mein teen carbon.", row("CH₃ CH₂ CO NH₂"), "3 C"],
+   ["The C=O carbon leaves as carbonate and NH₂ joins the ethyl group.", "C=O wala carbon carbonate ban kar nikalta hai aur NH₂ ethyl se judta hai.", row("CH₃ CH₂ NH₂"), "ethylamine"]]);
+
+mcqQ(P, "4", "rx-elim", ["Which gives the maximum number of isomeric alkenes on dehydrohalogenation (no rearrangement)?", "Dehydrohalogenation (bina rearrangement) par sabse zyada isomeric alkene kisse banenge?"],
+  ["2-Bromopropane", "2-Bromo-3,3-dimethylpentane", "1-Bromo-2-methylbutane", "2-Bromopentane"], 3,
+  [["2-Bromopentane gives pent-1-ene, cis-pent-2-ene and trans-pent-2-ene: three.", "2-Bromopentane se pent-1-ene, cis-pent-2-ene aur trans-pent-2-ene: teen."],
+   ["The others give only one alkene each.", "Baaki har ek se sirf ek alkene."]],
+  [["2-Bromopentane has β hydrogens on both sides.", "2-Bromopentane mein dono taraf β-H.", mol("a:CH₃@0,1.4 b:CHBr@1.4,1.4 c:CH₂@2.8,1.4 d:C₂H₅@4.2,1.4", "a-b b-c c-d"), "two sides"],
+   ["Towards C1: pent-1-ene.", "C1 ki taraf: pent-1-ene.", row("CH₂ CH CH₂ C₂H₅", "="), "1"],
+   ["Towards C3: pent-2-ene, in cis and trans forms.", "C3 ki taraf: pent-2-ene, cis aur trans.", row("CH₃ CH CH C₂H₅", "-="), "cis + trans: total 3"]]);
+
+mcqQ(P, "9", "bio-protein", ["A tetrapeptide, written from the free NH₂ end, has these side chains: –CH₂C₆H₅, –CH₂CH(CH₃)₂, –CH₂COOH, –CH₂C₆H₄OH. In one letter codes it is:", "Ek tetrapeptide ke side chain, free NH₂ sire se: –CH₂C₆H₅, –CH₂CH(CH₃)₂, –CH₂COOH, –CH₂C₆H₄OH. One letter code mein:"],
+  ["PLDY", "FIQY", "YQLF", "FLDY"], 3,
+  [["Phenylalanine = F, leucine = L, aspartic acid = D, tyrosine = Y.", "Phenylalanine = F, leucine = L, aspartic acid = D, tyrosine = Y."]],
+  [["A peptide is read from the free NH₂ end to the free COOH end.", "Peptide free NH₂ sire se free COOH sire tak padhte hain.", row("H₂N AA AA AA AA"), "N → C"],
+   ["CH₂Ph is phenylalanine (F), the branched chain is leucine (L).", "CH₂Ph phenylalanine (F), branched chain leucine (L).", row("F L"), "F, L"],
+   ["CH₂COOH is aspartic acid (D), the phenol chain is tyrosine (Y).", "CH₂COOH aspartic acid (D), phenol wali chain tyrosine (Y).", row("F L D Y"), "FLDY"]],
+  ["The printed answer key marks PLDY. P is proline, a ring amino acid, which this structure does not have.", "Chhapi answer key PLDY batati hai. P proline hai, ring wala amino acid, jo is structure mein nahi."]);
+
+mcqQ(P, "10", "co", ["1-(1-Methylcyclopentyl)ethanol is heated with H₃O⁺. The major product is:", "1-(1-Methylcyclopentyl)ethanol ko H₃O⁺ ke saath garam karte hain. Major product:"],
+  ["1-Methyl-1-vinylcyclopentane", "2,3-Dimethylcyclohexene", "1-Methyl-2-methylidenecyclohexane", "1,2-Dimethylcyclohexene"], 3,
+  [["The 2° cation next to the ring expands it to a six-membered ring with a 3° cation; the most substituted alkene forms.", "Ring ke bagal ka 2° cation ring ko chhe member tak phailata hai aur 3° cation banata hai; sabse substituted alkene banta hai."]],
+  [["Acid removes OH as water: a 2° cation next to the five-membered ring.", "Acid OH ko paani bana kar nikalta hai: paanch wali ring ke bagal 2° cation.", mol("r:ring@0,1.4 q:CMe@1.5,1.4 c:C⁺H@2.9,1.4 m:CH₃@4.3,1.4", "r-q q-c c-m"), "2° cation"],
+   ["A ring bond shifts: the ring grows to six carbons and the charge sits on a 3° carbon.", "Ring ka ek bond khisakta hai: ring chhe carbon ki aur charge 3° carbon par.", mol("a:C⁺Me@1,1 b:CHMe@2.6,1 r:ring-C₄@1.8,2.6", "a-b b-r r-a"), "ring expansion"],
+   ["Losing H⁺ from the neighbour gives 1,2-dimethylcyclohexene.", "Padosi se H⁺ nikalne par 1,2-dimethylcyclohexene.", mol("a:CMe@1,1 b:CMe@2.6,1 r:ring-C₄@1.8,2.6", "a=b b-r r-a"), "tetrasubstituted alkene"]]);
+
+mcqQ(P, "13", "x-polymers", ["Match: (A) elastomer (B) fibre (C) thermosetting polymer (D) thermoplastic with (I) urea-formaldehyde resin (II) polystyrene (III) polyester (IV) neoprene.", "Milao: (A) elastomer (B) fibre (C) thermosetting (D) thermoplastic, (I) urea-formaldehyde resin (II) polystyrene (III) polyester (IV) neoprene."],
+  ["A-II, B-III, C-I, D-IV", "A-IV, B-III, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-I, C-IV, D-III"], 1,
+  [s("Neoprene: elastomer; polyester: fibre; urea-formaldehyde: thermosetting; polystyrene: thermoplastic")],
+  [["Rubber-like neoprene stretches back; polyester pulls into strong threads.", "Rubber jaisa neoprene khinch kar wapas aata hai; polyester mazboot dhaage banata hai.", apart("neoprene polyester", 2.2), "A-IV, B-III"],
+   ["Urea-formaldehyde sets hard for good; polystyrene softens on heating again.", "Urea-formaldehyde hamesha ke liye jam jata hai; polystyrene garmi se phir naram.", apart("UF-resin polystyrene", 2.2), "C-I, D-II"]]);
+
+mcqQ(P, "16", "b-quant", ["Burning one mole of a hydrocarbon A needs 9.5 mol O₂ and gives 3 mol water. A is:", "Hydrocarbon A ke ek mole ko jalane mein 9.5 mol O₂ lagti hai aur 3 mol paani banta hai. A hai:"],
+  ["C₉H₉", "C₈H₆", "C₉H₆", "C₆H₆"], 1,
+  [s("y/2 = 3, so y = 6; x + y/4 = 9.5, so x = 8: C₈H₆")],
+  [["All hydrogen ends up in water: 3 mol H₂O holds 6 mol H.", "Saara hydrogen paani mein: 3 mol H₂O mein 6 mol H.", apart("3H₂O"), "y = 6"],
+   ["O₂ needed is x + y/4 = 9.5.", "O₂ = x + y/4 = 9.5.", apart("O₂"), "x = 9.5 − 1.5 = 8"],
+   ["The formula is C₈H₆.", "Formula C₈H₆.", apart("C₈H₆"), "answer"]]);
+
+mcqQ(P, "28", "b-quant", ["0.01 mol of an organic compound with 60% carbon burns to give 4.4 g CO₂. Its molar mass in g mol⁻¹ is:", "60% carbon wale compound ke 0.01 mol jalne par 4.4 g CO₂. Uska molar mass (g mol⁻¹):"],
+  ["100", "120", "200", "440"], 2,
+  [s("4.4 g CO₂ = 0.1 mol C, so 10 C per molecule = 120 g; 120 is 60% of M, so M = 200")],
+  [["Find the moles of carbon in the CO₂.", "CO₂ se carbon ke mole.", apart("CO₂"), "4.4 / 44 = 0.1 mol"],
+   ["Per mole of compound that is 10 mol C = 120 g.", "Compound ke ek mole par 10 mol C = 120 g.", apart("C₁₀"), "120 g"],
+   ["120 g is 60% of the molar mass.", "120 g molar mass ka 60% hai.", apart("M"), "120 / 0.6 = 200"]]);
+}
+
+// JEE Main 2023, 30 January Shift 1: organic questions.
+// Left out: Q5 (a proton label is misprinted) and Q14 (the reason statement can be argued either way).
+{
+const P = "j23-30jan1", s = t => [t, t];
+
+mcqQ(P, "2", "x-everyday", ["Which one of these is an antacid?", "Inmein se antacid kaun hai?"],
+  ["Terfenadine", "Meprobamate", "Brompheniramine", "Ranitidine"], 3,
+  [s("Ranitidine: antacid; terfenadine and brompheniramine: antihistamines; meprobamate: tranquiliser")],
+  [["Ranitidine stops histamine from reaching the acid making cells of the stomach.", "Ranitidine histamine ko pet ke acid banane wale cell tak pahunchne se rokta hai.", apart("Ranitidine H⁺", 2.2), "less acid"],
+   ["The other antihistamines act on allergy, and meprobamate acts on the mind.", "Baaki antihistamine allergy par aur meprobamate man par asar karte hain.", apart("allergy stress", 2), "not antacids"]]);
+
+mcqQ(P, "6", "co-redox", ["Which compound gives a positive Fehling test, and a sodium fusion extract that gives a blood red colour (not Prussian blue)?", "Kaunsa compound Fehling test deta hai, aur uska sodium extract blood red rang deta hai (Prussian blue nahi)?"],
+  ["Oxazole-2-carbaldehyde", "Imidazole-2-carbaldehyde", "Thiazole-2-carbaldehyde", "3-(Thiazol-2-yl)propanal"], 3,
+  [["Blood red means thiocyanate, so the compound has both N and S. Fehling needs an aliphatic aldehyde: the CHO on the side chain.", "Blood red matlab thiocyanate, yaani N aur S dono. Fehling ko aliphatic aldehyde chahiye: side chain wala CHO."]],
+  [["N and S together give NaSCN on fusion with sodium.", "N aur S saath mein sodium fusion par NaSCN dete hain.", apart("Na C N S"), "NaSCN"],
+   ["SCN⁻ with Fe³⁺ gives a blood red colour.", "SCN⁻, Fe³⁺ ke saath blood red.", apart("SCN⁻ Fe³⁺"), "blood red"],
+   ["An aldehyde joined straight to an aromatic ring does not reduce Fehling; one on a CH₂CH₂ chain does.", "Aromatic ring se seedha juda aldehyde Fehling reduce nahi karta; CH₂CH₂ chain wala karta hai.", row("ring CH₂ CH₂ CHO"), "Fehling ✓"]],
+  ["The paper names sodium nitroprusside for the blood red colour. The blood red colour of thiocyanate is the Fe³⁺ test; nitroprusside gives violet with sulphide.", "Paper blood red ke liye sodium nitroprusside likhta hai. Thiocyanate ka blood red Fe³⁺ test hai; nitroprusside sulphide ke saath violet deta hai."]);
+
+mcqQ(P, "7", "hc-alkenes", ["2-Methylpropene gives A with cold H₂SO₄ and B with H₂SO₄ at 80 °C. A and B are:", "2-Methylpropene thande H₂SO₄ se A aur 80 °C par H₂SO₄ se B deta hai. A aur B:"],
+  ["A = 2,4,4-trimethylpent-2-ene; B = tert-butyl hydrogen sulphate", "A = tert-butyl hydrogen sulphate; B = 2,4,4-trimethylpent-2-ene", "A = tert-butyl hydrogen sulphate; B = 2,5-dimethylhexane", "A = 5-methylhex-2-ene; B = tert-butyl hydrogen sulphate"], 1,
+  [["Cold acid adds across the double bond. Hot acid makes the cation attack a second alkene molecule: dimerisation.", "Thanda acid double bond par judta hai. Garam acid mein cation doosre alkene par hamla karta hai: dimerisation."]],
+  [["H⁺ adds to give the 3° cation.", "H⁺ judne se 3° cation.", mol("c:C⁺@1.3,1.4 a:CH₃@0,1.4 b:CH₃@1.3,0 d:CH₃@2.6,1.4", "c-a c-b c-d"), "(CH₃)₃C⁺"],
+   ["Cold: HSO₄⁻ joins the cation. This is A.", "Thanda: HSO₄⁻ cation se judta hai. Yahi A.", apart("(CH₃)₃C OSO₃H", 2.2), "A"],
+   ["At 80 °C the cation attacks another molecule of alkene, then loses H⁺. This is B.", "80 °C par cation doosre alkene par hamla karta hai, phir H⁺ chhodta hai. Yahi B.", row("Me₂C CH CMe₃", "=", 1.4, "a", 0, 1.7), "B: diisobutylene"]]);
+
+mcqQ(P, "11", "x-polymers", ["Caprolactam heated at high temperature with water gives:", "Caprolactam ko paani ke saath high temperature par garam karne se banta hai:"],
+  ["Nylon-6,6", "Nylon-6", "Teflon", "Dacron"], 1,
+  [s("Caprolactam, a six carbon cyclic amide, opens and polymerises to nylon-6")],
+  [["Water opens the ring of caprolactam to an amino acid.", "Paani caprolactam ki ring khol kar amino acid banata hai.", row("H₂N (CH₂)₅ COOH", "", 1.4, "a", 0, 1.7), "6 carbons"],
+   ["These units join end to end: nylon-6.", "Yeh unit sire se sire judte hain: nylon-6.", row("NH (CH₂)₅ CO", "", 1.4, "a", 0, 1.7), "nylon-6"]]);
+
+mcqQ(P, "12", "am-basics", ["Benzyl isocyanide can be made by: (A) C₆H₅CH₂Br + AgCN (B) C₆H₅CH₂NH₂ + CHCl₃/KOH (C) C₆H₅CH₂NHCH₃ + CHCl₃/KOH (D) C₆H₅CH₂OTs + KCN.", "Benzyl isocyanide kisse banega: (A) C₆H₅CH₂Br + AgCN (B) C₆H₅CH₂NH₂ + CHCl₃/KOH (C) C₆H₅CH₂NHCH₃ + CHCl₃/KOH (D) C₆H₅CH₂OTs + KCN."],
+  ["A and D", "Only B", "B and C", "A and B"], 3,
+  [["AgCN gives isocyanide; a 1° amine gives the carbylamine reaction. A 2° amine does not, and KCN gives the cyanide.", "AgCN isocyanide deta hai; 1° amine carbylamine reaction deta hai. 2° amine nahi deta, aur KCN cyanide banata hai."]],
+  [["AgCN is covalent, so carbon is bonded to Ag and the nitrogen lone pair attacks.", "AgCN covalent hai, carbon Ag se bandha hai, isliye nitrogen ka lone pair hamla karta hai.", arom("CH₂NC"), "A ✓"],
+   ["A primary amine with chloroform and KOH gives the isocyanide.", "1° amine, chloroform aur KOH se isocyanide.", arom("CH₂NC"), "B ✓"],
+   ["C is a 2° amine, and D with KCN gives benzyl cyanide.", "C 2° amine hai, aur D se KCN ke saath benzyl cyanide.", arom("CH₂CN"), "C, D ✗"]]);
+
+mcqQ(P, "19", "rx-aryl", ["Match: (A) C₆H₅Cl + CH₃Cl + Na (B) 2C₆H₅Cl + 2Na (C) C₆H₅N₂⁺Cl⁻ with Cu₂Cl₂ (D) C₂H₅Cl + NaI with (I) Fittig (II) Wurtz–Fittig (III) Finkelstein (IV) Sandmeyer.", "Milao: (A) C₆H₅Cl + CH₃Cl + Na (B) 2C₆H₅Cl + 2Na (C) C₆H₅N₂⁺Cl⁻, Cu₂Cl₂ (D) C₂H₅Cl + NaI, (I) Fittig (II) Wurtz–Fittig (III) Finkelstein (IV) Sandmeyer."],
+  ["A-II, B-I, C-IV, D-III", "A-IV, B-II, C-III, D-I", "A-III, B-II, C-IV, D-I", "A-II, B-I, C-III, D-IV"], 0,
+  [s("Aryl + alkyl halide: Wurtz–Fittig; two aryl halides: Fittig; diazonium + Cu₂Cl₂: Sandmeyer; halogen exchange with NaI: Finkelstein")],
+  [["One aryl and one alkyl halide with sodium: Wurtz–Fittig.", "Ek aryl aur ek alkyl halide, sodium ke saath: Wurtz–Fittig.", arom("CH₃"), "A-II"],
+   ["Two aryl halides join: Fittig.", "Do aryl halide judte hain: Fittig.", apart("Ph Ph"), "B-I"],
+   ["Diazonium with copper(I) chloride: Sandmeyer. Cl swapped for I: Finkelstein.", "Diazonium aur copper(I) chloride: Sandmeyer. Cl ki jagah I: Finkelstein.", apart("PhCl C₂H₅I", 2), "C-IV, D-III"]]);
+
+mcqQ(P, "26", "phenol", ["A trisubstituted compound A, C₁₀H₁₂O₂, gives a violet colour with neutral FeCl₃. With NaOH and CH₃Br it gives C₁₁H₁₄O₂; with HI it gives CH₃I; with hot conc. NaOH it gives an isomer B. A also decolorises alkaline KMnO₄. The number of π bonds in A is:", "Trisubstituted compound A, C₁₀H₁₂O₂, neutral FeCl₃ se violet rang deta hai. NaOH aur CH₃Br se C₁₁H₁₄O₂; HI se CH₃I; garam conc. NaOH se isomer B. A alkaline KMnO₄ ko berang karta hai. A mein π bond:"],
+  ["2", "3", "4", "5"], 2,
+  [["A is eugenol: a phenol (OH), a methoxy group and an allyl side chain. Three π bonds in the ring and one in the side chain.", "A eugenol hai: phenol OH, ek methoxy group aur allyl side chain. Ring mein teen π bond aur side chain mein ek."]],
+  [["FeCl₃ shows a phenol; HI giving CH₃I shows an OCH₃ group.", "FeCl₃ se phenol; HI se CH₃I matlab OCH₃ group.", arom("OH", "OCH₃", "R"), "OH + OCH₃"],
+   ["KMnO₄ shows a C=C in the third group, an allyl chain. Hot alkali moves it into conjugation (isoeugenol).", "KMnO₄ se teesre group mein C=C, allyl chain. Garam alkali use conjugation mein khiska deta hai (isoeugenol).", arom("OH", "OCH₃", "C₃H₅"), "eugenol"],
+   ["Count: three in the ring and one outside.", "Ginti: ring mein teen, bahar ek.", arom("OH", "OCH₃", "C₃H₅"), "4 π bonds"]]);
+}
+
+// JEE Main 2022, 29 June Shift 1: organic questions.
+{
+const P = "j22-29jun1", s = t => [t, t];
+
+mcqQ(P, "13", "hc-alkenes", ["An isomer A of C₄H₈, oxidised with KMnO₄/H⁺, gives off a gas and forms a ketone. A is:", "C₄H₈ ka isomer A, KMnO₄/H⁺ se oxidise karne par gas deta hai aur ketone banata hai. A hai:"],
+  ["But-1-ene", "cis-But-2-ene", "trans-But-2-ene", "2-Methylpropene"], 3,
+  [["A =CH₂ end is oxidised to CO₂. A carbon with two alkyl groups becomes a ketone.", "=CH₂ sira CO₂ ban jata hai. Do alkyl wala carbon ketone banta hai."]],
+  [["2-Methylpropene has =CH₂ on one side and two methyl groups on the other.", "2-Methylpropene mein ek taraf =CH₂ aur doosri taraf do methyl.", mol("c:C@1.5,1.4 a:CH₃@0,0.5 b:CH₃@0,2.3 d:CH₂@3,1.4", "c-a c-b c=d"), "A"],
+   ["The double bond breaks: propanone and CO₂.", "Double bond toot-ta hai: propanone aur CO₂.", apart("CH₃COCH₃ CO₂↑", 2.4), "ketone + gas"]]);
+
+mcqQ(P, "14", "rx-elim", ["o-Bromophenol is treated with (CH₃)₃CLi to give A, which with CO₂ and then water gives salicylic acid. A is:", "o-Bromophenol (CH₃)₃CLi se A deta hai, jo CO₂ aur phir paani se salicylic acid banata hai. A hai:"],
+  ["2-Lithiophenol (ring Li, free OH)", "Dilithium compound: ring C–Li and O–Li", "2-Bromophenyl tert-butyl ether", "2-tert-Butylphenol"], 1,
+  [["The organolithium first takes the acidic O–H proton, then exchanges Br for Li.", "Organolithium pehle O–H ka acidic proton leta hai, phir Br ki jagah Li lagata hai."]],
+  [["The O–H is acidic, so one equivalent is used to make the lithium phenoxide.", "O–H acidic hai, isliye ek equivalent lithium phenoxide banane mein lagta hai.", arom("OLi", "Br"), "O–Li"],
+   ["More reagent exchanges bromine for lithium.", "Aur reagent bromine ko lithium se badalta hai.", arom("OLi", "Li"), "A"],
+   ["The carbon bonded to Li attacks CO₂; water gives salicylic acid.", "Li wala carbon CO₂ par hamla karta hai; paani se salicylic acid.", arom("OH", "COOH"), "product"]]);
+
+mcqQ(P, "15", "co-acidrxn", ["Statement I: Esterification of a carboxylic acid with an alcohol is a nucleophilic acyl substitution. Statement II: Electron withdrawing groups in the acid increase the rate of esterification.", "Statement I: Carboxylic acid ka alcohol se esterification nucleophilic acyl substitution hai. Statement II: Acid mein electron kheenchne wale group esterification ki speed badhate hain."],
+  ["Both statements are correct", "Both statements are incorrect", "Only Statement I is correct", "Only Statement II is correct"], 0,
+  [["The alcohol attacks the acyl carbon and OH is replaced by OR. A more electron poor carbonyl carbon is attacked faster.", "Alcohol acyl carbon par hamla karta hai aur OH ki jagah OR aata hai. Jitna electron-gareeb carbonyl carbon, utna tez hamla."]],
+  [["The alcohol is the nucleophile; the carbonyl carbon is its target.", "Alcohol nucleophile hai; carbonyl carbon nishana.", apart("R'OH RCOOH", 2.2), "addition, then elimination", [["p0", "p1"]]],
+   ["Water leaves and the ester remains.", "Paani nikalta hai aur ester bachta hai.", row("R CO OR'"), "substitution"],
+   ["An electron withdrawing group makes the carbon more positive.", "Electron kheenchne wala group carbon ko aur positive karta hai.", row("Cl CH₂ COOH"), "faster"]],
+  null, ["Dono statement sahi", "Dono statement galat", "Sirf Statement I sahi", "Sirf Statement II sahi"]);
+
+mcqQ(P, "16", "am-tests", ["A: aniline with excess bromine water. B: aniline with (i) (CH₃CO)₂O (ii) Br₂/CH₃COOH (iii) HCl. A and B are:", "A: aniline excess bromine water ke saath. B: aniline (i) (CH₃CO)₂O (ii) Br₂/CH₃COOH (iii) HCl. A aur B:"],
+  ["p-Bromoaniline and p-bromoaniline", "2,4,6-Tribromoaniline and 2,4,6-tribromoaniline", "2,4,6-Tribromoaniline and p-bromoaniline", "p-Bromoaniline and 2,4,6-tribromoaniline"], 2,
+  [["A free NH₂ makes the ring so active that three Br enter. Acetylation tames it, giving one para bromine.", "Khula NH₂ ring ko itna active karta hai ki teen Br ghus jate hain. Acetylation use shaant karta hai: ek para Br."]],
+  [["Bromine water on aniline: all of 2, 4 and 6.", "Aniline par bromine water: 2, 4, 6 teeno.", arom("NH₂", "Br", "Br", "Br"), "A"],
+   ["Acetylation first: the N lone pair is partly held by C=O.", "Pehle acetylation: N ka lone pair kuch had tak C=O sambhalta hai.", arom("NHCOCH₃"), "protect"],
+   ["One bromine goes para, then acid frees NH₂.", "Ek bromine para par, phir acid NH₂ azad karta hai.", arom("NH₂", "", "Br"), "B"]]);
+
+mcqQ(P, "17", "x-polymers", ["Which polymer can be stretched and returns to its shape when the force is removed?", "Kaunsa polymer kheencha ja sakta hai aur force hatane par wapas apne roop mein aata hai?"],
+  ["Bakelite", "Nylon-6,6", "Buna-N", "Terylene"], 2,
+  [s("Buna-N is a synthetic rubber, an elastomer")],
+  [["Elastomers have coiled chains with weak forces and a few cross links.", "Elastomer ki chain kundli jaisi, kamzor force aur kuch cross link.", row("chain S chain"), "springs back"],
+   ["Buna-N is such a rubber; nylon and terylene are fibres, bakelite is hard.", "Buna-N aisa rubber hai; nylon aur terylene fibre, bakelite sakht.", apart("Buna-N"), "elastomer"]]);
+
+mcqQ(P, "18", "bio-vitdna", ["The sugars in DNA and RNA respectively are:", "DNA aur RNA mein sugar kramashah:"],
+  ["β-D-2-deoxyribose and β-D-deoxyribose", "β-D-2-deoxyribose and β-D-ribose", "β-D-ribose and β-D-2-deoxyribose", "β-D-deoxyribose and β-D-2-deoxyribose"], 1,
+  [s("DNA: β-D-2-deoxyribose; RNA: β-D-ribose")],
+  [["RNA has ribose, with an OH on carbon 2.", "RNA mein ribose, carbon 2 par OH.", row("C2 OH"), "ribose"],
+   ["DNA's sugar lacks that oxygen: 2-deoxyribose.", "DNA ki sugar mein woh oxygen nahi: 2-deoxyribose.", row("C2 H"), "2-deoxyribose"]]);
+
+mcqQ(P, "19", "x-everyday", ["Which compound does NOT contain a sulphur atom?", "Kis compound mein sulphur atom NAHI hai?"],
+  ["Cimetidine", "Ranitidine", "Histamine", "Saccharin"], 2,
+  [s("Histamine contains only C, H and N")],
+  [["Cimetidine and ranitidine each carry sulphur in a side chain.", "Cimetidine aur ranitidine ki side chain mein sulphur.", apart("C N S"), "S present"],
+   ["Saccharin has an SO₂ group in its ring.", "Saccharin ki ring mein SO₂ group.", apart("SO₂"), "S present"],
+   ["Histamine is an imidazole ring with CH₂CH₂NH₂: no sulphur.", "Histamine imidazole ring aur CH₂CH₂NH₂ hai: sulphur nahi.", row("ring CH₂ CH₂ NH₂"), "no S"]]);
+
+mcqQ(P, "20", "acidity", ["Statement I: Phenols are weakly acidic. Statement II: Therefore they dissolve freely in NaOH and are weaker acids than alcohols and water.", "Statement I: Phenol halka acidic hai. Statement II: Isliye woh NaOH mein aasani se ghulta hai aur alcohol aur paani se kamzor acid hai."],
+  ["Both statements are correct", "Both statements are incorrect", "Only Statement I is correct", "Only Statement II is correct"], 2,
+  [["Phenols do dissolve in NaOH, but they are stronger acids than alcohols and water.", "Phenol NaOH mein ghulta hai, par woh alcohol aur paani se strong acid hai."]],
+  [["Phenol gives phenoxide with NaOH.", "Phenol NaOH se phenoxide deta hai.", arom("O⁻"), "dissolves"],
+   ["The ring spreads the charge, which water and alkoxide cannot do.", "Ring charge ko phaila deti hai, jo paani aur alkoxide nahi kar sakte.", arom("O⁻"), "phenol > water > alcohol"]],
+  null, ["Dono statement sahi", "Dono statement galat", "Sirf Statement I sahi", "Sirf Statement II sahi"]);
+
+mcqQ(P, "28", "b-quant", ["In Kjeldahl's method, NH₃ from 0.55 g of a compound neutralised 12.5 mL of 1 M H₂SO₄. The percentage of nitrogen (nearest integer) is:", "Kjeldahl method mein 0.55 g compound ke NH₃ ne 12.5 mL 1 M H₂SO₄ neutralise kiya. Nitrogen % (nearest integer):"],
+  ["32", "45", "64", "72"], 2,
+  [s("H⁺ = 2 × 12.5 = 25 mmol = mmol NH₃; N = 25 × 14 = 350 mg; 350/550 × 100 = 63.6, so 64")],
+  [["H₂SO₄ gives two H⁺ per molecule.", "H₂SO₄ har molecule se do H⁺ deta hai.", apart("H₂SO₄ 2NH₃", 2), "25 mmol NH₃"],
+   ["Each NH₃ carries one N.", "Har NH₃ mein ek N.", apart("N"), "0.35 g"],
+   ["Divide by the sample mass.", "Sample ke mass se bhaag do.", apart("64%"), "63.6 ≈ 64"]]);
+
+mcqQ(P, "29", "b-isomer", ["How many of these have an asymmetric carbon: 2-chlorobutane, H₂NCH₂COBr, alanine, styrene, menthol?", "Inmein se kitno mein asymmetric carbon hai: 2-chlorobutane, H₂NCH₂COBr, alanine, styrene, menthol?"],
+  ["2", "3", "4", "5"], 1,
+  [s("2-Chlorobutane, alanine and menthol: 3")],
+  [["2-Chlorobutane: C2 has H, Cl, CH₃, C₂H₅.", "2-Chlorobutane: C2 par H, Cl, CH₃, C₂H₅.", mol("c:C*@1.3,1.4 a:CH₃@0,1.4 x:Cl@1.3,0 d:C₂H₅@2.8,1.4", "c-a c-x c-d"), "yes"],
+   ["Alanine has H, NH₂, CH₃, COOH on one carbon. Menthol has such carbons in its ring.", "Alanine ke ek carbon par H, NH₂, CH₃, COOH. Menthol ki ring mein aise carbon hain.", mol("c:C*@1.3,1.4 a:CH₃@0,1.4 x:NH₂@1.3,0 d:COOH@2.8,1.4", "c-a c-x c-d"), "yes, yes"],
+   ["Styrene and the glycine bromide have no carbon with four different groups.", "Styrene aur glycine bromide mein chaar alag group wala carbon nahi.", apart("styrene"), "total 3"]]);
+
+mcqQ(P, "30", "co-redox", ["Glucose with zymase gives A. A, heated with NaOH (and I₂), gives B and CHI₃. The number of carbon atoms in B is:", "Glucose zymase se A deta hai. A ko NaOH (aur I₂) ke saath garam karne par B aur CHI₃. B mein carbon atom:"],
+  ["0", "1", "2", "3"], 1,
+  [["A is ethanol. The iodoform reaction takes one carbon away as CHI₃, leaving sodium methanoate, HCOONa.", "A ethanol hai. Iodoform reaction ek carbon CHI₃ mein le jati hai, bachta hai sodium methanoate HCOONa."]],
+  [["Zymase ferments glucose to ethanol.", "Zymase glucose ko ethanol mein ferment karta hai.", row("CH₃ CH₂ OH"), "A: C₂H₅OH"],
+   ["I₂/NaOH splits it into CHI₃ and a salt.", "I₂/NaOH use CHI₃ aur salt mein todta hai.", apart("CHI₃ HCOONa", 2.2), "B has 1 C"]],
+  ["The printed scheme shows only NaOH and heat; iodine must also be present to form CHI₃.", "Chhape scheme mein sirf NaOH aur garmi hai; CHI₃ banne ke liye iodine bhi chahiye."]);
+}
+
+// JEE Main 2022, 29 June Shift 2: organic questions.
+{
+const P = "j22-29jun2", s = t => [t, t];
+
+mcqQ(P, "13", "b-effects", ["Which carbocation is the most stable?", "Sabse stable carbocation kaunsa hai?"],
+  ["CH₂=C(OCH₃)–CH₂⁺", "CH₂=C(OCH₃)–CH=CH–CH₂⁺", "CH₃O–CH=CH–CH₂⁺", "CH₃O–CH=CH–CH=CH–CH₂⁺"], 3,
+  [["The charge can travel through both double bonds to oxygen, which shares its lone pair.", "Charge dono double bond se hokar oxygen tak pahunchta hai, jo apna lone pair deti hai."],
+   ["In (a) and (b) the OCH₃ sits where the charge never arrives.", "(a) aur (b) mein OCH₃ aisi jagah hai jahan charge pahunchta hi nahi."]],
+  [["The positive charge is next to a double bond.", "Positive charge double bond ke bagal mein.", row("CH₃O CH CH CH CH CH₂⁺", "-=-="), "conjugated"],
+   ["The π bonds shift one after the other towards the charge.", "π bond ek ke baad ek charge ki taraf khisakte hain.", row("CH₃O CH⁺ CH CH CH CH₂", "--=-="), "charge next to O"],
+   ["Oxygen's lone pair finishes the job: every atom has an octet.", "Oxygen ka lone pair kaam poora karta hai: har atom ka octet.", row("CH₃O⁺ CH CH CH CH CH₂", "=-=-="), "most forms, most stable"]]);
+
+mcqQ(P, "14", "hc-benzene", ["Benzene reacts with CH₃CH₂CH₂Cl and anhydrous AlCl₃. The stable carbocation formed is:", "Benzene, CH₃CH₂CH₂Cl aur anhydrous AlCl₃. Banne wala stable carbocation:"],
+  ["CH₃CH₂CH₂⁺", "CH₃CH₂⁺", "CH₃CH⁺CH₃", "C₆H₅CH⁺CH₂CH₃"], 2,
+  [s("The 1° propyl cation shifts a hydride to give the 2° isopropyl cation")],
+  [["AlCl₃ pulls Cl away, giving a 1° propyl cation.", "AlCl₃ Cl kheench leta hai: 1° propyl cation.", row("CH₃ CH₂ CH₂⁺"), "1°"],
+   ["A hydrogen shifts with its electron pair.", "Ek H apne electron pair ke saath khisakta hai.", row("CH₃ CH⁺ CH₃"), "2°: stable"],
+   ["The ring attacks it, giving isopropylbenzene.", "Ring us par hamla karti hai: isopropylbenzene.", arom("CHMe₂"), "cumene"]]);
+
+mcqQ(P, "15", "rx-basics", ["Isomers A and B, C₈H₉Br (M = 184), give benzoic acid and p-bromobenzoic acid respectively with KMnO₄. A is optically active and gives a pale yellow precipitate with warm alcoholic AgNO₃. A and B are:", "Isomer A aur B, C₈H₉Br (M = 184), KMnO₄ se kramashah benzoic acid aur p-bromobenzoic acid dete hain. A optically active hai aur garam alcoholic AgNO₃ se halka peela precipitate deta hai. A aur B:"],
+  ["C₆H₅CHBrCH₃ and 2-methylbenzyl bromide", "2-Methylbenzyl bromide and 4-bromobenzyl bromide", "C₆H₅CHBrCH₃ and 1-bromo-4-ethylbenzene", "1-Bromo-4-ethylbenzene and C₆H₅CHBrCH₃"], 2,
+  [["A has Br on the chiral side chain carbon. B has Br fixed on the ring, para to the ethyl group.", "A mein Br side chain ke chiral carbon par hai. B mein Br ring par, ethyl ke para."]],
+  [["A gives benzoic acid, so its Br is in the side chain. It is chiral and gives AgBr.", "A benzoic acid deta hai, to Br side chain mein. Chiral hai aur AgBr deta hai.", arom("CHBrCH₃"), "A"],
+   ["B keeps Br after oxidation, so Br is on the ring at para.", "B oxidation ke baad bhi Br rakhta hai, to Br ring par para.", arom("C₂H₅", "", "Br"), "B"],
+   ["Oxidation turns any side chain with a benzylic H into COOH.", "Benzylic H wali har side chain oxidise hokar COOH banti hai.", arom("COOH", "", "Br"), "p-bromobenzoic acid"]]);
+
+mcqQ(P, "16", "am-basicity", ["In the Friedel–Crafts alkylation of aniline one gets:", "Aniline ki Friedel–Crafts alkylation mein milta hai:"],
+  ["Ortho and para alkylated products", "A secondary amine after acid treatment", "An amide", "A positively charged nitrogen on the benzene ring"], 3,
+  [["Aniline is a Lewis base: its lone pair binds AlCl₃, and nitrogen becomes positive. The ring is then deactivated.", "Aniline Lewis base hai: lone pair AlCl₃ se judta hai aur nitrogen positive ho jata hai. Ring deactivate ho jati hai."]],
+  [["AlCl₃ is meant to make the electrophile.", "AlCl₃ electrophile banane ke liye hota hai.", apart("AlCl₃ RCl"), "Lewis acid"],
+   ["But the nitrogen of aniline grabs it first.", "Par aniline ka nitrogen use pehle pakad leta hai.", arom("N⁺H₂AlCl₃⁻"), "salt forms"],
+   ["No alkylation follows.", "Alkylation nahi hoti.", arom("N⁺H₂AlCl₃⁻"), "ring deactivated"]]);
+
+mcqQ(P, "17", "x-polymers", ["Assertion: Dacron is a polyester. Reason: Dacron is made from ethylene glycol and terephthalic acid.", "Assertion: Dacron polyester hai. Reason: Dacron ethylene glycol aur terephthalic acid se banta hai."],
+  ["Both true, Reason explains Assertion", "Both true, Reason does not explain", "Assertion true, Reason false", "Assertion false, Reason true"], 0,
+  [s("A diol and a dicarboxylic acid join by ester links, which is why Dacron is a polyester")],
+  [["Ethylene glycol has two OH groups; terephthalic acid has two COOH groups.", "Ethylene glycol mein do OH; terephthalic acid mein do COOH.", apart("HOCH₂CH₂OH HOOC–Ar–COOH", 3), "two monomers"],
+   ["Each OH and COOH make an ester link and water leaves.", "Har OH aur COOH ester link banate hain, paani nikalta hai.", row("O CH₂CH₂ O CO Ar CO", "", 1.4, "a", 0, 1.4), "polyester"]],
+  null, ["Dono sahi, Reason sahi wajah", "Dono sahi, Reason wajah nahi", "Assertion sahi, Reason galat", "Assertion galat, Reason sahi"]);
+
+mcqQ(P, "18", "bio-protein", ["Which structure of a protein is not affected by heating?", "Protein ka kaunsa structure garam karne se nahi badalta?"],
+  ["Secondary", "Tertiary", "Primary", "Quaternary"], 2,
+  [s("Heating breaks H-bonds and other weak forces, not the peptide bonds of the primary structure")],
+  [["The folded shape is held by weak forces.", "Muda hua aakar kamzor force se tika hai.", apart("fold H-bonds", 2), "2°, 3°, 4°"],
+   ["Heat breaks them: denaturation.", "Garmi unhe todti hai: denaturation.", apart("unfolded"), "shape lost"],
+   ["The amino acid sequence, held by peptide bonds, stays.", "Peptide bond se juda amino acid kram bana rehta hai.", row("AA AA AA AA"), "primary stays"]]);
+
+mcqQ(P, "19", "x-everyday", ["A mixture of chloroxylenol and terpineol is an example of:", "Chloroxylenol aur terpineol ka mixture kiska udaharan hai?"],
+  ["Antiseptic", "Pesticide", "Disinfectant", "Narcotic analgesic"], 0,
+  [s("This mixture is Dettol, an antiseptic")],
+  [["Chloroxylenol is a substituted phenol.", "Chloroxylenol substituted phenol hai.", arom("OH", "CH₃", "Cl", "CH₃"), "chloroxylenol"],
+   ["With terpineol it makes Dettol, used on skin and wounds.", "Terpineol ke saath Dettol banta hai, jo skin aur ghaav par lagta hai.", apart("Dettol"), "antiseptic"]]);
+
+mcqQ(P, "28", "pehchaan", ["The number of chiral alcohols with molecular formula C₄H₁₀O (counting by constitution) is:", "C₄H₁₀O formula wale chiral alcohol (structure ke hisaab se) kitne hain?"],
+  ["0", "1", "2", "3"], 1,
+  [["Only butan-2-ol has a carbon with four different groups. It exists as a pair of mirror images.", "Sirf butan-2-ol mein chaar alag group wala carbon hai. Uske do mirror image roop hote hain."]],
+  [["Four alcohols: butan-1-ol, butan-2-ol, 2-methylpropan-1-ol and 2-methylpropan-2-ol.", "Chaar alcohol: butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, 2-methylpropan-2-ol.", apart("1° 2° 1° 3°"), "4 isomers"],
+   ["In butan-2-ol, C2 has H, OH, CH₃ and C₂H₅.", "Butan-2-ol mein C2 par H, OH, CH₃, C₂H₅.", mol("c:C*@1.3,1.4 a:CH₃@0,1.4 x:OH@1.3,0 d:C₂H₅@2.8,1.4", "c-a c-x c-d"), "chiral: 1"]]);
+
+mcqQ(P, "29", "banana", ["Cyclohexanol is treated with (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. The number of sp² carbons in the major product is:", "Cyclohexanol par (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. Major product mein sp² carbon:"],
+  ["6", "7", "8", "12"], 2,
+  [s("The product is 1-phenylcyclohexene: 6 ring carbons of benzene + 2 of the alkene = 8")],
+  [["Oxidation gives cyclohexanone.", "Oxidation se cyclohexanone.", mol("r:ring@0,1.4 o:O@1.6,1.4", "r=o"), "ketone"],
+   ["The Grignard reagent adds a phenyl group: a 3° alcohol.", "Grignard reagent phenyl jodta hai: 3° alcohol.", apart("1-phenylcyclohexanol", 3), "3° alcohol"],
+   ["Acid and heat remove water; the double bond is next to the benzene ring.", "Acid aur garmi paani nikalte hain; double bond benzene ring ke bagal mein.", apart("Ph–C=CH", 2.4), "6 + 2 = 8 sp²"]]);
+
+mcqQ(P, "30", "co-aldol", ["Cyclohexanone is treated with OH⁻ and heated. The number of π electrons in the major product is:", "Cyclohexanone ko OH⁻ ke saath garam karte hain. Major product mein π electron:"],
+  ["2", "4", "6", "8"], 1,
+  [s("Aldol condensation gives 2-cyclohexylidenecyclohexanone: one C=C and one C=O, 4 π electrons")],
+  [["One molecule loses an α-H and becomes the enolate.", "Ek molecule α-H khokar enolate banta hai.", apart("enolate ketone", 2.2), "attack", [["p0", "p1"]]],
+   ["The aldol then loses water.", "Phir aldol paani chhodta hai.", apart("–H₂O"), "condensation"],
+   ["The product has C=C joined to C=O.", "Product mein C=C, C=O se juda.", row("C C C O", "=-="), "2 π bonds = 4 π e⁻"]]);
+}
+
+// JEE Main 2023, 24 January Shift 1: organic questions.
+// Q3 (stability of drawn resonance structures) is left out.
+{
+const P = "j23-24jan1", s = t => [t, t];
+
+mcqQ(P, "1", "ether", ["A is formed from 3-(hydroxymethyl)phenol with HBr and heat; B from 3-methoxyphenol with HBr and heat. A and B are:", "A, 3-(hydroxymethyl)phenol se HBr aur garmi par banta hai; B, 3-methoxyphenol se. A aur B:"],
+  ["A = 3-(bromomethyl)phenol; B = 3-bromoanisole", "A = 3-(bromomethyl)phenol; B = benzene-1,3-diol", "A = (3-bromophenyl)methanol; B = 1,3-dibromobenzene", "A = 3-(bromomethyl)phenol; B = 3-bromophenol"], 1,
+  [["The benzylic OH is replaced by Br. The OH on the ring is not. An aryl methyl ether is cut between O and CH₃.", "Benzylic OH ki jagah Br aata hai. Ring wala OH nahi badalta. Aryl methyl ether O aur CH₃ ke beech se kat-ta hai."]],
+  [["The CH₂OH carbon gives a stable benzylic cation, so Br⁻ replaces it.", "CH₂OH carbon stable benzylic cation deta hai, isliye Br⁻ uski jagah aata hai.", arom("OH", "", "", "CH₂Br"), "A"],
+   ["The ring C–O bond is too strong to break, so in the ether Br⁻ attacks CH₃.", "Ring ka C–O bond bahut mazboot, isliye ether mein Br⁻ CH₃ par hamla karta hai.", arom("OH", "", "", "OCH₃"), "CH₃Br leaves"],
+   ["What remains is a second OH.", "Bachta hai doosra OH.", arom("OH", "", "", "OH"), "B: resorcinol"]]);
+
+mcqQ(P, "4", "banana", ["4-Chloroacetophenone with (i) NaCN/HOAc gives P; EtOH/H⁺ gives Q; excess MeMgBr then H₃O⁺ gives R. R is:", "4-Chloroacetophenone (i) NaCN/HOAc se P; EtOH/H⁺ se Q; excess MeMgBr phir H₃O⁺ se R. R hai:"],
+  ["2-(4-Cyanophenyl)-3,3-dimethylbutan-2-ol", "2-(4-Chlorophenyl)-3-methylbutane-2,3-diol", "2-(4-Chlorophenyl)propan-2-ol", "2-(4-Cyanophenyl)-3-methylbutan-2-ol"], 1,
+  [["P is the cyanohydrin, Q the hydroxy ester. Two methyl groups add to the ester carbon, giving a diol.", "P cyanohydrin, Q hydroxy ester. Ester carbon par do methyl judte hain: diol."]],
+  [["HCN adds to the ketone.", "HCN ketone par judta hai.", mol("c:C@1.5,1.4 a:ArCl@0,1.4 o:OH@1.5,0 n:CN@3,1.4 m:CH₃@1.5,2.8", "c-a c-o c-n c-m"), "P"],
+   ["Acid and ethanol turn CN into an ester.", "Acid aur ethanol CN ko ester banate hain.", mol("c:C@1.5,1.4 a:ArCl@0,1.4 o:OH@1.5,0 n:COOEt@3.2,1.4 m:CH₃@1.5,2.8", "c-a c-o c-n c-m"), "Q"],
+   ["Two MeMgBr add to the ester carbon. The ring C–Cl is untouched.", "Do MeMgBr ester carbon par judte hain. Ring ka C–Cl waisa hi.", mol("c:C@1.5,1.4 a:ArCl@0,1.4 o:OH@1.5,0 n:CMe₂OH@3.4,1.4 m:CH₃@1.5,2.8", "c-a c-o c-n c-m"), "R: diol"]],
+  ["The paper writes 2MeMgBr. One more equivalent is used up by the free OH group, so in practice an excess is needed.", "Paper 2MeMgBr likhta hai. Khula OH ek aur equivalent kha jata hai, isliye asal mein excess chahiye."]);
+
+mcqQ(P, "10", "co", ["2-Cyclobutylpropene reacts with HBr. The major product A is:", "2-Cyclobutylpropene HBr se react karta hai. Major product A:"],
+  ["2-Bromo-1,1-dimethylcyclopentane", "1-Bromo-1-methylcyclohexane", "1-Bromo-1,2-dimethylcyclopentane", "1-Bromo-2-methylcyclohexane"], 2,
+  [["H⁺ gives a 3° cation beside the four-membered ring. The ring expands to relieve strain, then a hydride shifts to make a 3° cation again.", "H⁺ se chaar wali ring ke bagal 3° cation. Strain kam karne ko ring phailti hai, phir hydride shift se dobara 3° cation."]],
+  [["H⁺ adds to the CH₂ end.", "H⁺ CH₂ sire par judta hai.", mol("r:ring-C₄@0,1.4 c:C⁺@1.7,1.4 a:CH₃@1.7,0 b:CH₃@3,1.4", "r-c c-a c-b"), "3° cation"],
+   ["A ring bond moves to the cation: five-membered ring, 2° cation.", "Ring ka bond cation par jata hai: paanch wali ring, 2° cation.", mol("a:CMe₂@1,1.4 b:C⁺H@2.8,1.4", "a-b"), "ring expansion"],
+   ["A hydride shift places the charge on the carbon with a methyl; Br⁻ joins there.", "Hydride shift charge ko methyl wale carbon par le jata hai; Br⁻ wahin judta hai.", mol("a:CMeBr@1,1.4 b:CHMe@2.8,1.4", "a-b"), "1-bromo-1,2-dimethylcyclopentane"]]);
+
+mcqQ(P, "12", "x-everyday", ["Statement I: Noradrenaline is a neurotransmitter. Statement II: A low level of noradrenaline is not the cause of depression.", "Statement I: Noradrenaline ek neurotransmitter hai. Statement II: Noradrenaline ka kam level depression ki wajah nahi hai."],
+  ["Only Statement I is correct", "Both statements are correct", "Both statements are incorrect", "Only Statement II is correct"], 0,
+  [s("NCERT: when the level of noradrenaline is low, the person suffers from depression")],
+  [["Noradrenaline carries signals that affect mood.", "Noradrenaline mood par asar wale signal le jata hai.", apart("nerve nerve", 2), "neurotransmitter"],
+   ["Too little of it means weak signals and a low mood.", "Kam ho to signal kamzor aur mood gira hua.", apart("low NA", 2), "depression"]],
+  null, ["Sirf Statement I sahi", "Dono statement sahi", "Dono statement galat", "Sirf Statement II sahi"]);
+
+mcqQ(P, "14", "co-aldol", ["X with (i) HCHO, KOH (ii) alc. KCN (iii) H₃O⁺ gives a lactone with an OH on the carbon next to C=O and two methyl groups on the next carbon. X is:", "X, (i) HCHO, KOH (ii) alc. KCN (iii) H₃O⁺ se aisa lactone deta hai jisme C=O ke bagal wale carbon par OH aur uske agle carbon par do methyl. X hai:"],
+  ["HOCH₂C(CH₃)₂CHO", "HOCH₂CH₂CH₂CH₂CHO", "CH₃CH₂CH₂CHO", "(CH₃)₂CHCHO"], 3,
+  [["Crossed aldol with formaldehyde, then cyanohydrin, then hydrolysis and ring closing.", "Formaldehyde se crossed aldol, phir cyanohydrin, phir hydrolysis aur ring band."]],
+  [["The α-H of 2-methylpropanal lets it add to formaldehyde.", "2-Methylpropanal ka α-H use formaldehyde par judne deta hai.", row("HOCH₂ CMe₂ CHO", "", 1.4, "a", 0, 1.6), "aldol"],
+   ["KCN adds to the CHO group.", "KCN CHO par judta hai.", row("HOCH₂ CMe₂ CH(OH) CN", "", 1.4, "a", 0, 1.7), "cyanohydrin"],
+   ["CN becomes COOH, which closes a five-membered ring with the CH₂OH.", "CN COOH banta hai, jo CH₂OH ke saath paanch wali ring band karta hai.", apart("lactone"), "pantolactone"]]);
+
+mcqQ(P, "16", "rx-poly", ["Which statement about freons is true?", "Freon ke baare mein kaunsa kathan sahi hai?"],
+  ["They are radicals of chlorine and chlorine monoxide", "They are chemicals that cause skin cancer", "They are chlorofluorocarbon compounds", "All radicals are called freons"], 2,
+  [s("Freons are chlorofluorocarbons of methane and ethane")],
+  [["CCl₂F₂ is Freon-12.", "CCl₂F₂ Freon-12 hai.", mol("c:C@1.3,1.4 a:Cl@0,1.4 b:Cl@1.3,0 d:F@2.6,1.4 e:F@1.3,2.8", "c-a c-b c-d c-e"), "CFC"],
+   ["In the stratosphere UV breaks them and the Cl atoms harm ozone. The radicals are products, not the freon.", "Stratosphere mein UV unhe todta hai aur Cl atom ozone ko nuksaan karte hain. Radical product hain, freon nahi.", apart("Cl• O₃"), "ozone loss"]]);
+
+mcqQ(P, "19", "rx-sn", ["Assertion: Hydrolysis of an alkyl chloride is slow, but NaI makes it faster. Reason: I⁻ is a good nucleophile as well as a good leaving group.", "Assertion: Alkyl chloride ka hydrolysis dheema hai, par NaI use tez karta hai. Reason: I⁻ achha nucleophile bhi hai aur achha leaving group bhi."],
+  ["Assertion false, Reason true", "Assertion true, Reason false", "Both true, Reason does not explain", "Both true, Reason explains Assertion"], 3,
+  [["I⁻ replaces Cl quickly, and then OH⁻ replaces I quickly. Both qualities in the Reason are what make it a catalyst.", "I⁻ jaldi Cl ki jagah leta hai, phir OH⁻ jaldi I ki jagah. Reason ke dono gun hi use catalyst banate hain."]],
+  [["As a good nucleophile, I⁻ attacks the alkyl chloride.", "Achha nucleophile hone se I⁻ alkyl chloride par hamla karta hai.", apart("I⁻ R Cl", 1.5), "R–I forms", [["p0", "p1"]]],
+   ["As a good leaving group, it is easily pushed out by OH⁻.", "Achha leaving group hone se OH⁻ use aasani se nikal deta hai.", apart("OH⁻ R I", 1.5), "R–OH", [["p0", "p1"]]],
+   ["I⁻ comes out unchanged and goes round again.", "I⁻ waisa hi wapas aata hai aur phir chakkar lagata hai.", apart("I⁻"), "catalyst"]],
+  ["The printed key marks (c), although its own explanation uses exactly the points in the Reason.", "Chhapi key (c) batati hai, jabki uska apna explanation Reason ki hi baatein istemal karta hai."],
+  ["Assertion galat, Reason sahi", "Assertion sahi, Reason galat", "Dono sahi, Reason wajah nahi", "Dono sahi, Reason sahi wajah"]);
+
+mcqQ(P, "26", "b-quant", ["The percentage of nitrogen in uracil, C₄H₄N₂O₂, is:", "Uracil, C₄H₄N₂O₂, mein nitrogen ka pratishat:"],
+  ["12.5", "20", "25", "28"], 2,
+  [s("M = 48 + 4 + 28 + 32 = 112; N = 28/112 × 100 = 25%")],
+  [["Count the atoms in the ring and its groups.", "Ring aur group ke atom gino.", apart("C₄H₄N₂O₂", 2), "M = 112"],
+   ["Two nitrogen atoms weigh 28.", "Do nitrogen atom ka bhaar 28.", apart("N N"), "28 / 112 = 25%"]]);
+
+mcqQ(P, "28", "rx-aryl", ["A benzene ring carries –CH=CHCl, –Cl and –CHCl–C(CH₃)₂Cl. With AgNO₃, how many moles of AgCl form per mole?", "Benzene ring par –CH=CHCl, –Cl aur –CHCl–C(CH₃)₂Cl hain. AgNO₃ se prati mole kitne mole AgCl banenge?"],
+  ["1", "2", "3", "4"], 1,
+  [["Only the benzylic Cl and the tertiary Cl ionise. The vinylic and aryl C–Cl bonds do not break.", "Sirf benzylic aur 3° Cl ion banate hain. Vinylic aur aryl C–Cl bond nahi toot-te."]],
+  [["Cl on a double bond carbon or on the ring has partial double bond character.", "Double bond carbon ya ring wale Cl mein kuch double bond gun hai.", arom("Cl"), "no AgCl"],
+   ["Cl on the benzylic carbon leaves as Cl⁻.", "Benzylic carbon ka Cl, Cl⁻ ban kar nikalta hai.", arom("CH⁺R"), "AgCl 1"],
+   ["Cl on the tertiary carbon also leaves.", "3° carbon ka Cl bhi nikalta hai.", apart("C⁺Me₂"), "AgCl 2"]]);
+}
+
+// JEE Main 2023, 24 January Shift 2: organic questions.
+// Q7 (reductions shown only as small drawings) is left out.
+{
+const P = "j23-24jan2", s = t => [t, t];
+
+mcqQ(P, "5", "co-aldol", ["Which loses a proton most readily in base: (a) pentane-2,4-dione (b) dimethyl malonate (c) methyl acetoacetate?", "Base mein sabse aasani se proton kaun dega: (a) pentane-2,4-dione (b) dimethyl malonate (c) methyl acetoacetate?"],
+  ["c only", "a only", "Both a and c", "b only"], 1,
+  [["The CH₂ between two ketone groups is the most acidic. An ester C=O pulls less, because its OCH₃ also feeds electrons into it.", "Do ketone ke beech ka CH₂ sabse acidic hai. Ester ka C=O kam kheenchta hai, kyunki OCH₃ bhi use electron deta hai."]],
+  [["After H⁺ leaves, both C=O groups share the negative charge.", "H⁺ jane ke baad dono C=O negative charge baant-te hain.", row("CH₃ CO CH⁻ CO CH₃"), "enolate"],
+   ["In an ester, oxygen of OCH₃ competes for the same C=O.", "Ester mein OCH₃ ki oxygen usi C=O ke liye muqabla karti hai.", row("CH₃O CO CH⁻ CO OCH₃"), "less stabilised"],
+   ["pKa about 9, 11 and 13: the diketone wins.", "pKa lagbhag 9, 11, 13: diketone aage.", apart("a>c>b"), "a"]],
+  null, ["sirf c", "sirf a", "a aur c dono", "sirf b"]);
+
+mcqQ(P, "12", "x-everyday", ["Match: (A) antifertility drug (B) tranquiliser (C) antihistamine (D) antibiotic with (I) norethindrone (II) meprobamate (III) seldane (IV) ampicillin.", "Milao: (A) antifertility drug (B) tranquiliser (C) antihistamine (D) antibiotic, (I) norethindrone (II) meprobamate (III) seldane (IV) ampicillin."],
+  ["A-I, B-III, C-II, D-IV", "A-IV, B-III, C-II, D-I", "A-I, B-II, C-III, D-IV", "A-II, B-I, C-III, D-IV"], 2,
+  [s("Norethindrone: antifertility; meprobamate: tranquiliser; seldane: antihistamine; ampicillin: antibiotic")],
+  [["Norethindrone is used in birth control pills; meprobamate calms.", "Norethindrone garbh-nirodhak goli mein; meprobamate shaant karta hai.", apart("norethindrone meprobamate", 3), "A-I, B-II"],
+   ["Seldane works against allergy; ampicillin against bacteria.", "Seldane allergy ke khilaaf; ampicillin bacteria ke.", apart("seldane ampicillin", 2.6), "C-III, D-IV"]]);
+
+mcqQ(P, "13", "banana", ["2-Methylbut-1-ene gives A with (BH₃/THF, then H₂O₂/OH⁻) and B with (Hg(OAc)₂/H₂O, then NaBH₄). A and B are:", "2-Methylbut-1-ene (BH₃/THF, phir H₂O₂/OH⁻) se A aur (Hg(OAc)₂/H₂O, phir NaBH₄) se B deta hai. A aur B:"],
+  ["A = 2-methylbutan-1-ol, B = 2-methylbutan-1-ol", "A = 2-methylbutan-1-ol, B = 2-methylbutan-2-ol", "A = 2-methylbutan-2-ol, B = 2-methylbutan-2-ol", "A = 2-methylbutan-2-ol, B = 2-methylbutan-1-ol"], 1,
+  [s("Hydroboration–oxidation: anti-Markovnikov; oxymercuration–demercuration: Markovnikov, no rearrangement")],
+  [["Start with the alkene.", "Alkene se shuru.", mol("c:C@1.5,1.4 m:CH₃@1.5,0 e:C₂H₅@0,1.4 d:CH₂@3,1.4", "c-m c-e c=d"), "2-methylbut-1-ene"],
+   ["Boron goes to the free end, so OH ends up there.", "Boron khule sire par jata hai, isliye OH wahin.", mol("c:CH@1.5,1.4 m:CH₃@1.5,0 e:C₂H₅@0,1.4 d:CH₂OH@3.2,1.4", "c-m c-e c-d"), "A: 1° alcohol"],
+   ["Mercury route puts OH on the more substituted carbon.", "Mercury wale raaste mein OH zyada substituted carbon par.", mol("c:C@1.5,1.4 m:CH₃@1.5,0 e:C₂H₅@0,1.4 d:CH₃@3,1.4 o:OH@1.5,2.8", "c-m c-e c-d c-o"), "B: 3° alcohol"]]);
+
+mcqQ(P, "14", "hc-benzene", ["Assertion: Benzene is more stable than the hypothetical cyclohexatriene. Reason: The delocalised π cloud is attracted more strongly by the carbon nuclei.", "Assertion: Benzene kalpit cyclohexatriene se zyada stable hai. Reason: Delocalised π cloud ko carbon nuclei zyada zor se kheenchte hain."],
+  ["Both true, Reason explains Assertion", "Both true, Reason does not explain", "Assertion false, Reason true", "Assertion true, Reason false"], 0,
+  [["NCERT gives this reason: the delocalised electrons are attracted by more nuclei than electrons of an isolated double bond.", "NCERT yahi wajah deta hai: delocalised electron ko alag double bond ke electron se zyada nuclei kheenchte hain."]],
+  [["In cyclohexatriene each π pair would stay between two carbons.", "Cyclohexatriene mein har π pair do carbon ke beech rehta.", apart("C=C C=C C=C"), "localised"],
+   ["In benzene the six electrons spread over all six carbons.", "Benzene mein chhe electron chheon carbon par phaile hain.", apart("ring"), "delocalised"],
+   ["More attraction means lower energy.", "Zyada akarshan matlab kam energy.", apart("ring"), "about 150 kJ/mol more stable"]],
+  null, ["Dono sahi, Reason sahi wajah", "Dono sahi, Reason wajah nahi", "Assertion galat, Reason sahi", "Assertion sahi, Reason galat"]);
+
+mcqQ(P, "16", "am-basics", ["Statement I: Pure aniline and other arylamines are usually colourless. Statement II: Arylamines get coloured on storage due to atmospheric reduction.", "Statement I: Shuddh aniline aur doosre arylamine aam taur par berang hote hain. Statement II: Rakhe rehne par atmospheric reduction se rang aata hai."],
+  ["Both statements are incorrect", "Only Statement II is correct", "Only Statement I is correct", "Both statements are correct"], 2,
+  [s("The colour comes from atmospheric oxidation, not reduction")],
+  [["Freshly distilled aniline is a colourless liquid.", "Taaza distil kiya aniline berang liquid hai.", arom("NH₂"), "colourless"],
+   ["Oxygen of the air oxidises it slowly to dark products.", "Hawa ki oxygen use dheere-dheere gehre rang ke product mein oxidise karti hai.", apart("O₂ aniline", 2), "oxidation"]],
+  null, ["Dono statement galat", "Sirf Statement II sahi", "Sirf Statement I sahi", "Dono statement sahi"]);
+
+mcqQ(P, "20", "am-diazo", ["Benzenediazonium acetate carrying a para –SO₃H group is added to 1-naphthylamine. The colour of the product is:", "Para –SO₃H wale benzenediazonium acetate ko 1-naphthylamine mein milate hain. Product ka rang:"],
+  ["White", "Red", "Blue", "Yellow"], 1,
+  [s("Coupling gives a red azo dye, the basis of the Griess test for nitrite")],
+  [["The diazonium ion is a weak electrophile.", "Diazonium ion kamzor electrophile hai.", arom("N₂⁺", "", "SO₃H"), "from sulphanilic acid"],
+   ["It couples with the active ring of naphthylamine.", "Yeh naphthylamine ki active ring se jud-ta hai.", apart("ArN₂⁺ naphthyl", 2.4), "coupling", [["p0", "p1"]]],
+   ["The long conjugated system absorbs light: red.", "Lamba conjugated system light sokhta hai: laal.", apart("Ar–N=N–Ar'", 3), "red azo dye"]]);
+
+mcqQ(P, "28", "b-isomer", ["The maximum number of isomeric monochloro derivatives (including stereoisomers) of 2,2,5,5-tetramethylhexane is:", "2,2,5,5-Tetramethylhexane ke monochloro derivative (stereoisomer samet) zyada se zyada kitne?"],
+  ["2", "3", "4", "6"], 1,
+  [["There are two kinds of H. Chlorine on a methyl gives one compound; on a CH₂ it makes a chiral carbon, so two mirror images.", "Do tarah ke H hain. Methyl par chlorine se ek compound; CH₂ par chiral carbon banta hai, yaani do mirror image."]],
+  [["The molecule is symmetrical: six equal methyls and two equal CH₂.", "Molecule symmetrical hai: chhe ek jaise methyl aur do ek jaise CH₂.", row("Me₃C CH₂ CH₂ CMe₃", "", 1.4, "a", 0, 1.6), "2 kinds of H"],
+   ["Cl on a methyl group: one isomer.", "Methyl par Cl: ek isomer.", row("CH₂ClCMe₂ CH₂ CH₂ CMe₃", "", 1.4, "a", 0, 2), "1"],
+   ["Cl on a CH₂: R and S forms.", "CH₂ par Cl: R aur S.", row("Me₃C CHCl CH₂ CMe₃", "", 1.4, "a", 0, 1.6), "+2 = 3"]],
+  ["Counted by structure alone the answer would be 2. The paper includes stereoisomers.", "Sirf structure gine to jawab 2 hota. Paper stereoisomer bhi ginta hai."]);
+
+mcqQ(P, "29", "bio-protein", ["The number of tripeptides possible from a mixture of valine and proline is:", "Valine aur proline ke mixture se kitne tripeptide ban sakte hain?"],
+  ["4", "6", "8", "9"], 2,
+  [s("Each of the three places can be Val or Pro: 2³ = 8")],
+  [["A tripeptide has three places in a fixed direction.", "Tripeptide mein teen jagah, ek tay disha mein.", row("AA AA AA"), "N → C"],
+   ["Each place has two choices.", "Har jagah do option.", apart("2 × 2 × 2"), "8"],
+   ["For example Val–Val–Pro and Pro–Val–Val are different.", "Jaise Val–Val–Pro aur Pro–Val–Val alag hain.", row("Val Val Pro"), "total 8"]]);
+}
+
+// JEE Main 2023, 8 April Shift 1: organic questions.
+{
+const P = "j23-08apr1", s = t => [t, t];
+
+mcqQ(P, "2", "bio-protein", ["Which amino acids contain sulphur: (a) isoleucine (b) cysteine (c) lysine (d) methionine (e) glutamic acid?", "Sulphur wale amino acid kaunse hain: (a) isoleucine (b) cysteine (c) lysine (d) methionine (e) glutamic acid?"],
+  ["b, c, e", "a, d", "a, b, c", "b, d"], 3,
+  [s("Cysteine has –CH₂SH and methionine has –CH₂CH₂SCH₃")],
+  [["Cysteine: the side chain ends in SH.", "Cysteine: side chain ke ant mein SH.", row("CH₂ SH"), "cysteine"],
+   ["Methionine: sulphur sits between two carbon groups.", "Methionine: sulphur do carbon group ke beech.", row("CH₂CH₂ S CH₃", "", 1.4, "a", 0, 1.6), "methionine"]]);
+
+mcqQ(P, "9", "banana", ["A benzene ring carries, ortho to each other, –CH₂CH₂COOH and –CH₂COOC₂H₅. It is treated with LiBH₄/EtOH, then H₃O⁺. The major product has:", "Benzene ring par ortho mein –CH₂CH₂COOH aur –CH₂COOC₂H₅ hain. LiBH₄/EtOH, phir H₃O⁺. Major product mein:"],
+  ["–CH₂CH₂CH₂OH and –CH₂COOC₂H₅", "–CH₂CH₂COOH and –CH₂COOH", "–CH₂CH₂CH₂OH and –CH₂CH₂OH", "–CH₂CH₂COOH and –CH₂CH₂OH"], 3,
+  [["LiBH₄ reduces an ester but not a carboxylic acid.", "LiBH₄ ester ko reduce karta hai, carboxylic acid ko nahi."]],
+  [["Two groups: an acid and an ester.", "Do group: ek acid, ek ester.", arom("C₂H₄COOH", "CH₂COOEt"), "start"],
+   ["The base-like hydride only turns the acid into its salt.", "Hydride acid ko bas uske salt mein badalta hai.", arom("C₂H₄COO⁻", "CH₂COOEt"), "salt: protected"],
+   ["The ester is reduced to CH₂OH; acid work-up gives back COOH.", "Ester CH₂OH ban jata hai; acid se COOH wapas.", arom("C₂H₄COOH", "C₂H₄OH"), "product"]]);
+
+mcqQ(P, "12", "pehchaan", ["Assertion: Butan-1-ol boils higher than ethoxyethane. Reason: Extensive hydrogen bonding leads to stronger association of molecules.", "Assertion: Butan-1-ol ka boiling point ethoxyethane se zyada hai. Reason: Zyada hydrogen bonding se molecule mazbooti se jud-te hain."],
+  ["Both true, Reason does not explain", "Both true, Reason explains Assertion", "Assertion false, Reason true", "Assertion true, Reason false"], 1,
+  [s("Both are C₄H₁₀O, but only the alcohol has O–H and can hydrogen bond to its own molecules")],
+  [["The alcohol has H on oxygen.", "Alcohol mein oxygen par H hai.", row("C₄H₉ O H"), "H-bond donor"],
+   ["Many molecules link together.", "Kai molecule aapas mein jud-te hain.", apart("O–H···O–H···O", 3), "association"],
+   ["The ether has no O–H, so it boils much lower.", "Ether mein O–H nahi, isliye jaldi ubalta hai.", row("C₂H₅ O C₂H₅"), "391 K vs 308 K"]],
+  null, ["Dono sahi, Reason wajah nahi", "Dono sahi, Reason sahi wajah", "Assertion galat, Reason sahi", "Assertion sahi, Reason galat"]);
+
+mcqQ(P, "13", "am-tests", ["Match reagent with compound detected: (A) alkaline CuSO₄ with sodium citrate (B) neutral FeCl₃ (C) alkaline chloroform (D) KI and NaOCl; (I) 1-phenylethanol (II) isopropylamine (III) phenylacetaldehyde (IV) 3-ethylphenol.", "Reagent aur pehchana jane wala compound milao: (A) alkaline CuSO₄ + sodium citrate (B) neutral FeCl₃ (C) alkaline chloroform (D) KI aur NaOCl; (I) 1-phenylethanol (II) isopropylamine (III) phenylacetaldehyde (IV) 3-ethylphenol."],
+  ["A-III, B-IV, C-II, D-I", "A-II, B-IV, C-III, D-I", "A-IV, B-I, C-II, D-III", "A-III, B-IV, C-I, D-II"], 0,
+  [s("Benedict: aliphatic aldehyde; neutral FeCl₃: phenol; carbylamine: 1° amine; iodoform: CH₃CH(OH)–")],
+  [["Copper citrate is Benedict's solution: it shows the aldehyde.", "Copper citrate Benedict solution hai: aldehyde pakadta hai.", arom("CH₂CHO"), "A-III"],
+   ["FeCl₃ shows the phenol; chloroform and alkali the primary amine.", "FeCl₃ phenol; chloroform aur alkali 1° amine.", apart("phenol 1°-amine", 2.4), "B-IV, C-II"],
+   ["KI with NaOCl does the iodoform test.", "KI aur NaOCl se iodoform test.", arom("CH(OH)CH₃"), "D-I"]]);
+
+mcqQ(P, "14", "am-diazo", ["Benzenediazonium chloride is treated with (A) aniline (B) HBF₄, heat (C) Cu, HCl (D) CuCN/KCN. Match with (I) fluorobenzene (II) benzonitrile (III) p-aminoazobenzene (IV) chlorobenzene.", "Benzenediazonium chloride par (A) aniline (B) HBF₄, heat (C) Cu, HCl (D) CuCN/KCN. Milao (I) fluorobenzene (II) benzonitrile (III) p-aminoazobenzene (IV) chlorobenzene."],
+  ["A-I, B-III, C-IV, D-II", "A-III, B-I, C-II, D-IV", "A-III, B-I, C-IV, D-II", "A-IV, B-III, C-II, D-I"], 2,
+  [s("Coupling; Balz–Schiemann; Gattermann; Sandmeyer")],
+  [["With aniline the diazonium ion couples and keeps both nitrogens.", "Aniline ke saath coupling, dono nitrogen rehte hain.", arom("N=NPh", "", "NH₂"), "A-III"],
+   ["HBF₄ and heat put F on the ring; Cu/HCl puts Cl.", "HBF₄ aur garmi F lagate hain; Cu/HCl Cl.", apart("PhF PhCl", 1.8), "B-I, C-IV"],
+   ["CuCN puts the cyanide group.", "CuCN cyanide group lagata hai.", arom("CN"), "D-II"]]);
+
+mcqQ(P, "15", "x-everyday", ["Match: (A) saccharin (B) aspartame (C) alitame (D) sucralose with (I) high potency sweetener (II) first artificial sweetener (III) stable at cooking temperature (IV) unstable at cooking temperature.", "Milao: (A) saccharin (B) aspartame (C) alitame (D) sucralose, (I) bahut tez mithas wala (II) pehla artificial sweetener (III) pakane ke temperature par stable (IV) unstable."],
+  ["A-II, B-III, C-IV, D-I", "A-II, B-IV, C-I, D-III", "A-IV, B-III, C-I, D-II", "A-II, B-IV, C-III, D-I"], 1,
+  [s("Saccharin: first; aspartame: breaks down on cooking; alitame: high potency; sucralose: stable on cooking")],
+  [["Saccharin was the first artificial sweetener.", "Saccharin pehla artificial sweetener tha.", apart("saccharin"), "A-II"],
+   ["Aspartame breaks on heating; alitame is far sweeter.", "Aspartame garmi se toot-ta hai; alitame bahut zyada meetha.", apart("aspartame alitame", 2.4), "B-IV, C-I"],
+   ["Sucralose survives cooking.", "Sucralose pakane par tika rehta hai.", apart("sucralose"), "D-III"]]);
+
+mcqQ(P, "20", "rx-sn", ["Pick the more reactive halogen in SN1 in each: (A) C₆H₅CHBr-a–CHBr-bCH₃ (B) I-aCH₂CH=CHCH₂CH₂I-b (C) a bicyclic compound with Br-a at the bridgehead and Br-b on a tertiary carbon carrying CH₃ (D) (CH₃)₂CBr-aCH₂CH₂Br-b.", "SN1 mein har ek ka zyada reactive halogen chuno: (A) C₆H₅CHBr-a–CHBr-bCH₃ (B) I-aCH₂CH=CHCH₂CH₂I-b (C) bicyclic compound jisme Br-a bridgehead par aur Br-b CH₃ wale 3° carbon par (D) (CH₃)₂CBr-aCH₂CH₂Br-b."],
+  ["A: Br-a; B: I-a; C: Br-b; D: Br-a", "A: Br-b; B: I-a; C: Br-a; D: Br-a", "A: Br-b; B: I-b; C: Br-b; D: Br-b", "A: Br-a; B: I-a; C: Br-a; D: Br-a"], 0,
+  [s("SN1 follows carbocation stability: benzylic, allylic, ordinary tertiary; a bridgehead cation cannot become flat")],
+  [["A: losing Br-a gives a benzylic cation.", "A: Br-a jane par benzylic cation.", arom("CH⁺R"), "Br-a"],
+   ["B: losing I-a gives an allylic cation.", "B: I-a jane par allylic cation.", row("CH₂⁺ CH CH R", "-="), "I-a"],
+   ["C: a bridgehead cannot be planar. D: the tertiary Br leaves.", "C: bridgehead flat nahi ho sakta. D: 3° Br nikalta hai.", mol("c:C⁺@1.3,1.4 a:CH₃@0,1.4 b:CH₃@1.3,0 d:R@2.6,1.4", "c-a c-b c-d"), "Br-b, Br-a"]],
+  null, ["A: Br-a; B: I-a; C: Br-b; D: Br-a", "A: Br-b; B: I-a; C: Br-a; D: Br-a", "A: Br-b; B: I-b; C: Br-b; D: Br-b", "A: Br-a; B: I-a; C: Br-a; D: Br-a"]);
+
+mcqQ(P, "21", "hc-alkenes", ["A hydrocarbon X uses one mole of O₃ per mole and gives one mole each of ethanal and propanone. The molar mass of X in g mol⁻¹ is:", "Hydrocarbon X prati mole ek mole O₃ leta hai aur ek-ek mole ethanal aur propanone deta hai. X ka molar mass (g mol⁻¹):"],
+  ["56", "68", "70", "72"], 2,
+  [s("X is 2-methylbut-2-ene, C₅H₁₀, molar mass 70")],
+  [["Take the two carbonyl compounds.", "Dono carbonyl compound lo.", apart("CH₃CHO CH₃COCH₃", 2.6), "ozonolysis products"],
+   ["Remove the oxygens and join the carbons.", "Oxygen hatao aur carbon jodo.", row("CH₃CH CMe₂", "=", 1.4, "a", 0, 1.8), "2-methylbut-2-ene"],
+   ["C₅H₁₀ weighs 60 + 10.", "C₅H₁₀ = 60 + 10.", apart("C₅H₁₀"), "70"]]);
+
+mcqQ(P, "27", "b-quant", ["0.5 g of an organic compound with 60% carbon burns completely. The mass of CO₂ formed is ____ × 10⁻¹ g.", "60% carbon wala 0.5 g compound poora jalta hai. Banne wala CO₂ ____ × 10⁻¹ g."],
+  ["6", "9", "11", "18"], 2,
+  [s("Carbon = 0.30 g = 0.025 mol; CO₂ = 0.025 × 44 = 1.1 g = 11 × 10⁻¹ g")],
+  [["Mass of carbon in the sample.", "Sample mein carbon ka mass.", apart("C"), "0.30 g"],
+   ["Each mole of C gives one mole of CO₂.", "Har mole C se ek mole CO₂.", apart("C CO₂"), "0.025 mol"],
+   ["Multiply by 44.", "44 se guna karo.", apart("CO₂"), "1.1 g"]]);
+}
+
+// JEE Main 2023, 8 April Shift 2: organic questions.
+{
+const P = "j23-08apr2", s = t => [t, t];
+
+mcqQ(P, "1", "x-everyday", ["Which are true about antagonists? (A) They bind to the receptor site (B) They are taken inside the cell to act (C) They inhibit the natural communication of the body (D) They mimic the natural messenger.", "Antagonist ke baare mein kya sahi hai? (A) receptor site se jud-te hain (B) kaam karne ke liye cell ke andar jate hain (C) body ka natural sandesh rokte hain (D) natural messenger ki nakal karte hain."],
+  ["A and B", "A and C", "A, C and D", "B only"], 1,
+  [s("An antagonist binds to the receptor and blocks the message; a drug that mimics the messenger is an agonist")],
+  [["A receptor sits in the cell membrane and waits for a messenger.", "Receptor cell membrane mein messenger ka intezaar karta hai.", apart("messenger receptor", 2.6), "signal"],
+   ["An antagonist takes the seat but sends no signal.", "Antagonist seat le leta hai par signal nahi bhejta.", apart("antagonist receptor", 2.6), "A, C: blocked"]],
+  null, ["A aur B", "A aur C", "A, C aur D", "sirf B"]);
+
+mcqQ(P, "4", "rx-poly", ["Which reaction is NOT part of the breakdown of ozone in the stratosphere?", "Stratosphere mein ozone tootne ka hissa kaunsi reaction NAHI hai?"],
+  ["CF₂Cl₂ → Cl• + •CF₂Cl (UV light)", "Cl• + O₃ → ClO• + O₂", "2ClO• → ClO₂ + Cl•", "ClO• + O → Cl• + O₂"], 2,
+  [s("The chain is: photolysis of the CFC, then Cl• + O₃, then ClO• + O")],
+  [["UV light frees a chlorine atom.", "UV light chlorine atom azad karti hai.", apart("CF₂Cl₂ Cl•", 2), "start"],
+   ["Cl• destroys ozone and ClO• forms.", "Cl• ozone todta hai, ClO• banta hai.", apart("Cl• O₃"), "step 1"],
+   ["ClO• reacts with an O atom and Cl• returns. Two ClO• making ClO₂ is not a step of this chain.", "ClO• O atom se milkar Cl• lautata hai. Do ClO• se ClO₂ is chain ka step nahi.", apart("ClO• O"), "step 2"]]);
+
+mcqQ(P, "5", "b-naming", ["The IUPAC name of CH₃COCH₂CH₂CH(CH₃)COOH is:", "CH₃COCH₂CH₂CH(CH₃)COOH ka IUPAC naam:"],
+  ["2-Methyl-5-oxohexanoic acid", "2-Formyl-5-methylhexan-6-oic acid", "5-Formyl-2-methylhexanoic acid", "5-Methyl-2-oxohexan-6-oic acid"], 0,
+  [s("COOH is the main group: carbon 1; the methyl is on C2 and the ketone C=O on C5")],
+  [["COOH outranks the ketone, so its carbon is C-1.", "COOH ketone se upar hai, isliye uska carbon C-1.", row("C6 C5 C4 C3 C2 COOH"), "6 carbons: hexanoic"],
+   ["A methyl branch sits on C-2.", "C-2 par methyl branch.", row("C3 C2(Me) COOH"), "2-methyl"],
+   ["The ketone oxygen is on C-5, written as oxo.", "C-5 par ketone oxygen, 'oxo' likhte hain.", row("CH₃ CO CH₂"), "5-oxo"]]);
+
+mcqQ(P, "8", "co-acidrxn", ["Pent-4-enoic acid is treated with Br₂ in NaHCO₃. The major product is:", "Pent-4-enoic acid par NaHCO₃ mein Br₂. Major product:"],
+  ["6-Bromohexanoic acid", "4-Bromopentanoic acid", "The five-membered lactone with a –CH₂Br group", "4,5-Dibromopentanoic acid"], 2,
+  [["Bromolactonisation: the carboxylate oxygen opens the bromonium ion from inside the molecule.", "Bromolactonisation: carboxylate oxygen usi molecule ke andar se bromonium ion kholti hai."]],
+  [["NaHCO₃ turns the acid into carboxylate.", "NaHCO₃ acid ko carboxylate banata hai.", row("CH₂ CH CH₂ CH₂ COO⁻", "="), "carboxylate"],
+   ["Br₂ gives a bromonium ion on the double bond.", "Br₂ double bond par bromonium ion banata hai.", apart("Br⁺ COO⁻"), "bromonium"],
+   ["Oxygen attacks C4, closing a five-membered ring; Br stays on the CH₂.", "Oxygen C4 par hamla karke paanch wali ring banati hai; Br CH₂ par rehta hai.", apart("lactone CH₂Br", 2.4), "γ-lactone"]]);
+
+mcqQ(P, "10", "bio-protein", ["Match: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan with one letter codes (I) Q (II) W (III) E (IV) Y.", "Milao: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan, one letter code (I) Q (II) W (III) E (IV) Y."],
+  ["A-III, B-I, C-IV, D-II", "A-IV, B-III, C-I, D-II", "A-II, B-I, C-IV, D-III", "A-III, B-IV, C-I, D-II"], 0,
+  [s("Glu = E, Gln = Q, Tyr = Y, Trp = W")],
+  [["Glutamic acid is E, its amide glutamine is Q.", "Glutamic acid E, uska amide glutamine Q.", apart("E Q"), "A-III, B-I"],
+   ["Tyrosine is Y and tryptophan is W.", "Tyrosine Y aur tryptophan W.", apart("Y W"), "C-IV, D-II"]]);
+
+mcqQ(P, "13", "co-acids", ["Arrange in decreasing acidity: (A) CH₃COOH (B) F₃CCOOH (C) ClCH₂COOH (D) FCH₂COOH (E) BrCH₂COOH.", "Ghatti acidity ka order: (A) CH₃COOH (B) F₃CCOOH (C) ClCH₂COOH (D) FCH₂COOH (E) BrCH₂COOH."],
+  ["D > B > A > E > C", "B > D > C > E > A", "E > D > B > A > C", "B > C > D > E > A"], 1,
+  [s("More and stronger electron withdrawing atoms give a stronger acid: CF₃ > F > Cl > Br > H")],
+  [["Three fluorines pull the most.", "Teen fluorine sabse zyada kheenchte hain.", row("F₃C COOH"), "B first"],
+   ["Then one halogen: F, Cl, Br.", "Phir ek halogen: F, Cl, Br.", row("F CH₂ COOH"), "D > C > E"],
+   ["Plain ethanoic acid is the weakest.", "Saada ethanoic acid sabse kamzor.", row("CH₃ COOH"), "A last"]]);
+
+mcqQ(P, "18", "rx-aryl", ["Order of reactivity towards aqueous NaOH: (A) chlorobenzene (B) 1-chloro-2-nitrobenzene (C) 1-chloro-2-methoxybenzene (D) 2,4,6-trinitrochlorobenzene.", "Aqueous NaOH se reactivity: (A) chlorobenzene (B) 1-chloro-2-nitrobenzene (C) 1-chloro-2-methoxybenzene (D) 2,4,6-trinitrochlorobenzene."],
+  ["D > B > A > C", "A > B > D > C", "C > A > D > B", "D > C > B > A"], 0,
+  [s("Nitro groups stabilise the intermediate anion; the electron donating OCH₃ destabilises it")],
+  [["Three nitro groups take the negative charge best.", "Teen nitro group negative charge sabse achha sambhalte hain.", arom("Cl", "NO₂", "NO₂", "NO₂"), "D"],
+   ["One nitro group comes next, then plain chlorobenzene.", "Phir ek nitro wala, phir saada chlorobenzene.", arom("Cl", "NO₂"), "B > A"],
+   ["OCH₃ gives electrons to an already rich ring: slowest.", "OCH₃ pehle se ameer ring ko aur electron deta hai: sabse dheema.", arom("Cl", "OCH₃"), "C"]]);
+
+mcqQ(P, "19", "phenol", ["Compound X with phthalic anhydride and conc. H₂SO₄ gives Y, an acid–base indicator. X and Y are:", "Compound X, phthalic anhydride aur conc. H₂SO₄ se Y deta hai jo acid-base indicator hai. X aur Y:"],
+  ["Anisole, methyl orange", "Toluidine, phenolphthalein", "Carbolic acid, phenolphthalein", "Salicylaldehyde, phenolphthalein"], 2,
+  [s("Carbolic acid is phenol; two phenols condense with phthalic anhydride to phenolphthalein")],
+  [["Phthalic anhydride is activated by acid.", "Acid phthalic anhydride ko activate karta hai.", apart("anhydride H⁺", 2.2), "electrophile"],
+   ["Two phenol molecules attack, each through its para carbon.", "Do phenol molecule apne para carbon se hamla karte hain.", arom("OH", "", "C"), "2 × phenol"],
+   ["Phenolphthalein is colourless in acid and pink in base.", "Phenolphthalein acid mein berang, base mein gulabi.", apart("pink"), "indicator"]]);
+
+mcqQ(P, "20", "am-diazo", ["4-Nitrotoluene is treated with (i) Br₂ (ii) H₂/Pd (iii) NaNO₂, HCl, 0 °C (iv) H₃PO₂. The product is:", "4-Nitrotoluene par (i) Br₂ (ii) H₂/Pd (iii) NaNO₂, HCl, 0 °C (iv) H₃PO₂. Product:"],
+  ["3-Bromo-4-methylphenol", "3-Bromotoluene", "2-Bromo-4-methylphenol", "2-Bromotoluene"], 3,
+  [["Br goes ortho to CH₃ (meta to NO₂). The nitro group is then reduced, diazotised and replaced by H.", "Br, CH₃ ke ortho (NO₂ ke meta) jata hai. Phir nitro reduce, diazotise aur H se badal diya jata hai."]],
+  [["Both groups send Br to the same carbon.", "Dono group Br ko usi carbon par bhejte hain.", arom("CH₃", "Br", "NO₂"), "2-bromo-4-nitrotoluene"],
+   ["Reduce, then make the diazonium salt.", "Reduce karo, phir diazonium salt.", arom("CH₃", "Br", "N₂⁺"), "diazonium"],
+   ["H₃PO₂ replaces N₂⁺ by H.", "H₃PO₂ N₂⁺ ki jagah H lagata hai.", arom("CH₃", "Br"), "2-bromotoluene"]]);
 }
 
 function runLab(CHAPTER) {

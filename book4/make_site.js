@@ -23,7 +23,7 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "point-anim.js", "point-anim-u8.js", "point-anim-u9.js", "point-anim-u7.js", "point-anim-c12.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "point-anim.js", "point-anim-u8.js", "point-anim-u9.js", "point-anim-u7.js", "point-anim-c12.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js", "pyq-jee-2023-29jan2.js", "pyq-jee-2023-30jan1.js", "pyq-jee-2022-29jun1.js", "pyq-jee-2022-29jun2.js", "pyq-jee-2023-24jan1.js", "pyq-jee-2023-24jan2.js", "pyq-jee-2023-08apr1.js", "pyq-jee-2023-08apr2.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
