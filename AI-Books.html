@@ -826,6 +826,7 @@ pre { border: 0; border-radius: 16px; box-shadow: inset 0 2px 8px rgba(0, 0, 0, 
 .chem .askai textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--fig-bg); border: 2px solid var(--rule); border-radius: .6rem; padding: .6rem .75rem; margin: .4rem 0; resize: vertical; }
 .chem .askstate { font-weight: 600; margin: .3rem 0; }
 .chem button.askthis:not(.bar-btn):not([data-setlang]):not(.quiz button):not(.donebar button) { font-size: .85rem; min-height: 2rem; padding: .2rem .7rem; }
+.chem .askai.inline { margin: .5rem 0 .8rem; padding: .6rem .7rem; font-size: .95rem; }
 
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 /* Topic search for the single-file edition (inlined by package_single_html.py). */
@@ -35088,26 +35089,38 @@ const prompt = box => {
   const hi = window.Book && window.Book.lang() === "hi", doubt = box.querySelector("textarea").value.trim().slice(0, 1500);
   return `I am a Class 11-12 student preparing for board, JEE and NEET exams. Subject: organic chemistry. Chapter: ${box.dataset.topic}. ` +
     `Explain in simple ${hi ? "Hinglish (Hindi written in English letters)" : "English"}, step by step, with the mechanism and one example, then ask me one question to check that I understood. ` +
-    (doubt ? `My doubt: ${doubt}` : "Explain this chapter from the basics.");
+    (box.dataset.about ? `My question is about this: ${box.dataset.about} ` : "") +
+    (doubt ? `My doubt: ${doubt}` : box.dataset.about ? "Explain it from the basics." : "Explain this chapter from the basics.");
 };
 const says = (box, en, hi) => { box.querySelector(".askstate").textContent = window.Book && window.Book.lang() === "hi" ? hi : en; };
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".askthis, [data-ai]");
   if (!b) return;
-  const box = document.querySelector("#app .askai");
   if (b.classList.contains("askthis")) {
+    // the AI choices open right under the button, so the student does not lose their place
+    const row = b.closest(".row"), open = row.nextElementSibling;
+    if (open && open.classList.contains("inline")) { open.remove(); return; }     // second tap closes it
+    document.querySelectorAll("#app .askai.inline").forEach(x => x.remove());
     const li = b.closest("li"), solve = b.closest(".solve");
     let text = li ? li.querySelector(".point").innerText : "";
     if (solve) {                                          // a previous year question: send the question and its options
       const attempt = solve.previousElementSibling;
       text = attempt.previousElementSibling.innerText + " " + [...attempt.querySelectorAll(".opt")].map(o => o.innerText).join(" ");
     }
-    box.querySelector("textarea").value = text.trim();
-    box.scrollIntoView({ behavior: "smooth" });
-    says(box, "Added below. Add your own doubt if you like, then choose an app.", "Neeche daal diya. Chaho to apna doubt jodo, phir app chuno.");
+    const panel = document.querySelector("#app .askai:not(.inline)").cloneNode(true);
+    panel.classList.add("inline");
+    panel.dataset.about = text.trim().slice(0, 1500);
+    panel.querySelector("h2").remove();
+    const hi = window.Book && window.Book.lang() === "hi", label = panel.querySelector("label"), area = panel.querySelector("textarea");
+    area.value = ""; area.rows = 2;
+    label.textContent = hi ? "Apna doubt likho (zaroori nahi), phir app chuno." : "Write your doubt (optional), then choose an app.";
+    label.append(area);
+    panel.querySelector(".askstate").textContent = "";
+    row.after(panel);
+    panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
     return;
   }
-  const ai = b.dataset.ai, text = prompt(box);
+  const box = b.closest(".askai"), ai = b.dataset.ai, text = prompt(box);
   if (ai === "share") { navigator.share({ text }).catch(() => {}); return; }
   const copied = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
   copied.then(() => {
@@ -35122,8 +35135,8 @@ document.addEventListener("click", e => {
 });
 // the phone's share sheet lists the AI apps installed on it
 new MutationObserver(() => {
-  const b = document.querySelector('#app [data-ai="share"][hidden]');
-  if (b && navigator.share && matchMedia("(pointer: coarse)").matches) b.hidden = false;
+  if (navigator.share && matchMedia("(pointer: coarse)").matches)
+    document.querySelectorAll('#app [data-ai="share"][hidden]').forEach(b => { b.hidden = false; });
 }).observe(document.documentElement, { childList: true, subtree: true });
 }
 
