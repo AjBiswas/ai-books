@@ -28,12 +28,12 @@ function runLab(CHAPTER) {
 ${read("lab.js")}
 }
 ${read("site-mount.js")}
-return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountPractice, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place
 document.addEventListener("click", e => {
-  if (!e.target.closest || !e.target.closest("[data-setlang]") || !location.hash.startsWith("#b5-ch")) return;
+  if (!e.target.closest || !e.target.closest("[data-setlang]") || !/^#b5-(ch|practice)/.test(location.hash)) return;
   const y = scrollY;
   setTimeout(() => { dispatchEvent(new HashChangeEvent("hashchange")); scrollTo(0, y); });
 });
@@ -179,6 +179,10 @@ function attempt(p) {
 <p class="verdict" aria-live="polite"></p></div>`;
 }
 
+// a prefilled issue on the public repository; nothing is sent until the reader submits it there
+const report = (paper, n) => "https://github.com/AjBiswas/ai-books/issues/new?title=" +
+  encodeURIComponent(`Chemistry: ${paperName(paper)}, question ${n}`) + "&body=" + encodeURIComponent("What looks wrong?\n\n");
+
 function pyqBody(c) {
   const list = hi.PYQ.filter(p => p.year === c.id);
   return {
@@ -191,8 +195,8 @@ ${attempt(p)}
 <ul class="deep">${p.ans.map(a => `<li>${bi(a[0], a[1])}</li>`).join("")}</ul>
 ${p.note ? `<p class="tip">${bi(p.note[0], p.note[1])}</p>` : ""}
 <figure data-lesson="${p.key}"></figure>
-<div class="row">${ASKTHIS}</div>
-<p><a href="${fileOf("topic", p.topic)}">${bi("Revise this topic: " + en.TOPICS[p.topic].title, "Yeh topic dohrao: " + hi.TOPICS[p.topic].title)}</a></p>
+<div class="row">${ASKTHIS}<a class="report" target="_blank" rel="noopener" href="${report(c.id, p.n)}">${bi("Report a mistake", "Galti batao")}</a></div>
+<p><a class="revise" href="${fileOf("topic", p.topic)}">${bi("Revise this topic: " + en.TOPICS[p.topic].title, "Yeh topic dohrao: " + hi.TOPICS[p.topic].title)}</a></p>
 </div>`).join(""),
     mount: "Chem.get().mountPyq();"
   };
@@ -269,10 +273,29 @@ pages.index = ["Organic Chemistry Lab", `<div class="page wide chem">
   <p class="lede">${bi("The 7 organic units of NCERT. In each unit: learn the topics with a speaking, moving board, read the notes, then mix things yourself in the lab.", "NCERT ke 7 organic units. Har unit mein: bolte aur chalte board se topics samjho, notes padho, phir lab mein khud milao.")}</p>
   <p class="callout behaviour">${bi("Check anything important against your NCERT textbook. Do not mix real chemicals at home.", "Zaroori baatein NCERT textbook se milayein. Asli chemicals ghar par na milayein.")}</p>
 </header>
+<p><a class="practice-link" href="#b5-practice">${bi("Practice by topic, and retry the ones you got wrong", "Topic-wise practice, aur galat hue sawaal dobara karo")}</a></p>
 <div class="parts">
 ${list}
 </div>
 </div>`, ""];
+
+// practice page: not a numbered chapter, so adding papers never moves it
+pages.practice = ["Practice · Previous year questions", `<div class="page chem">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html">${bi("Contents", "Vishay-suchi")}</a><span>Practice</span></div>
+  ${LANGTOG}
+</div>
+<section class="opener col"><h1>${bi("Practice", "Practice")}</h1>
+<div class="story"><p>${bi("Questions from all the papers, one at a time. Your right and wrong answers are remembered in this browser only.", "Saare paper ke sawaal, ek-ek karke. Sahi-galat sirf isi browser mein yaad rakha jata hai.")}</p></div></section>
+<article class="col">
+<div class="row"><label>${bi("Topic", "Topic")} <select id="ptopic"></select></label>
+<label>${bi("Show", "Dikhao")} <select id="pshow"></select></label></div>
+<p id="pcount" aria-live="polite"></p>
+<div id="pq"></div>
+<div class="row"><button type="button" id="pnext">${bi("Next question", "Agla sawaal")}</button></div>
+${askBox("Previous year practice")}
+</article>
+</div>`, "Chem.get().mountPractice();"];
 
 const OUT = path.join(__dirname, "site-pages.json");
 fs.writeFileSync(OUT, JSON.stringify(pages));
@@ -293,5 +316,5 @@ console.log(`previous year questions: ${en.PYQ.length}`);
 // self-check: every internal link points to a chapter that exists
 for (const [id, [, html]] of Object.entries(pages))
   for (const [, ref] of html.matchAll(/href="([^"#]+)"/g))
-    if (ref !== "index.html" && !pages[ref.replace(".html", "")]) throw new Error(`${id}: broken link ${ref}`);
+    if (ref !== "index.html" && !ref.startsWith("https:") && !pages[ref.replace(".html", "")]) throw new Error(`${id}: broken link ${ref}`);
 console.log(`book5: ${chapters.length} chapters (${topics} lessons), ${Object.keys(quiz).length} quizzes`);

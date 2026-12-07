@@ -21,11 +21,16 @@ function mountTopic(id) {
 }
 
 // previous year paper: the answer opens only after the student answers; the animation is built then, so it can measure the screen
+// what the student got right or wrong, kept in this browser only: { questionKey: 1 | 0 }
+const ANSWERS = "chem-answers";
+const answers = () => { try { return JSON.parse(localStorage.getItem(ANSWERS)) || {}; } catch (e) { return {}; } };
+
 function mountPyq() {
   document.querySelectorAll("#app .attempt").forEach(a => {
     const options = a.querySelectorAll(".opt"), right = +a.dataset.right, solve = a.nextElementSibling;
     options.forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === right;
+      try { localStorage.setItem(ANSWERS, JSON.stringify({ ...answers(), [solve.querySelector("figure").dataset.lesson]: ok ? 1 : 0 })); } catch (e) {}
       options.forEach(o => { o.disabled = true; });
       b.classList.add(ok ? "right" : "wrong");
       options[right].classList.add("right");
@@ -35,6 +40,46 @@ function mountPyq() {
       if (!box.children.length) teacher(box);
     });
   });
+}
+
+// practice: the questions are copied from the paper chapters already in the page, so nothing is stored twice
+function mountPractice() {
+  const $ = id => document.getElementById(id);
+  const all = [...document.querySelectorAll("template[id^='t-b5-ch']")].flatMap(t =>
+    [...t.content.querySelectorAll(".attempt")].map(a => {
+      const solve = a.nextElementSibling, link = solve.querySelector("a.revise");
+      return { nodes: [a.previousElementSibling, a, solve], key: solve.querySelector("figure").dataset.lesson,
+        paper: t.dataset.title.split(" · ")[1].split(":")[0], topic: link.getAttribute("href"),
+        name: link.querySelector(`.l-${LANG}`).textContent.split(": ").slice(1).join(": ") };
+    }));
+  const topics = [...new Map(all.map(q => [q.topic, q.name]))].sort((a, b) => a[1].localeCompare(b[1]));
+  $("ptopic").innerHTML = `<option value="">${tr("All topics", "Saare topic")}</option>` +
+    topics.map(([id, name]) => `<option value="${id}">${name} (${all.filter(q => q.topic === id).length})</option>`).join("");
+  $("pshow").innerHTML = `<option value="all">${tr("All questions", "Saare sawaal")}</option>
+<option value="new">${tr("Not tried yet", "Abhi tak nahi kiye")}</option>
+<option value="wrong">${tr("Ones I got wrong", "Jo galat hue")}</option>`;
+  let list = [], at = 0;
+  function show() {
+    const q = list[at], done = answers(), tried = all.filter(x => x.key in done);
+    activeLesson?.(); activeLesson = null; window.speechSynthesis?.cancel();
+    $("pq").replaceChildren();
+    $("pnext").hidden = list.length < 2;
+    $("pcount").textContent = (q ? tr(`Question ${at + 1} of ${list.length}, from ${q.paper}.`, `Sawaal ${at + 1} / ${list.length}, ${q.paper} se.`)
+      : tr("No questions here.", "Yahan koi sawaal nahi.")) + " " +
+      tr(`Tried ${tried.length}, right ${tried.filter(x => done[x.key]).length}.`, `Kiye ${tried.length}, sahi ${tried.filter(x => done[x.key]).length}.`);
+    if (!q) return;
+    $("pq").append(...q.nodes.map(n => n.cloneNode(true)));
+    mountPyq();
+  }
+  function filter() {
+    const done = answers(), topic = $("ptopic").value, how = $("pshow").value;
+    list = all.filter(q => (!topic || q.topic === topic) && (how === "all" || (how === "new" ? !(q.key in done) : done[q.key] === 0)));
+    at = 0;
+    show();
+  }
+  $("ptopic").onchange = $("pshow").onchange = filter;
+  $("pnext").onclick = () => { at = (at + 1) % list.length; show(); $("pcount").scrollIntoView({ block: "nearest" }); };
+  filter();
 }
 
 // full mixing lab of one unit; `links` maps old page names to site chapters

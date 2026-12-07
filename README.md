@@ -12,7 +12,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 
 ## Organic Chemistry Lab
 
-[Organic Chemistry Lab](https://ajbiswas.github.io/ai-books/#b5-index): Book 5 of the single-file edition. The organic units of NCERT Class 11 and 12 for JEE and NEET aspirants, with 36 spoken, animated topics, notes, mechanisms and a virtual mixing lab, in English and Hinglish. Source in `book4/`. After editing: `python book4/build.py` (checks and writes `book4/site-*`), then `python package_single_html.py` and copy `AI-Books.html` to `index.html`.
+[Organic Chemistry Lab](https://ajbiswas.github.io/ai-books/#b5-index): Book 5 of the single-file edition. The organic units of NCERT Class 11 and 12 for JEE and NEET aspirants, with 36 spoken, animated topics, notes, mechanisms and a virtual mixing lab, in English and Hinglish. Source in `book4/`. After editing: `python book4/build.py` (checks and writes `book4/site-*`), then `python package_single_html.py` (writes `AI-Books.html`, `index.html` and `fonts/`).
 
 ## DSA course
 
@@ -26,7 +26,8 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 
 | Path | Contents |
 |---|---|
-| `index.html`, `AI-Books.html` | The single-file edition (same file) |
+| `AI-Books.html` | The single-file edition, fonts inside, for download |
+| `index.html`, `fonts/` | The same page for the website, with fonts as separate files so phones load less |
 | `book2/` | Book 1 (AI Engineer) as separate pages; `src/` holds chapter sources, `build.py` rebuilds them |
 | `book/` | Book 2 (Harness) as separate pages |
 | `code/` | Book 2 labs: a provider-agnostic Python harness (`code/harness/`) with tests (`python -m pytest -q`) |
@@ -46,6 +47,5 @@ python book3/make_examples.py    # after editing code3/ examples (records output
 python book3/build.py            # after editing book3/src/*.html
 python book2/make_dictionary.py   # only after editing the dictionary terms
 python package_single_html.py    # refresh AI-Books.html
-cp AI-Books.html index.html
 python package_offline.py        # refresh dist/ and the zip
 ```

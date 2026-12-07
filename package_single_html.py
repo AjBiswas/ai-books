@@ -7,6 +7,7 @@ Everything is inlined: CSS, JS, fonts (as base64), every chapter. Chapters are s
 Run:  python package_single_html.py      ->  AI-Books.html
 """
 import base64
+import hashlib
 import json
 import os
 import re
@@ -181,5 +182,24 @@ parts.append("""<script>
 """)
 html = "".join(parts)
 open(OUT, "w", encoding="utf-8").write(html)
+
+
+def web_edition(page):
+    """index.html for the website: fonts as separate files, so the browser fetches only what it uses
+    and caches them. AI-Books.html keeps them inside, to work as one downloaded file."""
+    os.makedirs(os.path.join(ROOT, "fonts"), exist_ok=True)
+
+    def save(m):
+        data = base64.b64decode(m.group(1))
+        name = hashlib.sha1(data).hexdigest()[:12] + ".woff2"
+        with open(os.path.join(ROOT, "fonts", name), "wb") as out:
+            out.write(data)
+        return "fonts/" + name
+
+    return re.sub(r"data:font/woff2;base64,([A-Za-z0-9+/=]+)", save, page)
+
+
+if fonts:   # an offline build has no fonts; keep the published index.html as it is
+    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(web_edition(html))
 print(f"{OUT}: {len(pages)} pages, {len(html) // 1024} KB")
 print(json.dumps(sorted(pages)[:5]) + " ...")
