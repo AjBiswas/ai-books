@@ -49,6 +49,21 @@ for (const [k, l] of Object.entries(en.LESSONS)) { shown.push([k, l.title]); l.b
 for (const [k, T] of Object.entries(en.TOPICS)) shown.push([k, [T.title, ...T.hook, ...T.card.flat(), ...T.quiz.flatMap(q => [q[0], ...q[1], q[3]])].join(" | ")]);
 for (const [where, text] of shown) { const m = text.match(hinglish); check(!m && !/undefined/.test(text), `English ${where}: "${m?.[0]}" in ${text.slice(Math.max(0, (m?.index || 0) - 40), (m?.index || 0) + 40)}`); }
 
+// depth: every topic has points and worked examples in both languages, and every widget it asks for exists
+{
+  const D = new Function("const LANG='en', tr=(a,b)=>a;" + r("widgets.js") + r("deep-1.js") + r("deep-2.js") + ";return {DEEP, WIDGETS, ROUTES, findRoute}")();
+  for (const id in TOPICS) {
+    const d = D.DEEP[id];
+    check(d && d.points.length >= 2 && d.examples.length >= 2, id + ": depth missing");
+    if (!d) continue;
+    d.widgets.forEach(([kind]) => check(D.WIDGETS[kind], id + ": widget " + kind));
+    d.points.forEach((p, i) => check(p.length === 2 && p.every(Boolean), `${id} point ${i}`));
+    d.examples.forEach((e, i) => check(e.length === 4 && e[2].split("|").length === e[3].split("|").length, `${id} example ${i}: steps differ between languages`));
+  }
+  Object.keys(D.DEEP).forEach(id => check(TOPICS[id], "depth for unknown topic " + id));
+  check(D.findRoute("Alkene", "Acid")?.length === 2 && D.findRoute("Benzene", "Phenol"), "conversion map routes");
+}
+
 console.log(`${Object.keys(TOPICS).length} topics, ${used.size} lessons, ${lines} lines, ${bad.length} problems`);
 bad.slice(0, 60).forEach(b => console.log("  " + b));
 if (bad.length) process.exitCode = 1;

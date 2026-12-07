@@ -60,6 +60,7 @@ total = sum(d[4] * d[5] for d in data)
 <p class="notice">{bi("First version: a chemistry teacher has not reviewed it yet. Check anything important against your NCERT textbook.", "Pehla version: abhi kisi chemistry teacher ne check nahi kiya hai. Zaroori baatein NCERT textbook se milayein.")}</p>
 <p>{bi(f"The 7 organic units of NCERT Class 11 and 12: learn with animation, then run {total} experiments.", f"NCERT Class 11 aur 12 ke 7 organic units: padho, animation dekho, phir lab mein {total} experiments karo.")}</p>
 <p>{bi(f"<b>{len(topics)} topics</b>, each taught line by line.", f"<b>{len(topics)} topics</b>, har ek teacher ke saath.")}</p>
+<p class="card"><a href="map.html">{bi("Conversion map: from any compound to any other", "Conversion map: kisi bhi compound se doosra banao")}</a></p>
 <p id="overall" class="state"></p>
 <p><input id="find" type="search" aria-label="Search topics" placeholder="Search topics: aldol, SN2, vitamins"></p>
 {topic_html}

@@ -3,14 +3,16 @@ const fillFor = l => /^(O|HO)/.test(l) ? "#ff9d94" : /^N/.test(l) && !/^Na/.test
   : l === "H" ? "#fff" : /^C/.test(l) ? "#cfd8dc" : "#9fd3ff";
 
 function stage(svg) {
-  let view;
+  let view, W = 520;
   // centre and scale so that every molecule given fits
   function fit(mols) {
     const pts = mols.flatMap(m => Object.values(m.A));
+    W = svg.clientWidth && svg.clientWidth < 430 ? 330 : 520;
+    svg.setAttribute("viewBox", `0 0 ${W} 300`);
     const xs = pts.map(p => p[1]), ys = pts.map(p => p[2]);
     const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
-    const k = Math.min(100, 420 / (w || 1), 210 / (h || 1));
-    view = { k, dx: 260 - k * (Math.min(...xs) + w / 2), dy: 150 - k * (Math.min(...ys) + h / 2), r: Math.min(1, k / 80) };
+    const k = Math.min(100, (W - (W < 500 ? 64 : 100)) / (w || 1), 210 / (h || 1));
+    view = { k, dx: W / 2 - k * (Math.min(...xs) + w / 2), dy: 150 - k * (Math.min(...ys) + h / 2), r: Math.min(1, k / (W < 500 ? 68 : 80)) };
   }
   const at = ([, x, y]) => [x * view.k + view.dx, y * view.k + view.dy];
   const place = a => { const [x, y] = at(a); return `translate(${x}px,${y}px) scale(${view.r})`; };
@@ -62,8 +64,9 @@ function stage(svg) {
     bounce() {
       atoms().insertAdjacentHTML("beforeend", `<g><circle r="20" fill="#ffd9a0" stroke="#14233b" stroke-width="2"/><text y="6" text-anchor="middle" font-weight="700">?</text></g>`);
       const v = atoms().lastElementChild;
-      v.style.transform = "translate(490px,30px)";
-      v.animate?.([{ transform: "translate(490px,30px)" }, { transform: "translate(390px,90px)" }, { transform: "translate(490px,30px)" }], { duration: 1400 });
+      const far = `translate(${W - 30}px,30px)`;
+      v.style.transform = far;
+      v.animate?.([{ transform: far }, { transform: `translate(${W - 120}px,90px)` }, { transform: far }], { duration: 1400 });
     }
   };
 }

@@ -22,7 +22,7 @@ function teacher(box) {
   function paint(moved) {
     const x = L.beats[i];
     const picture = typeof PICS !== "undefined" && PICS[box.dataset.lesson]?.[i];
-    if (picture) svg.innerHTML = picture;
+    if (picture) { svg.setAttribute("viewBox", "0 0 520 300"); svg.innerHTML = picture; }
     else {
       view.fit(L.beats.map(y => y.m));              // one scale for the whole lesson
       svg.querySelector(".arrows")?.remove();
@@ -36,6 +36,8 @@ function teacher(box) {
     $(".back").disabled = i === 0;
     $(".fwd").disabled = i === L.beats.length - 1;
     box.querySelectorAll(".lines button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === i));
+    const list = $(".lines"), cur = list.querySelector('[aria-current="true"]');
+    if (cur) list.scrollTop = cur.parentElement.offsetTop - list.offsetTop - 40;
     ask(x);
     if (i === L.beats.length - 1 && typeof progress !== "undefined") progress.lesson(box.dataset.lesson);
   }

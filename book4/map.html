@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversion map: Organic Chemistry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+<script src="lang.js"></script>
+<script src="progress.js"></script>
+</head>
+<body>
+<main>
+<nav><a href="index.html"><span class="l-en">All topics</span><span class="l-hi">Saare topics</span></a></nav>
+<h1><span class="l-en">Conversion map</span><span class="l-hi">Conversion map</span></h1>
+<p><span class="l-en">Choose where you start and what you want. The map walks you through the reagents. This is the shape of JEE and NEET conversion questions.</span><span class="l-hi">Kahan se shuru karna hai aur kya banana hai, chuno. Map reagent ke saath raasta dikhayega. JEE aur NEET ke conversion sawaal aise hi hote hain.</span></p>
+<div class="row"><label><span class="l-en">From</span><span class="l-hi">Kahan se</span> <select id="from"></select></label><label><span class="l-en">To</span><span class="l-hi">Kya banana hai</span> <select id="to"></select></label></div>
+<ol id="path" class="route" aria-live="polite"></ol>
+<h2><span class="l-en">Or tap a compound to see everything it can become</span><span class="l-hi">Ya kisi compound par tap karke dekho ki usse kya-kya ban sakta hai</span></h2>
+<div class="row" id="nodes"></div>
+<ul id="out" class="route"></ul>
+<p><small><span class="l-en">General routes by compound class. Real questions add conditions: the carbon count, 1°/2°/3°, and side products.</span><span class="l-hi">Yeh compound class ke aam raaste hain. Asli sawaal mein carbon ki ginti, 1°/2°/3° aur side product bhi dekhne padte hain.</span></small></p>
+</main>
+<script src="widgets.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const names = [...new Set(ROUTES.flatMap(r => [r[0], r[1]]))].sort();
+for (const id of ["from", "to"]) $(id).innerHTML = names.map(n => `<option>${n}</option>`).join("");
+$("from").value = "Alkene"; $("to").value = "Acid";
+function show() {
+  const path = findRoute($("from").value, $("to").value);
+  $("path").innerHTML = !path ? `<li>${tr("No route in this map.", "Is map mein raasta nahi hai.")}</li>`
+    : !path.length ? `<li>${tr("Same compound.", "Same compound.")}</li>`
+    : path.map(([a, b, how], i) => `<li style="animation-delay:${i * .45}s"><b>${a}</b><span>${how}</span><b>${b}</b></li>`).join("");
+}
+$("from").onchange = $("to").onchange = show;
+for (const n of names) {
+  const b = document.createElement("button"); b.textContent = n;
+  b.onclick = () => {
+    $("nodes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const list = ROUTES.filter(r => r[0] === n);
+    $("out").innerHTML = list.length ? list.map(([a, to, how], i) => `<li style="animation-delay:${i * .1}s"><b>${a}</b><span>${how}</span><b>${to}</b></li>`).join("") : `<li>${tr("Nothing further in this map.", "Is map mein aage kuch nahi.")}</li>`;
+  };
+  $("nodes").append(b);
+}
+show();
+</script>
+</body>
+</html>

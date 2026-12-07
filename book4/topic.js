@@ -2,19 +2,30 @@
 // Needs TOPIC (from topics-*.js), LESSONS, and CHAPTER when the topic has a lab.
 function renderTopic() {
   const T = TOPIC, main = document.querySelector("main");
-  const part = (title, body) => `<section class="step"><h2>${title}</h2>${body}</section>`;
+  let n = 0;
+  const part = (title, body) => `<section class="step"><h2>${++n}. ${title}</h2>${body}</section>`;
+  const D = DEEP[TOPIC_ID];
   main.innerHTML = `<nav><a href="index.html">${tr("All topics", "Saare topics")}</a> <a href="${T.read}">NCERT notes</a></nav>
     <h1>${T.title}</h1><p><small>NCERT ${T.ncert}</small></p><p id="topicprog" class="state"></p>
-    ${part(tr("1. Think", "1. Socho"), `<p class="hook">${T.hook[0]}</p><details><summary>${tr("Answer", "Jawab")}</summary><p>${T.hook[1]}</p></details>`)}
-    ${part(tr("2. Learn", "2. Samjho"), tr(`<p>Press <b>Teach me</b>. When a question appears, predict before you see.</p>`, `<p><b>Samjhao</b> dabao. Beech mein sawaal aaye to pehle andaza lagao.</p>`) + T.lessons.map(k => `<figure data-lesson="${k}"></figure>`).join(""))}
-    ${T.lab ? part(tr("3. Try it", "3. Khud karo"), `<p>${tr("Pick a compound, then a reagent.", "Compound chuno, phir reagent.")}</p><div class="row" id="mc"></div><div class="row" id="mr" style="margin-top:.5rem"></div>
+    ${part(tr("Think", "Socho"), `<p class="hook">${T.hook[0]}</p><details><summary>${tr("Answer", "Jawab")}</summary><p>${T.hook[1]}</p></details>`)}
+    ${part(tr("Learn", "Samjho"), tr(`<p>Press <b>Teach me</b>. When a question appears, predict before you see.</p>`, `<p><b>Samjhao</b> dabao. Beech mein sawaal aaye to pehle andaza lagao.</p>`) + T.lessons.map(k => `<figure data-lesson="${k}"></figure>`).join(""))}
+    ${D.widgets.length ? part(tr("See it another way", "Ek aur nazar se dekho"), D.widgets.map((w, i) => `<figure data-widget="${i}"></figure>`).join("")) : ""}
+    ${part(tr("Go deeper", "Gehrai mein"), `<ul class="deep">${D.points.map(p => `<li>${tr(...p)}</li>`).join("")}</ul>`)}
+    ${part(tr("Solved examples", "Solved examples"), `<p>${tr("Try first, then open one step at a time.", "Pehle khud socho, phir ek-ek step kholo.")}</p>` + D.examples.map((e, i) => `<div class="quiz example"><p><b>${tr(e[0], e[1])}</b></p><ol>${tr(e[2], e[3]).split("|").map(x => `<li hidden>${x}</li>`).join("")}</ol><button class="nextstep">${tr("Show next step", "Agla step dikhao")}</button></div>`).join(""))}
+    ${T.lab ? part(tr("Try it", "Khud karo"), `<p>${tr("Pick a compound, then a reagent.", "Compound chuno, phir reagent.")}</p><div class="row" id="mc"></div><div class="row" id="mr" style="margin-top:.5rem"></div>
       <button id="mheat" aria-pressed="false">${tr("Heat", "Heat do")}</button><svg id="minimol" viewBox="0 0 520 300" role="img" aria-label="Mini lab"></svg><div id="mout" aria-live="polite"></div>
       <p><a href="${T.lab.full}">${tr("Open the full lab", "Poori lab kholo")}</a></p>`) : ""}
-    ${part(`${T.lab ? 4 : 3}. ${tr("Exam check", "Exam check")}`, T.quiz.map((q, n) => `<div class="quiz" data-q="${n}"><p><b>${n + 1}. ${q[0]}</b></p>
+    ${part(tr("Exam check", "Exam check"), T.quiz.map((q, n) => `<div class="quiz" data-q="${n}"><p><b>${n + 1}. ${q[0]}</b></p>
       <div class="row">${q[1].map((o, m) => `<button data-m="${m}">${o}</button>`).join("")}</div><p class="why" aria-live="polite"></p></div>`).join("") + `<p id="score"></p>`)}
-    ${part(`${T.lab ? 5 : 4}. ${tr("Revision card", "Revision card")}`, `<div class="scroll"><table>${T.card.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table></div>`)}`;
+    ${part(tr("Revision card", "Revision card"), `<div class="scroll"><table>${T.card.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table></div>`)}`;
 
   document.querySelectorAll("figure[data-lesson]").forEach(teacher);
+  document.querySelectorAll("figure[data-widget]").forEach(box => { const [kind, arg] = D.widgets[+box.dataset.widget]; WIDGETS[kind](box, arg); });
+  document.querySelectorAll(".nextstep").forEach(b => b.onclick = () => {
+    const hidden = b.parentElement.querySelectorAll("li[hidden]");
+    hidden[0].hidden = false;
+    if (hidden.length === 1) b.remove();
+  });
 
   const paint = () => {
     const v = progress.topic(TOPIC_ID, T.lessons, T.quiz.length);
@@ -27,7 +38,7 @@ function renderTopic() {
   pager(order.map(k => [`topic.html?t=${k}`, TOPICS[k].title]), order.indexOf(TOPIC_ID));
 
   const got = new Map();
-  document.querySelectorAll(".quiz").forEach(box => {
+  document.querySelectorAll(".quiz[data-q]").forEach(box => {   // not the worked examples
     const [, options, right, why, lesson, line] = T.quiz[+box.dataset.q];
     box.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
       const ok = +b.dataset.m === right, out = box.querySelector(".why");
