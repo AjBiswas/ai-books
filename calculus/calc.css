@@ -1,59 +1,52 @@
-/* Hallmark · custom · app screen · signature: a point closing in while the equation follows it */
-:root{
-  --bg:oklch(19% .03 255); --panel:oklch(23.5% .034 255); --line:oklch(34% .03 255);
-  --ink:oklch(95% .012 90); --soft:oklch(76% .02 250);
-  --left:oklch(80% .15 70); --right:oklch(80% .12 210); --good:oklch(80% .16 150); --bad:oklch(72% .17 28);
-  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
-  --ease-out:cubic-bezier(.23,1,.32,1); --r:8px;
-}
-*{box-sizing:border-box;margin:0}
-html,body{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-header.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;padding-bottom:8px}
-h1,h2,h3{font-family:var(--display);line-height:1.15;overflow-wrap:break-word;min-width:0}
-h1{font-size:1.4rem} h2{font-size:clamp(1.5rem,3vw,2rem);margin:16px 0 8px} h3{font-size:1.15rem;margin:24px 0 8px}
-p{color:var(--soft);max-width:56ch}
-button,select,input{font:500 .95rem var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;min-height:40px}
-button,select{cursor:pointer;transition:transform 140ms var(--ease-out),border-color 140ms ease}
+/* Calculus pages sit on the shared book stylesheet (../book2/book.css). Only what the app adds is here. */
+:root{ --line:var(--rule); --soft:var(--ink-2); --panel:var(--card); --body:var(--font-display);
+  --left:#b96a00; --right:#0a7391; --good:#2c7a3f; --bad:#b3372c; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --left:#f2ac45; --right:#4cc2cf; --good:#7fd08f; --bad:#ee7b6c; } }
+:root[data-theme="dark"]{ --left:#f2ac45; --right:#4cc2cf; --good:#7fd08f; --bad:#ee7b6c; }
+
+body{background:linear-gradient(var(--bg-top),var(--bg-mid) 40rem,var(--bg)) var(--bg)}
+.page>*{min-width:0}
+button,select,input{font:500 .95rem var(--font-display);color:var(--ink);background:var(--pill);border:1px solid transparent;border-radius:999px;box-shadow:var(--lift-sm);padding:8px 16px;min-height:42px;max-width:100%}
+input{border-color:var(--rule);box-shadow:none}
+button,select{cursor:pointer;transition:transform 140ms cubic-bezier(.23,1,.32,1)}
 button:active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){button:hover,select:hover{border-color:var(--soft)}}
-button:disabled{background:var(--bg);color:var(--soft);cursor:default}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.primary{background:var(--left);border-color:var(--left);color:var(--bg);font-weight:600}
-:focus-visible{outline:3px solid var(--right);outline-offset:2px}
-a{color:var(--right)}
+button:disabled{opacity:1;color:var(--ink-2);box-shadow:none;border-color:var(--rule);background:transparent;cursor:default}
+.primary{background:var(--knob);color:var(--knob-ink);font-weight:700}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.langtog button{box-shadow:none;min-height:0;background:transparent;color:var(--chip-ink)}
+.langtog button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-ink)}
+#motion[aria-pressed="true"]{background:var(--knob);color:var(--knob-ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-nav.wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;padding-bottom:12px}
-nav select{max-width:100%;min-width:0}
-.wide{overflow-x:auto}
-main{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px;align-items:start;padding-bottom:64px}
-main>*{min-width:0}
-.side{position:sticky;top:8px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}}
-.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+nav.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 1.5rem}
+#chapter{flex:1 0 100%;max-width:24rem}
+#topic{flex:1 1 0;min-width:0;max-width:20rem}
+#prevTopic,#nextTopic{min-width:42px;padding:0}
+#count{flex-basis:100%;text-align:center;font-family:var(--font-mono);font-size:.8rem;color:var(--ink-2)}
+.opener .lede{text-align:center}
+.stage{background:var(--card);border-radius:24px;box-shadow:var(--lift);padding:14px;margin:0 0 1.5rem}
 canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:pan-y;cursor:grab;user-select:none}
 canvas:active{cursor:grabbing}
-.tools{display:flex;gap:8px;align-items:center;padding-top:8px}
-.tools label{flex:1;display:flex;gap:8px;align-items:center;min-width:0}
+.tools{display:flex;gap:8px;align-items:center;padding-top:10px}
+.tools label{flex:1;display:flex;gap:8px;align-items:center;min-width:0;font-family:var(--font-display)}
 .tools input{flex:1;min-width:0}
 input[aria-invalid]{border-color:var(--bad)}
-.tools button{min-width:44px;min-height:44px;display:grid;place-items:center}
+.tools button{min-width:42px;padding:0;display:grid;place-items:center}
 .f{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.35;text-align:center}
 .f>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em}
 .f>span:last-child{padding:0 .35em}
-.math{font-size:1.2rem;color:var(--ink);overflow-x:auto;padding:4px 0}
-.question{font-size:1.4rem;margin:8px 0}
-.live{padding:8px 4px 0;min-height:7rem;font-variant-numeric:tabular-nums}
-.live .math{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.05rem}
-.rule{color:var(--right);font-size:.92rem}
-ol{list-style:none;padding:0}
-li.card{padding:10px 12px;border-bottom:1px solid var(--line);animation:in 260ms var(--ease-out) both}
-li.card.now{background:var(--panel);border-radius:var(--r)}
-li.card b{font-weight:600}
+.math{font-family:var(--font-display);font-size:1.15rem;overflow-x:auto;padding:4px 0}
+.wide-text{overflow-x:auto}
+.question{font-size:1.35rem;text-align:center;margin:0 0 1rem}
+.controls{justify-content:center}
+.live{padding:10px 4px 0;min-height:6rem;font-variant-numeric:tabular-nums}
+.live .math{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:1.02rem}
+.rule{color:var(--right);font-family:var(--font-display);font-size:.9rem}
+.page ol.cards{list-style:none;padding:0}
+li.card{background:var(--card);border-radius:20px;box-shadow:var(--lift-sm);padding:.8rem 1.1rem;margin:0 0 .7rem;animation:in 260ms cubic-bezier(.23,1,.32,1) both}
+li.card.now{box-shadow:var(--lift);outline:2px solid var(--signal)}
+li.card b{font-family:var(--font-display)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 #msg{min-height:1.7em;font-weight:600;margin:8px 0}
 .good{color:var(--good)} .bad{color:var(--bad)}
 .still li.card{animation:none}
-@media(max-width:480px){.wrap{padding-left:16px;padding-right:16px}.question{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}

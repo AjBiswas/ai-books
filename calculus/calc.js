@@ -3,7 +3,10 @@ const $ = s => document.querySelector(s);
 const css = k => getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
 const cv = $('#graph');
 
-let lang = 'hi';
+/* language and light/dark are the same saved choices the other books use */
+const saved = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const keep = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
+let lang = saved('harness-book-lang') === 'en' ? 'en' : 'hi';
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let C, T, a, shown = 0, playing = null;
 let view, approach = 1, walk = 0;   /* approach: distance of limit points; walk: 0..1 sweep for other graphs */
@@ -267,7 +270,7 @@ function renderSteps(){
       if (li.dataset.h !== h.body){ li.innerHTML = h.body; li.dataset.h = h.body; }
     });
   };
-  keep($('#reading'), read.slice(0,shown).map(([head,body],i)=>({now:nowClass(i), body:`<b>${i+1}. ${t(head)}</b><div class="wide">${t(body)}</div>`})));
+  keep($('#reading'), read.slice(0,shown).map(([head,body],i)=>({now:nowClass(i), body:`<b>${i+1}. ${t(head)}</b><div class="wide-text">${t(body)}</div>`})));
   keep($('#solution'), sol.slice(0,Math.max(0,shown-read.length)).map(([eq,rule],i)=>({now:nowClass(i+read.length),
     body:`<div class="math">${eq}</div><div class="rule">${lang==='en'?'Rule':'Niyam'}: ${t(rule)}</div>`})));
   $('#back').disabled = shown===0;
@@ -357,10 +360,17 @@ const hop = d => { const list = all(), i = list.findIndex(([,type])=>type===T); 
 $('#prevTopic').onclick = ()=>hop(-1);
 $('#nextTopic').onclick = ()=>hop(1);
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick = ()=>{
-  lang = b.dataset.set; document.documentElement.lang = 'en';
-  document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  lang = b.dataset.set; keep('harness-book-lang', lang);
+  pressLang();
   texts(); say(''); renderSteps();
 });
+const pressLang = ()=> document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.set===lang));
+$('#theme').onclick = ()=>{
+  const next = document.documentElement.dataset.theme==='dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  keep('harness-book-theme', next);
+  draw();
+};
 $('#motion').onclick = ()=>{
   motion = !motion;
   $('#motion').setAttribute('aria-pressed', motion);
@@ -377,6 +387,7 @@ addEventListener('hashchange', route);
 addEventListener('resize', draw);
 buildTools();
 state = fresh();
+pressLang();
 $('#motion').setAttribute('aria-pressed', motion);
 document.body.classList.toggle('still', !motion);
 route();
