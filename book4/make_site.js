@@ -23,12 +23,12 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "topic.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "topic.js", "pyq.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
 ${read("site-mount.js")}
-return { TOPICS, LESSONS, DEEP, CH, labText, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, labText, mountPyq, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place
@@ -65,12 +65,14 @@ UNITS.forEach((u, part) => {
   chapters.push({ kind: u[4] === "mechanisms" ? "mech" : "lab", id: u[4], part });
 });
 chapters.push({ kind: "map", id: "map", part: UNITS.length });
-const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"]];
+const YEARS = [...new Set(hi.PYQ.map(p => p.year))].sort((a, b) => b - a);
+YEARS.forEach(y => chapters.push({ kind: "pyq", id: y, part: UNITS.length + 1 }));
+const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"], ["Previous year questions", "Pichhle saalon ke sawaal", "ISC Class 12"]];
 if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
 
 const nn = i => String(i + 1).padStart(2, "0");
 const bi = (e, h) => `<span class="l-en">${e}</span><span class="l-hi">${h}</span>`;
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 const fileOf = (kind, id) => `ch${nn(chapters.findIndex(c => c.kind === kind && c.id === id))}.html`;
 
 function notesSource(id) {
@@ -97,6 +99,10 @@ function head(c) {
   if (c.kind === "notes") return { t: [`NCERT notes: ${u[1]}`, `NCERT notes: ${u[2]}`], d: ["Every section of the unit, with the animations in place", "Unit ka har section, animation ke saath"] };
   if (c.kind === "mech") return { t: ["Mechanisms, step by step", "Mechanisms, step by step"], d: ["Watch where the electrons go", "Electron kahan se kahan jaate hain"] };
   if (c.kind === "lab") return { t: [`Mixing lab: ${u[1]}`, `Mixing lab: ${u[2]}`], d: [`${labCount(c.id)} experiments: pick a compound, add anything`, `${labCount(c.id)} experiments: compound chuno, kuch bhi milao`] };
+  if (c.kind === "pyq") {
+    const n = hi.PYQ.filter(p => p.year === c.id).length;
+    return { t: [`ISC ${c.id}: organic questions`, `ISC ${c.id}: organic sawaal`], d: [`${n} questions, each with answer and step-by-step animation`, `${n} sawaal, har ek ke jawab aur step-by-step animation ke saath`] };
+  }
   return { t: ["Conversion map", "Conversion map"], d: ["From any compound to any other, reagent by reagent", "Kisi bhi compound se doosra, reagent ke saath"] };
 }
 
@@ -136,6 +142,23 @@ function notesBody(c) {
   };
 }
 
+function pyqBody(c) {
+  const list = hi.PYQ.filter(p => p.year === c.id);
+  return {
+    story: `<p>${bi(`The organic questions of the ISC Class 12 Chemistry paper of ${c.id}. Try each one first, then open the answer and watch it happen step by step. Answers and explanations are written for this book; they are not an official marking scheme.`, `ISC Class 12 Chemistry ${c.id} paper ke organic sawaal. Pehle khud try karo, phir jawab kholo aur step by step hota dekho. Jawab aur explanation is kitab ke liye likhe gaye hain; yeh official marking scheme nahi hai.`)}</p>`,
+    body: list.map(p => `
+<h2>${bi("Question", "Sawaal")} ${p.no} <small>[${p.marks} ${bi(p.marks > 1 ? "marks" : "mark", "marks")}]</small></h2>
+<p>${bi(p.q[0], p.q[1])}</p>
+<details class="solve"><summary>${bi("Show answer, explanation and animation", "Jawab, explanation aur animation dikhao")}</summary>
+<ul class="deep">${p.ans.map(a => `<li>${bi(a[0], a[1])}</li>`).join("")}</ul>
+${p.note ? `<p class="tip">${bi(p.note[0], p.note[1])}</p>` : ""}
+<figure data-lesson="${p.key}"></figure>
+<p><a href="${fileOf("topic", p.topic)}">${bi("Revise this topic: " + en.TOPICS[p.topic].title, "Yeh topic dohrao: " + hi.TOPICS[p.topic].title)}</a></p>
+</details>`).join(""),
+    mount: "Chem.get().mountPyq();"
+  };
+}
+
 function toolBody(c) {
   if (c.kind === "lab") {
     const C = hi.CH[c.id];
@@ -163,7 +186,7 @@ const pages = {};
 chapters.forEach((c, i) => {
   sceneNo = 0;
   const H = head(c), part = PARTS[c.part];
-  const p = c.kind === "topic" ? topicBody(c, i) : c.kind === "notes" ? notesBody(c) : toolBody(c);
+  const p = c.kind === "topic" ? topicBody(c, i) : c.kind === "notes" ? notesBody(c) : c.kind === "pyq" ? pyqBody(c) : toolBody(c);
   const link = (k, fallback) => k >= 0 && k < chapters.length
     ? `<a href="ch${nn(k)}.html">${bi(...head(chapters[k]).t)}</a>` : fallback;
   const contents = `<a href="index.html">${bi("Contents", "Vishay-suchi")}</a>`;
@@ -190,7 +213,7 @@ ${p.body}
 const list = PARTS.map((p, k) => `<section class="part"><h2><span class="pn">Part ${ROMAN[k]}</span>${bi(p[0], p[1])} <small>${p[2]}</small></h2><ol class="chapters">
 ${chapters.map((c, i) => [c, i]).filter(([c]) => c.part === k).map(([c, i]) => {
   const H = head(c);
-  const tag = { topic: bi("Lesson", "Lesson"), notes: bi("Notes", "Notes"), lab: bi("Lab", "Lab"), mech: bi("Lab", "Lab"), map: bi("Tool", "Tool") }[c.kind];
+  const tag = { topic: bi("Lesson", "Lesson"), notes: bi("Notes", "Notes"), lab: bi("Lab", "Lab"), mech: bi("Lab", "Lab"), map: bi("Tool", "Tool"), pyq: bi("Paper", "Paper") }[c.kind];
   return `<li><span class="cn">${nn(i)}</span><a class="ct" href="ch${nn(i)}.html">${bi(...H.t)}<span>${bi(...H.d)}</span></a><span class="st ready">${tag}</span></li>`;
 }).join("\n")}
 </ol></section>`).join("\n");
@@ -204,7 +227,7 @@ pages.index = ["Organic Chemistry Lab", `<div class="page wide chem">
   <div class="eyebrow">${bi(`${topics} animated lessons · ${experiments} experiments · English and Hinglish`, `${topics} animated lessons · ${experiments} experiments · English aur Hinglish`)}</div>
   <h1>Organic Chemistry Lab</h1>
   <p class="lede">${bi("The 7 organic units of NCERT. In each unit: learn the topics with a speaking, moving board, read the notes, then mix things yourself in the lab.", "NCERT ke 7 organic units. Har unit mein: bolte aur chalte board se topics samjho, notes padho, phir lab mein khud milao.")}</p>
-  <p class="callout behaviour">${bi("First version: a chemistry teacher has not reviewed it yet. Check anything important against your NCERT textbook. Do not mix real chemicals at home.", "Pehla version: abhi kisi chemistry teacher ne check nahi kiya hai. Zaroori baatein NCERT textbook se milayein. Asli chemicals ghar par na milayein.")}</p>
+  <p class="callout behaviour">${bi("Check anything important against your NCERT textbook. Do not mix real chemicals at home.", "Zaroori baatein NCERT textbook se milayein. Asli chemicals ghar par na milayein.")}</p>
 </header>
 <div class="parts">
 ${list}
@@ -217,6 +240,15 @@ fs.writeFileSync(path.join(__dirname, "site-bundle.js"),
   `/* Made by book4/make_site.js */\n${bundle}`);
 fs.writeFileSync(path.join(__dirname, "site-quiz.js"),
   "/* Made by book4/make_site.js */\nObject.assign(window.QUIZ, " + JSON.stringify(quiz, null, 1) + ");\n");
+
+// self-check: every previous year question has steps, a real topic, and arrows that point at atoms that exist
+for (const p of en.PYQ) {
+  const beats = en.LESSONS[p.key].beats;
+  if (!en.TOPICS[p.topic] || beats.length < 2 || !p.ans.length) throw new Error(p.key + ": incomplete");
+  for (const b of beats) for (const end of (b.a || []).flat()) for (const id of end.split("-")) if (!b.m.A[id]) throw new Error(`${p.key}: arrow to missing atom ${id}`);
+}
+if (new Set(en.PYQ.map(p => p.key)).size !== en.PYQ.length) throw new Error("duplicate question key");
+console.log(`previous year questions: ${en.PYQ.length}`);
 
 // self-check: every internal link points to a chapter that exists
 for (const [id, [, html]] of Object.entries(pages))

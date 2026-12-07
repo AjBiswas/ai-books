@@ -2,6 +2,8 @@
 const fillFor = l => /^(O|HO)/.test(l) ? "#ff9d94" : /^N/.test(l) && !/^Na/.test(l) ? "#b7b5ff" : /^(Cl|Br|I)/.test(l) ? "#b8e6a3"
   : l === "H" ? "#fff" : /^C/.test(l) ? "#cfd8dc" : "#9fd3ff";
 
+const radius = label => label === "ring" ? 34 : Math.max(22, label.length * 5.5 + 7);
+
 function stage(svg) {
   let view, W = 520;
   // centre and scale so that every molecule given fits
@@ -11,14 +13,16 @@ function stage(svg) {
     svg.setAttribute("viewBox", `0 0 ${W} 300`);
     const xs = pts.map(p => p[1]), ys = pts.map(p => p[2]);
     const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
-    const k = Math.min(100, (W - (W < 500 ? 64 : 100)) / (w || 1), 210 / (h || 1));
+    // side margin: at least the widest circle, so long labels such as "Fructose" are not cut off
+    const widest = Math.max(...pts.map(p => radius(p[0])));
+    const k = Math.min(100, (W - Math.max(W < 500 ? 64 : 100, 2 * widest + 8)) / (w || 1), 210 / (h || 1));
     view = { k, dx: W / 2 - k * (Math.min(...xs) + w / 2), dy: 150 - k * (Math.min(...ys) + h / 2), r: Math.min(1, k / (W < 500 ? 68 : 80)) };
   }
   const at = ([, x, y]) => [x * view.k + view.dx, y * view.k + view.dy];
   const place = a => { const [x, y] = at(a); return `translate(${x}px,${y}px) scale(${view.r})`; };
   function node(label) {
     if (label === "ring") return `<polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#fff" stroke="#14233b" stroke-width="4"/><circle r="19" fill="none" stroke="#14233b" stroke-width="3"/>`;
-    const r = Math.max(22, label.length * 5.5 + 7);
+    const r = radius(label);
     return `<circle r="${r}" fill="${fillFor(label)}"/><text>${label}</text>`;
   }
   const atomSVG = (id, a) => `<g class="atom" data-a="${id}" style="transform:${place(a)}">${node(a[0])}</g>`;

@@ -150,7 +150,8 @@ li[hidden],ul[hidden],h2[hidden]{display:none!important}
 .help,.note{color:var(--mute);font-size:.95rem;margin:.3rem 0}.note{color:var(--ink);font-weight:600;min-height:1.6rem}
 .chips{margin:.4rem 0}
 figure[data-widget] svg{max-width:26rem;margin:auto;display:block}
-.spin{touch-action:none;cursor:grab}
+.spin{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.spin:active{cursor:grabbing}
 .slide{display:block;margin:.5rem 0;font-family:Roboto,sans-serif;font-size:.9rem}.slide input{display:block;width:100%;min-height:2rem}
 .bar{display:grid;grid-template-columns:9.5rem 1fr 3.2rem;gap:.5rem;align-items:center;margin:.3rem 0;font-size:.9rem}
 .bar i{display:block;background:var(--line);border-radius:999px;height:.8rem;overflow:hidden}

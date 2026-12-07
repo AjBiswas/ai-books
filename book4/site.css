@@ -43,7 +43,8 @@
 .chem .lines button:not(.bar-btn):not([data-setlang]):not(.quiz button):not(.donebar button)[aria-current="true"] { background: #f6ead2; color: #1c1c1c; font-weight: 600; }
 .chem .predict:not(:empty) { border: 2px dashed var(--amber); border-radius: .5rem; padding: .5rem .8rem; margin: .5rem 0; }
 .chem .help, .chem .note { color: var(--ink-2); font-size: .95rem; margin: .3rem 0; } .chem .note { color: var(--ink); font-weight: 600; min-height: 1.6rem; }
-.chem .spin { touch-action: none; cursor: grab; }
+.chem .spin { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.chem .spin:active { cursor: grabbing; }
 .chem .slide { display: block; margin: .5rem 0; font-family: var(--font-display); font-size: .9rem; } .chem .slide input { display: block; width: 100%; min-height: 2rem; }
 .chem .bar { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem; gap: .5rem; align-items: center; margin: .3rem 0; font-size: .9rem; }
 .chem .bar i { display: block; background: var(--rule); border-radius: 999px; height: .8rem; overflow: hidden; }

@@ -69,7 +69,7 @@ function teacher(box) {
     const reading = (2200 + x.t.length * 65) / rate;      // time to read it silently
     if (!voice || !window.speechSynthesis) return later(next, reading);
     const voices = speechSynthesis.getVoices(), lang = v => v.lang.replace("_", "-");
-    const hi = LANG === "hi" && voices.find(v => lang(v).startsWith("hi"));
+    const hi = LANG === "hi" && x.hi && voices.find(v => lang(v).startsWith("hi"));
     const u = new SpeechSynthesisUtterance(hi ? x.hi : x.t);
     u.voice = hi || voices.find(v => lang(v) === "en-IN") || voices.find(v => lang(v).startsWith("en")) || null;
     u.lang = u.voice ? u.voice.lang : "en-IN";

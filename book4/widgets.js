@@ -29,7 +29,8 @@ const WIDGETS = (() => {
     const $ = el(box, tr("Turn the molecule in 3D", "Molecule ko 3D mein ghumao"), tr("Drag on the picture to rotate it.", "Chitra par ungli ya mouse se kheench kar ghumao."),
       chips(names.map(n => labels[n])) + `<svg viewBox="0 0 330 260" class="spin" role="img" aria-label="3D molecule"></svg><p class="note"></p><div class="row"><button class="auto" aria-pressed="false">${tr("Auto spin", "Apne aap ghume")}</button></div>`);
     const svg = $("svg");
-    let cur = 0, ax = -.4, ay = .6, drag = null, timer = null;
+    let cur = 0, ax = -.4, ay = .6, drag = null, spinning = false, frame = 0, last = 0;
+    const redraw = () => { frame ||= requestAnimationFrame(() => { frame = 0; draw(); }); };   // one draw per screen frame
     function draw() {
       const m = SHAPES[names[cur]];
       const p = m.atoms.map(([label, x, y, z]) => {
@@ -41,19 +42,27 @@ const WIDGETS = (() => {
       const items = m.bonds.map(([a, b, n = 1]) => {
         const A = p[a], B = p[b], len = Math.hypot(B.x - A.x, B.y - A.y) || 1, ox = -(B.y - A.y) / len, oy = (B.x - A.x) / len;
         const offs = n === 1 ? [0] : n === 2 ? [-4, 4] : [-6, 0, 6];
-        return { z: (A.z + B.z) / 2 - .01, s: offs.map(o => `<line x1="${A.x + ox * o}" y1="${A.y + oy * o}" x2="${B.x + ox * o}" y2="${B.y + oy * o}" stroke="#1c1c1c" stroke-width="3"/>`).join("") };
+        // stop at the circle edges, so a bond never crosses the letters of its own atoms
+        const ux = (B.x - A.x) / len, uy = (B.y - A.y) / len, from = A.r - 1, to = len - B.r + 1;
+        return { z: (A.z + B.z) / 2, s: to <= from ? "" : offs.map(o => `<line x1="${A.x + ux * from + ox * o}" y1="${A.y + uy * from + oy * o}" x2="${A.x + ux * to + ox * o}" y2="${A.y + uy * to + oy * o}" stroke="#1c1c1c" stroke-width="3"/>`).join("") };
       }).concat(p.map(a => ({ z: a.z, s: `<circle cx="${a.x}" cy="${a.y}" r="${a.r}" fill="${atomColour(a.label)}" stroke="#1c1c1c" stroke-width="2"/><text x="${a.x}" y="${a.y}" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="700">${a.label}</text>` })));
       svg.innerHTML = items.sort((u, v) => u.z - v.z).map(i => i.s).join("");
       $(".note").textContent = tr(...m.note);
       press(box, cur);
     }
     wire(box, i => { cur = i; draw(); });
-    svg.onpointerdown = e => { drag = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); };
-    svg.onpointermove = e => { if (!drag) return; ay += (e.clientX - drag[0]) * .012; ax += (e.clientY - drag[1]) * .012; drag = [e.clientX, e.clientY]; draw(); };
+    svg.onpointerdown = e => { e.preventDefault(); drag = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); };
+    svg.onpointermove = e => { if (!drag) return; ay += (e.clientX - drag[0]) * .012; ax += (e.clientY - drag[1]) * .012; drag = [e.clientX, e.clientY]; redraw(); };
     svg.onpointerup = svg.onpointercancel = () => { drag = null; };
+    const turn = now => {
+      if (!spinning || !svg.isConnected) return;
+      ay += Math.min(now - last, 50) * .00075; last = now; draw();
+      requestAnimationFrame(turn);
+    };
     $(".auto").onclick = e => {
-      if (timer) { clearInterval(timer); timer = null; } else timer = setInterval(() => { ay += .03; draw(); }, 40);
-      e.target.setAttribute("aria-pressed", !!timer);
+      spinning = !spinning;
+      e.target.setAttribute("aria-pressed", spinning);
+      if (spinning) { last = performance.now(); requestAnimationFrame(turn); }
     };
     draw();
   }

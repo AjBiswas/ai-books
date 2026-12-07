@@ -15,6 +15,14 @@ function mountTopic(id) {
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
 }
 
+// previous year paper: the animation is built when the answer is first opened, so it can measure the screen
+function mountPyq() {
+  document.querySelectorAll("#app details.solve").forEach(d => d.addEventListener("toggle", () => {
+    const box = d.querySelector("figure[data-lesson]");
+    if (d.open && !box.children.length) teacher(box);
+  }));
+}
+
 // full mixing lab of one unit; `links` maps old page names to site chapters
 function mountLab(name) {
   runLab(CH[name]);
