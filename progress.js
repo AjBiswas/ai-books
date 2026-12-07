@@ -141,7 +141,8 @@
                                            { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" },
                                            { href: "#b3-index", en: "Book 3 · Python", hi: "Book 3 · Python" },
                                            { href: "#b4-index", en: "Book 4 · DSA", hi: "Book 4 · DSA" },
-                                           { href: "#b5-index", en: "Book 5 · Chemistry", hi: "Book 5 · Chemistry" }]) };
+                                           { href: "#b5-index", en: "Book 5 · Chemistry", hi: "Book 5 · Chemistry" },
+                                           { href: "https://ajbiswas.github.io/ai-books/calculus/", en: "Book 6 · Calculus", hi: "Book 6 · Calculus" }]) };
     links.push({ href: "#" + book + "-index", en: "Contents", hi: "Vishay-suchi" });
     var d = load(), items = [];
     document.querySelectorAll("template[id^='t-" + book + "-ch']").forEach(function (t) {

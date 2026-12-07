@@ -26623,9 +26623,9 @@ if (window.Book && Book.pyex) Book.pyex();
 <template id="t-home" data-title="Read and Learn"><div class="page wide">
 <div class="topbar"><div class="crumbs"><span>Read and Learn</span></div></div>
 <header class="cover">
-  <div class="eyebrow">Five books · English / Hinglish · animated · works offline</div>
+  <div class="eyebrow">Six books · English / Hinglish · animated · works offline</div>
   <h1>Read and Learn</h1>
-  <p class="lede">Pick a book. Everything is inside this one file: open it on a phone or laptop, even without internet.</p>
+  <p class="lede">Pick a book. Books 1 to 5 are inside this one file and work without internet; Book 6 opens online.</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
@@ -26633,6 +26633,7 @@ if (window.Book && Book.pyex) Book.pyex();
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
   <li><span class="cn">4</span><a class="ct" href="#b4-index"><span class="l-en">DSA, the Playful Way</span><span class="l-hi">DSA khel khel mein</span><span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
   <li><span class="cn">5</span><a class="ct" href="#b5-index">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 72 chapters with animated lessons, notes, mixing labs and previous year questions, English and Hinglish</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">6</span><a class="ct" href="https://ajbiswas.github.io/ai-books/calculus/">Calculus in Motion<span>Class 11-12 and JEE: 10 chapters, 136 question types with movable graphs, step-by-step solutions and practice, English and Hinglish · needs internet</span></a><span class="st ready">New</span></li>
 </ol>
 </div></template>
 <script>
@@ -44012,7 +44013,8 @@ Object.assign(window.QUIZ, {
                                            { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" },
                                            { href: "#b3-index", en: "Book 3 · Python", hi: "Book 3 · Python" },
                                            { href: "#b4-index", en: "Book 4 · DSA", hi: "Book 4 · DSA" },
-                                           { href: "#b5-index", en: "Book 5 · Chemistry", hi: "Book 5 · Chemistry" }]) };
+                                           { href: "#b5-index", en: "Book 5 · Chemistry", hi: "Book 5 · Chemistry" },
+                                           { href: "https://ajbiswas.github.io/ai-books/calculus/", en: "Book 6 · Calculus", hi: "Book 6 · Calculus" }]) };
     links.push({ href: "#" + book + "-index", en: "Contents", hi: "Vishay-suchi" });
     var d = load(), items = [];
     document.querySelectorAll("template[id^='t-" + book + "-ch']").forEach(function (t) {

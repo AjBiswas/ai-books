@@ -22,6 +22,7 @@ button:disabled{background:var(--bg);color:var(--soft);cursor:default}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .primary{background:var(--left);border-color:var(--left);color:var(--bg);font-weight:600}
 :focus-visible{outline:3px solid var(--right);outline-offset:2px}
+a{color:var(--right)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 nav.wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:8px;padding-bottom:12px}
 nav select{max-width:100%;min-width:0}

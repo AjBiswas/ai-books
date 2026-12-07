@@ -101,9 +101,9 @@ for name, (title, body, mount) in json.loads(read(os.path.join(ROOT, "book4", "s
 HOME = """<div class="page wide">
 <div class="topbar"><div class="crumbs"><span>Read and Learn</span></div></div>
 <header class="cover">
-  <div class="eyebrow">Five books · English / Hinglish · animated · works offline</div>
+  <div class="eyebrow">Six books · English / Hinglish · animated · works offline</div>
   <h1>Read and Learn</h1>
-  <p class="lede">Pick a book. Everything is inside this one file: open it on a phone or laptop, even without internet.</p>
+  <p class="lede">Pick a book. Books 1 to 5 are inside this one file and work without internet; Book 6 opens online.</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
@@ -111,6 +111,7 @@ HOME = """<div class="page wide">
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
   <li><span class="cn">4</span><a class="ct" href="#b4-index"><span class="l-en">DSA, the Playful Way</span><span class="l-hi">DSA khel khel mein</span><span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
   <li><span class="cn">5</span><a class="ct" href="#b5-index">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 72 chapters with animated lessons, notes, mixing labs and previous year questions, English and Hinglish</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">6</span><a class="ct" href="https://ajbiswas.github.io/ai-books/calculus/">Calculus in Motion<span>Class 11-12 and JEE: 10 chapters, 136 question types with movable graphs, step-by-step solutions and practice, English and Hinglish · needs internet</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
 pages["home"] = ("Read and Learn", HOME, "")
