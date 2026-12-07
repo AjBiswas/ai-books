@@ -1,0 +1,36 @@
+/* Book 4 (DSA): only the animation stage. Everything else comes from book.css and python.css. */
+.tracer.dsa { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.dsa-stage { display: grid; place-items: center; padding: 0.8rem; min-width: 0; border-right: 1px solid var(--rule); }
+.dsa-stage svg { display: block; width: 100%; height: auto; max-height: 26rem; }
+.tracer.dsa .tr-code { border-right: 0; font-size: 0.76rem; max-height: 26rem; position: relative; }
+.scene .tracer.dsa + .scene-bar .dots, .scene .tracer.dsa ~ .scene-bar .dots { display: none; }
+.nd { transition: transform .45s cubic-bezier(.3, .9, .3, 1.15), opacity .3s; }
+.nd rect, .nd circle { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.8; transition: fill .25s; }
+.nd text { font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; }
+.nd .sub { fill: var(--ink-2); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--card, var(--fig-bg)); stroke-width: 4px; }
+.nd.cur rect, .nd.cur circle { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 3.5; }
+.nd.cmp rect, .nd.cmp circle { fill: var(--plum-soft); stroke: var(--plum); stroke-width: 2.5; }
+.nd.done rect, .nd.done circle { fill: var(--c5); stroke: var(--c5); }
+.nd.bad rect, .nd.bad circle { fill: var(--c6); stroke: var(--c6); }
+.nd.done > text:not(.sub), .nd.bad > text:not(.sub) { fill: var(--paper); }
+.nd.dim { opacity: .3; }
+.ed line { stroke: var(--ink-2); stroke-width: 2.2; }
+.ed text { font-weight: 700; font-size: 14px; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--card, var(--fig-bg)); stroke-width: 5px; }
+.ed.cur line { stroke: var(--amber); stroke-width: 5; }
+.ed.done line { stroke: var(--c5); stroke-width: 5; }
+.ed.dim { opacity: .25; }
+.scene marker path { fill: var(--ink-2); }
+.tx { font-weight: 700; font-size: 15px; transition: transform .45s; }
+.dsa-own { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: -1rem 0 1.5rem; font-family: var(--font-display); }
+.dsa-own label { display: flex; align-items: center; gap: 0.5rem; flex: 1 1 14rem; font-size: 0.9rem; color: var(--ink-2); }
+.dsa-own input { flex: 1; min-width: 0; font: 1rem var(--font-mono); color: var(--ink); background: var(--pill, var(--paper)); border: 0; border-radius: 999px; padding: 0.5rem 0.9rem; box-shadow: var(--lift-sm); }
+.dsa-own button { border: 0; border-radius: 999px; padding: 0.5rem 1.1rem; cursor: pointer; font: 600 0.9rem var(--font-display); background: var(--knob, var(--ink)); color: var(--knob-ink, var(--paper)); }
+.dsa-own p { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--amber); }
+.dsa-own p:empty { display: none; }
+@media (max-width: 640px) {
+  .tracer.dsa { grid-template-columns: minmax(0, 1fr); }
+  .dsa-stage { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0.4rem; }
+  .dsa-stage svg { max-height: 17rem; }
+  .tracer.dsa .tr-code { max-height: 10rem; font-size: 0.72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nd, .tx { transition: none; } }

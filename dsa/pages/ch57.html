@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 57 · Longest increasing subsequence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part XI · Chapter 57</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 57 · Dynamic programming</div>
+  <h1>Longest increasing subsequence</h1>
+  <div class="story"><p>Line se kuch bachche chuno (kram mat badlo) ki unki lambai badhti jaye. Zyada se zyada kitne?</p></div>
+  <ul class="objectives">
+    <li><b>1</b><code>dp[i]</code> = i par khatam hone wali sabse lambi badhti line.</li>
+    <li><b>2</b>Pehle ke har chhote number se jud sakte ho.</li>
+    <li><b>3</b>Sabse bada dp jawab hai.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>lis.py</span></div><pre class="pycode">def lis(a):
+    dp = [1] * len(a)
+    for i in range(len(a)):
+        for j in range(i):
+            if a[j] &lt; a[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)
+
+print(lis([3, 1, 4, 2, 6, 5]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">3</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Ye tareeka O(n²). Binary search wala O(n log n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Aakhri dp[-1] lautana. Jawab max(dp) hai.</p></div>
+
+<nav class="pager"><a href="ch56.html">Longest common subsequence</a><a href="ch58.html">Grid mein raaste ginna</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "lis");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

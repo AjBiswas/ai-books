@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 13 · Bubble sort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IV · Chapter 13</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 13 · Sorting</div>
+  <h1>Bubble sort</h1>
+  <div class="story"><p>Paani mein bulbule upar jaate hain. Yahan sabse bada number har chakkar mein aakhir tak pahunch jaata hai.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Padosi do ko dekho.</li>
+    <li><b>2</b>Ulte kram mein hain to adla badli karo.</li>
+    <li><b>3</b>Har chakkar ke baad ek number pakki jagah par.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>bubble.py</span></div><pre class="pycode">def bubble_sort(a):
+    n = len(a)
+    for end in range(n - 1, 0, -1):
+        for i in range(end):
+            if a[i] &gt; a[i + 1]:
+                a[i], a[i + 1] = a[i + 1], a[i]
+        # a[end] ab pakka
+    return a
+
+print(bubble_sort([5, 2, 8, 1]))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">[1, 2, 5, 8]</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>O(n²). Seekhne ke liye accha, bade data ke liye dheema.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Andar wala loop end tak hi chalao, warna a[i + 1] list ke bahar jayega.</p></div>
+
+<nav class="pager"><a href="ch12.html">Hash table</a><a href="ch14.html">Selection sort</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "bubble");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

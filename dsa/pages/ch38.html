@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 38 · Segment tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VIII · Chapter 38</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 38 · Ped (trees)</div>
+  <h1>Segment tree</h1>
+  <div class="story"><p>Har class ka total, phir har floor ka, phir school ka. Beech ke classes ka total jodne mein sab bachche nahi ginne padte.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Patte (leaves) = asli numbers.</li>
+    <li><b>2</b>Har upar wala node = apne do bachchon ka jod.</li>
+    <li><b>3</b>Sawaal aur update dono tez.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>segment.py</span></div><pre class="pycode">a = [5, 3, 8, 6]
+n = len(a)
+t = [0] * n + a
+for i in range(n - 1, 0, -1):
+    t[i] = t[2 * i] + t[2 * i + 1]
+
+def update(i, v):
+    i += n
+    t[i] = v
+    while i &gt; 1:
+        i //= 2
+        t[i] = t[2 * i] + t[2 * i + 1]
+
+def query(l, r):                       # l se r tak, dono shaamil
+    s, l, r = 0, l + n, r + n + 1
+    while l &lt; r:
+        if l &amp; 1:
+            s += t[l]; l += 1
+        if r &amp; 1:
+            r -= 1; s += t[r]
+        l //= 2; r //= 2
+    return s
+
+update(2, 1)
+print(query(1, 3))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">10</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Banana O(n). Sawaal aur update O(log n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Sirf leaf badalna aur upar ke jod update na karna.</p></div>
+
+<nav class="pager"><a href="ch37.html">Trie: shabdon ka ped</a><a href="ch39.html">Fenwick tree (BIT)</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "segment");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 40 · Graph kya hai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part IX · Chapter 40</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 40 · Graphs</div>
+  <h1>Graph kya hai</h1>
+  <div class="story"><p>Dost aur dosti: har dost ek bindu, har dosti ek line.</p></div>
+  <ul class="objectives">
+    <li><b>1</b><b>Node</b> = bindu, <b>edge</b> = jodne wali line.</li>
+    <li><b>2</b>Edge par teer (directed) ya number (weight) ho sakta hai.</li>
+    <li><b>3</b>Computer mein aam taur par <b>adjacency list</b> rakhte hain.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>graph.py</span></div><pre class="pycode">edges = [("A","B"), ("A","C"), ("B","C"), ("B","D"),
+         ("C","E"), ("D","E"), ("D","F"), ("E","F")]
+g = {}
+for u, v in edges:
+    g.setdefault(u, []).append(v)
+    g.setdefault(v, []).append(u)
+print(g["B"])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">['A', 'C', 'D']</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Adjacency list ki jagah O(V + E). Matrix ki O(V²).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Undirected graph mein edge dono taraf jodna bhoolna.</p></div>
+
+<nav class="pager"><a href="ch39.html">Fenwick tree (BIT)</a><a href="ch41.html">BFS: lehron ki tarah</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "graph");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

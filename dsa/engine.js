@@ -1,4 +1,4 @@
-/* DSA course engine: lesson registry, scene helpers, SVG player, pages.
+/* Book 4 (DSA) engine: lesson registry, scene helpers, SVG painter. Playback is Book.scene.
    A frame is {say, tag, n:[nodes], e:[edges], t:[texts]}. `tag` lights the code line marked #@tag. */
 var DSA = (function () {
   var lessons = [];
@@ -112,23 +112,14 @@ var DSA = (function () {
   }
 
   /* ---------- browser only below ---------- */
-  var NS = "http://www.w3.org/2000/svg", timer = null;
-  function $(s) { return document.querySelector(s); }
-  function el(tag, attrs, html) {
-    var e = document.createElement(tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
+  var NS = "http://www.w3.org/2000/svg";
   function svg(p, tag, attrs) {
     var e = document.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (p) p.appendChild(e);
     return e;
   }
-  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  var done = {};
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
   function bounds(frames) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -140,12 +131,12 @@ var DSA = (function () {
         see(t.mid ? t.x - w / 2 : t.x, t.y - 14, t.mid ? t.x + w / 2 : t.x + w, t.y + 8);
       });
     });
-    var w = Math.max(x1 - x0 + 40, 460), h = Math.max(y1 - y0 + 40, 180);
-    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h].join(" ");
+    var w = Math.max(x1 - x0 + 32, 340), h = Math.max(y1 - y0 + 32, 150);
+    return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
   }
 
-  function painter(root) {
-    var defs = svg(root, "defs"), mk = svg(defs, "marker", { id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+  function painter(root, uid) {
+    var defs = svg(root, "defs"), mk = svg(defs, "marker", { id: uid, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
     svg(mk, "path", { d: "M0 0L10 5L0 10z" });
     var layers = { e: svg(root, "g"), n: svg(root, "g"), t: svg(root, "g") }, live = { e: {}, n: {}, t: {} };
     function sync(kind, list, make, update) {
@@ -189,7 +180,7 @@ var DSA = (function () {
         g.setAttribute("class", "ed " + d.s);
         line.setAttribute("x1", a.x + dx / L * ra); line.setAttribute("y1", a.y + dy / L * ra);
         line.setAttribute("x2", b.x - dx / L * rb); line.setAttribute("y2", b.y - dy / L * rb);
-        if (d.dir) line.setAttribute("marker-end", "url(#arrow)");
+        if (d.dir) line.setAttribute("marker-end", "url(#" + uid + ")");
         g.children[1].setAttribute("x", (a.x + b.x) / 2);
         g.children[1].setAttribute("y", (a.y + b.y) / 2);
         g.children[1].textContent = d.w == null ? "" : d.w;
@@ -202,171 +193,46 @@ var DSA = (function () {
     };
   }
 
-  function stop() { clearInterval(timer); timer = null; }
-
-  function player(l, host) {
-    host.innerHTML =
-      '<div class="stage"><div><svg role="img" aria-label="Animation"></svg><p class="say" aria-live="polite"></p></div><pre></pre></div>' +
-      '<div class="bar"><button type="button" class="main" data-a="play">Chalao</button>' +
-      '<button type="button" data-a="prev">Pichla</button><button type="button" data-a="next">Agla</button>' +
-      '<button type="button" data-a="reset">Shuru se</button>' +
-      '<label>Speed <input type="range" min="1" max="5" value="2"></label><span class="count"></span></div>';
-    var pre = host.querySelector("pre"), say = host.querySelector(".say"), count = host.querySelector(".count");
-    var play = host.querySelector('[data-a="play"]'), speed = host.querySelector("input[type=range]");
-    var lines = codeLines(l.code);
-    lines.forEach(function (c) { var s = el("span"); s.textContent = c.text || " "; pre.appendChild(s); });
-    var frames, paint, i;
-    function show(n) {
-      i = Math.max(0, Math.min(frames.length - 1, n));
-      var f = frames[i];
-      paint(f);
-      say.textContent = f.say;
-      count.textContent = "Step " + (i + 1) + " / " + frames.length;
-      lines.forEach(function (c, k) { pre.children[k].className = c.tags.indexOf(f.tag) >= 0 ? "on" : ""; });
-      var on = pre.querySelector(".on");
-      if (on) pre.scrollTop = on.offsetTop - pre.clientHeight / 2;
-      host.querySelector('[data-a="prev"]').disabled = i === 0;
-      host.querySelector('[data-a="next"]').disabled = i === frames.length - 1;
+  /* One lesson's animation inside <figure class="scene">: stage + code with the live line, played by Book.scene. */
+  function mount(figId, id) {
+    var fig = document.getElementById(figId), l = lessons.filter(function (x) { return x.id === id; })[0];
+    if (!fig || !l) return;
+    var lines = codeLines(l.code), player = null;
+    function draw(input) {
+      if (player) player.stop();
+      var frames = l.run(input), box = bounds(frames);
+      fig.innerHTML = '<div class="tracer dsa"><div class="dsa-stage"></div><div class="tr-code">' + lines.map(function (c, k) {
+        return '<div class="tr-line"><span class="tr-n">' + (k + 1) + "</span><code>" + (esc(c.text) || " ") + "</code></div>";
+      }).join("") + "</div></div>";
+      var root = svg(fig.querySelector(".dsa-stage"), "svg", { viewBox: box.join(" "), role: "img", "aria-label": l.title });
+      root.style.maxWidth = box[2] * 1.15 + "px";
+      var paint = painter(root, figId + "-arrow"), code = fig.querySelector(".tr-code");
+      player = window.Book.scene(fig, frames.map(function (f) { return [esc(f.say), esc(f.say)]; }), function (i) {
+        var f = frames[i];
+        paint(f);
+        [].forEach.call(code.children, function (row, k) { row.classList.toggle("cur", lines[k].tags.indexOf(f.tag) >= 0); });
+        var cur = code.querySelector(".cur");
+        if (cur) code.scrollTop = cur.offsetTop - code.offsetTop - code.clientHeight / 2;
+      }, { delay: 1800 });
     }
-    function pause() { stop(); play.textContent = "Chalao"; }
-    function start() {
-      if (i === frames.length - 1) show(0);
-      stop();
-      play.textContent = "Roko";
-      timer = setInterval(function () {
-        if (i === frames.length - 1) pause(); else show(i + 1);
-      }, [2600, 1700, 1100, 700, 380][speed.value - 1]);
-    }
-    function set(input) {
-      pause();
-      frames = l.run(input);
-      var root = host.querySelector("svg");
-      root.innerHTML = "";
-      root.setAttribute("viewBox", bounds(frames));
-      paint = painter(root);
-      show(0);
-    }
-    host.onclick = function (e) {
-      var a = e.target.getAttribute("data-a");
-      if (a === "play") { if (timer) pause(); else start(); }
-      if (a === "next") { pause(); show(i + 1); }
-      if (a === "prev") { pause(); show(i - 1); }
-      if (a === "reset") { pause(); show(0); }
+    draw(l.input);
+    if (!l.input) return;
+    var form = document.createElement("form");
+    form.className = "dsa-own";
+    form.innerHTML = '<label><span>Apna data</span><input type="text" inputmode="text"></label><button type="submit">Banao</button><p role="alert"></p>';
+    var input = form.querySelector("input");
+    input.value = l.input.join(", ");
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var a = parseNums(input.value, l.max);
+      var bad = !a || (l.check && !l.check(a));
+      form.querySelector("p").textContent = bad ? (l.hint || "1 se " + (l.max || 10) + " tak poore number likho (-999 se 999).") : "";
+      if (!bad) draw(a);
     };
-    speed.oninput = function () { if (timer) start(); };
-    host.step = function (d) { pause(); show(i + d); };
-    if (l.input) {
-      var form = el("form", { "class": "bar own" },
-        '<label for="own">Apna data</label><input id="own" type="text"><button>Banao</button><span class="err" role="alert"></span>');
-      var box = form.querySelector("input");
-      box.value = l.input.join(", ");
-      form.onsubmit = function (e) {
-        e.preventDefault();
-        var a = parseNums(box.value, l.max);
-        var bad = !a || (l.check && !l.check(a));
-        form.querySelector(".err").textContent = bad ? (l.hint || "1 se " + (l.max || 10) + " tak poore number likho (-999 se 999).") : "";
-        if (!bad) set(a);
-      };
-      host.appendChild(form);
-    }
-    set(l.input);
-  }
-
-  function parts() {
-    var out = [];
-    lessons.forEach(function (l) { if (out.indexOf(l.part) < 0) out.push(l.part); });
-    return out;
-  }
-  function toc() {
-    var q = $("#find").value.toLowerCase(), now = location.hash.slice(1), box = $("#toc");
-    box.innerHTML = "";
-    parts().forEach(function (p) {
-      var list = lessons.filter(function (l) { return l.part === p && (l.title + " " + p).toLowerCase().indexOf(q) >= 0; });
-      if (!list.length) return;
-      box.appendChild(el("h2", {}, p));
-      list.forEach(function (l) {
-        var a = el("a", { href: "#" + l.id }, (lessons.indexOf(l) + 1) + ". " + l.title);
-        if (done[l.id]) a.className = "ok";
-        if (l.id === now) a.setAttribute("aria-current", "page");
-        box.appendChild(a);
-      });
-    });
-    $("#progress").textContent = Object.keys(done).length + " / " + lessons.length + " poore";
-  }
-
-  function list(a) { return "<ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
-
-  function render() {
-    stop();
-    var main = $("#main"), l = lessons.filter(function (x) { return "#" + x.id === location.hash; })[0];
-    $("#side").classList.remove("open");
-    $("#menu").setAttribute("aria-expanded", "false");
-    if (!l) {
-      var next = lessons.filter(function (x) { return !done[x.id]; })[0] || lessons[0];
-      main.innerHTML = "<h1>DSA ko chalte hue dekho</h1><p>Har topic ek kahani, ek animation aur chhota sa code.</p>" +
-        '<p><a href="#' + next.id + '">Shuru karo: ' + next.title + "</a></p><div class=\"player\"></div><h2>Raasta</h2>" +
-        parts().map(function (p) {
-          return "<h3>" + p + '</h3><p class="parts">' + lessons.filter(function (x) { return x.part === p; }).map(function (x) {
-            return '<a href="#' + x.id + '">' + x.title + "</a>";
-          }).join("") + "</p>";
-        }).join("");
-      player(lessons.filter(function (x) { return x.id === "bubble"; })[0] || lessons[0], main.querySelector(".player"));
-    } else {
-      var n = lessons.indexOf(l), prev = lessons[n - 1], nxt = lessons[n + 1];
-      main.innerHTML = "<h1>" + l.title + '</h1><p class="story">' + l.story + "</p>" +
-        "<h2>Samjho</h2>" + list(l.points) +
-        '<h2>Chalte hue dekho</h2><div class="player"></div>' +
-        '<div class="cards"><div><h2>Kitna tez?</h2><p>' + l.speed + "</p></div><div><h2>Yahan galti hoti hai</h2><p>" + l.trap + "</p></div></div>" +
-        '<h2>Khud check karo</h2><div class="quiz"><p>' + l.quiz[0] + '</p></div><p class="err" id="fb" role="status"></p>' +
-        '<div class="pager">' + (prev ? '<button type="button" data-go="' + prev.id + '">Pichla topic</button>' : "") +
-        '<button type="button" id="mark">' + (done[l.id] ? "Poora ho gaya ✓" : "Samajh aa gaya") + "</button>" +
-        (nxt ? '<button type="button" class="main" data-go="' + nxt.id + '">Agla: ' + nxt.title + "</button>" : "") + "</div>";
-      player(l, main.querySelector(".player"));
-      var quiz = main.querySelector(".quiz");
-      // rotate options per lesson so the right answer is not always in the same place
-      l.quiz[1].map(function (o, k) { return [o, k]; }).sort(function (a, b) { return (a[1] + n) % 3 - (b[1] + n) % 3; }).forEach(function (o) {
-        var b = el("button", { type: "button" }, o[0]);
-        b.onclick = function () {
-          var ok = o[1] === 0;
-          b.className = ok ? "right" : "wrong";
-          $("#fb").textContent = ok ? "Sahi jawab!" : "Nahi, ek baar animation dobara dekho.";
-        };
-        quiz.appendChild(b);
-      });
-      main.querySelector("#mark").onclick = function () {
-        done[l.id] = 1; save("dsa-done", done); this.textContent = "Poora ho gaya ✓"; toc();
-      };
-      main.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { location.hash = b.getAttribute("data-go"); }; });
-    }
-    document.title = (l ? l.title + " | " : "") + "DSA Khel Khel Mein";
-    toc();
-    window.scrollTo(0, 0);
-  }
-
-  function start() {
-    done = load("dsa-done", {});
-    var theme = load("dsa-theme", window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-    $("#theme").onclick = function () {
-      theme = theme === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-      save("dsa-theme", theme);
-    };
-    $("#menu").onclick = function () {
-      this.setAttribute("aria-expanded", String($("#side").classList.toggle("open")));
-    };
-    $("#find").oninput = toc;
-    window.addEventListener("hashchange", render);
-    document.addEventListener("keydown", function (e) {
-      var p = $(".player");
-      if (!p || !p.step || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-      if (e.key === "ArrowRight") p.step(1);
-      if (e.key === "ArrowLeft") p.step(-1);
-    });
-    render();
+    fig.parentNode.insertBefore(form, fig.nextSibling);
   }
 
   return { add: add, lessons: lessons, film: film, items: items, row: row, graph: graph, tree: tree, heapTree: heapTree,
-    grid: grid, text: text, codeLines: codeLines, parseNums: parseNums, bounds: bounds, start: start };
+    grid: grid, text: text, codeLines: codeLines, parseNums: parseNums, mount: mount };
 })();
 if (typeof module !== "undefined") module.exports = DSA;

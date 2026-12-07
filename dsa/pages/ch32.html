@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 32 · Binary tree ghoomna (DFS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VIII · Chapter 32</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 32 · Ped (trees)</div>
+  <h1>Binary tree ghoomna (DFS)</h1>
+  <div class="story"><p>Family tree: sabse upar daada, neeche unke bachche. Sabse milne ke teen tareeke hain.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Har node ke zyada se zyada 2 bachche.</li>
+    <li><b>2</b><b>Preorder</b>: khud, baayaan, daayaan.</li>
+    <li><b>3</b><b>Inorder</b>: baayaan, khud, daayaan. <b>Postorder</b>: baayaan, daayaan, khud.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>traversal.py</span></div><pre class="pycode">class Node:
+    def __init__(self, v, l=None, r=None):
+        self.v, self.l, self.r = v, l, r
+
+root = Node(1, Node(2, Node(4), Node(5)), Node(3, Node(6), Node(7)))
+
+def preorder(n):
+    if n:
+        print(n.v)
+        preorder(n.l)
+        preorder(n.r)
+
+def inorder(n):
+    if n:
+        inorder(n.l)
+        print(n.v)
+        inorder(n.r)
+
+def postorder(n):
+    if n:
+        postorder(n.l)
+        postorder(n.r)
+        print(n.v)
+
+preorder(root); inorder(root); postorder(root)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">1
+2
+4
+5
+3
+6
+7
+4
+2
+5
+1
+6
+3
+7
+4
+5
+2
+6
+7
+3
+1</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Har node ek baar: O(n). Stack O(height).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Khaali node (None) check bhoolna.</p></div>
+
+<nav class="pager"><a href="ch31.html">Saare subsets banana</a><a href="ch33.html">Level order (BFS on tree)</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "traversal");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

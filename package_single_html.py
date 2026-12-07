@@ -78,7 +78,8 @@ def split_index(html):
 
 pages = {}   # id -> (title, html, script)
 for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2", "Becoming an AI Engineer"),
-                           ("book3", "b3", "Python, from Zero to AI")]:
+                           ("book3", "b3", "Python, from Zero to AI"),
+                           ("dsa/pages", "b4", "DSA khel khel mein")]:
     base = os.path.join(ROOT, folder)
     st, body, _ = split_index(read(os.path.join(base, "index.html")))
     body = body.replace('<div class="crumbs">', '<div class="crumbs"><a href="#home">All books</a>', 1)
@@ -95,7 +96,7 @@ for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2
 HOME = """<div class="page wide">
 <div class="topbar"><div class="crumbs"><span>AI Books</span></div></div>
 <header class="cover">
-  <div class="eyebrow">Three storybooks · English / Hinglish · animated · works offline</div>
+  <div class="eyebrow">Four storybooks · English / Hinglish · animated · works offline</div>
   <h1>AI Books</h1>
   <p class="lede">Pick a book. Everything is inside this one file: open it on a phone or laptop, even without internet.</p>
 </header>
@@ -103,14 +104,16 @@ HOME = """<div class="page wide">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
-  <li><span class="cn">4</span><a class="ct" href="https://ajbiswas.github.io/ai-books/dsa/">DSA khel khel mein<span>61 animated lessons in Hinglish: arrays to graphs and dynamic programming (opens online)</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">4</span><a class="ct" href="#b4-index">DSA khel khel mein<span>61 chapters in Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
   <li><span class="cn">5</span><a class="ct" href="https://ajbiswas.github.io/ai-books/book4/">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 36 animated topics and a mixing lab, English and Hinglish; not yet checked by a teacher (opens online)</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
 pages["home"] = ("AI Books", HOME, "")
 
-css = read(os.path.join(ROOT, "book2", "book.css")) + read(os.path.join(ROOT, "book3", "python.css"))
+css = read(os.path.join(ROOT, "book2", "book.css")) + read(os.path.join(ROOT, "book3", "python.css")) + read(os.path.join(ROOT, "dsa", "dsa.css"))
 js = read(os.path.join(ROOT, "book2", "book.js")) + "\n" + read(os.path.join(ROOT, "book3", "python.js"))   # shared runtime + Book 3 tracer/runner
+js += "".join("\n" + read(os.path.join(ROOT, "dsa", n + ".js")) for n in
+              ("engine", "l1-basics", "l2-sorting", "l3-linear", "l4-trees", "l5-graphs", "l6-dp"))   # Book 4
 fonts = inline_fonts()
 
 parts = ["""<!doctype html>
@@ -163,7 +166,7 @@ parts.append("""<script>
 </script>
 <script>
 """ + read(os.path.join(ROOT, "quiz.js")) + """
-""" + read(os.path.join(ROOT, "book3", "quiz_b3.js")) + """
+""" + read(os.path.join(ROOT, "book3", "quiz_b3.js")) + read(os.path.join(ROOT, "dsa", "pages", "quiz_b4.js")) + """
 </script>
 <script>
 """ + read(os.path.join(ROOT, "progress.js")) + """

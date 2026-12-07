@@ -16,7 +16,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 
 ## DSA course
 
-[DSA khel khel mein](https://ajbiswas.github.io/ai-books/dsa/): 61 animated Data Structures and Algorithms lessons in Hinglish, written for beginners. Source in `dsa/`; check it with `node dsa/test.js`.
+[DSA khel khel mein](https://ajbiswas.github.io/ai-books/#b4-index): 61 animated Data Structures and Algorithms chapters in Hinglish, written for beginners, inside the single-file edition. Lessons live in `dsa/`. After editing: `node dsa/test.js`, `node dsa/build.js` (writes `dsa/pages/`), then `python package_single_html.py`.
 
 ## Offline
 
@@ -33,7 +33,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 | `code2/` | Book 1 labs, run against a local Ollama model (`qwen3:4b`, `all-minilm`); outputs in `*.out.txt` |
 | `book3/` | Book 3 (Python): `src/` chapter sources, `build.py`, `make_examples.py` (runs examples, records traces), `python.js`/`python.css` (tracer + in-browser runner) |
 | `code3/` | Book 3 examples; `*.out.txt` are their real outputs |
-| `dsa/` | The DSA course (static site, no build) |
+| `dsa/` | The DSA book: lessons, animation engine, `build.js`; built pages in `dsa/pages/` |
 | `package_single_html.py` | Rebuilds `AI-Books.html` from `book/` and `book2/`, inlining `search.*`, `progress.*` and `quiz.js` |
 | `book2/make_dictionary.py` | Generates the dictionary chapter (`book2/src/ch36.html`) from its term lists |
 | `package_offline.py` | Builds `dist/` and the zip: `index.html` is the single-file edition, `book1/` and `book2/` the separate pages |

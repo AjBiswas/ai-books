@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 36 · Heap (priority queue)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VIII · Chapter 36</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 36 · Ped (trees)</div>
+  <h1>Heap (priority queue)</h1>
+  <div class="story"><p>Hospital: jiski haalat sabse gambhir, use pehle dekhte hain, chahe woh baad mein aaya ho.</p></div>
+  <ul class="objectives">
+    <li><b>1</b><b>Min heap</b>: maa hamesha bachchon se chhoti.</li>
+    <li><b>2</b>Daalo aakhir mein, phir upar chadhao.</li>
+    <li><b>3</b>Sabse chhota nikaalo: aakhri ko upar rakho aur neeche utaro.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>heap.py</span></div><pre class="pycode">import heapq
+h = []
+for x in [8, 5, 9, 2, 7]:
+    heapq.heappush(h, x)      # andar upar chadhta hai
+print(heapq.heappop(h))       # sabse chhota
+print(h[0])</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">2
+5</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>push aur pop O(log n). Sabse chhota dekhna O(1).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Heap poori sorted nahi hoti. Sirf upar wala sabse chhota hai.</p></div>
+
+<nav class="pager"><a href="ch35.html">AVL tree: santulan</a><a href="ch37.html">Trie: shabdon ka ped</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "heap");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

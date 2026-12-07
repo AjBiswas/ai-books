@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 35 · AVL tree: santulan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VIII · Chapter 35</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 35 · Ped (trees)</div>
+  <h1>AVL tree: santulan</h1>
+  <div class="story"><p>Jhoola ek taraf bhaari ho to jhuk jaata hai. AVL ped ko ghumakar barabar karta hai.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Har node par dono taraf ki unchai ka farak zyada se zyada 1.</li>
+    <li><b>2</b>Farak 2 hua to <b>rotation</b>.</li>
+    <li><b>3</b>Beech wala upar aata hai.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>avl.py</span></div><pre class="pycode">class Node:
+    def __init__(self, v):
+        self.v, self.l, self.r, self.h = v, None, None, 1
+
+def h(n):
+    return n.h if n else 0
+
+def fix(n):
+    n.h = 1 + max(h(n.l), h(n.r))
+
+def rotate_left(x):
+    y = x.r
+    x.r, y.l = y.l, x
+    fix(x); fix(y)
+    return y
+
+def insert(n, v):                    # sirf daayein bhaari wala case
+    if not n:
+        return Node(v)
+    n.r = insert(n.r, v)
+    fix(n)
+    if h(n.r) - h(n.l) &gt; 1:
+        return rotate_left(n)
+    return n
+
+root = None
+for x in [10, 20, 30]:
+    root = insert(root, x)
+print(root.v, root.l.v, root.r.v)</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">20 10 30</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Santulan ke kaaran dhundhna aur daalna hamesha O(log n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>Sirf ek tarah ka rotation nahi hota: LL, RR, LR, RL chaar case hain. Yahan RR dikhaya hai.</p></div>
+
+<nav class="pager"><a href="ch34.html">Binary search tree</a><a href="ch36.html">Heap (priority queue)</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "avl");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

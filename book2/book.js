@@ -141,7 +141,7 @@
       }, { threshold: 0.6 });
       io.observe(fig);
     }
-    return { go: go };
+    return { go: go, stop: stop };
   }
 
   /* ---------- drawing helpers shared by chapters ---------- */

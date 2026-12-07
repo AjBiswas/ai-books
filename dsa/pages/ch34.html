@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 34 · Binary search tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VIII · Chapter 34</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 34 · Ped (trees)</div>
+  <h1>Binary search tree</h1>
+  <div class="story"><p>Library ka niyam: chhote number baayein, bade daayein. Har mod par aadhi library chhoot jaati hai.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Baayein subtree ke sab chhote, daayein ke sab bade.</li>
+    <li><b>2</b>Daalna aur dhundhna: bada to daayein, chhota to baayein.</li>
+    <li><b>3</b>Inorder ghoomo to sorted list milti hai.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>bst.py</span></div><pre class="pycode">class Node:
+    def __init__(self, v):
+        self.v, self.l, self.r = v, None, None
+
+def insert(n, v):
+    if n is None:
+        return Node(v)
+    if v &lt; n.v:
+        n.l = insert(n.l, v)
+    else:
+        n.r = insert(n.r, v)
+    return n
+
+def find(n, v):
+    while n and n.v != v:
+        n = n.l if v &lt; n.v else n.r
+    return n is not None
+
+root = None
+for x in [50, 30, 70, 20, 40]:
+    root = insert(root, x)
+print(find(root, 40))</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">True</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>Santulit ped mein O(log n). Sorted data daala to ped line ban jaata hai: O(n).</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>insert ka lautaya node wapas n.l ya n.r mein na rakhna.</p></div>
+
+<nav class="pager"><a href="ch33.html">Level order (BFS on tree)</a><a href="ch35.html">AVL tree: santulan</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "bst");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>

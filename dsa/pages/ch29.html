@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ch 29 · Tower of Hanoi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem("harness-book-theme")}catch(e){}r.setAttribute("data-theme",t||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))})()</script>
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="python.css">
+<link rel="stylesheet" href="../dsa.css">
+</head>
+<body>
+<div class="page">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html"><span class="l-en">Contents</span><span class="l-hi">Vishay-suchi</span></a><span>Part VII · Chapter 29</span></div>
+  <div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter 29 · Recursion</div>
+  <h1>Tower of Hanoi</h1>
+  <div class="story"><p>Teen khambe aur gol chakke. Sab chakke doosre khambe par le jao, bada kabhi chhote ke upar nahi.</p></div>
+  <ul class="objectives">
+    <li><b>1</b>Upar ke n-1 chakke beech wale khambe par rakho.</li>
+    <li><b>2</b>Sabse bada manzil par le jao.</li>
+    <li><b>3</b>n-1 chakke uske upar le aao. Yehi recursion hai.</li>
+  </ul>
+</section>
+
+<article class="col">
+
+<div class="scene-title"><span class="sn">1</span><h2><span class="l-en">Watch it move</span><span class="l-hi">Chalte hue dekho</span></h2></div>
+<figure class="scene" id="scA"></figure>
+
+<div class="scene-title"><span class="sn">2</span><h2><span class="l-en">Run the code</span><span class="l-hi">Code khud chalao</span></h2></div>
+<div class="pyex" data-run="1"><div class="pyfile"><span>hanoi.py</span></div><pre class="pycode">def hanoi(n, src, dst, mid):
+    if n == 0:
+        return
+    hanoi(n - 1, src, mid, dst)
+    print(src, "-&gt;", dst)
+    hanoi(n - 1, mid, dst, src)
+
+hanoi(3, "A", "C", "B")</pre><div class="pybar"></div><div class="pyout-label">Output</div><pre class="pyout">A -&gt; C
+A -&gt; B
+C -&gt; B
+A -&gt; C
+B -&gt; A
+B -&gt; C
+A -&gt; C</pre></div>
+
+<div class="callout harness"><span class="tag"><span class="l-en">How fast?</span><span class="l-hi">Kitna tez?</span></span><p>2ⁿ - 1 chaal: O(2ⁿ). 64 chakkon mein arabon saal.</p></div>
+<div class="callout behaviour"><span class="tag"><span class="l-en">Common mistake</span><span class="l-hi">Aam galti</span></span><p>mid aur dst ka kram ulta likh dena.</p></div>
+
+<nav class="pager"><a href="ch28.html">Recursion</a><a href="ch30.html">Backtracking: 4 queens</a></nav>
+</article>
+</div>
+<script src="book.js"></script>
+<script src="python.js"></script>
+<script src="../engine.js"></script>
+<script src="../l1-basics.js"></script>
+<script src="../l2-sorting.js"></script>
+<script src="../l3-linear.js"></script>
+<script src="../l4-trees.js"></script>
+<script src="../l5-graphs.js"></script>
+<script src="../l6-dp.js"></script>
+<script>
+DSA.mount("scA", "hanoi");
+if (window.Book && Book.pyex) Book.pyex();
+</script>
+</body>
+</html>
