@@ -29,14 +29,14 @@ def standalone_index(fragment: str) -> str:
     return HEAD + head.strip() + "\n</head>\n<body>\n" + body.strip() + "\n</body>\n</html>\n"
 
 
-HOME = HEAD + """<title>AI Books</title>
+HOME = HEAD + """<title>Read and Learn</title>
 <link rel="stylesheet" href="book1/book.css">
 </head>
 <body>
 <div class="page wide">
 <header class="cover">
   <div class="eyebrow">Three storybooks · English / Hinglish · animated</div>
-  <h1>AI Books</h1>
+  <h1>Read and Learn</h1>
   <p class="lede">Open a book. Everything works offline; only the fonts need internet (without it, system fonts are used).</p>
 </header>
 <ol class="chapters" style="margin-top:2rem">

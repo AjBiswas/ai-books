@@ -6,7 +6,7 @@
   var app = document.getElementById("app");
   var TOTAL = {};
   document.querySelectorAll("template[id^='t-b']").forEach(function (t) {
-    var m = t.id.match(/^t-(b[1-4])-ch\d\d$/);
+    var m = t.id.match(/^t-(b[1-5])-ch\d\d$/);
     if (m) TOTAL[m[1]] = (TOTAL[m[1]] || 0) + 1;
   });
 
@@ -34,7 +34,7 @@
     box.className = "quiz";
     box.innerHTML = '<h2>' + bi("Quick check", "Jhatpat jaanch") + '</h2><p class="quiz-sub">' +
       (qs.length === 1 ? bi("One question. Tap an answer to see if you're right.", "Ek sawaal. Jawab par tap karke dekho sahi hai ya nahi.") :
-        bi("Three questions. Tap an answer to see if you're right.", "Teen sawaal. Jawab par tap karke dekho sahi hai ya nahi.")) + "</p>";
+        bi((qs.length === 3 ? "Three" : qs.length) + " questions. Tap an answer to see if you're right.", (qs.length === 3 ? "Teen" : qs.length) + " sawaal. Jawab par tap karke dekho sahi hai ya nahi.")) + "</p>";
     qs.forEach(function (q, n) {
       // fixed per-question shuffle (same order every visit), so the right answer isn't always first
       var seed = 0, key = id + n;
@@ -90,7 +90,7 @@
     var d = load(), done = count(book, d), total = TOTAL[book] || 0;
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[1-4]-ch\d\d)$/);
+      var m = a && a.getAttribute("href").match(/^#(b[1-5]-ch\d\d)$/);
       if (m && d[m[1]]) li.classList.add("is-done");
     });
     var parts = app.querySelector(".parts");
@@ -114,7 +114,7 @@
     var d = load();
     app.querySelectorAll(".chapters li").forEach(function (li) {
       var a = li.querySelector("a.ct");
-      var m = a && a.getAttribute("href").match(/^#(b[1-4])-index$/);
+      var m = a && a.getAttribute("href").match(/^#(b[1-5])-index$/);
       if (!m) return;
       var done = count(m[1], d);
       if (!done) return;
@@ -127,20 +127,21 @@
 
   function onRoute() {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    if (/^b[1-4]-ch\d\d$/.test(id)) chapterPage(id);
-    else if (/^b[1-4]-index$/.test(id)) contentsPage(id.slice(0, 2));
+    if (/^b[1-5]-ch\d\d$/.test(id)) chapterPage(id);
+    else if (/^b[1-5]-index$/.test(id)) contentsPage(id.slice(0, 2));
     else if (id === "home" || !document.getElementById("t-" + id)) homePage();
   }
   // what the menu drawer shows: where to go, and this book's chapters with done marks
-  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"], b4: ["DSA, the playful way", "DSA khel khel mein"] };
+  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"], b4: ["DSA, the playful way", "DSA khel khel mein"], b5: ["Organic Chemistry Lab", "Organic Chemistry Lab"] };
   window.BookNav = function () {
     var id = (location.hash || "#home").slice(1).split("~")[0];
-    var book = (id.match(/^(b[1-4])-/) || [])[1];
+    var book = (id.match(/^(b[1-5])-/) || [])[1];
     var links = [{ href: "#home", en: "All books", hi: "Saari books" }];
     if (!book) return { links: links.concat([{ href: "#b2-index", en: "Book 1 · AI Engineer", hi: "Book 1 · AI Engineer" },
                                            { href: "#b1-index", en: "Book 2 · Harness", hi: "Book 2 · Harness" },
                                            { href: "#b3-index", en: "Book 3 · Python", hi: "Book 3 · Python" },
-                                           { href: "#b4-index", en: "Book 4 · DSA", hi: "Book 4 · DSA" }]) };
+                                           { href: "#b4-index", en: "Book 4 · DSA", hi: "Book 4 · DSA" },
+                                           { href: "#b5-index", en: "Book 5 · Chemistry", hi: "Book 5 · Chemistry" }]) };
     links.push({ href: "#" + book + "-index", en: "Contents", hi: "Vishay-suchi" });
     var d = load(), items = [];
     document.querySelectorAll("template[id^='t-" + book + "-ch']").forEach(function (t) {

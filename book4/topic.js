@@ -54,7 +54,11 @@ function renderTopic() {
     });
   });
 
-  if (!T.lab) return;
+  if (T.lab) miniLab(T, CHAPTER);
+}
+
+// the small mixing bench inside a topic; needs #mc #mr #mheat #minimol #mout on the page
+function miniLab(T, CHAPTER) {
   const $ = id => document.getElementById(id), view = stage($("minimol"));
   let cur = T.lab.compounds[0], rid = null, hot = false, timer;
   const button = (box, id, label, fn) => { const b = document.createElement("button"); b.dataset.id = id; b.textContent = label; b.onclick = fn; box.append(b); };

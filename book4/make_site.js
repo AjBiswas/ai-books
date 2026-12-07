@@ -1,0 +1,225 @@
+// Builds Organic Chemistry as Book 5 of the single-file site, in the same page format as the other books.
+// node book4/make_site.js   then   python package_single_html.py
+// Writes: site-pages.json (chapter pages), site-bundle.js (runtime and quizzes).
+const fs = require("fs");
+const path = require("path");
+const read = f => fs.readFileSync(path.join(__dirname, f), "utf8").replace(/\r/g, "");
+
+// ---------- the runtime bundle: every chemistry file inside one function, once per language ----------
+const UNITS_JS = ["basics", "hydrocarbons", "haloalkanes", "carbonyl", "amines-bio"].map(u => `unit-${u}.js`);
+const LABS = ["hydrocarbons", "haloalkanes", "alcohols", "carbonyl", "amines", "biomolecules"];
+const noAutoMount = s => s.replace(/^document\.querySelectorAll\("figure\[data-\w+\]"\)\.forEach\(\w+\);$/gm, "");
+const files = ["core.js", "draw.js", "pictures.js", "lessons-alcohols.js", "lessons-alcohols2.js", "topics-u7.js", "pack.js", ...UNITS_JS,
+  "english.js", "en-alcohols.js", "en-basics.js", "en-hydro-halo.js", "en-carbonyl-amine-bio.js"];
+const bundle = `window.Chem = (function () {
+const made = {};
+function make(LANG) {
+const tr = (en, hi) => LANG === "hi" ? hi : en;
+${files.map(read).join("\n")}
+if (LANG === "en") applyEnglish();
+const CH = {};
+${LABS.map(n => `CH.${n} = (() => {\n${read(`ch-${n}.js`)}\nreturn CHAPTER;\n})();`).join("\n")}
+${read("en-lab.js")}
+${read("scenes.js")}
+${read("en-scenes.js")}
+${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "topic.js"].map(read).join("\n")}
+function runLab(CHAPTER) {
+${read("lab.js")}
+}
+${read("site-mount.js")}
+return { TOPICS, LESSONS, DEEP, CH, labText, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+}
+const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
+// a language switch redraws the open chemistry chapter in the new language, at the same place
+document.addEventListener("click", e => {
+  if (!e.target.closest || !e.target.closest("[data-setlang]") || !location.hash.startsWith("#b5-ch")) return;
+  const y = scrollY;
+  setTimeout(() => { dispatchEvent(new HashChangeEvent("hashchange")); scrollTo(0, y); });
+});
+return { get, make };
+})();
+`;
+
+// ---------- load the data in both languages ----------
+const quiet = () => {};
+const win = {};
+new Function("window", "document", "addEventListener", "location", bundle)(win, { addEventListener: quiet }, quiet, { hash: "" });
+const hi = win.Chem.make("hi"), en = win.Chem.make("en");
+
+// ---------- chapter list: for each NCERT unit its topics, then the notes, then the lab ----------
+const UNITS = [
+  ["Class 11, Unit 8", "Basic principles and techniques", "Basic principles aur techniques", "u8", "mechanisms"],
+  ["Class 11, Unit 9", "Hydrocarbons", "Hydrocarbons", "u9", "hydrocarbons"],
+  ["Class 12, Unit 6", "Haloalkanes and haloarenes", "Haloalkanes aur Haloarenes", "u6", "haloalkanes"],
+  ["Class 12, Unit 7", "Alcohols, phenols and ethers", "Alcohols, Phenols aur Ethers", "u7", "alcohols"],
+  ["Class 12, Unit 8", "Aldehydes, ketones and acids", "Aldehydes, Ketones aur Acids", "u8c", "carbonyl"],
+  ["Class 12, Unit 9", "Amines", "Amines", "u9a", "amines"],
+  ["Class 12, Unit 10", "Biomolecules", "Biomolecules", "u10", "biomolecules"]];
+const chapters = [];
+UNITS.forEach((u, part) => {
+  const ids = Object.keys(hi.TOPICS).filter(k => hi.TOPICS[k].ncert === u[0]);
+  if (!ids.length) throw new Error("no topics for " + u[0]);
+  ids.forEach(id => chapters.push({ kind: "topic", id, part }));
+  chapters.push({ kind: "notes", id: u[3], part });
+  chapters.push({ kind: u[4] === "mechanisms" ? "mech" : "lab", id: u[4], part });
+});
+chapters.push({ kind: "map", id: "map", part: UNITS.length });
+const PARTS = [...UNITS.map(u => [u[1], u[2], u[0]]), ["Revision tool", "Revision tool", "All units"]];
+if (chapters.filter(c => c.kind === "topic").length !== Object.keys(hi.TOPICS).length) throw new Error("a topic belongs to no unit");
+
+const nn = i => String(i + 1).padStart(2, "0");
+const bi = (e, h) => `<span class="l-en">${e}</span><span class="l-hi">${h}</span>`;
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const fileOf = (kind, id) => `ch${nn(chapters.findIndex(c => c.kind === kind && c.id === id))}.html`;
+
+function notesSource(id) {
+  const parse = folder => {
+    const text = read(`${folder}/${id}.html`);
+    const meta = Object.fromEntries(text.match(/<!--(.*?)-->/)[1].split("|").map(p => p.trim().split(/: (.*)/s).slice(0, 2)));
+    const body = text.replace(/<!--.*?-->/, "").replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, "</table></div>");
+    const intro = body.split("<section")[0];
+    const sections = [...body.matchAll(/<section data-sec="[\d.]+"><h2>(.*?)<\/h2>([\s\S]*?)<\/section>/g)].map(m => [m[1], m[2]]);
+    return { meta, intro, sections };
+  };
+  return { e: parse("theory-en"), h: parse("theory") };
+}
+
+const labCount = id => Object.keys(hi.CH[id].compounds).length * hi.CH[id].reagents.length;
+
+// title and one-line description of a chapter, both languages
+function head(c) {
+  const u = UNITS[c.part];
+  if (c.kind === "topic") {
+    const lessons = D => D.TOPICS[c.id].lessons.map(k => D.LESSONS[k].title);
+    return { t: [en.TOPICS[c.id].title, hi.TOPICS[c.id].title], d: [lessons(en).join(", "), lessons(hi).join(", ")] };
+  }
+  if (c.kind === "notes") return { t: [`NCERT notes: ${u[1]}`, `NCERT notes: ${u[2]}`], d: ["Every section of the unit, with the animations in place", "Unit ka har section, animation ke saath"] };
+  if (c.kind === "mech") return { t: ["Mechanisms, step by step", "Mechanisms, step by step"], d: ["Watch where the electrons go", "Electron kahan se kahan jaate hain"] };
+  if (c.kind === "lab") return { t: [`Mixing lab: ${u[1]}`, `Mixing lab: ${u[2]}`], d: [`${labCount(c.id)} experiments: pick a compound, add anything`, `${labCount(c.id)} experiments: compound chuno, kuch bhi milao`] };
+  return { t: ["Conversion map", "Conversion map"], d: ["From any compound to any other, reagent by reagent", "Kisi bhi compound se doosra, reagent ke saath"] };
+}
+
+let sceneNo = 0;
+const scene = (e, h, body) => `<div class="scene-title"><span class="sn">${++sceneNo}</span><h2>${bi(e, h)}</h2></div>\n${body}\n`;
+const quiz = {};
+
+function topicBody(c, i) {
+  const E = en.TOPICS[c.id], H = hi.TOPICS[c.id], D = hi.DEEP[c.id];
+  quiz[`b5-ch${nn(i)}`] = E.quiz.map((q, n) => ({ q: [q[0], H.quiz[n][0]], o: q[1].map((o, m) => [o, H.quiz[n][1][m]]), a: q[2], w: [q[3], H.quiz[n][3]] }));
+  const steps = (list, cls) => `<ol class="${cls}">${list.split("|").map(x => `<li hidden>${x}</li>`).join("")}</ol>`;
+  let out = scene("Watch and learn", "Dekho aur samjho",
+    `<p>${bi("Press <b>Teach me</b>. When a question appears, predict before you see.", "<b>Samjhao</b> dabao. Beech mein sawaal aaye to pehle andaza lagao.")}</p>` +
+    H.lessons.map(k => `<h3>${bi(en.LESSONS[k].title, hi.LESSONS[k].title)}</h3><figure data-lesson="${k}"></figure>`).join(""));
+  if (D.widgets.length) out += scene("See it another way", "Ek aur nazar se dekho", D.widgets.map((w, n) => `<figure data-widget="${n}"></figure>`).join(""));
+  out += scene("Go deeper", "Gehrai mein", `<ul class="deep">${D.points.map(p => `<li>${bi(p[0], p[1])}</li>`).join("")}</ul>`);
+  out += scene("Solved examples", "Solved examples", `<p>${bi("Try first, then open one step at a time.", "Pehle khud socho, phir ek-ek step kholo.")}</p>` +
+    D.examples.map(x => `<div class="example"><p><b>${bi(x[0], x[1])}</b></p>${steps(x[2], "l-en")}${steps(x[3], "l-hi")}<button type="button" class="nextstep">${bi("Show next step", "Agla step dikhao")}</button></div>`).join(""));
+  if (H.lab) out += scene("Try it yourself", "Khud karo", `<p>${bi("Pick a compound, then a reagent.", "Compound chuno, phir reagent.")}</p><div class="row" id="mc"></div><div class="row" id="mr"></div>
+<div class="row"><button type="button" id="mheat" aria-pressed="false">${bi("Heat", "Heat do")}</button></div><svg id="minimol" class="board-svg" viewBox="0 0 520 300" role="img" aria-label="Mini lab"></svg><div id="mout" aria-live="polite"></div>
+<p><a href="${fileOf("lab", H.lab.chapter)}">${bi("Open the full lab", "Poori lab kholo")}</a></p>`);
+  out += scene("Revision card", "Revision card", `<div class="scroll"><table>${E.card.map(([a, b], n) => `<tr><th>${bi(a, H.card[n][0])}</th><td>${bi(b, H.card[n][1])}</td></tr>`).join("")}</table></div>`);
+  return {
+    story: `<p>${bi(E.hook[0], H.hook[0])}</p><details><summary>${bi("Answer", "Jawab")}</summary><p>${bi(E.hook[1], H.hook[1])}</p></details>`,
+    points: H.lessons.map(k => bi(en.LESSONS[k].title, hi.LESSONS[k].title)),
+    body: out, mount: `Chem.get().mountTopic(${JSON.stringify(c.id)});`
+  };
+}
+
+function notesBody(c) {
+  const { e, h } = notesSource(c.id);
+  if (e.sections.length !== h.sections.length) throw new Error(c.id + ": section count differs");
+  const both = (a, b) => `<div class="notes l-en">${a}</div><div class="notes l-hi">${b}</div>`;
+  return {
+    body: both(e.intro, h.intro) + e.sections.map((s, n) => `\n<h2>${bi(s[0], h.sections[n][0])}</h2>${both(s[1], h.sections[n][1])}`).join(""),
+    mount: "Chem.get().mountNotes();"
+  };
+}
+
+function toolBody(c) {
+  if (c.kind === "lab") {
+    const C = hi.CH[c.id];
+    return { story: `<p>${bi(en.labText(C.intro), C.intro)}</p>`, body: "<main></main>", mount: `Chem.get().mountLab(${JSON.stringify(c.id)});` };
+  }
+  if (c.kind === "mech") return {
+    story: `<p>${bi("Watch where the electrons go, one step at a time. The orange arrow is the path of the electrons.", "Electron kahan se kahan jate hain, ek-ek step karke dekho. Orange teer electron ka raasta hai.")}</p>`,
+    body: '<div id="list"></div><section id="bench" aria-label="Mechanism"><div id="about"></div><figure id="stagebox"></figure></section>',
+    mount: `Chem.get().mountMechanisms("b5-${fileOf("notes", "u8").slice(0, -5)}");`
+  };
+  return {
+    story: `<p>${bi("Choose where you start and what you want. The map walks you through the reagents. This is the shape of JEE and NEET conversion questions.", "Kahan se shuru karna hai aur kya banana hai, chuno. Map reagent ke saath raasta dikhayega. JEE aur NEET ke conversion sawaal aise hi hote hain.")}</p>`,
+    body: `<div class="row"><label>${bi("From", "Kahan se")} <select id="from"></select></label><label>${bi("To", "Kya banana hai")} <select id="to"></select></label></div>
+<ol id="path" class="route" aria-live="polite"></ol>
+<h2>${bi("Or tap a compound to see everything it can become", "Ya kisi compound par tap karke dekho ki usse kya-kya ban sakta hai")}</h2>
+<div class="row" id="nodes"></div><ul id="out" class="route"></ul>
+<p><small>${bi("General routes by compound class. Real questions add conditions: the carbon count, 1°/2°/3°, and side products.", "Yeh compound class ke aam raaste hain. Asli sawaal mein carbon ki ginti, 1°/2°/3° aur side product bhi dekhne padte hain.")}</small></p>`,
+    mount: "Chem.get().mountMap();"
+  };
+}
+
+// ---------- pages ----------
+const LANGTOG = '<div class="langtog" role="group" aria-label="Language"><button type="button" data-setlang="en" aria-pressed="true">English</button><button type="button" data-setlang="hi" aria-pressed="false">Hinglish</button></div>';
+const pages = {};
+chapters.forEach((c, i) => {
+  sceneNo = 0;
+  const H = head(c), part = PARTS[c.part];
+  const p = c.kind === "topic" ? topicBody(c, i) : c.kind === "notes" ? notesBody(c) : toolBody(c);
+  const link = (k, fallback) => k >= 0 && k < chapters.length
+    ? `<a href="ch${nn(k)}.html">${bi(...head(chapters[k]).t)}</a>` : fallback;
+  const contents = `<a href="index.html">${bi("Contents", "Vishay-suchi")}</a>`;
+  const html = `<div class="page chem">
+<div class="topbar">
+  <div class="crumbs">${contents}<span>Part ${ROMAN[c.part]} · Chapter ${nn(i)}</span></div>
+  ${LANGTOG}
+</div>
+<section class="opener col">
+  <div class="eyebrow">Chapter ${nn(i)} · ${part[2]} · ${bi(part[0], part[1])}</div>
+  <h1>${bi(...H.t)}</h1>
+  ${p.story ? `<div class="story">${p.story}</div>` : ""}
+  ${p.points ? `<ul class="objectives">${p.points.map((x, n) => `<li><b>${n + 1}</b>${x}</li>`).join("")}</ul>` : ""}
+</section>
+<article class="col">
+${p.body}
+<nav class="pager">${link(i - 1, contents)}${link(i + 1, "")}</nav>
+</article>
+</div>`;
+  pages[`ch${nn(i)}`] = [`Ch ${i + 1} · ${H.t[0]}`, html, p.mount];
+});
+
+// contents page
+const list = PARTS.map((p, k) => `<section class="part"><h2><span class="pn">Part ${ROMAN[k]}</span>${bi(p[0], p[1])} <small>${p[2]}</small></h2><ol class="chapters">
+${chapters.map((c, i) => [c, i]).filter(([c]) => c.part === k).map(([c, i]) => {
+  const H = head(c);
+  const tag = { topic: bi("Lesson", "Lesson"), notes: bi("Notes", "Notes"), lab: bi("Lab", "Lab"), mech: bi("Lab", "Lab"), map: bi("Tool", "Tool") }[c.kind];
+  return `<li><span class="cn">${nn(i)}</span><a class="ct" href="ch${nn(i)}.html">${bi(...H.t)}<span>${bi(...H.d)}</span></a><span class="st ready">${tag}</span></li>`;
+}).join("\n")}
+</ol></section>`).join("\n");
+const topics = Object.keys(hi.TOPICS).length, experiments = LABS.reduce((n, id) => n + labCount(id), 0);
+pages.index = ["Organic Chemistry Lab", `<div class="page wide chem">
+<div class="topbar">
+  <div class="crumbs"><span>${bi("Book 5 · NCERT Class 11-12, JEE and NEET", "Book 5 · NCERT Class 11-12, JEE aur NEET")}</span></div>
+  ${LANGTOG}
+</div>
+<header class="cover">
+  <div class="eyebrow">${bi(`${topics} animated lessons · ${experiments} experiments · English and Hinglish`, `${topics} animated lessons · ${experiments} experiments · English aur Hinglish`)}</div>
+  <h1>Organic Chemistry Lab</h1>
+  <p class="lede">${bi("The 7 organic units of NCERT. In each unit: learn the topics with a speaking, moving board, read the notes, then mix things yourself in the lab.", "NCERT ke 7 organic units. Har unit mein: bolte aur chalte board se topics samjho, notes padho, phir lab mein khud milao.")}</p>
+  <p class="callout behaviour">${bi("First version: a chemistry teacher has not reviewed it yet. Check anything important against your NCERT textbook. Do not mix real chemicals at home.", "Pehla version: abhi kisi chemistry teacher ne check nahi kiya hai. Zaroori baatein NCERT textbook se milayein. Asli chemicals ghar par na milayein.")}</p>
+</header>
+<div class="parts">
+${list}
+</div>
+</div>`, ""];
+
+const OUT = path.join(__dirname, "site-pages.json");
+fs.writeFileSync(OUT, JSON.stringify(pages));
+fs.writeFileSync(path.join(__dirname, "site-bundle.js"),
+  `/* Made by book4/make_site.js */\n${bundle}`);
+fs.writeFileSync(path.join(__dirname, "site-quiz.js"),
+  "/* Made by book4/make_site.js */\nObject.assign(window.QUIZ, " + JSON.stringify(quiz, null, 1) + ");\n");
+
+// self-check: every internal link points to a chapter that exists
+for (const [id, [, html]] of Object.entries(pages))
+  for (const [, ref] of html.matchAll(/href="([^"#]+)"/g))
+    if (ref !== "index.html" && !pages[ref.replace(".html", "")]) throw new Error(`${id}: broken link ${ref}`);
+console.log(`book5: ${chapters.length} chapters (${topics} lessons), ${Object.keys(quiz).length} quizzes`);
