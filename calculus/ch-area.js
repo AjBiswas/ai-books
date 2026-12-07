@@ -1,0 +1,33 @@
+/* Chapter: Area under curves. The check integrates (f − g) over the shaded range. */
+(() => {
+const mk = o => ({mode:'area', ask:['The shaded area','Shaded area'], ...o,
+  x:a=>{ const [l,h]=o.range(a), p=(h-l)*.25; return [l-p,h+p]; },
+  check:a=>(o.times??1)*integral(x=>o.g(a)[1](x)-(o.g2?o.g2(a)[1](x):0), ...o.range(a), 40000)});
+CHAPTERS.push({id:'area', name:['Area under curves','Curves ka area'], types:[
+mk({id:'under', name:['Under a parabola','Parabola ke neeche'], a:[1,6,3], idea:['Add up thin vertical strips of height y.','y height ki patli khadi pattiyan jodo.'], make:['Bound a curve by the x-axis and two lines.','Curve ko x-axis aur do lines se band karo.'],
+  q:a=>`Area between y = x², the x-axis, x = 0 and x = ${a} = ?`, think:['Sketch, then choose strips','Sketch karo, phir strip chuno'], tool:'A = ∫ y dx', ans:a=>a**3/3, g:()=>['X²', x=>x*x], range:a=>[0,a],
+  steps:a=>[[`A = ∫<sub>0</sub><sup>${a}</sup> x² dx`,['Area by vertical strips','Khadi strip se area']],[`A = ${frac(a**3,3)}`,['Power rule','Power rule']]]}),
+mk({id:'linepar', name:['Line and parabola','Line aur parabola'], a:[1,6,2], idea:['Strip height is top curve minus bottom curve.','Strip ki height = upar wali curve − neeche wali.'], make:['Cut a parabola with a line through the origin.','Origin se jaati line se parabola kaato.'],
+  q:a=>`Area enclosed between y = ${a}x and y = x² = ?`, think:['Find where they meet','Kahan milte hain nikalo'], tool:'A = ∫ (upper − lower) dx', ans:a=>a**3/6, g:a=>[`${a}X`, x=>a*x], g2:()=>['X²', x=>x*x], range:a=>[0,a], mark:a=>[[0,0],[a,a*a]],
+  steps:a=>[[`x² = ${a}x gives x = 0, ${a}`,['Points of intersection','Intersection points']],[`A = ∫<sub>0</sub><sup>${a}</sup>(${a}x − x²) dx`,'upper − lower'],[`A = ${frac(a**3,2)} − ${frac(a**3,3)}`,['Power rule','Power rule']],[`A = ${frac(a**3,6)}`,['Subtract','Ghataya']]]}),
+mk({id:'twopar', name:['Two parabolas','Do parabola'], a:[1,5,2], idea:['y² = 4ax and x² = 4ay enclose a leaf with area 16a²/3.','y² = 4ax aur x² = 4ay ek patta banate hain, area 16a²/3.'], make:['Use the pair y² = 4ax, x² = 4ay.','y² = 4ax, x² = 4ay ka joda lo.'],
+  q:a=>`Area between y² = ${4*a}x and x² = ${4*a}y = ?`, think:['Write both as y in terms of x','Dono ko y = … me likho'], tool:'A = ∫ (upper − lower) dx', ans:a=>16*a*a/3, g:a=>[`√(${4*a}X)`, x=>Math.sqrt(4*a*x)], g2:a=>[`X²/${4*a}`, x=>x*x/(4*a)], range:a=>[0,4*a], mark:a=>[[0,0],[4*a,4*a]],
+  steps:a=>[[`intersection: x = 0, ${4*a}`,['Solve the two equations','Dono equation solve']],[`A = ∫<sub>0</sub><sup>${4*a}</sup>(√(${4*a}x) − x²/${4*a}) dx`,'upper − lower'],[`A = ${frac(32*a*a,3)} − ${frac(16*a*a,3)}`,['Power rule','Power rule']],[`A = ${frac(16*a*a,3)}`,['Standard result 16a²/3','Standard result 16a²/3']]]}),
+mk({id:'circle', name:['Circle','Circle'], a:[1,7,3], times:4, idea:['Find one quarter and multiply by 4.','Ek chauthai nikalo aur 4 se multiply.'], make:['Use x² + y² = a².','x² + y² = a² lo.'],
+  q:a=>`Area of the circle x² + y² = ${a*a} = ? (type like 9pi)`, think:['Use symmetry','Symmetry lagao'], tool:'∫√(a² − x²) dx formula', ans:a=>Math.PI*a*a, g:a=>[`√(${a*a} − X²)`, x=>Math.sqrt(a*a-x*x)], range:a=>[0,a],
+  steps:a=>[[`A = 4∫<sub>0</sub><sup>${a}</sup>√(${a*a} − x²) dx`,['Four equal quarters','Chaar barabar hisse']],[`A = 4 [ (x/2)√(${a*a} − x²) + (${a*a}/2) sin⁻¹(x/${a}) ]`,'∫√(a² − x²) formula'],[`A = 4 × ${frac(a*a,2)} × ${frac('π',2)}`,['Put the limits','Limits rakhi']],[`A = ${a*a}π`,['Area of a circle, as expected','Circle ka area, jaisa expected']]]}),
+mk({id:'ellipse', name:['Ellipse','Ellipse'], a:[1,7,3], times:4, idea:['An ellipse is a stretched circle: area πab.','Ellipse khincha hua circle hai: area πab.'], make:['Change the two axes.','Dono axis badlo.'],
+  q:a=>`Area of x²/${(a+1)**2} + y²/${a*a} = 1 = ? (type like 12pi)`, think:['Write y from the equation','Equation se y nikalo'], tool:'A = πab', ans:a=>Math.PI*a*(a+1), g:a=>[`(${a}/${a+1})√(${(a+1)**2} − X²)`, x=>a/(a+1)*Math.sqrt((a+1)**2-x*x)], range:a=>[0,a+1],
+  steps:a=>[[`y = (${a}/${a+1})√(${(a+1)**2} − x²)`,['Solve for y','y nikala']],[`A = 4∫<sub>0</sub><sup>${a+1}</sup> y dx`,['Symmetry','Symmetry']],[`A = 4 × (${a}/${a+1}) × π${(a+1)**2}/4`,['Quarter circle area','Quarter circle area']],[`A = ${a*(a+1)}π`,'A = πab']]}),
+mk({id:'sine', name:['Sine arches','Sine ke arch'], a:[1,8,2], times:1, idea:['Area is never negative: add the size of each arch.','Area negative nahi hota: har arch ka size jodo.'], make:['Ask the area of sin ax in one arch.','sin ax ke ek arch ka area.'],
+  q:a=>`Area under one arch of y = sin ${a}x = ?`, think:['Find where the arch starts and ends','Arch kahan shuru aur khatam'], tool:'A = ∫ y dx', ans:a=>2/a, g:a=>[`sin ${a}X`, x=>Math.sin(a*x)], range:a=>[0,Math.PI/a],
+  steps:a=>[[`one arch: x = 0 to π/${a}`,['Zeros of sin','sin ke zeros']],[`A = [−cos ${a}x / ${a}]`,'∫sin ax dx = −cos ax / a'],[`A = ${frac(2,a)}`,['cos π = −1, cos 0 = 1','cos π = −1, cos 0 = 1']]]}),
+{id:'modarea', mode:'area', name:['Modulus region','Modulus wala region'], a:[1,8,3], idea:['A V shape and a flat line make a triangle.','V shape aur flat line se triangle banta hai.'], make:['Bound |x| by y = a.','|x| ko y = a se band karo.'],
+  q:a=>`Area between y = |x| and y = ${a} = ?`, ask:['The enclosed area','Ghira hua area'], think:['Draw it: it is a triangle','Banao: ye triangle hai'], tool:'∫ (upper − lower) dx', ans:a=>a*a, check:a=>integral(x=>a-Math.abs(x),-a,a),
+  g:a=>[`${a}`, ()=>a], g2:()=>['|X|', Math.abs], x:a=>[-a*1.4,a*1.4], range:a=>[-a,a], mark:a=>[[-a,a],[a,a]],
+  steps:a=>[[`|x| = ${a} gives x = ±${a}`,['Intersection','Intersection']],[`A = 2∫<sub>0</sub><sup>${a}</sup>(${a} − x) dx`,['Symmetry','Symmetry']],[`A = 2 × ${frac(a*a,2)} = ${a*a}`,['Also ½ × base × height','Ya ½ × base × height']]]},
+mk({id:'horizontal', name:['Horizontal strips','Padi strips'], a:[1,5,2], idea:['When x is easy in terms of y, slice horizontally.','Jab x ko y me likhna aasaan ho, pade tukde kaato.'], make:['Bound y² = x by a vertical line.','y² = x ko khadi line se band karo.'],
+  q:a=>`Area between x = y² and x = ${a*a} = ?`, think:['Horizontal or vertical strips?','Padi ya khadi strips?'], tool:'A = ∫ (right − left) dy', ans:a=>4*a**3/3, v:'y', g:a=>[`${a*a}`, ()=>a*a], g2:()=>['X²', y=>y*y], range:a=>[-a,a],
+  steps:a=>[[`y² = ${a*a} gives y = ±${a}`,['Intersection; the graph shows y on the horizontal axis','Intersection; graph me y horizontal axis par hai']],[`A = ∫<sub>−${a}</sub><sup>${a}</sup>(${a*a} − y²) dy`,'right − left'],[`A = 2(${a**3} − ${frac(a**3,3)})`,['Even function','Even function']],[`A = ${frac(4*a**3,3)}`,['Simplify','Simplify']]]}),
+]});
+})();

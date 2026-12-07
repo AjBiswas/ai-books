@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Animated calculus course for Class 11-12 and JEE, in English and Hinglish.">
+<title>Calculus in motion (Class 11-12, JEE)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="calc.css">
+</head>
+<body>
+<header class="wrap">
+  <h1>Calculus in motion</h1>
+  <div class="row">
+    <button id="motion" aria-pressed="true">Animation</button>
+    <button data-set="hi" aria-pressed="true">Hinglish</button>
+    <button data-set="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<nav class="wrap" aria-label="Chapters and topics">
+  <select id="chapter" aria-label="Chapter"></select>
+  <select id="topic" aria-label="Topic"></select>
+  <button id="prevTopic" aria-label="Previous topic">‹</button>
+  <button id="nextTopic" aria-label="Next topic">›</button>
+  <span id="count"></span>
+</nav>
+<noscript><p class="wrap">This chapter needs JavaScript for its graphs and steps.</p></noscript>
+<main class="wrap">
+  <div>
+    <h2 id="title"></h2>
+    <p id="idea"></p>
+    <div class="math question" id="q"></div>
+    <div class="row">
+      <button class="primary" id="play"></button>
+      <button id="back"></button>
+      <button id="next"></button>
+      <button id="restart"></button>
+    </div>
+    <h3 id="readHead"></h3>
+    <ol id="reading"></ol>
+    <h3 id="solHead"></h3>
+    <ol id="solution" aria-live="polite"></ol>
+
+    <h3 id="practiceHead"></h3>
+    <p id="make"></p>
+    <div class="row" style="margin-top:8px">
+      <label>a <input type="number" id="a" style="width:8ch"></label>
+      <button id="build"></button>
+      <button id="random">Random</button>
+    </div>
+    <form class="row" id="form" style="margin-top:8px">
+      <input id="ans" autocomplete="off" aria-label="Your answer" placeholder="3/2, e^4, ln(3), dne" style="width:22ch">
+      <button class="primary" id="check"></button>
+    </form>
+    <p id="msg" aria-live="polite"></p>
+  </div>
+  <div class="side">
+    <div class="stage">
+      <canvas id="graph" role="img" aria-label="Graph of the current question with a movable point"></canvas>
+    </div>
+  </div>
+</main>
+<script src="calc-math.js"></script>
+<script src="limits-data.js"></script>
+<script src="ch-functions.js"></script>
+<script src="ch-limits-more.js"></script>
+<script src="ch-continuity.js"></script>
+<script src="ch-differentiability.js"></script>
+<script src="ch-derivatives.js"></script>
+<script src="ch-applications.js"></script>
+<script src="ch-integrals.js"></script>
+<script src="ch-definite.js"></script>
+<script src="ch-area.js"></script>
+<script src="ch-equations.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>
