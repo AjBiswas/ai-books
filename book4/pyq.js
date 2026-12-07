@@ -3,6 +3,7 @@
 // Needs tr(), LESSONS, row(), apart(), arom() (pack.js).
 // pyq(year, number, marks, topic, [question en, hi], [[answer en, hi]...], [[step en, hi, molecule, board, arrows?]...], [note en, hi]?)
 const PYQ = [];
+const STRUCT_LATER = name => ({ A: { later: [name, 0, 0] }, B: [] });   // struct.js puts the drawing in
 // Papers in the order of their chapters. Add new ones at the end, so existing chapter addresses stay the same.
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],

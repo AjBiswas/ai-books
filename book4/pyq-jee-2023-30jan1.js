@@ -14,7 +14,7 @@ mcqQ(P, "6", "co-redox", ["Which compound gives a positive Fehling test, and a s
   [["Blood red means thiocyanate, so the compound has both N and S. Fehling needs an aliphatic aldehyde: the CHO on the side chain.", "Blood red matlab thiocyanate, yaani N aur S dono. Fehling ko aliphatic aldehyde chahiye: side chain wala CHO."]],
   [["N and S together give NaSCN on fusion with sodium.", "N aur S saath mein sodium fusion par NaSCN dete hain.", apart("Na C N S"), "NaSCN"],
    ["SCN⁻ with Fe³⁺ gives a blood red colour.", "SCN⁻, Fe³⁺ ke saath blood red.", apart("SCN⁻ Fe³⁺"), "blood red"],
-   ["An aldehyde joined straight to an aromatic ring does not reduce Fehling; one on a CH₂CH₂ chain does.", "Aromatic ring se seedha juda aldehyde Fehling reduce nahi karta; CH₂CH₂ chain wala karta hai.", row("ring CH₂ CH₂ CHO"), "Fehling ✓"]],
+   ["An aldehyde joined straight to an aromatic ring does not reduce Fehling; one on a CH₂CH₂ chain does.", "Aromatic ring se seedha juda aldehyde Fehling reduce nahi karta; CH₂CH₂ chain wala karta hai.", mol("s:S@-0.95,0.7 c2:C@0,0 n3:N@0.95,0.7 c4:CH@0.6,1.8 c5:CH@-0.6,1.8 a:CH₂@1.4,-0.8 b:CH₂@2.7,-0.5 k:CHO@3.9,-1.1", "s-c2 c2=n3 n3-c4 c4=c5 c5-s c2-a a-b b-k"), "Fehling ✓"]],
   ["The paper names sodium nitroprusside for the blood red colour. The blood red colour of thiocyanate is the Fe³⁺ test; nitroprusside gives violet with sulphide.", "Paper blood red ke liye sodium nitroprusside likhta hai. Thiocyanate ka blood red Fe³⁺ test hai; nitroprusside sulphide ke saath violet deta hai."]);
 
 mcqQ(P, "7", "hc-alkenes", ["2-Methylpropene gives A with cold H₂SO₄ and B with H₂SO₄ at 80 °C. A and B are:", "2-Methylpropene thande H₂SO₄ se A aur 80 °C par H₂SO₄ se B deta hai. A aur B:"],

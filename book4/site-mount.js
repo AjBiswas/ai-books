@@ -18,6 +18,36 @@ function mountTopic(id) {
     if (!box.hidden && !box.children.length) { box.dataset.lesson = b.dataset.key; teacher(box); }
   });
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
+  topicQuestions();
+}
+
+// the previous year questions of this topic, one at a time
+function topicQuestions() {
+  const box = document.querySelector("#app .paperq");
+  if (!box) return;
+  const here = location.hash.split("~")[0];
+  const list = paperQuestions().filter(q => q.topic === here);
+  let at = 0;
+  function show() {
+    const q = list[at];
+    box.querySelector(".pqcount").textContent = tr(`Question ${at + 1} of ${list.length}, from ${q.paper}.`, `Sawaal ${at + 1} / ${list.length}, ${q.paper} se.`);
+    box.querySelector(".pqbox").replaceChildren(...q.nodes.map(n => n.cloneNode(true)));
+    mountPyq(box);
+  }
+  box.querySelector(".pqnext").hidden = list.length < 2;
+  box.querySelector(".pqnext").onclick = () => { at = (at + 1) % list.length; activeLesson?.(); activeLesson = null; show(); };
+  show();
+}
+
+// every previous year question, copied from the paper chapters already in the page
+function paperQuestions() {
+  return [...document.querySelectorAll("template[id^='t-b5-ch']")].flatMap(t =>
+    [...t.content.querySelectorAll(".attempt")].map(a => {
+      const solve = a.nextElementSibling, link = solve.querySelector("a.revise");
+      return { nodes: [a.previousElementSibling, a, solve], key: solve.querySelector("figure").dataset.lesson,
+        paper: t.dataset.title.split(" · ")[1].split(":")[0], topic: link.getAttribute("href"),
+        name: link.querySelector(`.l-${LANG}`).textContent.split(": ").slice(1).join(": ") };
+    }));
 }
 
 // previous year paper: the answer opens only after the student answers; the animation is built then, so it can measure the screen
@@ -25,8 +55,8 @@ function mountTopic(id) {
 const ANSWERS = "chem-answers";
 const answers = () => { try { return JSON.parse(localStorage.getItem(ANSWERS)) || {}; } catch (e) { return {}; } };
 
-function mountPyq() {
-  document.querySelectorAll("#app .attempt").forEach(a => {
+function mountPyq(root = document.getElementById("app")) {
+  root.querySelectorAll(".attempt").forEach(a => {
     const options = a.querySelectorAll(".opt"), right = +a.dataset.right, solve = a.nextElementSibling;
     options.forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === right;
@@ -42,16 +72,38 @@ function mountPyq() {
   });
 }
 
+// reference pages (named reactions and others): "watch" buttons open their animation in the next figure
+function mountExtra() {
+  document.querySelectorAll("#app button.watch").forEach(b => b.onclick = () => {
+    const box = b.closest(".row").nextElementSibling;
+    box.hidden = !box.hidden;
+    if (!box.hidden && !box.children.length) { box.dataset.lesson = b.dataset.key; teacher(box); }
+  });
+}
+
+// reagent chart: filter by reagent, by group, or both
+function mountReagents() {
+  const $ = id => document.getElementById(id), { groups, reagents } = REAGENT_CHART;
+  const label = Object.fromEntries(groups);
+  $("rg").innerHTML = `<option value="">${tr("All reagents", "Saare reagent")}</option>` + reagents.map((r, i) => `<option value="${i}">${r.name}</option>`).join("");
+  $("fg").innerHTML = `<option value="">${tr("All groups", "Saare group")}</option>` + groups.map(([id, name]) => `<option value="${id}">${name}</option>`).join("");
+  $("rg").value = "4";                                    // start with something to look at: LiAlH₄
+  function show() {
+    const r = $("rg").value, g = $("fg").value;
+    $("chart").innerHTML = reagents.map((x, i) => {
+      if (r && +r !== i) return "";
+      const rows = x.acts.filter(a => !g || a[0] === g);
+      return rows.length ? `<section class="reagent"><h3>${x.name}</h3><p>${x.note}</p><dl>${rows.map(a => `<dt>${label[a[0]]}</dt><dd>${a[1]}</dd>`).join("")}</dl></section>` : "";
+    }).join("") || `<p>${tr("This pair is not covered in this chart.", "Yeh jodi is chart mein nahi hai.")}</p>`;
+  }
+  $("rg").onchange = $("fg").onchange = show;
+  show();
+}
+
 // practice: the questions are copied from the paper chapters already in the page, so nothing is stored twice
 function mountPractice() {
   const $ = id => document.getElementById(id);
-  const all = [...document.querySelectorAll("template[id^='t-b5-ch']")].flatMap(t =>
-    [...t.content.querySelectorAll(".attempt")].map(a => {
-      const solve = a.nextElementSibling, link = solve.querySelector("a.revise");
-      return { nodes: [a.previousElementSibling, a, solve], key: solve.querySelector("figure").dataset.lesson,
-        paper: t.dataset.title.split(" · ")[1].split(":")[0], topic: link.getAttribute("href"),
-        name: link.querySelector(`.l-${LANG}`).textContent.split(": ").slice(1).join(": ") };
-    }));
+  const all = paperQuestions();
   const topics = [...new Map(all.map(q => [q.topic, q.name]))].sort((a, b) => a[1].localeCompare(b[1]));
   $("ptopic").innerHTML = `<option value="">${tr("All topics", "Saare topic")}</option>` +
     topics.map(([id, name]) => `<option value="${id}">${name} (${all.filter(q => q.topic === id).length})</option>`).join("");

@@ -7,7 +7,7 @@ mcqQ(P, "2", "co", ["1,2,3-Trimethylcyclohexan-1-ol is heated with conc. H₂SO�
   [["The tertiary carbocation loses H from C2, giving the most substituted (four groups) double bond: Saytzeff.", "Tertiary carbocation C2 se H chhodta hai, sabse zyada substituted (chaar group wala) double bond: Saytzeff."]],
   [["Acid protonates OH and water leaves: a 3° carbocation at C1.", "Acid OH par proton lagata hai, paani nikalta hai: C1 par 3° carbocation.", apart("C1⁺ H₂O"), "3° carbocation"],
    ["The H on C2 is removed.", "C2 ka H nikalta hai.", row("C1 C2"), "C1=C2"],
-   ["The double bond carries four groups: most stable alkene.", "Double bond par chaar group: sabse stable alkene.", mol("a:C@1.3,1.4 b:C@2.7,1.4 m:CH₃@0.4,0.3 r:ring@0.4,2.5 n:CH₃@3.6,0.3 q:ring@3.6,2.5", "a=b a-m a-r b-n b-q"), "1,2,3-trimethylcyclohexene"]]);
+   ["The double bond carries four groups: most stable alkene.", "Double bond par chaar group: sabse stable alkene.", mol("a1:·@0,-1 a2:·@0.87,-0.5 a3:·@0.87,0.5 a4:·@0,1 a5:·@-0.87,0.5 a6:·@-0.87,-0.5 m1:CH₃@0,-2.1 m2:CH₃@1.9,-1.05 m3:CH₃@1.9,1.05", "a1=a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1-m1 a2-m2 a3-m3"), "1,2,3-trimethylcyclohexene"]]);
 
 mcqQ(P, "6", "x-polymers", ["Match polymers with uses: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paints and lacquers, IV gaskets.", "Polymer aur use milao: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paint aur lacquer, IV gaskets."],
   ["A-III, B-IV, C-I, D-II", "A-III, B-II, C-IV, D-I", "A-III, B-I, C-IV, D-II", "A-III, B-IV, C-II, D-I"], 3,

@@ -9,8 +9,8 @@ function mol(atoms, bonds = "") {
     A[id] = [label, +x, +y];
   }
   const B = bonds.trim().split(/\s+/).filter(Boolean).map(t => {
-    const [, p, o, q] = t.match(/^([^-=#]+)([-=#])([^-=#]+)$/);
-    return [p, q, "-=#".indexOf(o) + 1];
+    const [, p, o, q] = t.match(/^([^-=#^~]+)([-=#^~])([^-=#^~]+)$/);
+    return [p, q, "-=#^~".indexOf(o) + 1];      // 4 = wedge (towards you), 5 = dashed (away)
   });
   return { A, B };
 }

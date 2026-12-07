@@ -47,7 +47,7 @@ mcqQ(P, "19", "x-everyday", ["Which compound does NOT contain a sulphur atom?", 
   [s("Histamine contains only C, H and N")],
   [["Cimetidine and ranitidine each carry sulphur in a side chain.", "Cimetidine aur ranitidine ki side chain mein sulphur.", apart("C N S"), "S present"],
    ["Saccharin has an SO₂ group in its ring.", "Saccharin ki ring mein SO₂ group.", apart("SO₂"), "S present"],
-   ["Histamine is an imidazole ring with CH₂CH₂NH₂: no sulphur.", "Histamine imidazole ring aur CH₂CH₂NH₂ hai: sulphur nahi.", row("ring CH₂ CH₂ NH₂"), "no S"]]);
+   ["Histamine is an imidazole ring with CH₂CH₂NH₂: no sulphur.", "Histamine imidazole ring aur CH₂CH₂NH₂ hai: sulphur nahi.", mol("n1:NH@-0.95,0.7 c2:C@0,0 n3:N@0.95,0.7 c4:C@0.6,1.8 c5:C@-0.6,1.8 a:CH₂@1.7,2.6 b:CH₂@3,2.1 n:NH₂@4.2,2.7", "n1-c2 c2=n3 n3-c4 c4=c5 c5-n1 c4-a a-b b-n"), "histamine: no S"]]);
 
 mcqQ(P, "20", "acidity", ["Statement I: Phenols are weakly acidic. Statement II: Therefore they dissolve freely in NaOH and are weaker acids than alcohols and water.", "Statement I: Phenol halka acidic hai. Statement II: Isliye woh NaOH mein aasani se ghulta hai aur alcohol aur paani se kamzor acid hai."],
   ["Both statements are correct", "Both statements are incorrect", "Only Statement I is correct", "Only Statement II is correct"], 2,

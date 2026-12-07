@@ -60,7 +60,7 @@ mcqQ(P, "28", "pehchaan", ["The number of chiral alcohols with molecular formula
 mcqQ(P, "29", "banana", ["Cyclohexanol is treated with (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. The number of sp² carbons in the major product is:", "Cyclohexanol par (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. Major product mein sp² carbon:"],
   ["6", "7", "8", "12"], 2,
   [s("The product is 1-phenylcyclohexene: 6 ring carbons of benzene + 2 of the alkene = 8")],
-  [["Oxidation gives cyclohexanone.", "Oxidation se cyclohexanone.", mol("r:ring@0,1.4 o:O@1.6,1.4", "r=o"), "ketone"],
+  [["Oxidation gives cyclohexanone.", "Oxidation se cyclohexanone.", mol("a1:·@0,-1 a2:·@0.87,-0.5 a3:·@0.87,0.5 a4:·@0,1 a5:·@-0.87,0.5 a6:·@-0.87,-0.5 o:O@0,-2.1", "a1-a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1=o"), "cyclohexanone"],
    ["The Grignard reagent adds a phenyl group: a 3° alcohol.", "Grignard reagent phenyl jodta hai: 3° alcohol.", apart("1-phenylcyclohexanol", 3), "3° alcohol"],
    ["Acid and heat remove water; the double bond is next to the benzene ring.", "Acid aur garmi paani nikalte hain; double bond benzene ring ke bagal mein.", apart("Ph–C=CH", 2.4), "6 + 2 = 8 sp²"]]);
 

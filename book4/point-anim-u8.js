@@ -40,7 +40,7 @@ animatePoints([
 ["b-isomer", "Ring and chain isomers", [
   ["Propene is an open chain with one double bond: C₃H₆.", "Propene ek double bond wali khuli chain hai: C₃H₆.", row("CH₂ CH CH₃", "="), "C₃H₆"],
   ["Cyclopropane is a three-carbon ring with only single bonds: also C₃H₆.", "Cyclopropane teen carbon ki ring, sirf single bond: yeh bhi C₃H₆.", mol("a:CH₂@1.2,0.4 b:CH₂@0.4,1.9 c:CH₂@2,1.9", "a-b b-c c-a"), "C₃H₆"],
-  ["Same formula, one ring and one chain: ring-chain isomers.", "Same formula, ek ring ek chain: ring-chain isomer.", apart("ring chain"), "ring ↔ chain"]]],
+  ["Same formula, one ring and one chain: ring-chain isomers.", "Same formula, ek ring ek chain: ring-chain isomer.", mol("a:·@0,-0.7 b:·@-0.7,0.5 c:·@0.7,0.5 d:·@2,0.4 e:·@3,-0.2 f:·@4,0.4", "a-b b-c c-a d=e e-f"), "cyclopropane ↔ propene"]]],
 ["b-isomer", "Tautomers are", [
   ["The keto form has C=O and an H on the next carbon.", "Keto form mein C=O hai aur bagal wale carbon par H.", row("CH₃ C CH₃", "-="), "keto form"],
   ["That H moves to oxygen and the double bond shifts to C=C: the enol form.", "Woh H oxygen par jata hai aur double bond C=C ban jata hai: enol form.", mol("a:CH₂@0,1.4 b:C@1.3,1.4 o:OH@1.3,0 c:CH₃@2.6,1.4", "a=b b-o b-c"), "enol form"],

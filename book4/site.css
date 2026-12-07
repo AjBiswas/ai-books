@@ -93,6 +93,19 @@
 .chem button.askthis:not(.bar-btn):not([data-setlang]):not(.quiz button):not(.donebar button) { font-size: .85rem; min-height: 2rem; padding: .2rem .7rem; }
 .chem .askai.inline { margin: .5rem 0 .8rem; padding: .6rem .7rem; font-size: .95rem; }
 .chem a.report { font-size: .85rem; align-self: center; }
-.chem a.practice-link { display: inline-block; font-weight: 700; padding: .6rem 0; }
 .chem #ptopic, .chem #pshow { width: 100%; }
 .chem label:has(> #ptopic), .chem label:has(> #pshow) { flex: 1 1 100%; min-width: 0; }
+.chem .reference { list-style: none; padding: 0; }
+.chem .reference a { display: inline-block; font-weight: 700; padding: .45rem 0; }
+.chem .eq { font-weight: 600; overflow-wrap: anywhere; }
+.chem .jump { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .9rem; }
+.chem #rg, .chem #fg { width: 100%; }
+.chem label:has(> #rg), .chem label:has(> #fg) { flex: 1 1 14rem; min-width: 0; }
+.chem .reagent { margin: 1rem 0; }
+.chem .reagent dl { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: .3rem .8rem; margin: .4rem 0 0; }
+.chem .reagent dt { font-weight: 700; }
+.chem .reagent dd { margin: 0; overflow-wrap: anywhere; }
+.chem .reference li a + a { margin-left: .8rem; }
+.chem details { margin: .3rem 0; }
+.chem details summary { cursor: pointer; font-weight: 700; padding: .35rem 0; }
+.chem .point, .chem details li, .chem details p { overflow-wrap: anywhere; }

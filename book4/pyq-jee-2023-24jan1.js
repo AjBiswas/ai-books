@@ -21,7 +21,7 @@ mcqQ(P, "4", "banana", ["4-Chloroacetophenone with (i) NaCN/HOAc gives P; EtOH/H
 mcqQ(P, "10", "co", ["2-Cyclobutylpropene reacts with HBr. The major product A is:", "2-Cyclobutylpropene HBr se react karta hai. Major product A:"],
   ["2-Bromo-1,1-dimethylcyclopentane", "1-Bromo-1-methylcyclohexane", "1-Bromo-1,2-dimethylcyclopentane", "1-Bromo-2-methylcyclohexane"], 2,
   [["H⁺ gives a 3° cation beside the four-membered ring. The ring expands to relieve strain, then a hydride shifts to make a 3° cation again.", "H⁺ se chaar wali ring ke bagal 3° cation. Strain kam karne ko ring phailti hai, phir hydride shift se dobara 3° cation."]],
-  [["H⁺ adds to the CH₂ end.", "H⁺ CH₂ sire par judta hai.", mol("r:ring-C₄@0,1.4 c:C⁺@1.7,1.4 a:CH₃@1.7,0 b:CH₃@3,1.4", "r-c c-a c-b"), "3° cation"],
+  [["H⁺ adds to the CH₂ end.", "H⁺ CH₂ sire par judta hai.", mol("r1:·@0,1.4 r2:·@-0.7,0.7 r3:·@-1.4,1.4 r4:·@-0.7,2.1 c:C⁺@1.2,1.4 a:CH₃@1.2,0.1 b:CH₃@2.5,1.4", "r1-r2 r2-r3 r3-r4 r4-r1 r1-c c-a c-b"), "3° cation"],
    ["A ring bond moves to the cation: five-membered ring, 2° cation.", "Ring ka bond cation par jata hai: paanch wali ring, 2° cation.", mol("a:CMe₂@1,1.4 b:C⁺H@2.8,1.4", "a-b"), "ring expansion"],
    ["A hydride shift places the charge on the carbon with a methyl; Br⁻ joins there.", "Hydride shift charge ko methyl wale carbon par le jata hai; Br⁻ wahin judta hai.", mol("a:CMeBr@1,1.4 b:CHMe@2.8,1.4", "a-b"), "1-bromo-1,2-dimethylcyclopentane"]]);
 
@@ -37,7 +37,7 @@ mcqQ(P, "14", "co-aldol", ["X with (i) HCHO, KOH (ii) alc. KCN (iii) H₃O⁺ gi
   [["Crossed aldol with formaldehyde, then cyanohydrin, then hydrolysis and ring closing.", "Formaldehyde se crossed aldol, phir cyanohydrin, phir hydrolysis aur ring band."]],
   [["The α-H of 2-methylpropanal lets it add to formaldehyde.", "2-Methylpropanal ka α-H use formaldehyde par judne deta hai.", row("HOCH₂ CMe₂ CHO", "", 1.4, "a", 0, 1.6), "aldol"],
    ["KCN adds to the CHO group.", "KCN CHO par judta hai.", row("HOCH₂ CMe₂ CH(OH) CN", "", 1.4, "a", 0, 1.7), "cyanohydrin"],
-   ["CN becomes COOH, which closes a five-membered ring with the CH₂OH.", "CN COOH banta hai, jo CH₂OH ke saath paanch wali ring band karta hai.", apart("lactone"), "pantolactone"]]);
+   ["CN becomes COOH, which closes a five-membered ring with the CH₂OH.", "CN COOH banta hai, jo CH₂OH ke saath paanch wali ring band karta hai.", STRUCT_LATER("pantolactone"), "pantolactone"]]);
 
 mcqQ(P, "16", "rx-poly", ["Which statement about freons is true?", "Freon ke baare mein kaunsa kathan sahi hai?"],
   ["They are radicals of chlorine and chlorine monoxide", "They are chemicals that cause skin cancer", "They are chlorofluorocarbon compounds", "All radicals are called freons"], 2,

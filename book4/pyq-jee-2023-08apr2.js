@@ -28,7 +28,7 @@ mcqQ(P, "8", "co-acidrxn", ["Pent-4-enoic acid is treated with Br₂ in NaHCO₃
   [["Bromolactonisation: the carboxylate oxygen opens the bromonium ion from inside the molecule.", "Bromolactonisation: carboxylate oxygen usi molecule ke andar se bromonium ion kholti hai."]],
   [["NaHCO₃ turns the acid into carboxylate.", "NaHCO₃ acid ko carboxylate banata hai.", row("CH₂ CH CH₂ CH₂ COO⁻", "="), "carboxylate"],
    ["Br₂ gives a bromonium ion on the double bond.", "Br₂ double bond par bromonium ion banata hai.", apart("Br⁺ COO⁻"), "bromonium"],
-   ["Oxygen attacks C4, closing a five-membered ring; Br stays on the CH₂.", "Oxygen C4 par hamla karke paanch wali ring banati hai; Br CH₂ par rehta hai.", apart("lactone CH₂Br", 2.4), "γ-lactone"]]);
+   ["Oxygen attacks C4, closing a five-membered ring; Br stays on the CH₂.", "Oxygen C4 par hamla karke paanch wali ring banati hai; Br CH₂ par rehta hai.", STRUCT_LATER("brlactone"), "γ-lactone"]]);
 
 mcqQ(P, "10", "bio-protein", ["Match: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan with one letter codes (I) Q (II) W (III) E (IV) Y.", "Milao: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan, one letter code (I) Q (II) W (III) E (IV) Y."],
   ["A-III, B-I, C-IV, D-II", "A-IV, B-III, C-I, D-II", "A-II, B-I, C-IV, D-III", "A-III, B-IV, C-I, D-II"], 0,

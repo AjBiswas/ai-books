@@ -12,7 +12,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 
 ## Organic Chemistry Lab
 
-[Organic Chemistry Lab](https://ajbiswas.github.io/ai-books/#b5-index): Book 5 of the single-file edition. The organic units of NCERT Class 11 and 12 for JEE and NEET aspirants, with 36 spoken, animated topics, notes, mechanisms and a virtual mixing lab, in English and Hinglish. Source in `book4/`. After editing: `python book4/build.py` (checks and writes `book4/site-*`), then `python package_single_html.py` (writes `AI-Books.html`, `index.html` and `fonts/`).
+[Organic Chemistry Lab](https://ajbiswas.github.io/ai-books/#b5-index): Book 5 of the single-file edition. The organic units of NCERT Class 11 and 12 for JEE and NEET aspirants, with 36 spoken, animated topics, notes, mechanisms and a virtual mixing lab, in English and Hinglish. Source in `book4/`. After editing: `python book4/build.py` (checks and writes `book4/site-*`), then `python package_single_html.py` (writes `AI-Books.html`, `index.html` and `fonts/`). Reference pages: named reactions, reagent chart, NCERT exercises and previous year practice (`#b5-named`, `#b5-reagents`, `#b5-ncert-12-7`, `#b5-practice`).
 
 ## DSA course
 

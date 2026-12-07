@@ -23,17 +23,17 @@ ${read("en-lab.js")}
 ${read("scenes.js")}
 ${read("en-scenes.js")}
 ${["player.js", "teacher.js"].map(f => noAutoMount(read(f))).join("\n")}
-${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "point-anim.js", "point-anim-u8.js", "point-anim-u9.js", "point-anim-u7.js", "point-anim-c12.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js", "pyq-jee-2023-29jan2.js", "pyq-jee-2023-30jan1.js", "pyq-jee-2022-29jun1.js", "pyq-jee-2022-29jun2.js", "pyq-jee-2023-24jan1.js", "pyq-jee-2023-24jan2.js", "pyq-jee-2023-08apr1.js", "pyq-jee-2023-08apr2.js"].map(read).join("\n")}
+${["widgets.js", "deep-1.js", "deep-2.js", "extras.js", "point-anim.js", "point-anim-u8.js", "point-anim-u9.js", "point-anim-u7.js", "point-anim-c12.js", "topic.js", "pyq.js", "pyq-isc-2023.js", "pyq-options.js", "pyq-isc-2022s2.js", "pyq-isc-2022s1.js", "pyq-isc-2020.js", "pyq-isc-2019.js", "pyq-isc-2018.js", "pyq-jee-2023-25jan1.js", "pyq-jee-2023-25jan2.js", "pyq-jee-2023-29jan1.js", "pyq-jee-2023-29jan2.js", "pyq-jee-2023-30jan1.js", "pyq-jee-2022-29jun1.js", "pyq-jee-2022-29jun2.js", "pyq-jee-2023-24jan1.js", "pyq-jee-2023-24jan2.js", "pyq-jee-2023-08apr1.js", "pyq-jee-2023-08apr2.js", "named.js", "reagents.js", "struct.js", "ncert-11-8.js", "ncert-11-9.js", "ncert-12-6.js", "ncert-12-7.js", "ncert-12-8.js", "ncert-12-9.js", "ncert-12-10.js"].map(read).join("\n")}
 function runLab(CHAPTER) {
 ${read("lab.js")}
 }
 ${read("site-mount.js")}
-return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountPractice, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountPractice, mountExtra, mountReagents, NAMED, REAGENT_CHART, STRUCT, NCERT, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place
 document.addEventListener("click", e => {
-  if (!e.target.closest || !e.target.closest("[data-setlang]") || !/^#b5-(ch|practice)/.test(location.hash)) return;
+  if (!e.target.closest || !e.target.closest("[data-setlang]") || !/^#b5-(?!index)/.test(location.hash)) return;
   const y = scrollY;
   setTimeout(() => { dispatchEvent(new HashChangeEvent("hashchange")); scrollTo(0, y); });
 });
@@ -138,6 +138,9 @@ function topicBody(c, i) {
 <div class="row"><button type="button" id="mheat" aria-pressed="false">${bi("Heat", "Heat do")}</button></div><svg id="minimol" class="board-svg" viewBox="0 0 520 300" role="img" aria-label="Mini lab"></svg><div id="mout" aria-live="polite"></div>
 <p><a href="${fileOf("lab", H.lab.chapter)}">${bi("Open the full lab", "Poori lab kholo")}</a></p>`);
   out += scene("Revision card", "Revision card", `<div class="scroll"><table>${E.card.map(([a, b], n) => `<tr><th>${bi(a, H.card[n][0])}</th><td>${bi(b, H.card[n][1])}</td></tr>`).join("")}</table></div>`);
+  const asked = hi.PYQ.filter(p => p.topic === c.id).length;
+  if (asked) out += scene("Asked in exams", "Exam mein poocha gaya", `<p>${bi(`${asked} previous year question${asked > 1 ? "s" : ""} from this topic, one at a time.`, `Is topic se ${asked} pichhle saal ke sawaal, ek-ek karke.`)}</p>
+<div class="paperq" data-paperq="${asked}"><p class="pqcount" aria-live="polite"></p><div class="pqbox"></div><div class="row"><button type="button" class="pqnext">${bi("Next question", "Agla sawaal")}</button></div></div>`);
   return {
     story: `<p>${bi(E.hook[0], H.hook[0])}</p><details><summary>${bi("Answer", "Jawab")}</summary><p>${bi(E.hook[1], H.hook[1])}</p></details>`,
     points: H.lessons.map(k => bi(en.LESSONS[k].title, hi.LESSONS[k].title)),
@@ -246,6 +249,7 @@ chapters.forEach((c, i) => {
 </section>
 <article class="col">
 ${p.body}
+${c.kind === "notes" ? `<p><a href="#b5-ncert-${["11-8", "11-9", "12-6", "12-7", "12-8", "12-9", "12-10"][c.part]}">${bi("Solve the NCERT exercises of this unit", "Is unit ke NCERT exercises karo")}</a></p>` : ""}
 ${askBox(H.t[0])}
 <nav class="pager">${link(i - 1, contents)}${link(i + 1, "")}</nav>
 </article>
@@ -273,11 +277,71 @@ pages.index = ["Organic Chemistry Lab", `<div class="page wide chem">
   <p class="lede">${bi("The 7 organic units of NCERT. In each unit: learn the topics with a speaking, moving board, read the notes, then mix things yourself in the lab.", "NCERT ke 7 organic units. Har unit mein: bolte aur chalte board se topics samjho, notes padho, phir lab mein khud milao.")}</p>
   <p class="callout behaviour">${bi("Check anything important against your NCERT textbook. Do not mix real chemicals at home.", "Zaroori baatein NCERT textbook se milayein. Asli chemicals ghar par na milayein.")}</p>
 </header>
-<p><a class="practice-link" href="#b5-practice">${bi("Practice by topic, and retry the ones you got wrong", "Topic-wise practice, aur galat hue sawaal dobara karo")}</a></p>
+<ul class="reference">
+<li><a href="#b5-practice">${bi("Practice by topic, and retry the ones you got wrong", "Topic-wise practice, aur galat hue sawaal dobara karo")}</a></li>
+<li><a href="#b5-named">${bi("Named reactions", "Named reactions")}</a></li>
+<li><a href="#b5-reagents">${bi("Reagent chart", "Reagent chart")}</a></li>
+<li>${bi("NCERT exercises:", "NCERT exercises:")} ${["11-8", "11-9", "12-6", "12-7", "12-8", "12-9", "12-10"].map((u, i) => `<a href="#b5-ncert-${u}">${bi(UNITS[i][1], UNITS[i][2])}</a>`).join(" ")}</li>
+</ul>
 <div class="parts">
 ${list}
 </div>
 </div>`, ""];
+
+// Reference pages are not numbered chapters, so they never move a chapter address.
+const topicPage = id => `#b5-${fileOf("topic", id).slice(0, -5)}`;
+const extraPage = (id, title, intro, body) => {
+  pages[id] = [title[0], `<div class="page chem">
+<div class="topbar">
+  <div class="crumbs"><a href="index.html">${bi("Contents", "Vishay-suchi")}</a></div>
+  ${LANGTOG}
+</div>
+<section class="opener col"><h1>${bi(...title)}</h1><div class="story"><p>${bi(...intro)}</p></div></section>
+<article class="col">
+${body}
+${askBox(title[0])}
+</article>
+</div>`, "Chem.get().mountExtra();"];
+};
+const watch = key => `<button type="button" class="watch" data-key="${key}">${bi("▶ Watch it step by step", "▶ Ek-ek step dekho")}</button>`;
+// the papers whose question or answer mentions the reaction
+const askedIn = words => {
+  const hit = en.PYQ.filter(p => { const text = [p.q[0], ...p.ans.map(a => a[0])].join(" "); return words.some(w => text.includes(w)); });
+  return [...new Set(hit.map(p => p.year))].map(y => `<a href="#b5-${fileOf("pyq", y).slice(0, -5)}">${paperName(y)}</a>`);
+};
+extraPage("named", ["Named reactions", "Named reactions"],
+  [`${en.NAMED.length} named reactions, each with its equation, a step animation and the papers that mention it.`, `${en.NAMED.length} named reaction, har ek ki equation, step animation aur kis paper mein aaya.`],
+  `<p class="jump">${en.NAMED.map((r, i) => `<a href="#b5-named~${i + 1}">${r.name}</a>`).join(" ")}</p>` +
+  en.NAMED.map((r, i) => { const papers = askedIn(r.words); return `
+<h2>${r.name}</h2>
+<p class="eq">${r.eq}</p>
+<p><span class="point">${bi(r.use[0], hi.NAMED[i].use[1])}</span></p>
+<div class="row">${watch(r.key)}${ASKTHIS}</div><figure hidden></figure>
+<p><small>${papers.length ? bi("Mentioned in: ", "Kis paper mein: ") + papers.join(", ") : bi("Not in the papers of this book.", "Is kitab ke papers mein nahi aaya.")}</small></p>
+<p><a href="${topicPage(r.topic)}">${bi("Learn the topic: " + en.TOPICS[r.topic].title, "Topic padho: " + hi.TOPICS[r.topic].title)}</a></p>`; }).join(""));
+
+extraPage("reagents", ["Reagent chart", "Reagent chart"],
+  ["Pick a reagent to see what it does, or pick a functional group to see what can change it.", "Reagent chuno aur dekho woh kya karta hai, ya group chuno aur dekho use kya badal sakta hai."],
+  `<div class="row"><label>${bi("Reagent", "Reagent")} <select id="rg"></select></label><label>${bi("Functional group", "Functional group")} <select id="fg"></select></label></div>
+<div id="chart" aria-live="polite"></div>
+<p><small>${bi("These are the reactions usual in NCERT and JEE. A pair that is not listed is not covered here.", "Yeh NCERT aur JEE ke aam reactions hain. Jo jodi list mein nahi, woh yahan shamil nahi.")}</small></p>`);
+pages.reagents[2] = "Chem.get().mountReagents();";
+
+// NCERT exercises, one page for each unit; the order of units follows the book's parts
+const NCERT_UNITS = ["11-8", "11-9", "12-6", "12-7", "12-8", "12-9", "12-10"];
+NCERT_UNITS.forEach((u, part) => {
+  const name = [UNITS[part][1], UNITS[part][2]], label = UNITS[part][0];
+  extraPage("ncert-" + u, [`NCERT exercises: ${name[0]}`, `NCERT exercises: ${name[1]}`],
+    [`${label}: all ${en.NCERT[u].length} exercises with a hint and a worked solution. Questions are restated in our own words; check the wording in your textbook. Solutions are written for this book and are not an official key.`,
+     `${label}: saare ${en.NCERT[u].length} exercise, hint aur poore solution ke saath. Sawaal apne shabdon mein likhe hain; asli wording textbook mein dekho. Solution is kitab ke liye likhe gaye hain, official key nahi.`],
+    en.NCERT[u].map((x, i) => { const h = hi.NCERT[u][i]; return `
+<h2>${x.no}</h2>
+<p><span class="point">${bi(x.q, h.q)}</span></p>
+<details><summary>${bi("Hint", "Hint")}</summary><p>${bi(x.hint, h.hint)}</p></details>
+<details><summary>${bi("Solution", "Solution")}</summary><ol>${x.steps.map((s, n) => `<li>${bi(s, h.steps[n] || "")}</li>`).join("")}</ol></details>
+<div class="row">${ASKTHIS}</div>`; }).join(""));
+  if (en.NCERT[u].some((x, i) => x.steps.length !== hi.NCERT[u][i].steps.length)) throw new Error(u + ": English and Hinglish steps differ in number");
+});
 
 // practice page: not a numbered chapter, so adding papers never moves it
 pages.practice = ["Practice · Previous year questions", `<div class="page chem">

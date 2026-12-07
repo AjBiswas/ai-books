@@ -14,8 +14,8 @@ function mol(atoms, bonds = "") {
     A[id] = [label, +x, +y];
   }
   const B = bonds.trim().split(/\s+/).filter(Boolean).map(t => {
-    const [, p, o, q] = t.match(/^([^-=#]+)([-=#])([^-=#]+)$/);
-    return [p, q, "-=#".indexOf(o) + 1];
+    const [, p, o, q] = t.match(/^([^-=#^~]+)([-=#^~])([^-=#^~]+)$/);
+    return [p, q, "-=#^~".indexOf(o) + 1];      // 4 = wedge (towards you), 5 = dashed (away)
   });
   return { A, B };
 }
@@ -45,7 +45,7 @@ function products(eq) {
 const fillFor = l => /^(O|HO)/.test(l) ? "#ff9d94" : /^N/.test(l) && !/^Na/.test(l) ? "#b7b5ff" : /^(Cl|Br|I)/.test(l) ? "#b8e6a3"
   : l === "H" ? "#fff" : /^C/.test(l) ? "#cfd8dc" : "#9fd3ff";
 
-const radius = label => label === "ring" ? 34 : Math.max(22, label.length * 5.5 + 7);
+const radius = label => label === "·" ? 4 : label === "ring" ? 34 : Math.max(22, label.length * 5.5 + 7);
 
 function stage(svg) {
   let view, W = 520;
@@ -62,15 +62,19 @@ function stage(svg) {
     view = { k, dx: W / 2 - k * (Math.min(...xs) + w / 2), dy: 150 - k * (Math.min(...ys) + h / 2), r: Math.min(1, k / (W < 500 ? 68 : 80)) };
   }
   const at = ([, x, y]) => [x * view.k + view.dx, y * view.k + view.dy];
-  const place = a => { const [x, y] = at(a); return `translate(${x}px,${y}px) scale(${view.r})`; };
-  function node(label) {
+  const skeletal = m => Object.values(m.A).some(a => a[0] === "·");
+  const place = (a, skel) => { const [x, y] = at(a); return `translate(${x}px,${y}px) scale(${skel ? Math.max(view.r, 0.8) : view.r})`; };
+  function node(label, skel) {
     if (label === "ring") return `<polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" fill="#fff" stroke="#14233b" stroke-width="4"/><circle r="19" fill="none" stroke="#14233b" stroke-width="3"/>`;
     const r = radius(label);
-    return `<circle r="${r}" fill="${fillFor(label)}"/><text>${label}</text>`;
+    if (label === "·") return `<circle r="3.5" fill="#14233b"/>`;     // a carbon of a skeletal formula
+    return `<circle r="${skel ? Math.min(r, label.length * 3.5 + 6) : r}" fill="${fillFor(label)}"/><text>${label}</text>`;
   }
-  const atomSVG = (id, a) => `<g class="atom" data-a="${id}" style="transform:${place(a)}">${node(a[0])}</g>`;
+  const atomSVG = (id, a, skel) => `<g class="atom" data-a="${id}" style="transform:${place(a, skel)}">${node(a[0], skel)}</g>`;
   function bondSVG(m, [p, q, order]) {
     const a = at(m.A[p]), b = at(m.A[q]), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ox = -(b[1] - a[1]) / l, oy = (b[0] - a[0]) / l;
+    if (order === 4) return `<polygon class="bond wedge" points="${a[0]},${a[1]} ${b[0] + ox * 7},${b[1] + oy * 7} ${b[0] - ox * 7},${b[1] - oy * 7}" fill="#14233b" stroke="none"/>`;
+    if (order === 5) return `<line class="bond" stroke-dasharray="3 5" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
     const offs = order === 1 ? [0] : order === 2 ? [-5, 5] : [-8, 0, 8];
     return offs.map(o => `<line class="bond" x1="${a[0] + ox * o}" y1="${a[1] + oy * o}" x2="${b[0] + ox * o}" y2="${b[1] + oy * o}"/>`).join("");
   }
@@ -78,17 +82,17 @@ function stage(svg) {
   return {
     fit,
     draw(m) {
-      svg.innerHTML = `<g class="bonds">${m.B.map(b => bondSVG(m, b)).join("")}</g><g class="atoms">${Object.entries(m.A).map(([i, a]) => atomSVG(i, a)).join("")}</g>`;
+      svg.innerHTML = `<g class="bonds">${m.B.map(b => bondSVG(m, b)).join("")}</g><g class="atoms">${Object.entries(m.A).map(([i, a]) => atomSVG(i, a, skeletal(m))).join("")}</g>`;
     },
     // atoms with the same id move; missing ones leave; new ones appear
     morph(to) {
       for (const g of [...atoms().children]) {
         const b = to.A[g.dataset.a];
         if (!b) { g.style.transform += " translate(0px,-110px)"; g.style.opacity = 0; g.removeAttribute("data-a"); continue; }
-        g.style.opacity = 1; g.style.transform = place(b); g.innerHTML = node(b[0]);
+        g.style.opacity = 1; g.style.transform = place(b, skeletal(to)); g.innerHTML = node(b[0], skeletal(to));
       }
       for (const [id, b] of Object.entries(to.A)) if (!atoms().querySelector(`[data-a="${id}"]`)) {
-        atoms().insertAdjacentHTML("beforeend", atomSVG(id, b));
+        atoms().insertAdjacentHTML("beforeend", atomSVG(id, b, skeletal(to)));
         atoms().lastElementChild.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 1100 });
       }
       bonds().innerHTML = to.B.map(b => bondSVG(to, b)).join("");
@@ -3681,7 +3685,7 @@ animatePoints([
 ["b-isomer", "Ring and chain isomers", [
   ["Propene is an open chain with one double bond: C₃H₆.", "Propene ek double bond wali khuli chain hai: C₃H₆.", row("CH₂ CH CH₃", "="), "C₃H₆"],
   ["Cyclopropane is a three-carbon ring with only single bonds: also C₃H₆.", "Cyclopropane teen carbon ki ring, sirf single bond: yeh bhi C₃H₆.", mol("a:CH₂@1.2,0.4 b:CH₂@0.4,1.9 c:CH₂@2,1.9", "a-b b-c c-a"), "C₃H₆"],
-  ["Same formula, one ring and one chain: ring-chain isomers.", "Same formula, ek ring ek chain: ring-chain isomer.", apart("ring chain"), "ring ↔ chain"]]],
+  ["Same formula, one ring and one chain: ring-chain isomers.", "Same formula, ek ring ek chain: ring-chain isomer.", mol("a:·@0,-0.7 b:·@-0.7,0.5 c:·@0.7,0.5 d:·@2,0.4 e:·@3,-0.2 f:·@4,0.4", "a-b b-c c-a d=e e-f"), "cyclopropane ↔ propene"]]],
 ["b-isomer", "Tautomers are", [
   ["The keto form has C=O and an H on the next carbon.", "Keto form mein C=O hai aur bagal wale carbon par H.", row("CH₃ C CH₃", "-="), "keto form"],
   ["That H moves to oxygen and the double bond shifts to C=C: the enol form.", "Woh H oxygen par jata hai aur double bond C=C ban jata hai: enol form.", mol("a:CH₂@0,1.4 b:C@1.3,1.4 o:OH@1.3,0 c:CH₃@2.6,1.4", "a=b b-o b-c"), "enol form"],
@@ -4205,6 +4209,7 @@ function miniLab(T, CHAPTER) {
 // Needs tr(), LESSONS, row(), apart(), arom() (pack.js).
 // pyq(year, number, marks, topic, [question en, hi], [[answer en, hi]...], [[step en, hi, molecule, board, arrows?]...], [note en, hi]?)
 const PYQ = [];
+const STRUCT_LATER = name => ({ A: { later: [name, 0, 0] }, B: [] });   // struct.js puts the drawing in
 // Papers in the order of their chapters. Add new ones at the end, so existing chapter addresses stay the same.
 // `year` in pyq() is the paper id here.
 const PAPERS = [[2025, "ISC 2025"], [2024, "ISC 2024"], [2023, "ISC 2023"], ["2022s2", "ISC 2022 Semester 2"], ["2022s1", "ISC 2022 Semester 1"],
@@ -5626,7 +5631,7 @@ mcqQ(P, "2", "co", ["1,2,3-Trimethylcyclohexan-1-ol is heated with conc. H₂SO�
   [["The tertiary carbocation loses H from C2, giving the most substituted (four groups) double bond: Saytzeff.", "Tertiary carbocation C2 se H chhodta hai, sabse zyada substituted (chaar group wala) double bond: Saytzeff."]],
   [["Acid protonates OH and water leaves: a 3° carbocation at C1.", "Acid OH par proton lagata hai, paani nikalta hai: C1 par 3° carbocation.", apart("C1⁺ H₂O"), "3° carbocation"],
    ["The H on C2 is removed.", "C2 ka H nikalta hai.", row("C1 C2"), "C1=C2"],
-   ["The double bond carries four groups: most stable alkene.", "Double bond par chaar group: sabse stable alkene.", mol("a:C@1.3,1.4 b:C@2.7,1.4 m:CH₃@0.4,0.3 r:ring@0.4,2.5 n:CH₃@3.6,0.3 q:ring@3.6,2.5", "a=b a-m a-r b-n b-q"), "1,2,3-trimethylcyclohexene"]]);
+   ["The double bond carries four groups: most stable alkene.", "Double bond par chaar group: sabse stable alkene.", mol("a1:·@0,-1 a2:·@0.87,-0.5 a3:·@0.87,0.5 a4:·@0,1 a5:·@-0.87,0.5 a6:·@-0.87,-0.5 m1:CH₃@0,-2.1 m2:CH₃@1.9,-1.05 m3:CH₃@1.9,1.05", "a1=a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1-m1 a2-m2 a3-m3"), "1,2,3-trimethylcyclohexene"]]);
 
 mcqQ(P, "6", "x-polymers", ["Match polymers with uses: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paints and lacquers, IV gaskets.", "Polymer aur use milao: A Glyptal, B Neoprene, C Acrilan, D LDP; I flexible pipes, II synthetic wool, III paint aur lacquer, IV gaskets."],
   ["A-III, B-IV, C-I, D-II", "A-III, B-II, C-IV, D-I", "A-III, B-I, C-IV, D-II", "A-III, B-IV, C-II, D-I"], 3,
@@ -5777,9 +5782,9 @@ mcqQ(P, "9", "bio-protein", ["A tetrapeptide, written from the free NH₂ end, h
 mcqQ(P, "10", "co", ["1-(1-Methylcyclopentyl)ethanol is heated with H₃O⁺. The major product is:", "1-(1-Methylcyclopentyl)ethanol ko H₃O⁺ ke saath garam karte hain. Major product:"],
   ["1-Methyl-1-vinylcyclopentane", "2,3-Dimethylcyclohexene", "1-Methyl-2-methylidenecyclohexane", "1,2-Dimethylcyclohexene"], 3,
   [["The 2° cation next to the ring expands it to a six-membered ring with a 3° cation; the most substituted alkene forms.", "Ring ke bagal ka 2° cation ring ko chhe member tak phailata hai aur 3° cation banata hai; sabse substituted alkene banta hai."]],
-  [["Acid removes OH as water: a 2° cation next to the five-membered ring.", "Acid OH ko paani bana kar nikalta hai: paanch wali ring ke bagal 2° cation.", mol("r:ring@0,1.4 q:CMe@1.5,1.4 c:C⁺H@2.9,1.4 m:CH₃@4.3,1.4", "r-q q-c c-m"), "2° cation"],
-   ["A ring bond shifts: the ring grows to six carbons and the charge sits on a 3° carbon.", "Ring ka ek bond khisakta hai: ring chhe carbon ki aur charge 3° carbon par.", mol("a:C⁺Me@1,1 b:CHMe@2.6,1 r:ring-C₄@1.8,2.6", "a-b b-r r-a"), "ring expansion"],
-   ["Losing H⁺ from the neighbour gives 1,2-dimethylcyclohexene.", "Padosi se H⁺ nikalne par 1,2-dimethylcyclohexene.", mol("a:CMe@1,1 b:CMe@2.6,1 r:ring-C₄@1.8,2.6", "a=b b-r r-a"), "tetrasubstituted alkene"]]);
+  [["Acid removes OH as water: a 2° cation next to the five-membered ring.", "Acid OH ko paani bana kar nikalta hai: paanch wali ring ke bagal 2° cation.", mol("q:·@0,0 b:·@-0.6,-0.85 c:·@-1.6,-0.5 d:·@-1.6,0.5 e:·@-0.6,0.85 m:CH₃@0.3,-1.3 k:CH⁺@1.2,0.3 n:CH₃@2.4,0", "q-b b-c c-d d-e e-q q-m q-k k-n"), "2° cation"],
+   ["A ring bond shifts: the ring grows to six carbons and the charge sits on a 3° carbon.", "Ring ka ek bond khisakta hai: ring chhe carbon ki aur charge 3° carbon par.", mol("a:C⁺@1,1 b:·@2.4,1 c:·@3.1,2.1 d:·@2.4,3.2 e:·@1,3.2 f:·@0.3,2.1 m:CH₃@0.3,0 n:CH₃@3.1,0", "a-b b-c c-d d-e e-f f-a a-m b-n"), "ring expansion"],
+   ["Losing H⁺ from the neighbour gives 1,2-dimethylcyclohexene.", "Padosi se H⁺ nikalne par 1,2-dimethylcyclohexene.", mol("a:·@1,1 b:·@2.4,1 c:·@3.1,2.1 d:·@2.4,3.2 e:·@1,3.2 f:·@0.3,2.1 m:CH₃@0.3,0 n:CH₃@3.1,0", "a=b b-c c-d d-e e-f f-a a-m b-n"), "tetrasubstituted alkene"]]);
 
 mcqQ(P, "13", "x-polymers", ["Match: (A) elastomer (B) fibre (C) thermosetting polymer (D) thermoplastic with (I) urea-formaldehyde resin (II) polystyrene (III) polyester (IV) neoprene.", "Milao: (A) elastomer (B) fibre (C) thermosetting (D) thermoplastic, (I) urea-formaldehyde resin (II) polystyrene (III) polyester (IV) neoprene."],
   ["A-II, B-III, C-I, D-IV", "A-IV, B-III, C-I, D-II", "A-IV, B-I, C-III, D-II", "A-II, B-I, C-IV, D-III"], 1,
@@ -5818,7 +5823,7 @@ mcqQ(P, "6", "co-redox", ["Which compound gives a positive Fehling test, and a s
   [["Blood red means thiocyanate, so the compound has both N and S. Fehling needs an aliphatic aldehyde: the CHO on the side chain.", "Blood red matlab thiocyanate, yaani N aur S dono. Fehling ko aliphatic aldehyde chahiye: side chain wala CHO."]],
   [["N and S together give NaSCN on fusion with sodium.", "N aur S saath mein sodium fusion par NaSCN dete hain.", apart("Na C N S"), "NaSCN"],
    ["SCN⁻ with Fe³⁺ gives a blood red colour.", "SCN⁻, Fe³⁺ ke saath blood red.", apart("SCN⁻ Fe³⁺"), "blood red"],
-   ["An aldehyde joined straight to an aromatic ring does not reduce Fehling; one on a CH₂CH₂ chain does.", "Aromatic ring se seedha juda aldehyde Fehling reduce nahi karta; CH₂CH₂ chain wala karta hai.", row("ring CH₂ CH₂ CHO"), "Fehling ✓"]],
+   ["An aldehyde joined straight to an aromatic ring does not reduce Fehling; one on a CH₂CH₂ chain does.", "Aromatic ring se seedha juda aldehyde Fehling reduce nahi karta; CH₂CH₂ chain wala karta hai.", mol("s:S@-0.95,0.7 c2:C@0,0 n3:N@0.95,0.7 c4:CH@0.6,1.8 c5:CH@-0.6,1.8 a:CH₂@1.4,-0.8 b:CH₂@2.7,-0.5 k:CHO@3.9,-1.1", "s-c2 c2=n3 n3-c4 c4=c5 c5-s c2-a a-b b-k"), "Fehling ✓"]],
   ["The paper names sodium nitroprusside for the blood red colour. The blood red colour of thiocyanate is the Fe³⁺ test; nitroprusside gives violet with sulphide.", "Paper blood red ke liye sodium nitroprusside likhta hai. Thiocyanate ka blood red Fe³⁺ test hai; nitroprusside sulphide ke saath violet deta hai."]);
 
 mcqQ(P, "7", "hc-alkenes", ["2-Methylpropene gives A with cold H₂SO₄ and B with H₂SO₄ at 80 °C. A and B are:", "2-Methylpropene thande H₂SO₄ se A aur 80 °C par H₂SO₄ se B deta hai. A aur B:"],
@@ -5905,7 +5910,7 @@ mcqQ(P, "19", "x-everyday", ["Which compound does NOT contain a sulphur atom?", 
   [s("Histamine contains only C, H and N")],
   [["Cimetidine and ranitidine each carry sulphur in a side chain.", "Cimetidine aur ranitidine ki side chain mein sulphur.", apart("C N S"), "S present"],
    ["Saccharin has an SO₂ group in its ring.", "Saccharin ki ring mein SO₂ group.", apart("SO₂"), "S present"],
-   ["Histamine is an imidazole ring with CH₂CH₂NH₂: no sulphur.", "Histamine imidazole ring aur CH₂CH₂NH₂ hai: sulphur nahi.", row("ring CH₂ CH₂ NH₂"), "no S"]]);
+   ["Histamine is an imidazole ring with CH₂CH₂NH₂: no sulphur.", "Histamine imidazole ring aur CH₂CH₂NH₂ hai: sulphur nahi.", mol("n1:NH@-0.95,0.7 c2:C@0,0 n3:N@0.95,0.7 c4:C@0.6,1.8 c5:C@-0.6,1.8 a:CH₂@1.7,2.6 b:CH₂@3,2.1 n:NH₂@4.2,2.7", "n1-c2 c2=n3 n3-c4 c4=c5 c5-n1 c4-a a-b b-n"), "histamine: no S"]]);
 
 mcqQ(P, "20", "acidity", ["Statement I: Phenols are weakly acidic. Statement II: Therefore they dissolve freely in NaOH and are weaker acids than alcohols and water.", "Statement I: Phenol halka acidic hai. Statement II: Isliye woh NaOH mein aasani se ghulta hai aur alcohol aur paani se kamzor acid hai."],
   ["Both statements are correct", "Both statements are incorrect", "Only Statement I is correct", "Only Statement II is correct"], 2,
@@ -5998,7 +6003,7 @@ mcqQ(P, "28", "pehchaan", ["The number of chiral alcohols with molecular formula
 mcqQ(P, "29", "banana", ["Cyclohexanol is treated with (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. The number of sp² carbons in the major product is:", "Cyclohexanol par (i) K₂Cr₂O₇ (ii) C₆H₅MgBr (iii) H₂O (iv) H⁺, heat. Major product mein sp² carbon:"],
   ["6", "7", "8", "12"], 2,
   [s("The product is 1-phenylcyclohexene: 6 ring carbons of benzene + 2 of the alkene = 8")],
-  [["Oxidation gives cyclohexanone.", "Oxidation se cyclohexanone.", mol("r:ring@0,1.4 o:O@1.6,1.4", "r=o"), "ketone"],
+  [["Oxidation gives cyclohexanone.", "Oxidation se cyclohexanone.", mol("a1:·@0,-1 a2:·@0.87,-0.5 a3:·@0.87,0.5 a4:·@0,1 a5:·@-0.87,0.5 a6:·@-0.87,-0.5 o:O@0,-2.1", "a1-a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1=o"), "cyclohexanone"],
    ["The Grignard reagent adds a phenyl group: a 3° alcohol.", "Grignard reagent phenyl jodta hai: 3° alcohol.", apart("1-phenylcyclohexanol", 3), "3° alcohol"],
    ["Acid and heat remove water; the double bond is next to the benzene ring.", "Acid aur garmi paani nikalte hain; double bond benzene ring ke bagal mein.", apart("Ph–C=CH", 2.4), "6 + 2 = 8 sp²"]]);
 
@@ -6033,7 +6038,7 @@ mcqQ(P, "4", "banana", ["4-Chloroacetophenone with (i) NaCN/HOAc gives P; EtOH/H
 mcqQ(P, "10", "co", ["2-Cyclobutylpropene reacts with HBr. The major product A is:", "2-Cyclobutylpropene HBr se react karta hai. Major product A:"],
   ["2-Bromo-1,1-dimethylcyclopentane", "1-Bromo-1-methylcyclohexane", "1-Bromo-1,2-dimethylcyclopentane", "1-Bromo-2-methylcyclohexane"], 2,
   [["H⁺ gives a 3° cation beside the four-membered ring. The ring expands to relieve strain, then a hydride shifts to make a 3° cation again.", "H⁺ se chaar wali ring ke bagal 3° cation. Strain kam karne ko ring phailti hai, phir hydride shift se dobara 3° cation."]],
-  [["H⁺ adds to the CH₂ end.", "H⁺ CH₂ sire par judta hai.", mol("r:ring-C₄@0,1.4 c:C⁺@1.7,1.4 a:CH₃@1.7,0 b:CH₃@3,1.4", "r-c c-a c-b"), "3° cation"],
+  [["H⁺ adds to the CH₂ end.", "H⁺ CH₂ sire par judta hai.", mol("r1:·@0,1.4 r2:·@-0.7,0.7 r3:·@-1.4,1.4 r4:·@-0.7,2.1 c:C⁺@1.2,1.4 a:CH₃@1.2,0.1 b:CH₃@2.5,1.4", "r1-r2 r2-r3 r3-r4 r4-r1 r1-c c-a c-b"), "3° cation"],
    ["A ring bond moves to the cation: five-membered ring, 2° cation.", "Ring ka bond cation par jata hai: paanch wali ring, 2° cation.", mol("a:CMe₂@1,1.4 b:C⁺H@2.8,1.4", "a-b"), "ring expansion"],
    ["A hydride shift places the charge on the carbon with a methyl; Br⁻ joins there.", "Hydride shift charge ko methyl wale carbon par le jata hai; Br⁻ wahin judta hai.", mol("a:CMeBr@1,1.4 b:CHMe@2.8,1.4", "a-b"), "1-bromo-1,2-dimethylcyclopentane"]]);
 
@@ -6049,7 +6054,7 @@ mcqQ(P, "14", "co-aldol", ["X with (i) HCHO, KOH (ii) alc. KCN (iii) H₃O⁺ gi
   [["Crossed aldol with formaldehyde, then cyanohydrin, then hydrolysis and ring closing.", "Formaldehyde se crossed aldol, phir cyanohydrin, phir hydrolysis aur ring band."]],
   [["The α-H of 2-methylpropanal lets it add to formaldehyde.", "2-Methylpropanal ka α-H use formaldehyde par judne deta hai.", row("HOCH₂ CMe₂ CHO", "", 1.4, "a", 0, 1.6), "aldol"],
    ["KCN adds to the CHO group.", "KCN CHO par judta hai.", row("HOCH₂ CMe₂ CH(OH) CN", "", 1.4, "a", 0, 1.7), "cyanohydrin"],
-   ["CN becomes COOH, which closes a five-membered ring with the CH₂OH.", "CN COOH banta hai, jo CH₂OH ke saath paanch wali ring band karta hai.", apart("lactone"), "pantolactone"]]);
+   ["CN becomes COOH, which closes a five-membered ring with the CH₂OH.", "CN COOH banta hai, jo CH₂OH ke saath paanch wali ring band karta hai.", STRUCT_LATER("pantolactone"), "pantolactone"]]);
 
 mcqQ(P, "16", "rx-poly", ["Which statement about freons is true?", "Freon ke baare mein kaunsa kathan sahi hai?"],
   ["They are radicals of chlorine and chlorine monoxide", "They are chemicals that cause skin cancer", "They are chlorofluorocarbon compounds", "All radicals are called freons"], 2,
@@ -6243,7 +6248,7 @@ mcqQ(P, "8", "co-acidrxn", ["Pent-4-enoic acid is treated with Br₂ in NaHCO₃
   [["Bromolactonisation: the carboxylate oxygen opens the bromonium ion from inside the molecule.", "Bromolactonisation: carboxylate oxygen usi molecule ke andar se bromonium ion kholti hai."]],
   [["NaHCO₃ turns the acid into carboxylate.", "NaHCO₃ acid ko carboxylate banata hai.", row("CH₂ CH CH₂ CH₂ COO⁻", "="), "carboxylate"],
    ["Br₂ gives a bromonium ion on the double bond.", "Br₂ double bond par bromonium ion banata hai.", apart("Br⁺ COO⁻"), "bromonium"],
-   ["Oxygen attacks C4, closing a five-membered ring; Br stays on the CH₂.", "Oxygen C4 par hamla karke paanch wali ring banati hai; Br CH₂ par rehta hai.", apart("lactone CH₂Br", 2.4), "γ-lactone"]]);
+   ["Oxygen attacks C4, closing a five-membered ring; Br stays on the CH₂.", "Oxygen C4 par hamla karke paanch wali ring banati hai; Br CH₂ par rehta hai.", STRUCT_LATER("brlactone"), "γ-lactone"]]);
 
 mcqQ(P, "10", "bio-protein", ["Match: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan with one letter codes (I) Q (II) W (III) E (IV) Y.", "Milao: (A) glutamic acid (B) glutamine (C) tyrosine (D) tryptophan, one letter code (I) Q (II) W (III) E (IV) Y."],
   ["A-III, B-I, C-IV, D-II", "A-IV, B-III, C-I, D-II", "A-II, B-I, C-IV, D-III", "A-III, B-IV, C-I, D-II"], 0,
@@ -6279,6 +6284,764 @@ mcqQ(P, "20", "am-diazo", ["4-Nitrotoluene is treated with (i) Br₂ (ii) H₂/P
    ["Reduce, then make the diazonium salt.", "Reduce karo, phir diazonium salt.", arom("CH₃", "Br", "N₂⁺"), "diazonium"],
    ["H₃PO₂ replaces N₂⁺ by H.", "H₃PO₂ N₂⁺ ki jagah H lagata hai.", arom("CH₃", "Br"), "2-bromotoluene"]]);
 }
+
+// Named reactions: one page, each with its equation and a step animation.
+// named(id, name, topic, equation, [what it is for en, hi], [[step en, hi, molecule, board, arrows?]...], search words for "asked in")
+const NAMED = [];
+function named(id, name, topic, eq, use, steps, words) {
+  const key = "nr-" + id;
+  NAMED.push({ key, name, topic, eq, use, words: words || [name] });
+  LESSONS[key] = { title: name, beats: steps.map(([en, hi, m, b, a]) => ({ t: tr(en, hi), m, b, a })) };
+}
+
+named("wurtz", "Wurtz reaction", "hc-alkanes", "2R–X + 2Na → R–R + 2NaX (dry ether)",
+  ["Makes a longer alkane by joining two alkyl groups.", "Do alkyl group jod kar lamba alkane banata hai."],
+  [["Two molecules of an alkyl halide meet sodium in dry ether.", "Alkyl halide ke do molecule dry ether mein sodium se milte hain.", apart("CH₃Br Na Na BrCH₃"), "dry ether"],
+   ["Sodium gives electrons and takes the halogen away.", "Sodium electron deta hai aur halogen le jata hai.", apart("CH₃⁻ Na⁺ CH₃Br"), "NaBr forms", [["p0", "p2"]]],
+   ["The two carbon groups join: ethane. Use one halide only, or you get a mixture.", "Dono carbon group jud jate hain: ethane. Ek hi halide lo, warna mixture banta hai.", row("CH₃ CH₃"), "R–R"]], ["Wurtz reaction", "Wurtz"]);
+named("wurtzfittig", "Wurtz–Fittig reaction", "rx-aryl", "Ar–X + R–X + 2Na → Ar–R + 2NaX",
+  ["Puts an alkyl chain on a benzene ring.", "Benzene ring par alkyl chain lagata hai."],
+  [["One aryl halide and one alkyl halide with sodium.", "Ek aryl halide aur ek alkyl halide, sodium ke saath.", apart("PhBr Na CH₃Br"), "dry ether"],
+   ["Sodium removes both halogens.", "Sodium dono halogen hata deta hai.", apart("NaBr NaBr"), "2NaBr"],
+   ["The ring and the alkyl group join.", "Ring aur alkyl group jud jate hain.", arom("CH₃"), "toluene"]], ["Wurtz–Fittig", "Wurtz-Fittig"]);
+named("fittig", "Fittig reaction", "rx-aryl", "2Ar–X + 2Na → Ar–Ar + 2NaX",
+  ["Joins two benzene rings.", "Do benzene ring jodta hai."],
+  [["Two molecules of bromobenzene with sodium.", "Bromobenzene ke do molecule, sodium ke saath.", apart("PhBr Na Na PhBr"), "dry ether"],
+   ["Both bromines leave as NaBr.", "Dono bromine NaBr ban kar nikalte hain.", apart("Ph• •Ph"), "– 2NaBr"],
+   ["The rings join: biphenyl.", "Rings jud jati hain: biphenyl.", mol("a:ring@0,1.4 b:ring@2,1.4", "a-b"), "C₆H₅–C₆H₅"]], ["Fittig reaction", "biphenyl", "diphenyl"]);
+named("fcalkyl", "Friedel–Crafts alkylation", "hc-benzene", "C₆H₆ + R–Cl → C₆H₅–R + HCl (anhyd. AlCl₃)",
+  ["Adds an alkyl group to benzene.", "Benzene par alkyl group jodta hai."],
+  [["AlCl₃ pulls Cl away from the alkyl chloride.", "AlCl₃ alkyl chloride se Cl kheench leta hai.", apart("CH₃Cl AlCl₃"), "CH₃⁺ AlCl₄⁻"],
+   ["The ring attacks the carbocation.", "Ring carbocation par hamla karti hai.", apart("C₆H₆ CH₃⁺"), "electrophile", [["p0", "p1"]]],
+   ["H⁺ leaves and the ring is aromatic again.", "H⁺ nikalta hai aur ring phir aromatic.", arom("CH₃"), "toluene + HCl"]], ["Friedel–Crafts", "Friedel-Crafts"]);
+named("fcacyl", "Friedel–Crafts acylation", "hc-benzene", "C₆H₆ + RCOCl → C₆H₅COR + HCl (anhyd. AlCl₃)",
+  ["Makes aromatic ketones. No rearrangement.", "Aromatic ketone banata hai. Rearrangement nahi hota."],
+  [["AlCl₃ makes an acylium ion from the acid chloride.", "AlCl₃ acid chloride se acylium ion banata hai.", apart("CH₃COCl AlCl₃", 2.2), "CH₃CO⁺"],
+   ["The ring attacks it.", "Ring us par hamla karti hai.", apart("C₆H₆ CH₃CO⁺", 2), "electrophile", [["p0", "p1"]]],
+   ["A ketone forms and the ring keeps its aromatic character.", "Ketone banta hai aur ring aromatic rehti hai.", arom("COCH₃"), "acetophenone"]], ["acylation", "acetophenone"]);
+named("finkelstein", "Finkelstein reaction", "rx-basics", "R–Cl + NaI → R–I + NaCl↓ (dry acetone)",
+  ["Swaps Cl or Br for I.", "Cl ya Br ki jagah I lagata hai."],
+  [["I⁻ attacks the carbon from behind.", "I⁻ peeche se carbon par hamla karta hai.", apart("I⁻ CH₃CH₂ Cl", 1.8), "SN2", [["p0", "p1"]]],
+   ["NaCl does not dissolve in acetone and falls out.", "NaCl acetone mein nahi ghulta aur neeche baith jata hai.", apart("NaCl↓"), "precipitate"],
+   ["Because it is removed, the reaction keeps going forward.", "Hat jane ki wajah se reaction aage badhti rehti hai.", row("CH₃ CH₂ I"), "R–I"]], ["Finkelstein"]);
+named("swarts", "Swarts reaction", "rx-basics", "R–Br + AgF → R–F + AgBr",
+  ["Makes alkyl fluorides.", "Alkyl fluoride banata hai."],
+  [["Direct fluorination is too violent, so a metal fluoride is used.", "Seedha fluorination bahut tez hai, isliye metal fluoride lete hain.", apart("CH₃Br AgF", 1.8), "AgF, Hg₂F₂, CoF₂ or SbF₃"],
+   ["Fluoride replaces bromide.", "Fluoride bromide ki jagah leta hai.", apart("F⁻ CH₃ Br"), "exchange", [["p0", "p1"]]],
+   ["AgBr separates and R–F remains.", "AgBr alag hota hai aur R–F bachta hai.", row("CH₃ F"), "CH₃F + AgBr"]], ["Swarts"]);
+named("sandmeyer", "Sandmeyer reaction", "am-diazo", "ArN₂⁺Cl⁻ → ArCl / ArBr / ArCN (CuCl, CuBr or CuCN) + N₂",
+  ["Puts Cl, Br or CN on a ring through a diazonium salt.", "Diazonium salt se ring par Cl, Br ya CN lagata hai."],
+  [["Make the diazonium salt from aniline in the cold.", "Thande mein aniline se diazonium salt banao.", arom("N₂⁺Cl⁻"), "NaNO₂ + HCl, 273–278 K"],
+   ["Add the copper(I) salt.", "Copper(I) salt milao.", apart("ArN₂⁺ CuCl", 2), "Cu(I)"],
+   ["N₂ leaves and the new group takes its place.", "N₂ nikalti hai aur naya group uski jagah.", arom("Cl"), "C₆H₅Cl + N₂↑"]], ["Sandmeyer"]);
+named("gattermann", "Gattermann reaction", "am-diazo", "ArN₂⁺Cl⁻ → ArCl (Cu powder, HCl) + N₂",
+  ["Like Sandmeyer, but with copper powder.", "Sandmeyer jaisa, par copper powder se."],
+  [["Start with a cold diazonium salt.", "Thande diazonium salt se shuru.", arom("N₂⁺Cl⁻"), "diazonium"],
+   ["Warm with copper powder and the halogen acid.", "Copper powder aur halogen acid ke saath halka garam karo.", apart("Cu HCl"), "Cu / HCl"],
+   ["Cl replaces N₂. The yield is lower than Sandmeyer's.", "N₂ ki jagah Cl. Yield Sandmeyer se kam.", arom("Cl"), "ArCl"]], ["Gattermann reaction", "Gattermann"]);
+named("schiemann", "Balz–Schiemann reaction", "am-diazo", "ArN₂⁺Cl⁻ + HBF₄ → ArN₂⁺BF₄⁻ → ArF + N₂ + BF₃",
+  ["Puts fluorine on a benzene ring.", "Benzene ring par fluorine lagata hai."],
+  [["Add fluoroboric acid to the diazonium salt.", "Diazonium salt mein fluoroboric acid milao.", arom("N₂⁺"), "HBF₄"],
+   ["The solid diazonium fluoroborate separates.", "Thos diazonium fluoroborate alag hota hai.", apart("ArN₂⁺ BF₄⁻", 2), "precipitate"],
+   ["Heating drives off N₂ and BF₃.", "Garam karne par N₂ aur BF₃ nikalte hain.", arom("F"), "ArF"]], ["HBF₄", "Balz"]);
+named("hunsdiecker", "Hunsdiecker reaction", "co-acidrxn", "RCOOAg + Br₂ → R–Br + CO₂ + AgBr (CCl₄)",
+  ["Makes a bromide with one carbon less than the acid.", "Acid se ek carbon kam wala bromide banata hai."],
+  [["Silver salt of an acid is refluxed with bromine.", "Acid ka silver salt bromine ke saath reflux karte hain.", apart("CH₃COOAg Br₂", 2.2), "CCl₄"],
+   ["CO₂ breaks away, through radicals.", "Radical ke raaste CO₂ toot kar nikalta hai.", apart("CH₃• CO₂↑"), "decarboxylation"],
+   ["The remaining group takes Br.", "Bacha group Br le leta hai.", row("CH₃ Br"), "one carbon less"]], ["Hunsdiecker", "Silver acetate"]);
+named("kolbeelectro", "Kolbe electrolysis", "hc-alkanes", "2RCOONa + 2H₂O → R–R + 2CO₂ + H₂ + 2NaOH (electrolysis)",
+  ["Makes an alkane from the salt of an acid.", "Acid ke salt se alkane banata hai."],
+  [["Electrolyse the sodium salt solution.", "Sodium salt ke ghol ka electrolysis karo.", apart("CH₃COO⁻ Na⁺", 2), "electricity"],
+   ["At the anode each ion loses an electron and then CO₂.", "Anode par har ion ek electron aur phir CO₂ chhodta hai.", apart("CH₃• CH₃• CO₂"), "anode"],
+   ["Two radicals join. H₂ forms at the cathode.", "Do radical jud-te hain. Cathode par H₂.", row("CH₃ CH₃"), "ethane"]], ["Kolbe's electrolysis", "Kolbe electrolysis"]);
+named("decarbox", "Soda lime decarboxylation", "hc-alkanes", "RCOONa + NaOH (CaO, heat) → R–H + Na₂CO₃",
+  ["Removes one carbon from an acid.", "Acid se ek carbon hatata hai."],
+  [["Heat the sodium salt with soda lime.", "Sodium salt ko soda lime ke saath garam karo.", apart("CH₃COONa NaOH", 2.4), "CaO, heat"],
+   ["The COONa group leaves as carbonate.", "COONa group carbonate ban kar nikalta hai.", apart("CH₃⁻ Na₂CO₃", 2), "carbonate leaves"],
+   ["H takes its place: methane.", "Uski jagah H: methane.", apart("CH₄"), "one carbon less"]], ["soda lime", "sodalime"]);
+named("kolbeschmitt", "Kolbe reaction", "phenol", "C₆H₅ONa + CO₂ → (heat, pressure), then H⁺ → salicylic acid",
+  ["Puts COOH next to the OH of phenol.", "Phenol ke OH ke bagal COOH lagata hai."],
+  [["Phenol is first turned into phenoxide, which is very reactive.", "Phenol ko pehle phenoxide banate hain, jo bahut reactive hai.", arom("O⁻Na⁺"), "NaOH"],
+   ["Even the weak electrophile CO₂ is attacked at ortho.", "Kamzor electrophile CO₂ par bhi ortho se hamla hota hai.", arom("O⁻", "COO⁻"), "CO₂, 400 K, pressure"],
+   ["Acid gives salicylic acid.", "Acid se salicylic acid.", arom("OH", "COOH"), "H⁺"]], ["Kolbe reaction", "salicylic"]);
+named("reimer", "Reimer–Tiemann reaction", "phenol", "C₆H₅OH + CHCl₃ + 3NaOH → (340 K), then H⁺ → salicylaldehyde",
+  ["Puts CHO next to the OH of phenol.", "Phenol ke OH ke bagal CHO lagata hai."],
+  [["Base makes dichlorocarbene from chloroform.", "Base chloroform se dichlorocarbene banata hai.", apart("CHCl₃ OH⁻"), ":CCl₂"],
+   ["The phenoxide ring attacks the carbene at ortho.", "Phenoxide ring ortho se carbene par hamla karti hai.", arom("O⁻", "CHCl₂"), "ortho attack"],
+   ["Alkali hydrolyses CHCl₂ to CHO; acid frees the OH.", "Alkali CHCl₂ ko CHO banata hai; acid OH azad karta hai.", arom("OH", "CHO"), "salicylaldehyde"]], ["Reimer", "salicylaldehyde"]);
+named("williamson", "Williamson synthesis", "ether", "R–O⁻Na⁺ + R'–X → R–O–R' + NaX",
+  ["Best way to make ethers, including mixed ones.", "Ether banane ka sabse achha tareeka, mixed ether bhi."],
+  [["Make an alkoxide from an alcohol and sodium.", "Alcohol aur sodium se alkoxide banao.", row("C₂H₅ O⁻"), "alkoxide"],
+   ["It attacks a primary halide from behind.", "Woh 1° halide par peeche se hamla karta hai.", apart("C₂H₅O⁻ CH₃ Br", 1.8), "SN2", [["p0", "p1"]]],
+   ["The ether forms. A tertiary halide would give an alkene instead.", "Ether banta hai. 3° halide se uski jagah alkene banta.", row("C₂H₅ O CH₃"), "ether"]], ["Williamson"]);
+named("ester", "Fischer esterification", "co-acidrxn", "RCOOH + R'OH ⇌ RCOOR' + H₂O (conc. H₂SO₄)",
+  ["Makes esters, the sweet smelling compounds.", "Ester banata hai, meethi khushbu wale compound."],
+  [["Acid protonates the C=O oxygen.", "Acid C=O ki oxygen ko protonate karta hai.", apart("RCOOH H⁺"), "activation"],
+   ["The alcohol attacks the carbon.", "Alcohol carbon par hamla karta hai.", apart("R'OH C(OH)₂⁺", 2), "addition", [["p0", "p1"]]],
+   ["Water leaves and the ester remains. The reaction is reversible.", "Paani nikalta hai, ester bachta hai. Reaction ulti bhi chalti hai.", row("R CO OR'"), "ester + H₂O"]], ["esterification", "Esterification"]);
+named("rosenmund", "Rosenmund reduction", "co-basics", "RCOCl + H₂ → RCHO + HCl (Pd/BaSO₄)",
+  ["Turns an acid chloride into an aldehyde.", "Acid chloride ko aldehyde banata hai."],
+  [["Hydrogen is passed over palladium on barium sulphate.", "Barium sulphate par palladium ke upar hydrogen chalate hain.", apart("RCOCl H₂"), "Pd/BaSO₄"],
+   ["The catalyst is partly poisoned so it is not too active.", "Catalyst ko thoda poison karte hain taaki zyada tez na ho.", apart("Pd poison", 1.8), "sulphur or quinoline"],
+   ["The reduction stops at the aldehyde.", "Reduction aldehyde par ruk jata hai.", row("R CHO"), "RCHO"]], ["Rosenmund", "Pd/BaSO₄"]);
+named("stephen", "Stephen reaction", "co-basics", "RCN + SnCl₂/HCl → RCH=NH, then H₃O⁺ → RCHO",
+  ["Turns a nitrile into an aldehyde.", "Nitrile ko aldehyde banata hai."],
+  [["SnCl₂ and HCl give the nitrile two hydrogens.", "SnCl₂ aur HCl nitrile ko do hydrogen dete hain.", row("R C N", "-#"), "SnCl₂ / HCl"],
+   ["An imine salt forms.", "Imine salt banta hai.", row("R CH NH", "-="), "imine"],
+   ["Water turns it into the aldehyde.", "Paani use aldehyde banata hai.", row("R CH O", "-="), "H₃O⁺"]], ["Stephen"]);
+named("etard", "Etard reaction", "co-basics", "C₆H₅CH₃ + CrO₂Cl₂, then H₃O⁺ → C₆H₅CHO",
+  ["Oxidises a methyl on benzene only up to CHO.", "Benzene ke methyl ko sirf CHO tak oxidise karta hai."],
+  [["Toluene is treated with chromyl chloride in CS₂.", "Toluene par CS₂ mein chromyl chloride.", arom("CH₃"), "CrO₂Cl₂"],
+   ["A chromium complex forms and protects the carbon from more oxidation.", "Chromium complex banta hai jo carbon ko aage oxidation se bachata hai.", arom("CH(OCr)₂"), "complex"],
+   ["Water releases benzaldehyde.", "Paani benzaldehyde chhodta hai.", arom("CHO"), "benzaldehyde"]], ["Etard", "CrO₂Cl₂"]);
+named("gattkoch", "Gattermann–Koch reaction", "co-basics", "C₆H₆ + CO + HCl → C₆H₅CHO (anhyd. AlCl₃/CuCl)",
+  ["Puts CHO directly on benzene.", "Benzene par seedha CHO lagata hai."],
+  [["CO and HCl with AlCl₃ behave like formyl chloride.", "CO aur HCl, AlCl₃ ke saath formyl chloride jaisa kaam karte hain.", apart("CO HCl"), "AlCl₃, CuCl"],
+   ["The ring attacks the HCO⁺ part.", "Ring HCO⁺ wale hisse par hamla karti hai.", apart("C₆H₆ HCO⁺", 2), "electrophile", [["p0", "p1"]]],
+   ["Benzaldehyde forms.", "Benzaldehyde banta hai.", arom("CHO"), "C₆H₅CHO"]], ["Gattermann–Koch", "Gattermann-Koch"]);
+named("clemmensen", "Clemmensen reduction", "co-redox", "C=O → CH₂ (Zn–Hg, conc. HCl)",
+  ["Removes the oxygen of an aldehyde or ketone, in acid.", "Aldehyde ya ketone ki oxygen hatata hai, acid mein."],
+  [["Start with a ketone.", "Ketone se shuru.", row("CH₃ CO CH₃"), "propanone"],
+   ["Zinc amalgam gives electrons and the acid gives H⁺.", "Zinc amalgam electron aur acid H⁺ deta hai.", apart("Zn-Hg HCl", 2), "acidic"],
+   ["The C=O becomes CH₂.", "C=O, CH₂ ban jata hai.", row("CH₃ CH₂ CH₃"), "propane"]], ["Clemmensen"]);
+named("wolff", "Wolff–Kishner reduction", "co-redox", "C=O + NH₂NH₂ → C=N–NH₂ → CH₂ + N₂ (KOH, glycol, heat)",
+  ["Removes the oxygen of an aldehyde or ketone, in base.", "Aldehyde ya ketone ki oxygen hatata hai, base mein."],
+  [["Hydrazine reacts with the C=O to give a hydrazone.", "Hydrazine C=O se hydrazone banata hai.", row("R₂C N NH₂", "=-"), "– H₂O"],
+   ["Hot KOH in glycol removes protons.", "Glycol mein garam KOH proton hatata hai.", apart("KOH glycol", 2), "heat"],
+   ["N₂ flies off and CH₂ is left.", "N₂ udti hai aur CH₂ bachta hai.", row("R CH₂ R"), "+ N₂↑"]], ["Wolff"]);
+named("aldol", "Aldol condensation", "co-aldol", "2CH₃CHO → (dil. NaOH) CH₃CH(OH)CH₂CHO → (heat) CH₃CH=CHCHO",
+  ["Makes a new C–C bond between two carbonyl compounds with α-H.", "α-H wale do carbonyl compound ke beech naya C–C bond banata hai."],
+  [["Base removes an α-H and gives an enolate.", "Base α-H nikal kar enolate banata hai.", apart("⁻CH₂CHO H₂O", 2), "enolate"],
+   ["The enolate attacks the C=O of a second molecule.", "Enolate doosre molecule ke C=O par hamla karta hai.", apart("⁻CH₂CHO CH₃CHO", 2.4), "C–C bond", [["p0", "p1"]]],
+   ["The aldol forms; heating removes water.", "Aldol banta hai; garam karne par paani nikalta hai.", row("CH₃ CH CH CHO", "-=-"), "but-2-enal"]], ["aldol", "Aldol"]);
+named("claisenschmidt", "Claisen–Schmidt (cross aldol)", "co-aldol", "C₆H₅CHO + CH₃COCH₃ → C₆H₅CH=CHCOCH₃ (OH⁻)",
+  ["Cross aldol where one partner has no α-H.", "Cross aldol jisme ek saathi ke paas α-H nahi."],
+  [["Only propanone can give an enolate.", "Sirf propanone enolate de sakta hai.", apart("⁻CH₂COCH₃", 2), "enolate"],
+   ["It attacks benzaldehyde.", "Woh benzaldehyde par hamla karta hai.", apart("⁻CH₂COCH₃ PhCHO", 2.4), "addition", [["p0", "p1"]]],
+   ["Water leaves; the double bond joins ring and C=O.", "Paani nikalta hai; double bond ring aur C=O ko jodta hai.", arom("CH=CHCOCH₃"), "benzalacetone"]], ["Claisen", "cross aldol", "Cross aldol"]);
+named("cannizzaro", "Cannizzaro reaction", "co-aldol", "2HCHO + conc. NaOH → CH₃OH + HCOONa",
+  ["Aldehydes without α-H oxidise and reduce each other.", "Bina α-H wale aldehyde ek doosre ko oxidise aur reduce karte hain."],
+  [["OH⁻ adds to one aldehyde.", "OH⁻ ek aldehyde par judta hai.", apart("OH⁻ HCHO"), "addition", [["p0", "p1"]]],
+   ["That molecule hands a hydride to a second one.", "Woh molecule doosre ko hydride de deta hai.", apart("H⁻ HCHO"), "hydride transfer", [["p0", "p1"]]],
+   ["One becomes the acid salt, the other the alcohol.", "Ek acid ka salt, doosra alcohol.", apart("HCOONa CH₃OH", 2), "one up, one down"]], ["Cannizzaro"]);
+named("benzoin", "Benzoin condensation", "co-addition", "2C₆H₅CHO → C₆H₅CH(OH)COC₆H₅ (alc. KCN)",
+  ["Joins two aromatic aldehydes.", "Do aromatic aldehyde jodta hai."],
+  [["CN⁻ adds to one benzaldehyde.", "CN⁻ ek benzaldehyde par judta hai.", apart("CN⁻ PhCHO", 2), "alc. KCN", [["p0", "p1"]]],
+   ["That carbon now becomes a nucleophile and attacks the second.", "Ab woh carbon nucleophile ban kar doosre par hamla karta hai.", apart("PhC⁻ PhCHO", 2), "C–C bond", [["p0", "p1"]]],
+   ["CN⁻ leaves again: benzoin.", "CN⁻ wapas nikalta hai: benzoin.", row("Ph CH(OH) CO Ph"), "C₁₄H₁₂O₂"]], ["Benzoin condensation", "benzoin"]);
+named("haloform", "Haloform (iodoform) reaction", "co-redox", "CH₃COR + 3I₂ + 4NaOH → CHI₃↓ + RCOONa + 3NaI + 3H₂O",
+  ["Finds methyl ketones and CH₃CH(OH)– alcohols.", "Methyl ketone aur CH₃CH(OH)– alcohol pakadta hai."],
+  [["The three H of the methyl group are replaced by I.", "Methyl ke teeno H ki jagah I aata hai.", row("CI₃ CO R"), "3I₂"],
+   ["OH⁻ breaks the bond to CI₃.", "OH⁻ CI₃ wala bond todta hai.", apart("OH⁻ CI₃COR", 2), "cleavage", [["p0", "p1"]]],
+   ["Yellow CHI₃ appears.", "Peela CHI₃ dikhta hai.", apart("CHI₃↓ RCOONa", 2), "yellow precipitate"]], ["iodoform", "haloform"]);
+named("hvz", "Hell–Volhard–Zelinsky reaction", "co-acidrxn", "RCH₂COOH + Br₂ (red P), then H₂O → RCHBrCOOH",
+  ["Puts a halogen on the α carbon of an acid.", "Acid ke α carbon par halogen lagata hai."],
+  [["Red phosphorus turns some acid into acid bromide.", "Red phosphorus thode acid ko acid bromide banata hai.", row("R CH₂ COBr"), "PBr₃"],
+   ["The acid bromide enolises and takes Br at the α carbon.", "Acid bromide enol banta hai aur α carbon par Br leta hai.", row("R CHBr COBr"), "α-bromination"],
+   ["Water gives back the acid.", "Paani se acid wapas.", row("R CHBr COOH"), "α-bromo acid"]], ["HVZ", "Volhard"]);
+named("hofmann", "Hofmann bromamide reaction", "am-basics", "RCONH₂ + Br₂ + 4NaOH → R–NH₂ + Na₂CO₃ + 2NaBr + 2H₂O",
+  ["Makes a primary amine with one carbon less.", "Ek carbon kam wala 1° amine banata hai."],
+  [["Bromine and base put Br on nitrogen.", "Bromine aur base nitrogen par Br lagate hain.", row("R CO NHBr"), "N-bromoamide"],
+   ["The alkyl group moves from carbon to nitrogen: isocyanate.", "Alkyl group carbon se nitrogen par khisakta hai: isocyanate.", row("R N C O", "-=="), "migration"],
+   ["Alkali removes the carbon as carbonate.", "Alkali carbon ko carbonate bana kar hatata hai.", row("R NH₂"), "amine"]], ["Hofmann bromamide", "Hofmann", "Br₂/KOH"]);
+named("gabriel", "Gabriel phthalimide synthesis", "am-basics", "phthalimide → (KOH) → (R–X) → (hydrolysis) R–NH₂",
+  ["Makes pure primary amines.", "Shuddh 1° amine banata hai."],
+  [["KOH removes the H on nitrogen of phthalimide.", "KOH phthalimide ke nitrogen ka H hatata hai.", apart("N⁻ K⁺"), "potassium phthalimide"],
+   ["The nitrogen attacks an alkyl halide once.", "Nitrogen alkyl halide par ek hi baar hamla karta hai.", apart("N⁻ R X"), "SN2", [["p0", "p1"]]],
+   ["Hydrolysis releases only the primary amine.", "Hydrolysis se sirf 1° amine nikalta hai.", row("R NH₂"), "no 2° or 3°"]], ["Gabriel"]);
+named("carbylamine", "Carbylamine reaction", "am-tests", "R–NH₂ + CHCl₃ + 3KOH → R–NC + 3KCl + 3H₂O",
+  ["Test for primary amines: a very bad smell.", "1° amine ka test: bahut buri badboo."],
+  [["Base makes dichlorocarbene.", "Base dichlorocarbene banata hai.", apart("CHCl₃ KOH"), ":CCl₂"],
+   ["The amine nitrogen attacks it.", "Amine ka nitrogen us par hamla karta hai.", apart("RNH₂ CCl₂"), "addition", [["p0", "p1"]]],
+   ["Two HCl are removed: isocyanide.", "Do HCl nikalte hain: isocyanide.", row("R N C", "-#"), "R–NC"]], ["carbylamine", "isocyanide"]);
+named("coupling", "Azo coupling", "am-diazo", "ArN₂⁺ + C₆H₅OH (OH⁻) → Ar–N=N–C₆H₄OH",
+  ["Makes coloured azo dyes.", "Rangeen azo dye banata hai."],
+  [["The diazonium ion is a weak electrophile.", "Diazonium ion kamzor electrophile hai.", arom("N₂⁺"), "273–278 K"],
+   ["It attacks the para position of an activated ring.", "Woh active ring ki para position par hamla karta hai.", arom("O⁻", "", "N=NAr"), "para coupling"],
+   ["The long conjugated product is coloured.", "Lamba conjugated product rangeen hota hai.", arom("OH", "", "N=NPh"), "orange dye"]], ["coupling", "azo"]);
+named("saytzeff", "Saytzeff (Zaitsev) elimination", "rx-elim", "CH₃CHBrCH₂CH₃ + alc. KOH → CH₃CH=CHCH₃ (major)",
+  ["Says which alkene is the main product of elimination.", "Batata hai elimination mein kaunsa alkene zyada banega."],
+  [["There are β hydrogens on two sides.", "Do taraf β-H hain.", mol("a:CH₃@0,1.4 b:CHBr@1.4,1.4 c:CH₂@2.8,1.4 d:CH₃@4.2,1.4", "a-b b-c c-d"), "2-bromobutane"],
+   ["Alcoholic KOH removes H and Br from neighbouring carbons.", "Alcoholic KOH padosi carbon se H aur Br nikalta hai.", apart("OH⁻ H C", 1.4), "E2", [["p0", "p1"]]],
+   ["The more substituted alkene wins.", "Zyada substituted alkene jeetta hai.", row("CH₃ CH CH CH₃", "-="), "but-2-ene"]], ["Saytzeff", "Zaitsev"]);
+named("peroxide", "Peroxide (Kharasch) effect", "hc-alkenes", "CH₃CH=CH₂ + HBr (peroxide) → CH₃CH₂CH₂Br",
+  ["HBr adds the opposite way when a peroxide is present.", "Peroxide ho to HBr ulti disha mein judta hai."],
+  [["Peroxide makes radicals, which pull H from HBr.", "Peroxide radical banata hai jo HBr se H lete hain.", apart("RO• HBr"), "Br•"],
+   ["Br• adds to the end carbon and leaves a 2° radical.", "Br• sire wale carbon par judta hai, 2° radical bachta hai.", row("CH₃ CH• CH₂Br"), "more stable radical"],
+   ["The radical takes H and the chain continues.", "Radical H leta hai aur chain chalti rehti hai.", row("CH₃ CH₂ CH₂Br"), "anti-Markovnikov"]], ["peroxide", "Anti-Markovnikov", "anti-Markovnikov"]);
+named("ozonolysis", "Ozonolysis", "hc-alkenes", "C=C + O₃, then Zn/H₂O → C=O + O=C",
+  ["Cuts a double bond; shows where it was.", "Double bond kaat-ta hai; batata hai woh kahan tha."],
+  [["Ozone adds to the double bond and gives an ozonide.", "Ozone double bond par judkar ozonide banata hai.", mol("a:C@0.4,2 b:C@2.2,2 x:O@0.8,0.7 y:O@1.8,0.7 z:O@1.3,3", "a-x x-y y-b a-z z-b"), "ozonide"],
+   ["Zinc and water break the ozonide.", "Zinc aur paani ozonide todte hain.", apart("Zn H₂O"), "reductive work-up"],
+   ["Two carbonyl compounds come out.", "Do carbonyl compound nikalte hain.", apart("C=O O=C", 1.8), "join them back to find the alkene"]], ["ozon"]);
+named("hydroboration", "Hydroboration–oxidation", "banana", "CH₃CH=CH₂ → (BH₃, then H₂O₂/OH⁻) CH₃CH₂CH₂OH",
+  ["Adds water the anti-Markovnikov way.", "Paani anti-Markovnikov tareeke se jodta hai."],
+  [["Boron adds to the less crowded carbon, H to the other, together.", "Boron khule carbon par aur H doosre par, ek saath.", row("CH₃ CH₂ CH₂ BH₂"), "syn addition"],
+   ["Alkaline H₂O₂ swaps B for O.", "Alkaline H₂O₂ B ki jagah O lagata hai.", apart("H₂O₂ OH⁻"), "oxidation"],
+   ["The OH sits on the end carbon, with no rearrangement.", "OH sire wale carbon par, bina rearrangement.", row("CH₃ CH₂ CH₂ OH"), "propan-1-ol"]], ["BH₃", "Hydroboration", "hydroboration"]);
+named("dow", "Dow process", "rx-aryl", "C₆H₅Cl + 2NaOH (623 K, 300 atm), then H⁺ → C₆H₅OH",
+  ["Industrial route from chlorobenzene to phenol.", "Chlorobenzene se phenol ka industrial raasta."],
+  [["The C–Cl bond on the ring is strong.", "Ring ka C–Cl bond mazboot hai.", arom("Cl"), "needs harsh conditions"],
+   ["At 623 K and 300 atm NaOH gives sodium phenoxide.", "623 K aur 300 atm par NaOH sodium phenoxide deta hai.", arom("O⁻Na⁺"), "623 K, 300 atm"],
+   ["Acid gives phenol.", "Acid se phenol.", arom("OH"), "phenol"]], ["Dow"]);
+named("cumene", "Cumene process", "phenol", "C₆H₅CH(CH₃)₂ + O₂, then H⁺/H₂O → C₆H₅OH + CH₃COCH₃",
+  ["Main industrial method for phenol.", "Phenol banane ka mukhya industrial tareeka."],
+  [["Cumene is oxidised by air.", "Cumene hawa se oxidise hota hai.", arom("CH(CH₃)₂"), "O₂"],
+   ["Cumene hydroperoxide forms.", "Cumene hydroperoxide banta hai.", arom("CMe₂OOH"), "hydroperoxide"],
+   ["Dilute acid splits it into phenol and propanone.", "Dilute acid use phenol aur propanone mein todta hai.", arom("OH"), "+ CH₃COCH₃"]], ["cumene", "Cumene"]);
+
+// Reagent chart: what each reagent does to each functional group (the reactions usual in NCERT and JEE).
+// A group that is not listed under a reagent is simply not covered; it does not claim "no reaction".
+const REAGENT_CHART = (() => {
+  const groups = [
+    ["alkene", "Alkene C=C"], ["alkyne", "Alkyne C≡C"], ["arene", tr("Alkylbenzene Ar–R", "Alkylbenzene Ar–R")], ["halide", "Haloalkane R–X"],
+    ["alcohol", "Alcohol R–OH"], ["phenol", "Phenol Ar–OH"], ["ether", "Ether R–O–R"], ["aldehyde", "Aldehyde –CHO"], ["ketone", "Ketone C=O"],
+    ["acid", "Carboxylic acid –COOH"], ["acyl", "Acid chloride –COCl"], ["ester", "Ester –COOR"], ["amide", "Amide –CONH₂"],
+    ["nitrile", "Nitrile –CN"], ["nitro", "Nitro –NO₂"], ["amine", "Primary amine –NH₂"]];
+  const R = (name, note, acts) => ({ name, note: tr(...note), acts: acts.map(([g, en, hi]) => [g, tr(en, hi || en)]) });
+  const reagents = [
+    R("H₂ / Ni, Pd or Pt", ["Catalytic hydrogenation: both H add from the same side.", "Catalytic hydrogenation: dono H ek hi taraf se."], [
+      ["alkene", "alkane"], ["alkyne", "alkane"], ["aldehyde", "1° alcohol"], ["ketone", "2° alcohol"], ["nitrile", "1° amine"], ["nitro", "1° amine"]]),
+    R("H₂ / Pd–BaSO₄", ["Poisoned palladium: stops early (Rosenmund).", "Poison kiya palladium: jaldi rukta hai (Rosenmund)."], [["acyl", "aldehyde"]]),
+    R("H₂ / Lindlar catalyst", ["Stops an alkyne at the alkene.", "Alkyne ko alkene par rokta hai."], [["alkyne", "cis-alkene", "cis-alkene"]]),
+    R("Na / liquid NH₃", ["The other face of Lindlar.", "Lindlar ka ulta saathi."], [["alkyne", "trans-alkene (non-terminal alkyne)", "trans-alkene (beech wala alkyne)"]]),
+    R("LiAlH₄, then H₃O⁺", ["Strong hydride donor; use dry ether.", "Taqatwar hydride donor; dry ether mein."], [
+      ["aldehyde", "1° alcohol"], ["ketone", "2° alcohol"], ["acid", "1° alcohol"], ["acyl", "1° alcohol"], ["ester", "two alcohols", "do alcohol"],
+      ["amide", "amine (C=O becomes CH₂)", "amine (C=O, CH₂ ban jata hai)"], ["nitrile", "1° amine"], ["halide", "alkane"]]),
+    R("NaBH₄", ["Mild hydride donor: leaves acids and esters alone.", "Naram hydride donor: acid aur ester ko nahi chhedta."], [
+      ["aldehyde", "1° alcohol"], ["ketone", "2° alcohol"], ["acyl", "1° alcohol"]]),
+    R("DIBAL-H, then H₂O", ["One hydride at low temperature.", "Low temperature par ek hi hydride."], [["ester", "aldehyde"], ["nitrile", "aldehyde"]]),
+    R("PCC", ["Gentle oxidation in dry CH₂Cl₂.", "Dry CH₂Cl₂ mein naram oxidation."], [["alcohol", "1° → aldehyde; 2° → ketone; 3° unchanged", "1° → aldehyde; 2° → ketone; 3° waisa hi"]]),
+    R("KMnO₄ or K₂Cr₂O₇, acid, heat", ["Strong oxidation.", "Tez oxidation."], [
+      ["alcohol", "1° → acid; 2° → ketone", "1° → acid; 2° → ketone"], ["aldehyde", "carboxylic acid"], ["arene", "benzoic acid (needs a benzylic H)", "benzoic acid (benzylic H zaroori)"],
+      ["alkene", "C=C cut: ketones, acids or CO₂ (KMnO₄)", "C=C kat-ta hai: ketone, acid ya CO₂ (KMnO₄)"]]),
+    R("Cold dilute alkaline KMnO₄ (Baeyer)", ["Test for unsaturation: the purple colour goes.", "Unsaturation ka test: baingani rang udta hai."], [
+      ["alkene", "diol, two OH on the same side", "diol, dono OH ek taraf"], ["alkyne", "decolorised", "rang udta hai"]]),
+    R("Br₂ water", ["The orange colour goes.", "Narangi rang udta hai."], [
+      ["alkene", "adds across C=C (mainly bromohydrin in water)", "C=C par judta hai (paani mein mainly bromohydrin)"], ["alkyne", "adds twice", "do baar judta hai"],
+      ["phenol", "2,4,6-tribromophenol, white ppt", "2,4,6-tribromophenol, safed ppt"], ["amine", "aniline → 2,4,6-tribromoaniline", "aniline → 2,4,6-tribromoaniline"]]),
+    R("HBr", ["Adds to multiple bonds, replaces OH, cuts ethers.", "Multiple bond par judta hai, OH badalta hai, ether kaat-ta hai."], [
+      ["alkene", "bromoalkane (Markovnikov; peroxide reverses it)", "bromoalkane (Markovnikov; peroxide se ulta)"], ["alkyne", "gem-dibromide with excess", "excess se gem-dibromide"],
+      ["alcohol", "bromoalkane"], ["ether", "alcohol + bromide on heating", "garam karne par alcohol + bromide"]]),
+    R("Tollens' reagent", ["Silver mirror test.", "Silver mirror test."], [["aldehyde", "carboxylate + Ag mirror", "carboxylate + Ag mirror"], ["alkyne", "terminal alkyne gives a silver acetylide", "terminal alkyne silver acetylide deta hai"]]),
+    R("Fehling's solution", ["Red precipitate test; aromatic aldehydes do not respond.", "Laal precipitate test; aromatic aldehyde jawab nahi dete."], [["aldehyde", "aliphatic: red Cu₂O", "aliphatic: laal Cu₂O"]]),
+    R("Sodium metal", ["Gives H₂ with an acidic H.", "Acidic H se H₂ nikalta hai."], [
+      ["alcohol", "alkoxide + H₂"], ["phenol", "phenoxide + H₂"], ["acid", "salt + H₂"], ["alkyne", "terminal: acetylide + H₂"]]),
+    R("NaHCO₃", ["Tells acids from phenols.", "Acid aur phenol mein fark batata hai."], [["acid", "salt + CO₂ fizz", "salt + CO₂ ke bulbule"]]),
+    R("NaOH (aqueous)", ["Base and nucleophile.", "Base aur nucleophile."], [
+      ["halide", "alcohol"], ["phenol", "sodium phenoxide"], ["acid", "sodium salt"], ["ester", "salt + alcohol (saponification)"], ["amide", "salt + NH₃ on heating", "garam karne par salt + NH₃"],
+      ["aldehyde", "aldol (with α-H) or Cannizzaro (no α-H, conc.)", "aldol (α-H ho) ya Cannizzaro (α-H nahi, conc.)"]]),
+    R("KOH in alcohol, heat", ["Removes HX.", "HX hatata hai."], [["halide", "alkene (Saytzeff)"]]),
+    R("SOCl₂", ["Both by-products are gases.", "Dono by-product gas."], [["alcohol", "chloroalkane"], ["acid", "acid chloride"]]),
+    R("NH₃", ["Nitrogen nucleophile.", "Nitrogen nucleophile."], [
+      ["halide", "1°, 2°, 3° amines and a salt (mixture)", "1°, 2°, 3° amine aur salt (mixture)"], ["acyl", "amide"], ["acid", "ammonium salt; amide on strong heating", "ammonium salt; tez garmi se amide"]]),
+    R("RMgX, then H₃O⁺", ["Carbon nucleophile; destroyed by acidic H.", "Carbon nucleophile; acidic H se khatam."], [
+      ["aldehyde", "2° alcohol (HCHO gives 1°)", "2° alcohol (HCHO se 1°)"], ["ketone", "3° alcohol"], ["ester", "3° alcohol (two R add)", "3° alcohol (do R judte hain)"],
+      ["acyl", "3° alcohol with excess", "excess se 3° alcohol"], ["nitrile", "ketone"], ["alcohol", "R–H: reagent is wasted", "R–H: reagent barbaad"], ["acid", "R–H: reagent is wasted", "R–H: reagent barbaad"]]),
+    R("Zn–Hg / conc. HCl", ["Clemmensen reduction.", "Clemmensen reduction."], [["aldehyde", "CH₃ group", "CH₃ group"], ["ketone", "CH₂ group", "CH₂ group"]]),
+    R("NH₂NH₂, KOH, glycol, heat", ["Wolff–Kishner reduction.", "Wolff–Kishner reduction."], [["aldehyde", "CH₃ group", "CH₃ group"], ["ketone", "CH₂ group", "CH₂ group"]]),
+    R("Sn or Fe / HCl", ["Reduces nitro compounds.", "Nitro compound reduce karta hai."], [["nitro", "1° amine"]]),
+    R("NaNO₂ + HCl, 273–278 K", ["Nitrous acid.", "Nitrous acid."], [["amine", "aromatic: diazonium salt; aliphatic: alcohol + N₂", "aromatic: diazonium salt; aliphatic: alcohol + N₂"]]),
+    R("CHCl₃ + KOH", ["Goes through :CCl₂.", ":CCl₂ ke raaste."], [["amine", "isocyanide (carbylamine)"], ["phenol", "salicylaldehyde (Reimer–Tiemann)"]]),
+    R("Br₂ + KOH or NaOH", ["Hypobromite.", "Hypobromite."], [["amide", "amine with one carbon less", "ek carbon kam wala amine"], ["ketone", "methyl ketone: CHBr₃ + acid salt", "methyl ketone: CHBr₃ + acid salt"]])
+  ];
+  return { groups, reagents };
+})();
+
+// Real skeletal structures. Each entry states its molecular formula; the build check counts the atoms.
+// "·" is a carbon vertex with its hydrogens implied. Loaded after all lesson files.
+const STRUCT = (() => {
+  const S = {};
+  const add = (name, formula, atoms, bonds, rep) => { S[name] = { formula, m: mol(atoms, bonds), rep: rep || atoms.split(":")[0] }; };
+  // benzene ring, flat sides top and bottom (c1 points right) / pointed top (a1 points up)
+  const FLAT = "c1:·@1,0 c2:·@0.5,-0.87 c3:·@-0.5,-0.87 c4:·@-1,0 c5:·@-0.5,0.87 c6:·@0.5,0.87";
+  const FLATB = "c1=c2 c2-c3 c3=c4 c4-c5 c5=c6 c6-c1";
+  const UP = "a1:·@0,-1 a2:·@0.87,-0.5 a3:·@0.87,0.5 a4:·@0,1 a5:·@-0.87,0.5 a6:·@-0.87,-0.5";
+  const UPB = "a1-a2 a2=a3 a3-a4 a4=a5 a5-a6 a6=a1";
+  const NAPH = UP + " b1:·@1.73,-1 b2:·@2.6,-0.5 b3:·@2.6,0.5 b4:·@1.73,1";
+  const NAPHB = "a5=a6 a6-a1 a1=a2 a2-a3 a3=a4 a4-a5 a2-b1 b1=b2 b2-b3 b3=b4 b4-a3";
+
+  add("aniline", "C₆H₇N", FLAT + " n:NH₂@2,0", FLATB + " c1-n", "c1");
+  add("phenol", "C₆H₆O", FLAT + " o:OH@2,0", FLATB + " c1-o", "c1");
+  add("styrene", "C₈H₈", FLAT + " v:·@2,0 w:·@2.5,-0.87", FLATB + " c1-v v=w", "c1");
+  add("naphthol", "C₁₀H₈O", NAPH + " o:OH@3.47,-1", NAPHB + " b2-o", "a5");
+  add("naphthyl", "C₁₀H₉N", NAPH + " n:NH₂@1.73,-2.1", NAPHB + " b1-n", "a5");
+  add("anhydride", "C₈H₄O₃", UP + " k:·@1.85,-0.81 o:O@2.45,0 l:·@1.85,0.81 p:O@2.3,-1.75 q:O@2.3,1.75", UPB + " a2-k k-o o-l l-a3 k=p l=q", "a5");
+  add("saccharin", "C₇H₅NO₃S", UP + " k:·@1.85,-0.81 n:NH@2.45,0 s:S@1.85,0.81 p:O@2.3,-1.75 q:O@1.5,1.9 r:O@2.9,1.4", UPB + " a2-k k-n n-s s-a3 k=p s=q s=r", "a5");
+  add("aspirin", "C₉H₈O₄", FLAT + " k:·@2,0 p:O@2.5,-0.87 h:OH@2.5,0.87 e:O@1,-1.73 f:·@0.5,-2.6 g:O@-0.55,-2.6 m:CH₃@1,-3.47", FLATB + " c1-k k=p k-h c2-e e-f f=g f-m", "c4");
+  add("paracetamol", "C₈H₉NO₂", FLAT + " h:OH@-2,0 n:NH@2,0 k:·@2.5,-0.87 p:O@2,-1.73 m:CH₃@3.55,-0.87", FLATB + " c4-h c1-n n-k k=p k-m", "c4");
+  add("caprolactam", "C₆H₁₁NO", "k:·@0.5,-1.1 n:NH@-0.5,-1.1 a:·@-1.15,-0.3 b:·@-0.9,0.7 c:·@0,1.15 d:·@0.9,0.7 e:·@1.15,-0.3 o:O@1,-2.05", "k-n n-a a-b b-c c-d d-e e-k k=o", "k");
+  add("camphor", "C₁₀H₁₆O", "c1:·@0,-0.4 c2:·@1.2,0.4 c3:·@1.2,1.6 c4:·@0,2.4 c5:·@-0.6,1.5 c6:·@-0.6,0.5 c7:·@-2,1 m:CH₃@0,-1.5 o:O@2.3,0 x:CH₃@-3.1,0.4 y:CH₃@-3.1,1.6",
+    "c1-c2 c2-c3 c3-c4 c4-c5 c5-c6 c6-c1 c1-c7 c7-c4 c1-m c2=o c7-x c7-y", "c4");
+  add("phenylcyclohexanol", "C₁₂H₁₆O", "q:·@0,0 h1:·@-0.87,-0.5 h2:·@-1.73,0 h3:·@-1.73,1 h4:·@-0.87,1.5 h5:·@0,1 o:OH@0,-1.1 c4:·@1,0 c3:·@1.5,-0.87 c2:·@2.5,-0.87 c1:·@3,0 c6:·@2.5,0.87 c5:·@1.5,0.87",
+    "q-h1 h1-h2 h2-h3 h3-h4 h4-h5 h5-q q-o q-c4 c4=c3 c3-c2 c2=c1 c1-c6 c6=c5 c5-c4", "q");
+  add("terpineol", "C₁₀H₁₈O", "r1:·@1,0 r2:·@0.5,-0.87 r3:·@-0.5,-0.87 r4:·@-1,0 r5:·@-0.5,0.87 r6:·@0.5,0.87 m:CH₃@-2.1,0 q:·@2.1,0 o:OH@3.2,0 x:CH₃@2.1,-1.1 y:CH₃@2.1,1.1",
+    "r1-r2 r2-r3 r3=r4 r4-r5 r5-r6 r6-r1 r4-m r1-q q-o q-x q-y", "r1");
+  add("glucose", "C₆H₁₂O₆", "o:O@1,-0.7 c1:·@2,0 c2:·@1.2,0.9 c3:·@-0.2,0.9 c4:·@-1,0 c5:·@-0.2,-0.7 c6:·@-0.6,-1.7 h6:OH@-1.7,-1.7 h1:OH@3.1,0 h2:OH@1.4,2 h3:OH@-0.5,2 h4:OH@-2.1,0",
+    "o-c1 c1-c2 c2-c3 c3-c4 c4-c5 c5-o c5-c6 c6-h6 c1-h1 c2-h2 c3-h3 c4-h4", "c4");
+  add("fructose", "C₆H₁₂O₆", "a:·@0,0 b:·@1,-0.6 c:·@2,0 d:·@3,-0.6 e:·@4,0 f:·@5,-0.6 h1:OH@-1.1,-0.4 o:O@1,-1.7 h3:OH@2,1.1 h4:OH@3,-1.7 h5:OH@4,1.1 h6:OH@6.1,-0.4",
+    "a-b b-c c-d d-e e-f a-h1 b=o c-h3 d-h4 e-h5 f-h6", "b");
+  add("pantolactone", "C₆H₁₀O₃", "o:O@1,0.6 k:·@0.6,-0.5 a:·@-0.6,-0.5 b:·@-1,0.7 c:·@0,1.5 p:O@1.4,-1.4 h:OH@-1.4,-1.4 x:CH₃@-2.1,0.5 y:CH₃@-1.6,1.8",
+    "o-k k-a a-b b-c c-o k=p a-h b-x b-y", "k");
+  add("brlactone", "C₅H₇BrO₂", "o:O@1,0.6 k:·@0.6,-0.5 a:·@-0.6,-0.5 b:·@-1,0.7 c:·@0,1.5 p:O@1.4,-1.4 m:·@0,2.7 x:Br@1.1,3.1",
+    "o-k k-a a-b b-c c-o k=p c-m m-x", "k");
+  add("aspartame", "C₁₄H₁₈N₂O₅", "n1:NH₂@-0.6,0 a:·@0.5,0 s:·@0.5,1.1 t:·@1.5,1.7 t1:O@2.5,1.1 t2:OH@1.5,2.8 k:·@1.5,-0.6 k1:O@1.5,-1.7 n2:NH@2.5,0 b:·@3.5,-0.6 e:·@4.5,0 e1:O@4.5,1.1 e2:O@5.5,-0.6 me:CH₃@6.6,0 z:·@3.5,-1.7 p1:·@3.5,-2.7 p2:·@4.37,-3.2 p3:·@4.37,-4.2 p4:·@3.5,-4.7 p5:·@2.63,-4.2 p6:·@2.63,-3.2",
+    "n1-a a-s s-t t=t1 t-t2 a-k k=k1 k-n2 n2-b b-e e=e1 e-e2 e2-me b-z z-p1 p1=p2 p2-p3 p3=p4 p4-p5 p5=p6 p6-p1", "a");
+  add("alitame", "C₁₄H₂₅N₃O₄S", "n1:NH₂@-0.6,0 a:·@0.5,0 s:·@0.5,1.1 t:·@1.5,1.7 t1:O@2.5,1.1 t2:OH@1.5,2.8 k:·@1.5,-0.6 k1:O@1.5,-1.7 n2:NH@2.5,0 b:·@3.5,-0.6 bm:CH₃@3.5,-1.7 l:·@4.5,0 l1:O@4.5,1.1 n3:NH@5.5,-0.6 q:·@6.6,-0.6 u:·@7.4,-1.5 sx:S@8.4,-0.6 w:·@7.4,0.3 m1:CH₃@6.5,-2.4 m2:CH₃@8,-2.5 m3:CH₃@6.5,1.2 m4:CH₃@8,1.3",
+    "n1-a a-s s-t t=t1 t-t2 a-k k=k1 k-n2 n2-b b-bm b-l l=l1 l-n3 n3-q q-u u-sx sx-w w-q u-m1 u-m2 w-m3 w-m4", "a");
+  add("sucralose", "C₁₂H₁₉Cl₃O₈", "o:O@1,-0.7 c1:·@2,0 c2:·@1.2,0.9 c3:·@-0.2,0.9 c4:·@-1,0 c5:·@-0.2,-0.7 c6:·@-0.6,-1.7 h6:OH@-1.7,-1.7 h2:OH@1.4,2 h3:OH@-0.5,2 cl4:Cl@-2.1,0 l:O@3.1,0 f2:·@4.2,0 fo:O@4.9,-1 f5:·@6,-0.5 f4:·@5.9,0.7 f3:·@4.8,1 f1:·@3.9,-1.2 cl1:Cl@3,-2 g3:OH@4.5,2.1 g4:OH@6.8,1.5 f6:·@7.1,-1.1 cl6:Cl@8.2,-0.7",
+    "o-c1 c1-c2 c2-c3 c3-c4 c4-c5 c5-o c5-c6 c6-h6 c2-h2 c3-h3 c4-cl4 c1-l l-f2 f2-fo fo-f5 f5-f4 f4-f3 f3-f2 f2-f1 f1-cl1 f3-g3 f4-g4 f5-f6 f6-cl6", "c4");
+  add("ranitidine", "C₁₃H₂₂N₄O₃S", "m1:CH₃@-3.6,-0.9 n1:N@-2.6,-0.3 m2:CH₃@-2.6,0.9 c:·@-1.6,-0.9 f5:·@-0.5,-0.3 fo:O@0.3,-1.1 f2:·@1.2,-0.4 f3:·@0.8,0.7 f4:·@-0.3,0.7 d:·@2.3,-0.9 s:S@3.3,-0.3 e:·@3.3,1 g:·@2.3,1.6 n2:NH@1.3,1 q:·@0.3,1.6 v:·@0.3,2.8 np:N⁺@-0.7,3.4 ox:O@-1.7,2.8 om:O⁻@-0.7,4.5 n3:NH@-0.7,1 m3:CH₃@-1.8,1.6",
+    "m1-n1 n1-m2 n1-c c-f5 f5-fo fo-f2 f2=f3 f3-f4 f4=f5 f2-d d-s s-e e-g g-n2 n2-q q=v v-np np=ox np-om q-n3 n3-m3", "f2");
+  add("thyroxine", "C₁₅H₁₁I₄NO₄", "h:OH@-2,0 c4:·@-1,0 c3:·@-0.5,-0.87 c2:·@0.5,-0.87 c1:·@1,0 c6:·@0.5,0.87 c5:·@-0.5,0.87 i3:I@-1,-1.8 i5:I@-1,1.8 o:O@2,0 d4:·@3,0 d3:·@3.5,-0.87 d2:·@4.5,-0.87 d1:·@5,0 d6:·@4.5,0.87 d5:·@3.5,0.87 j3:I@3,-1.8 j5:I@3,1.8 b:·@6,0 a:·@6.5,-0.87 n:NH₂@6,-1.8 k:·@7.6,-0.87 k1:O@8.1,-1.8 k2:OH@8.1,0",
+    "h-c4 c4=c3 c3-c2 c2=c1 c1-c6 c6=c5 c5-c4 c3-i3 c5-i5 c1-o o-d4 d4=d3 d3-d2 d2=d1 d1-d6 d6=d5 d5-d4 d3-j3 d5-j5 d1-b b-a a-n a-k k=k1 k-k2", "c4");
+  add("cyclohexanone", "C₆H₁₀O", UP + " o:O@0,-2.1", "a1-a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1=o", "a1");
+  add("trimethylcyclohexene", "C₉H₁₆", UP + " m1:CH₃@0,-2.1 m2:CH₃@1.9,-1.05 m3:CH₃@1.9,1.05", "a1=a2 a2-a3 a3-a4 a4-a5 a5-a6 a6-a1 a1-m1 a2-m2 a3-m3", "a1");
+  add("histamine", "C₅H₉N₃", "n1:NH@-0.95,-0.3 c2:·@0,-1 n3:N@0.95,-0.3 c4:·@0.6,0.8 c5:·@-0.6,0.8 a:·@1.5,1.6 b:·@2.6,1.1 n:NH₂@3.6,1.7",
+    "n1-c2 c2=n3 n3-c4 c4=c5 c5-n1 c4-a a-b b-n", "c4");
+  add("thiazolylpropanal", "C₆H₇NOS", "s:S@-0.95,-0.3 c2:·@0,-1 n3:N@0.95,-0.3 c4:·@0.6,0.8 c5:·@-0.6,0.8 a:·@0,-2.1 b:·@1,-2.7 k:·@2,-2.1 o:O@3.1,-2.7",
+    "s-c2 c2=n3 n3-c4 c4=c5 c5-s c2-a a-b b-k k=o", "c2");
+  add("cyclopropane", "C₃H₆", "a:·@0,-0.7 b:·@-0.7,0.5 c:·@0.7,0.5", "a-b b-c c-a");
+  add("propene", "C₃H₆", "a:·@0,0 b:·@1,-0.6 c:·@2,0", "a=b b-c");
+  return S;
+})();
+
+// Put the structures into the step animations that used only a compound's name.
+// A name that is part of a chain (a bonded sugar unit) becomes its short form instead.
+{
+  const NAME = { Glucose: "glucose", Fructose: "fructose", aniline: "aniline", phenol: "phenol", styrene: "styrene", naphthol: "naphthol", naphthyl: "naphthyl",
+    anhydride: "anhydride", saccharin: "saccharin", Saccharin: "saccharin", aspirin: "aspirin", paracetamol: "paracetamol", caprolactam: "caprolactam", camphor: "camphor",
+    "1-phenylcyclohexanol": "phenylcyclohexanol", terpineol: "terpineol", aspartame: "aspartame", Aspartame: "aspartame", alitame: "alitame", sucralose: "sucralose",
+    ranitidine: "ranitidine", Ranitidine: "ranitidine", thyroxine: "thyroxine" };
+  const SHORT = { Glucose: "Glc", Fructose: "Fru" };
+  const width = m => { const xs = Object.values(m.A).map(a => a[1]); return [Math.min(...xs), Math.max(...xs)]; };
+  for (const L of Object.values(LESSONS)) for (let i = 0; i < L.beats.length; i++) {
+    const beat = L.beats[i];
+    if (beat.m.A.later) { beat.m = STRUCT[beat.m.A.later[0]].m; continue; }
+    const found = Object.entries(beat.m.A).filter(([, a]) => NAME[a[0]]);
+    if (!found.length) continue;
+    const bonded = id => beat.m.B.some(([p, q]) => p === id || q === id);
+    if (beat.m.B.length) {                         // a drawn molecule or chain: shorten the labels
+      const A = {};
+      for (const [id, a] of Object.entries(beat.m.A)) A[id] = SHORT[a[0]] && bonded(id) ? [SHORT[a[0]], a[1], a[2]] : a;
+      beat.m = { A, B: beat.m.B };
+      continue;
+    }
+    if (found.filter(([, a]) => Object.keys(STRUCT[NAME[a[0]]].m.A).length > 12).length > 1) {
+      const at = L.beats.indexOf(beat);
+      const only = keep => ({ ...beat, m: { A: Object.fromEntries(Object.entries(beat.m.A).filter(([id, a]) => !NAME[a[0]] || id === keep)), B: [] }, a: undefined });
+      L.beats.splice(at, 1, ...found.map(([id]) => only(id)));
+      i--;                                         // look at the first of the new steps again
+      continue;
+    }
+    const A = {}, B = [];                          // separate pieces: place them side by side
+    let x = 0;
+    for (const [id, a] of Object.entries(beat.m.A)) {
+      const s = NAME[a[0]] && S_(NAME[a[0]]);
+      if (!s) { A[id] = [a[0], x + 0.4, 0]; x += 2; continue; }
+      const [lo, hi] = width(s.m), ys = Object.values(s.m.A).map(v => v[2]), mid = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const rename = k => k === s.rep ? id : `${id}_${k}`;          // arrows keep pointing at the old id
+      for (const [k, v] of Object.entries(s.m.A)) A[rename(k)] = [v[0], v[1] - lo + x, v[2] - mid];
+      for (const [p, q, order] of s.m.B) B.push([rename(p), rename(q), order]);
+      x += hi - lo + 2;
+    }
+    beat.m = { A, B };
+  }
+  function S_(name) { return STRUCT[name]; }
+}
+
+// NCERT exercises, restated in our own words, with a hint and a worked solution (steps separated by |).
+// NC(unit, [[question en, hi, hint en, hi, solution en, hi]...]) in NCERT's order.
+const NCERT = {};
+function NC(unit, list) {
+  const n = unit.split("-")[1];
+  NCERT[unit] = list.map(([q, qh, h, hh, a, ah], i) => ({ no: `${n}.${i + 1}`, q: tr(q, qh), hint: tr(h, hh), steps: tr(a, ah).split("|") }));
+}
+
+NC("11-8", [
+["Give the hybridisation of every carbon in CH₂=C=O, CH₃CH=CH₂, (CH₃)₂CO, CH₂=CHCN and C₆H₆.", "CH₂=C=O, CH₃CH=CH₂, (CH₃)₂CO, CH₂=CHCN aur C₆H₆ ke har carbon ka hybridisation batao.", "Count σ bonds plus lone pairs on each carbon: 4 is sp³, 3 sp², 2 sp.", "Har carbon par σ bond + lone pair gino: 4 sp³, 3 sp², 2 sp.",
+ "CH₂=C=O: CH₂ is sp², middle C is sp.|CH₃CH=CH₂: sp³, sp², sp².|(CH₃)₂CO: methyls sp³, C=O carbon sp².|CH₂=CHCN: sp², sp², and the nitrile carbon sp.|C₆H₆: all six sp².", "CH₂=C=O: CH₂ sp², beech ka C sp.|CH₃CH=CH₂: sp³, sp², sp².|(CH₃)₂CO: methyl sp³, C=O wala sp².|CH₂=CHCN: sp², sp², nitrile carbon sp.|C₆H₆: chheon sp²."],
+["Count the σ and π bonds in C₆H₆, C₆H₁₂ (cyclohexane), CH₂Cl₂, CH₂=C=CH₂, CH₃NO₂ and HCONHCH₃.", "C₆H₆, C₆H₁₂ (cyclohexane), CH₂Cl₂, CH₂=C=CH₂, CH₃NO₂ aur HCONHCH₃ mein σ aur π bond gino.", "Every single bond is one σ; a double bond is one σ and one π.", "Har single bond ek σ; double bond ek σ aur ek π.",
+ "C₆H₆: 12σ, 3π.|C₆H₁₂: 18σ, 0π.|CH₂Cl₂: 4σ, 0π.|CH₂=C=CH₂: 6σ, 2π.|CH₃NO₂: 6σ, 1π.|HCONHCH₃: 8σ, 1π.", "C₆H₆: 12σ, 3π.|C₆H₁₂: 18σ, 0π.|CH₂Cl₂: 4σ, 0π.|CH₂=C=CH₂: 6σ, 2π.|CH₃NO₂: 6σ, 1π.|HCONHCH₃: 8σ, 1π."],
+["Draw bond-line formulas of isopropyl alcohol, 2,3-dimethylbutanal and heptan-4-one.", "Isopropyl alcohol, 2,3-dimethylbutanal aur heptan-4-one ke bond-line formula banao.", "In a bond-line drawing each end and corner is a carbon; write only the other atoms.", "Bond-line mein har sira aur mod carbon hai; sirf doosre atom likho.",
+ "Isopropyl alcohol: a V shape of three carbons with OH on the middle one.|2,3-Dimethylbutanal: four-carbon zigzag starting at CHO, with a methyl on C2 and on C3.|Heptan-4-one: seven-carbon zigzag with =O on the middle carbon, C4.", "Isopropyl alcohol: teen carbon ka V, beech wale par OH.|2,3-Dimethylbutanal: CHO se shuru chaar carbon ka zigzag, C2 aur C3 par methyl.|Heptan-4-one: saat carbon ka zigzag, beech ke C4 par =O."],
+["Name these drawn compounds: (a) C₆H₅CH₂CH₂CH₃ (b) CH₃CH₂CH(CH₃)CH₂CN (c) (CH₃)₂CHCH₂CH₂CH(CH₃)CH₂CH₃ (d) CH₃CH₂C(Cl)(Br)CH₂CH₂CH₂CH₃ (e) ClCH₂CH₂CHO (f) Cl₂CHCH₂OH.", "In compounds ke naam do: (a) C₆H₅CH₂CH₂CH₃ (b) CH₃CH₂CH(CH₃)CH₂CN (c) (CH₃)₂CHCH₂CH₂CH(CH₃)CH₂CH₃ (d) CH₃CH₂C(Cl)(Br)CH₂CH₂CH₂CH₃ (e) ClCH₂CH₂CHO (f) Cl₂CHCH₂OH.", "Find the longest chain holding the main group, number it, then list substituents alphabetically.", "Main group wali sabse lambi chain lo, number do, phir substituent alphabet ke kram mein.",
+ "(a) propylbenzene.|(b) 3-methylpentanenitrile (the CN carbon is C1).|(c) 2,5-dimethylheptane.|(d) 3-bromo-3-chloroheptane.|(e) 3-chloropropanal.|(f) 2,2-dichloroethanol.", "(a) propylbenzene.|(b) 3-methylpentanenitrile (CN ka carbon C1).|(c) 2,5-dimethylheptane.|(d) 3-bromo-3-chloroheptane.|(e) 3-chloropropanal.|(f) 2,2-dichloroethanol."],
+["Pick the correct IUPAC name: (a) 2,2-dimethylpentane or 2-dimethylpentane (b) 2,4,7- or 2,5,7-trimethyloctane (c) 2-chloro-4-methylpentane or 4-chloro-2-methylpentane (d) but-3-yn-1-ol or but-4-ol-1-yne.", "Sahi IUPAC naam chuno: (a) 2,2-dimethylpentane ya 2-dimethylpentane (b) 2,4,7- ya 2,5,7-trimethyloctane (c) 2-chloro-4-methylpentane ya 4-chloro-2-methylpentane (d) but-3-yn-1-ol ya but-4-ol-1-yne.", "Every substituent needs its own number; compare locants at the first difference.", "Har substituent ko apna number chahiye; pehle fark par locant compare karo.",
+ "(a) 2,2-dimethylpentane: both methyls need a number.|(b) 2,4,7-: 4 is lower than 5 at the first difference.|(c) 2-chloro-4-methylpentane: same locants, so the alphabetically first (chloro) gets 2.|(d) but-3-yn-1-ol: OH is the principal group and gets 1.", "(a) 2,2-dimethylpentane: dono methyl ko number.|(b) 2,4,7-: pehle fark par 4, 5 se chhota.|(c) 2-chloro-4-methylpentane: locant barabar, to alphabet mein pehle wale (chloro) ko 2.|(d) but-3-yn-1-ol: OH main group, use 1."],
+["Write the first five members of the homologous series starting with (a) HCOOH (b) CH₃COCH₃ (c) HCH=CH₂.", "(a) HCOOH (b) CH₃COCH₃ (c) HCH=CH₂ se shuru hone wali homologous series ke pehle paanch member likho.", "Add one CH₂ each time.", "Har baar ek CH₂ jodo.",
+ "(a) HCOOH, CH₃COOH, C₂H₅COOH, C₃H₇COOH, C₄H₉COOH.|(b) CH₃COCH₃, CH₃COC₂H₅, CH₃COC₃H₇, CH₃COC₄H₉, CH₃COC₅H₁₁.|(c) CH₂=CH₂, CH₃CH=CH₂, C₂H₅CH=CH₂, C₃H₇CH=CH₂, C₄H₉CH=CH₂.", "(a) HCOOH, CH₃COOH, C₂H₅COOH, C₃H₇COOH, C₄H₉COOH.|(b) CH₃COCH₃, CH₃COC₂H₅, CH₃COC₃H₇, CH₃COC₄H₉, CH₃COC₅H₁₁.|(c) CH₂=CH₂, CH₃CH=CH₂, C₂H₅CH=CH₂, C₃H₇CH=CH₂, C₄H₉CH=CH₂."],
+["Give condensed formulas and functional groups of (a) 2,2,4-trimethylpentane (b) 2-hydroxypropane-1,2,3-tricarboxylic acid (c) hexanedial.", "(a) 2,2,4-trimethylpentane (b) 2-hydroxypropane-1,2,3-tricarboxylic acid (c) hexanedial ke condensed formula aur functional group do.", "Build the parent chain first, then attach groups at the numbers.", "Pehle parent chain, phir numbers par group.",
+ "(a) (CH₃)₃CCH₂CH(CH₃)₂: no functional group.|(b) HOOCCH₂C(OH)(COOH)CH₂COOH (citric acid): three –COOH and one alcoholic –OH.|(c) OHC(CH₂)₄CHO: two aldehyde groups.", "(a) (CH₃)₃CCH₂CH(CH₃)₂: koi functional group nahi.|(b) HOOCCH₂C(OH)(COOH)CH₂COOH (citric acid): teen –COOH aur ek alcoholic –OH.|(c) OHC(CH₂)₄CHO: do aldehyde group."],
+["Name the functional groups in: (a) 4-hydroxy-3-methoxybenzaldehyde (b) 2-(diethylamino)ethyl 4-aminobenzoate (c) (2-nitroethenyl)benzene.", "Functional group batao: (a) 4-hydroxy-3-methoxybenzaldehyde (b) 2-(diethylamino)ethyl 4-aminobenzoate (c) (2-nitroethenyl)benzene.", "Look at each branch on the ring separately.", "Ring ki har branch alag dekho.",
+ "(a) aldehyde, ether (methoxy) and phenolic –OH.|(b) aromatic primary amine, ester and tertiary amine.|(c) carbon–carbon double bond and nitro group.", "(a) aldehyde, ether (methoxy) aur phenolic –OH.|(b) aromatic 1° amine, ester aur 3° amine.|(c) C=C double bond aur nitro group."],
+["Which ion is more stable, O₂NCH₂CH₂O⁻ or CH₃CH₂O⁻, and why?", "O₂NCH₂CH₂O⁻ aur CH₃CH₂O⁻ mein kaun zyada stable hai, aur kyun?", "Does the other end of the ion push or pull electrons?", "Ion ka doosra sira electron deta hai ya kheenchta hai?",
+ "–NO₂ pulls electrons (−I) and spreads the negative charge.|–CH₃ pushes electrons (+I) and crowds the charge.|So O₂NCH₂CH₂O⁻ is more stable.", "–NO₂ electron kheenchta hai (−I) aur negative charge phaila deta hai.|–CH₃ electron deta hai (+I) aur charge badhata hai.|Isliye O₂NCH₂CH₂O⁻ zyada stable."],
+["Why do alkyl groups give electrons to a π system?", "Alkyl group π system ko electron kyun dete hain?", "Think of the C–H bonds next to the π system.", "π system ke bagal ke C–H bond socho.",
+ "A C–H σ bond next to the π system can overlap with the p orbital.|Its electrons spread into the π system: hyperconjugation.|So the alkyl group behaves as an electron donor (also by its +I effect).", "π system ke bagal ka C–H σ bond p orbital se overlap kar sakta hai.|Uske electron π system mein phailte hain: hyperconjugation.|Isliye alkyl group electron donor jaisa (+I bhi)."],
+["Draw resonance structures with curved arrows for (a) phenol (b) nitrobenzene (c) CH₃CH=CHCHO (d) benzaldehyde (e) benzyl cation (f) CH₃CH=CHCH₂⁺.", "Curved arrow ke saath resonance structure banao: (a) phenol (b) nitrobenzene (c) CH₃CH=CHCHO (d) benzaldehyde (e) benzyl cation (f) CH₃CH=CHCH₂⁺.", "Move a lone pair or π pair towards the electron-poor place, one pair at a time.", "Lone pair ya π pair ko electron-gareeb jagah ki taraf ek-ek karke khiskao.",
+ "(a) O lone pair moves into the ring: negative charge at both ortho and para carbons, positive on O.|(b) A ring π pair moves towards N=O: positive charge at ortho and para.|(c) CH₃CH=CH–CH=O ↔ CH₃CH⁺–CH=CH–O⁻.|(d) The C=O pulls ring electrons: positive charge at ortho and para, negative on O.|(e) The positive charge moves from CH₂ to both ortho carbons and para.|(f) CH₃CH=CH–CH₂⁺ ↔ CH₃CH⁺–CH=CH₂.", "(a) O ka lone pair ring mein: dono ortho aur para par negative, O par positive.|(b) Ring ka π pair N=O ki taraf: ortho aur para par positive.|(c) CH₃CH=CH–CH=O ↔ CH₃CH⁺–CH=CH–O⁻.|(d) C=O ring se electron kheenchta hai: ortho, para par positive, O par negative.|(e) Positive charge CH₂ se dono ortho aur para par.|(f) CH₃CH=CH–CH₂⁺ ↔ CH₃CH⁺–CH=CH₂."],
+["What are electrophiles and nucleophiles? Give examples.", "Electrophile aur nucleophile kya hote hain? Udaharan do.", "Which one wants an electron pair, and which one gives it?", "Kaun electron pair chahta hai aur kaun deta hai?",
+ "An electrophile is short of electrons and accepts a pair: H⁺, NO₂⁺, BF₃, carbocations.|A nucleophile has a pair to give: OH⁻, CN⁻, NH₃, H₂O.|The nucleophile attacks the electrophile.", "Electrophile ko electron ki kami hai, pair leta hai: H⁺, NO₂⁺, BF₃, carbocation.|Nucleophile ke paas dene ko pair hai: OH⁻, CN⁻, NH₃, H₂O.|Nucleophile electrophile par hamla karta hai."],
+["Say whether the highlighted reagent is a nucleophile or electrophile: (a) OH⁻ with CH₃COOH (b) CN⁻ with CH₃COCH₃ (c) CH₃CO⁺ with benzene.", "Highlight kiya reagent nucleophile hai ya electrophile: (a) CH₃COOH ke saath OH⁻ (b) CH₃COCH₃ ke saath CN⁻ (c) benzene ke saath CH₃CO⁺.", "Look at the charge and whether a lone pair is available.", "Charge aur lone pair dekho.",
+ "(a) OH⁻ gives a pair to H: nucleophile.|(b) CN⁻ gives a pair to carbonyl carbon: nucleophile.|(c) CH₃CO⁺ accepts a pair from benzene: electrophile.", "(a) OH⁻ H ko pair deta hai: nucleophile.|(b) CN⁻ carbonyl carbon ko pair deta hai: nucleophile.|(c) CH₃CO⁺ benzene se pair leta hai: electrophile."],
+["Classify: (a) CH₃CH₂Br + HS⁻ → CH₃CH₂SH (b) (CH₃)₂C=CH₂ + HCl → (CH₃)₃CCl (c) CH₃CH₂Br + OH⁻ → CH₂=CH₂ (d) (CH₃)₃CCH₂OH + HBr → (CH₃)₂CBrCH₂CH₃.", "Reaction ka prakar batao: (a) CH₃CH₂Br + HS⁻ → CH₃CH₂SH (b) (CH₃)₂C=CH₂ + HCl → (CH₃)₃CCl (c) CH₃CH₂Br + OH⁻ → CH₂=CH₂ (d) (CH₃)₃CCH₂OH + HBr → (CH₃)₂CBrCH₂CH₃.", "Compare what joined, what left and whether the carbon skeleton changed.", "Dekho kya juda, kya nikla, aur carbon dhancha badla ya nahi.",
+ "(a) Nucleophilic substitution.|(b) Electrophilic addition.|(c) Elimination (β-elimination).|(d) Substitution with rearrangement of the carbon skeleton (a methyl shift).|NCERT prints the product of (d) as (CH₃)₂CBrCH₂CH₂CH₃; that has one carbon more than the starting alcohol, so it is a misprint.", "(a) Nucleophilic substitution.|(b) Electrophilic addition.|(c) Elimination (β-elimination).|(d) Substitution ke saath carbon dhanche ka rearrangement (methyl shift).|NCERT (d) ka product (CH₃)₂CBrCH₂CH₂CH₃ chhapta hai; usme alcohol se ek carbon zyada hai, yaani misprint."],
+["How are these pairs related: (a) pentan-3-one and pentan-2-one (b) trans and cis CHD=CHD (c) the two drawings of protonated methanoic acid, H–C(=OH⁺)OH and H–C⁺(OH)OH?", "In jodiyon ka rishta: (a) pentan-3-one aur pentan-2-one (b) trans aur cis CHD=CHD (c) protonated methanoic acid ki do drawing, H–C(=OH⁺)OH aur H–C⁺(OH)OH?", "Do atoms move, or only electrons?", "Atom hilte hain ya sirf electron?",
+ "(a) Structural (position) isomers.|(b) Geometrical isomers.|(c) Resonance contributors: only electrons are placed differently.", "(a) Structural (position) isomer.|(b) Geometrical isomer.|(c) Resonance contributor: sirf electron ki jagah alag."],
+["Show electron flow, say homolysis or heterolysis, and name the intermediate: (a) CH₃O–OCH₃ → 2CH₃O• (b) propanone + OH⁻ → enolate + H₂O (c) (CH₃)₃CBr → (CH₃)₃C⁺ + Br⁻ (d) benzene + E⁺ → arenium ion.", "Electron ka raasta dikhao, homolysis ya heterolysis, aur intermediate batao: (a) CH₃O–OCH₃ → 2CH₃O• (b) propanone + OH⁻ → enolate + H₂O (c) (CH₃)₃CBr → (CH₃)₃C⁺ + Br⁻ (d) benzene + E⁺ → arenium ion.", "One electron each side means homolysis; both to one side means heterolysis.", "Dono taraf ek-ek electron: homolysis; dono ek taraf: heterolysis.",
+ "(a) Homolysis: two half arrows from the O–O bond; free radicals.|(b) Heterolysis of C–H: the pair stays on carbon; carbanion.|(c) Heterolysis of C–Br: the pair goes to Br; carbocation.|(d) Heterolysis of a ring π bond: the pair forms the C–E bond; carbocation.", "(a) Homolysis: O–O bond se do aadhe teer; free radical.|(b) C–H ka heterolysis: pair carbon par; carbanion.|(c) C–Br ka heterolysis: pair Br par; carbocation.|(d) Ring π bond ka heterolysis: pair se C–E bond; carbocation."],
+["Explain inductive and electromeric effects. Which explains (a) Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH (b) CH₃CH₂COOH > (CH₃)₂CHCOOH > (CH₃)₃CCOOH?", "Inductive aur electromeric effect samjhao. (a) Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH (b) CH₃CH₂COOH > (CH₃)₂CHCOOH > (CH₃)₃CCOOH kisse samajh aata hai?", "One is permanent and works through σ bonds; the other appears only when a reagent comes.", "Ek hamesha rehta hai aur σ bond se chalta hai; doosra sirf reagent aane par.",
+ "Inductive effect: permanent shift of σ electrons towards the more electronegative atom, fading with distance.|Electromeric effect: complete, temporary shift of a π pair when a reagent approaches.|(a) is the −I effect: more Cl, more stable anion.|(b) is the +I effect: more alkyl groups push electrons and weaken the acid.", "Inductive effect: σ electron ka sthayi khisakna zyada electronegative atom ki taraf, doori se ghat-ta hai.|Electromeric effect: reagent aane par π pair ka poora, thodi der ka khisakna.|(a) −I effect: zyada Cl, zyada stable anion.|(b) +I effect: zyada alkyl group electron dhakel kar acid kamzor karte hain."],
+["State the principle of crystallisation, distillation and chromatography with an example each.", "Crystallisation, distillation aur chromatography ka siddhant, ek-ek udaharan ke saath.", "Which property differs in each method?", "Har tareeke mein kaunsa gun alag hai?",
+ "Crystallisation: different solubility in a solvent, e.g. purifying benzoic acid from hot water.|Distillation: different boiling points, e.g. chloroform (334 K) from aniline (457 K).|Chromatography: different adsorption or partition, e.g. separating ink colours on paper.", "Crystallisation: solvent mein ghulne ka fark, jaise garam paani se benzoic acid saaf karna.|Distillation: boiling point ka fark, jaise chloroform (334 K) ko aniline (457 K) se.|Chromatography: adsorption ya partition ka fark, jaise paper par syahi ke rang."],
+["How would you separate two compounds that differ in solubility in a solvent S?", "Solvent S mein alag ghulansheelta wale do compound kaise alag karoge?", "Think of crystallising more than once.", "Ek se zyada baar crystallise karna socho.",
+ "Fractional crystallisation: dissolve the mixture in hot S.|On cooling, the less soluble compound crystallises first; filter it off.|Concentrate and cool again to get the more soluble one.", "Fractional crystallisation: mixture ko garam S mein ghulao.|Thanda karne par kam ghulne wala pehle crystal banta hai; chhaan lo.|Gaadha karke phir thanda karo, zyada ghulne wala milega."],
+["How do simple distillation, distillation under reduced pressure and steam distillation differ?", "Simple distillation, reduced pressure distillation aur steam distillation mein fark?", "At what temperature does each liquid boil, and why?", "Har ek mein liquid kis temperature par ubalta hai, aur kyun?",
+ "Simple: for liquids with well separated boiling points that are stable.|Reduced pressure: lowering the pressure lowers the boiling point, for liquids that decompose, e.g. glycerol.|Steam: for water-insoluble, steam-volatile compounds; they distil below 373 K, e.g. aniline.", "Simple: door-door boiling point wale stable liquid.|Reduced pressure: pressure ghatane se boiling point ghat-ta hai, jo toot jate hain unke liye, jaise glycerol.|Steam: paani mein na ghulne wale, bhaap se udne wale; 373 K se neeche distil, jaise aniline."],
+["Explain the chemistry of Lassaigne's test.", "Lassaigne test ki chemistry samjhao.", "Sodium first turns covalent elements into ions.", "Sodium pehle covalent element ko ion banata hai.",
+ "Fuse with sodium: N, S and halogen become NaCN, Na₂S and NaX.|N: FeSO₄ then Fe³⁺ gives Prussian blue Fe₄[Fe(CN)₆]₃.|S: lead acetate gives black PbS, or nitroprusside gives violet.|X: after boiling with HNO₃, AgNO₃ gives a halide precipitate.", "Sodium ke saath fuse: N, S, halogen se NaCN, Na₂S, NaX.|N: FeSO₄ phir Fe³⁺ se Prussian blue Fe₄[Fe(CN)₆]₃.|S: lead acetate se kaala PbS, ya nitroprusside se violet.|X: HNO₃ ke saath ubaal kar AgNO₃ se halide precipitate."],
+["How do the Dumas and Kjeldahl methods for nitrogen differ in principle?", "Nitrogen ke Dumas aur Kjeldahl method ka siddhant kaise alag hai?", "In what form is the nitrogen measured?", "Nitrogen kis roop mein naapi jati hai?",
+ "Dumas: heat with CuO in CO₂; nitrogen comes out as N₂ gas and its volume is measured.|Kjeldahl: digest with conc. H₂SO₄ to ammonium sulphate; NaOH frees NH₃, which is absorbed in acid and found by titration.|Kjeldahl fails for nitro, azo and ring nitrogen compounds.", "Dumas: CO₂ mein CuO ke saath garam; nitrogen N₂ gas ban kar nikalti hai, volume naapte hain.|Kjeldahl: conc. H₂SO₄ se ammonium sulphate; NaOH se NH₃, acid mein sokh kar titration.|Nitro, azo aur ring nitrogen par Kjeldahl fail."],
+["State the principle of estimating halogens, sulphur and phosphorus.", "Halogen, sulphur aur phosphorus naapne ka siddhant.", "Oxidise the compound, then weigh a precipitate.", "Compound ko oxidise karo, phir precipitate tolo.",
+ "Halogen (Carius): heat with fuming HNO₃ and AgNO₃; weigh AgX.|Sulphur: oxidise to H₂SO₄; precipitate and weigh BaSO₄.|Phosphorus: oxidise to phosphoric acid; weigh as ammonium phosphomolybdate or Mg₂P₂O₇.", "Halogen (Carius): fuming HNO₃ aur AgNO₃ ke saath garam; AgX tolo.|Sulphur: H₂SO₄ mein oxidise; BaSO₄ tolo.|Phosphorus: phosphoric acid mein oxidise; ammonium phosphomolybdate ya Mg₂P₂O₇ tolo."],
+["Explain the principle of paper chromatography.", "Paper chromatography ka siddhant samjhao.", "The paper holds water.", "Paper mein paani hota hai.",
+ "It is partition chromatography: water held in the paper is the stationary phase.|The solvent rising up the paper is the mobile phase.|Each compound divides differently between them, so spots move different distances (different Rf).", "Yeh partition chromatography hai: paper mein fasa paani stationary phase.|Upar chadhta solvent mobile phase.|Har compound dono mein alag baant-ta hai, isliye spot alag doori chalte hain (alag Rf)."],
+["Why is nitric acid added to the sodium extract before silver nitrate in the halogen test?", "Halogen test mein AgNO₃ se pehle sodium extract mein HNO₃ kyun?", "What else in the extract could give a precipitate with silver?", "Extract mein aur kya silver se precipitate dega?",
+ "The extract may hold NaCN and Na₂S.|They would give AgCN and Ag₂S and confuse the test.|Boiling with HNO₃ removes them as HCN and H₂S.", "Extract mein NaCN aur Na₂S ho sakte hain.|Woh AgCN aur Ag₂S dekar test bigadenge.|HNO₃ ke saath ubaalne se HCN aur H₂S ban kar nikal jate hain."],
+["Why is an organic compound fused with sodium before testing for N, S and halogens?", "N, S, halogen test se pehle compound ko sodium ke saath fuse kyun karte hain?", "Do covalent atoms react like ions?", "Kya covalent atom ion jaise react karte hain?",
+ "In the compound these elements are covalently bound and do not give ionic tests.|Fusion with sodium converts them into water-soluble ions: CN⁻, S²⁻, X⁻.", "Compound mein yeh covalent bandhe hain, ionic test nahi dete.|Sodium fusion se paani mein ghulne wale ion bante hain: CN⁻, S²⁻, X⁻."],
+["Which technique separates calcium sulphate from camphor?", "Calcium sulphate aur camphor ko kaise alag karoge?", "One of them goes from solid to vapour directly.", "Ek seedha solid se vapour banta hai.",
+ "Sublimation: camphor sublimes and collects on a cold surface; calcium sulphate stays.", "Sublimation: camphor ud kar thandi satah par jamta hai; calcium sulphate reh jata hai."],
+["Why does a liquid distil below its boiling point in steam distillation?", "Steam distillation mein liquid apne boiling point se neeche kyun distil hota hai?", "Add up the two vapour pressures.", "Dono vapour pressure jodo.",
+ "The liquid and water do not mix, so each gives its own vapour pressure.|Boiling starts when p(water) + p(liquid) = atmospheric pressure.|So each needs less than 1 atm, and the mixture boils below 373 K.", "Liquid aur paani milte nahi, har ek apna vapour pressure deta hai.|Jab p(paani) + p(liquid) = atmospheric pressure, ubalna shuru.|Isliye mixture 373 K se neeche ubalta hai."],
+["Will CCl₄ give a white precipitate with AgNO₃ on heating? Why?", "Kya CCl₄ garam karne par AgNO₃ se safed precipitate dega? Kyun?", "Is there any chloride ion?", "Kya koi chloride ion hai?",
+ "No. CCl₄ is covalent and does not release Cl⁻, so no AgCl forms.", "Nahi. CCl₄ covalent hai, Cl⁻ nahi chhodta, isliye AgCl nahi banta."],
+["Why is KOH solution used to absorb CO₂ in carbon estimation?", "Carbon estimation mein CO₂ sokhne ke liye KOH kyun?", "CO₂ is an acidic oxide.", "CO₂ acidic oxide hai.",
+ "CO₂ is acidic and KOH is a strong base: 2KOH + CO₂ → K₂CO₃ + H₂O.|The gain in mass of the KOH bulb gives the mass of CO₂.", "CO₂ acidic, KOH strong base: 2KOH + CO₂ → K₂CO₃ + H₂O.|KOH bulb ka badha mass = CO₂ ka mass."],
+["Why is acetic acid, not sulphuric acid, used to acidify the extract for the lead acetate test of sulphur?", "Lead acetate se sulphur test mein acidify karne ke liye H₂SO₄ nahi, acetic acid kyun?", "What does lead do with sulphate?", "Lead sulphate ke saath kya karta hai?",
+ "H₂SO₄ would give white PbSO₄ with lead acetate.|That would hide or imitate the result. Acetic acid does not.", "H₂SO₄ lead acetate se safed PbSO₄ deta.|Isse natija chhup jata. Acetic acid aisa nahi karta."],
+["A compound has 69% C, 4.8% H and the rest oxygen. What masses of CO₂ and water form when 0.20 g burns completely?", "Compound mein 69% C, 4.8% H, baaki oxygen. 0.20 g jalne par CO₂ aur paani kitna?", "12 g C gives 44 g CO₂; 2 g H gives 18 g water.", "12 g C se 44 g CO₂; 2 g H se 18 g paani.",
+ "C = 0.20 × 0.69 = 0.138 g.|CO₂ = 0.138 × 44/12 = 0.506 g.|H = 0.20 × 0.048 = 0.0096 g.|H₂O = 0.0096 × 18/2 = 0.0864 g.", "C = 0.20 × 0.69 = 0.138 g.|CO₂ = 0.138 × 44/12 = 0.506 g.|H = 0.20 × 0.048 = 0.0096 g.|H₂O = 0.0096 × 18/2 = 0.0864 g."],
+["Kjeldahl: NH₃ from 0.50 g of compound went into 50 mL of 0.5 M H₂SO₄; the leftover acid needed 60 mL of 0.5 M NaOH. Find %N.", "Kjeldahl: 0.50 g compound ka NH₃, 50 mL 0.5 M H₂SO₄ mein gaya; bacha acid 60 mL 0.5 M NaOH se neutral. %N nikalo.", "H₂SO₄ gives two H⁺ per molecule.", "H₂SO₄ ek molecule se do H⁺ deta hai.",
+ "H⁺ taken = 2 × 50 × 0.5 = 50 mmol.|H⁺ left (used by NaOH) = 60 × 0.5 = 30 mmol.|NH₃ = 50 − 30 = 20 mmol.|N = 20 × 14 = 280 mg, so %N = 280/500 × 100 = 56%.", "Liya H⁺ = 2 × 50 × 0.5 = 50 mmol.|Bacha H⁺ = 60 × 0.5 = 30 mmol.|NH₃ = 50 − 30 = 20 mmol.|N = 20 × 14 = 280 mg, %N = 280/500 × 100 = 56%."],
+["0.3780 g of a chloro compound gave 0.5740 g AgCl (Carius). Find %Cl.", "0.3780 g chloro compound se 0.5740 g AgCl (Carius). %Cl nikalo.", "143.5 g AgCl has 35.5 g Cl.", "143.5 g AgCl mein 35.5 g Cl.",
+ "Cl = 0.5740 × 35.5/143.5 = 0.142 g.|%Cl = 0.142/0.3780 × 100 = 37.57%.", "Cl = 0.5740 × 35.5/143.5 = 0.142 g.|%Cl = 0.142/0.3780 × 100 = 37.57%."],
+["0.468 g of a sulphur compound gave 0.668 g BaSO₄. Find %S.", "0.468 g sulphur compound se 0.668 g BaSO₄. %S nikalo.", "233 g BaSO₄ has 32 g S.", "233 g BaSO₄ mein 32 g S.",
+ "S = 0.668 × 32/233 = 0.0917 g.|%S = 0.0917/0.468 × 100 = 19.6%.", "S = 0.668 × 32/233 = 0.0917 g.|%S = 0.0917/0.468 × 100 = 19.6%."],
+["In CH₂=CH–CH₂–CH₂–C≡CH, which hybrid orbitals make the C2–C3 bond? (a) sp–sp² (b) sp–sp³ (c) sp²–sp³ (d) sp³–sp³", "CH₂=CH–CH₂–CH₂–C≡CH mein C2–C3 bond kaunse orbital se? (a) sp–sp² (b) sp–sp³ (c) sp²–sp³ (d) sp³–sp³", "Number from the double bond end.", "Double bond wale sire se number do.",
+ "With equal locants the double bond gets 1, so C2 is =CH– (sp²).|C3 is CH₂ (sp³).|Answer (c) sp²–sp³.", "Locant barabar hone par double bond ko 1, to C2 =CH– (sp²).|C3 CH₂ (sp³).|Jawab (c) sp²–sp³."],
+["The Prussian blue colour in Lassaigne's test for nitrogen is due to (a) Na₄[Fe(CN)₆] (b) Fe₄[Fe(CN)₆]₃ (c) Fe₂[Fe(CN)₆] (d) Fe₃[Fe(CN)₆]₄", "Lassaigne nitrogen test ka Prussian blue rang kiska hai? (a) Na₄[Fe(CN)₆] (b) Fe₄[Fe(CN)₆]₃ (c) Fe₂[Fe(CN)₆] (d) Fe₃[Fe(CN)₆]₄", "Fe³⁺ meets hexacyanoferrate(II).", "Fe³⁺ aur hexacyanoferrate(II) milte hain.",
+ "Answer (b): ferric ferrocyanide, Fe₄[Fe(CN)₆]₃.", "Jawab (b): ferric ferrocyanide, Fe₄[Fe(CN)₆]₃."],
+["Which carbocation is most stable? (a) (CH₃)₃CCH₂⁺ (b) (CH₃)₃C⁺ (c) CH₃CH₂CH₂⁺ (d) CH₃CH⁺CH₂CH₃", "Sabse stable carbocation? (a) (CH₃)₃CCH₂⁺ (b) (CH₃)₃C⁺ (c) CH₃CH₂CH₂⁺ (d) CH₃CH⁺CH₂CH₃", "Find the degree of each charged carbon.", "Har charged carbon ka degree dekho.",
+ "Answer (b): tertiary, with nine hyperconjugating C–H bonds.", "Jawab (b): 3°, nau hyperconjugation wale C–H."],
+["The best modern technique to isolate, purify and separate organic compounds is (a) crystallisation (b) distillation (c) sublimation (d) chromatography", "Organic compound alag aur saaf karne ka sabse achha naya tareeka? (a) crystallisation (b) distillation (c) sublimation (d) chromatography", "It works even on tiny amounts and close properties.", "Thodi matra aur milte-julte gun par bhi chalta hai.",
+ "Answer (d): chromatography.", "Jawab (d): chromatography."],
+["CH₃CH₂I + KOH(aq) → CH₃CH₂OH + KI is (a) electrophilic substitution (b) nucleophilic substitution (c) elimination (d) addition", "CH₃CH₂I + KOH(aq) → CH₃CH₂OH + KI hai (a) electrophilic substitution (b) nucleophilic substitution (c) elimination (d) addition", "Who attacks, and what leaves?", "Hamla kaun karta hai, aur kya nikalta hai?",
+ "Answer (b): OH⁻ replaces I⁻.", "Jawab (b): OH⁻, I⁻ ki jagah leta hai."]
+]);
+
+// NCERT Class 11, Unit 9 (Hydrocarbons). Format: ncert-11-8.js.
+NC("11-9", [
+["How does ethane form during the chlorination of methane?", "Methane ke chlorination mein ethane kaise banta hai?", "Think of the chain-ending step.", "Chain khatam karne wala step socho.",
+ "Chlorination is a free radical chain and makes CH₃• radicals.|In a termination step two CH₃• radicals join: CH₃• + •CH₃ → C₂H₆.", "Chlorination free radical chain hai, CH₃• radical bante hain.|Termination mein do CH₃• jud-te hain: CH₃• + •CH₃ → C₂H₆."],
+["Name: (a) CH₃CH=C(CH₃)₂ (b) CH₂=CH–C≡C–CH₃ (c) CH₂=CH–CH=CH₂ (d) C₆H₅CH₂CH₂CH=CH₂ (e) a benzene ring with neighbouring –CH₃ and –OH (f) CH₃(CH₂)₄CH[CH₂CH(CH₃)₂](CH₂)₃CH₃ (g) CH₃CH=CHCH₂CH=CHCH(C₂H₅)CH₂CH=CH₂.", "Naam do: (a) CH₃CH=C(CH₃)₂ (b) CH₂=CH–C≡C–CH₃ (c) CH₂=CH–CH=CH₂ (d) C₆H₅CH₂CH₂CH=CH₂ (e) benzene ring par padosi –CH₃ aur –OH (f) CH₃(CH₂)₄CH[CH₂CH(CH₃)₂](CH₂)₃CH₃ (g) CH₃CH=CHCH₂CH=CHCH(C₂H₅)CH₂CH=CH₂.", "Give the multiple bonds the lowest set of numbers.", "Multiple bonds ko sabse chhote number do.",
+ "(a) 2-methylbut-2-ene.|(b) pent-1-en-3-yne.|(c) buta-1,3-diene.|(d) 4-phenylbut-1-ene.|(e) 2-methylphenol.|(f) 5-(2-methylpropyl)decane.|(g) 4-ethyldeca-1,5,8-triene.", "(a) 2-methylbut-2-ene.|(b) pent-1-en-3-yne.|(c) buta-1,3-diene.|(d) 4-phenylbut-1-ene.|(e) 2-methylphenol.|(f) 5-(2-methylpropyl)decane.|(g) 4-ethyldeca-1,5,8-triene."],
+["Write all isomers with structures and names: (a) C₄H₈ with one double bond (b) C₅H₈ with one triple bond.", "Saare isomer likho: (a) ek double bond wala C₄H₈ (b) ek triple bond wala C₅H₈.", "Change the position of the multiple bond, then the branching.", "Pehle multiple bond ki jagah badlo, phir branching.",
+ "(a) but-1-ene CH₂=CHCH₂CH₃; but-2-ene CH₃CH=CHCH₃ (cis and trans); 2-methylpropene CH₂=C(CH₃)₂.|(b) pent-1-yne HC≡CCH₂CH₂CH₃; pent-2-yne CH₃C≡CCH₂CH₃; 3-methylbut-1-yne HC≡CCH(CH₃)₂.", "(a) but-1-ene CH₂=CHCH₂CH₃; but-2-ene CH₃CH=CHCH₃ (cis, trans); 2-methylpropene CH₂=C(CH₃)₂.|(b) pent-1-yne HC≡CCH₂CH₂CH₃; pent-2-yne CH₃C≡CCH₂CH₃; 3-methylbut-1-yne HC≡CCH(CH₃)₂."],
+["Name the ozonolysis products of (i) pent-2-ene (ii) 3,4-dimethylhept-3-ene (iii) 2-ethylbut-1-ene (iv) 1-phenylbut-1-ene.", "Ozonolysis ke product batao: (i) pent-2-ene (ii) 3,4-dimethylhept-3-ene (iii) 2-ethylbut-1-ene (iv) 1-phenylbut-1-ene.", "Cut the C=C and put =O on both carbons.", "C=C kaato aur dono carbon par =O lagao.",
+ "(i) ethanal + propanal.|(ii) butan-2-one + pentan-2-one.|(iii) pentan-3-one + methanal.|(iv) benzaldehyde + propanal.", "(i) ethanal + propanal.|(ii) butan-2-one + pentan-2-one.|(iii) pentan-3-one + methanal.|(iv) benzaldehyde + propanal."],
+["Alkene A gives ethanal and pentan-3-one on ozonolysis. Find A.", "Alkene A ozonolysis par ethanal aur pentan-3-one deta hai. A batao.", "Remove both oxygens and join the carbons.", "Dono oxygen hatao aur carbon jodo.",
+ "Join CH₃CH= with =C(C₂H₅)₂.|A is CH₃CH=C(C₂H₅)₂, 3-ethylpent-2-ene.", "CH₃CH= ko =C(C₂H₅)₂ se jodo.|A = CH₃CH=C(C₂H₅)₂, 3-ethylpent-2-ene."],
+["Alkene A has three C–C and eight C–H σ bonds and one π bond. Ozonolysis gives two moles of an aldehyde of molar mass 44. Name A.", "Alkene A mein teen C–C aur aath C–H σ bond aur ek π bond hai. Ozonolysis se 44 molar mass wale aldehyde ke do mole. A ka naam?", "Which aldehyde weighs 44?", "44 molar mass wala aldehyde kaunsa?",
+ "Eight C–H and three C–C bonds mean C₄H₈.|The aldehyde of mass 44 is ethanal, and two moles of it come from one A.|A is CH₃CH=CHCH₃, but-2-ene.", "8 C–H aur 3 C–C matlab C₄H₈.|44 wala aldehyde ethanal, aur ek A se do.|A = CH₃CH=CHCH₃, but-2-ene."],
+["Which alkene gives propanal and pentan-3-one on ozonolysis?", "Kaunsa alkene ozonolysis par propanal aur pentan-3-one deta hai?", "Join the two carbonyl carbons by a double bond.", "Dono carbonyl carbon ko double bond se jodo.",
+ "CH₃CH₂CH= joined to =C(C₂H₅)₂.|CH₃CH₂CH=C(C₂H₅)₂, 3-ethylhex-3-ene.", "CH₃CH₂CH= ko =C(C₂H₅)₂ se.|CH₃CH₂CH=C(C₂H₅)₂, 3-ethylhex-3-ene."],
+["Write combustion equations for butane, pentene, hexyne and toluene.", "Butane, pentene, hexyne aur toluene ki combustion equation likho.", "Balance C, then H, then O.", "Pehle C, phir H, phir O balance karo.",
+ "2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O.|2C₅H₁₀ + 15O₂ → 10CO₂ + 10H₂O.|2C₆H₁₀ + 17O₂ → 12CO₂ + 10H₂O.|C₇H₈ + 9O₂ → 7CO₂ + 4H₂O.", "2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O.|2C₅H₁₀ + 15O₂ → 10CO₂ + 10H₂O.|2C₆H₁₀ + 17O₂ → 12CO₂ + 10H₂O.|C₇H₈ + 9O₂ → 7CO₂ + 4H₂O."],
+["Draw cis and trans hex-2-ene. Which boils higher and why?", "cis aur trans hex-2-ene banao. Kiska boiling point zyada aur kyun?", "Which one is more polar?", "Kaun zyada polar hai?",
+ "cis: CH₃ and C₃H₇ on the same side of C=C; trans: on opposite sides.|The bond dipoles add in the cis isomer, so it is more polar.|cis-Hex-2-ene boils higher.", "cis: CH₃ aur C₃H₇ ek taraf; trans: ulti taraf.|cis mein bond dipole jud-te hain, zyada polar.|cis-Hex-2-ene ka boiling point zyada."],
+["Why is benzene so stable although it has three double bonds?", "Teen double bond hone par bhi benzene itna stable kyun?", "Are the π electrons fixed between two atoms?", "Kya π electron do atom ke beech bandhe hain?",
+ "The six π electrons are spread over all six carbons (resonance).|It is aromatic: a planar ring with 4n + 2 π electrons.|This lowers its energy by about 150 kJ/mol.", "Chhe π electron chheon carbon par phaile hain (resonance).|Aromatic: planar ring, 4n + 2 π electron.|Energy lagbhag 150 kJ/mol kam."],
+["What conditions make a system aromatic?", "Kisi system ke aromatic hone ki sharten?", "Hückel's rule is only one of them.", "Hückel rule sirf ek shart hai.",
+ "It is cyclic and planar.|Every ring atom has a p orbital (complete delocalisation).|It has 4n + 2 π electrons.", "Cyclic aur planar.|Ring ke har atom par p orbital (poora delocalisation).|4n + 2 π electron."],
+["Why are these not aromatic: (i) 3-methylidenecyclohexa-1,4-diene (two ring double bonds and a =CH₂ outside the ring) (ii) cyclopentadiene (iii) cyclooctatetraene?", "Yeh aromatic kyun nahi: (i) 3-methylidenecyclohexa-1,4-diene (ring mein do double bond aur bahar =CH₂) (ii) cyclopentadiene (iii) cyclooctatetraene?", "Test each rule in turn.", "Har shart ek-ek karke jaancho.",
+ "(i) One ring carbon is sp³, so the π system does not go round the ring.|(ii) It has an sp³ CH₂ and only 4 π electrons.|(iii) It has 8 π electrons (not 4n + 2) and is tub shaped, not planar.", "(i) Ek ring carbon sp³ hai, π system poori ring mein nahi ghoomta.|(ii) sp³ CH₂ hai aur sirf 4 π electron.|(iii) 8 π electron (4n + 2 nahi) aur tub jaisa, planar nahi."],
+["Convert benzene into (i) p-nitrobromobenzene (ii) m-nitrochlorobenzene (iii) p-nitrotoluene (iv) acetophenone.", "Benzene se banao: (i) p-nitrobromobenzene (ii) m-nitrochlorobenzene (iii) p-nitrotoluene (iv) acetophenone.", "Which group should go in first, so that it directs the second correctly?", "Pehle kaunsa group lagayein taaki doosra sahi jagah jaye?",
+ "(i) Br₂/FeBr₃, then HNO₃/H₂SO₄ (para separated).|(ii) HNO₃/H₂SO₄ first (meta director), then Cl₂/FeCl₃.|(iii) CH₃Cl/AlCl₃, then HNO₃/H₂SO₄.|(iv) CH₃COCl/anhydrous AlCl₃.", "(i) Br₂/FeBr₃, phir HNO₃/H₂SO₄ (para alag karo).|(ii) Pehle HNO₃/H₂SO₄ (meta director), phir Cl₂/FeCl₃.|(iii) CH₃Cl/AlCl₃, phir HNO₃/H₂SO₄.|(iv) CH₃COCl/anhydrous AlCl₃."],
+["In CH₃CH₂C(CH₃)₂CH₂CH(CH₃)₂, pick the 1°, 2° and 3° carbons and count their hydrogens.", "CH₃CH₂C(CH₃)₂CH₂CH(CH₃)₂ mein 1°, 2°, 3° carbon aur unke H gino.", "Count how many carbons each carbon touches.", "Har carbon kitne carbon se juda hai, gino.",
+ "1°: five CH₃ groups, 15 H.|2°: two CH₂ groups, 4 H.|3°: one CH, 1 H.|The remaining carbon is quaternary with no H.", "1°: paanch CH₃, 15 H.|2°: do CH₂, 4 H.|3°: ek CH, 1 H.|Bacha carbon quaternary, H nahi."],
+["How does branching affect the boiling point of an alkane?", "Alkane ki branching boiling point par kya asar karti hai?", "Think about the surface area.", "Surface area socho.",
+ "Branching makes the molecule compact and lowers its surface area.|The van der Waals forces weaken, so the boiling point falls.", "Branching molecule ko gathila karti hai, surface area ghat-ta hai.|van der Waals force kamzor, boiling point kam."],
+["HBr adds to propene to give 2-bromopropane, but with benzoyl peroxide it gives 1-bromopropane. Explain with mechanisms.", "Propene mein HBr se 2-bromopropane, par benzoyl peroxide ke saath 1-bromopropane. Mechanism se samjhao.", "One path is ionic, the other radical.", "Ek raasta ionic, doosra radical.",
+ "Ionic: H⁺ adds first, giving the more stable 2° cation CH₃CH⁺CH₃; Br⁻ joins: 2-bromopropane.|With peroxide: peroxide gives radicals, which make Br• from HBr.|Br• adds to the end carbon, giving the more stable 2° radical CH₃CH•CH₂Br.|It takes H from HBr: 1-bromopropane, and Br• carries on the chain.", "Ionic: pehle H⁺ judta hai, zyada stable 2° cation CH₃CH⁺CH₃; Br⁻ judne se 2-bromopropane.|Peroxide ke saath: radical bante hain jo HBr se Br• banate hain.|Br• sire par judta hai, stable 2° radical CH₃CH•CH₂Br.|Woh HBr se H leta hai: 1-bromopropane, Br• chain chalata hai."],
+["What does ozonolysis of o-xylene give, and how does it support Kekulé's structure?", "o-Xylene ka ozonolysis kya deta hai, aur Kekulé structure ko kaise support karta hai?", "Draw both Kekulé forms and cut each.", "Dono Kekulé form banao aur kaato.",
+ "One form puts the methyl carbons on the same double bond, the other on two different ones.|Together the products are glyoxal, methylglyoxal and dimethylglyoxal.|All three appear, as if both Kekulé forms exist (resonance).", "Ek form mein dono methyl wale carbon ek hi double bond par, doosre mein alag.|Product: glyoxal, methylglyoxal aur dimethylglyoxal.|Teeno milte hain, jaise dono Kekulé form hon (resonance)."],
+["Arrange benzene, n-hexane and ethyne by decreasing acidity, with the reason.", "Benzene, n-hexane aur ethyne ko ghatti acidity mein, wajah ke saath.", "Which hybrid carbon holds the lone pair?", "Lone pair kis hybrid carbon par rehta hai?",
+ "Ethyne > benzene > n-hexane.|The carbons are sp, sp² and sp³.|More s character holds the electron pair of the anion closer.", "Ethyne > benzene > n-hexane.|Carbon sp, sp², sp³.|Zyada s character anion ka pair paas rakhta hai."],
+["Why does benzene undergo electrophilic substitution easily but nucleophilic substitution with difficulty?", "Benzene electrophilic substitution aasani se aur nucleophilic mushkil se kyun deta hai?", "What surrounds the ring?", "Ring ke aas-paas kya hai?",
+ "The π electron cloud above and below the ring attracts electrophiles.|It repels nucleophiles.|Substitution (not addition) keeps the aromatic ring.", "Ring ke upar-neeche π electron cloud electrophile ko kheenchta hai.|Nucleophile ko dhakelta hai.|Substitution (addition nahi) aromaticity bachata hai."],
+["Convert (i) ethyne (ii) ethene (iii) hexane into benzene.", "(i) ethyne (ii) ethene (iii) hexane se benzene banao.", "Ethyne can trimerise; hexane can close its ring.", "Ethyne trimer banata hai; hexane ring band kar sakta hai.",
+ "(i) Pass ethyne through a red hot iron tube at 873 K.|(ii) Ethene + Br₂ → 1,2-dibromoethane; alc. KOH then NaNH₂ → ethyne; trimerise.|(iii) Heat n-hexane with Cr₂O₃/V₂O₅/Mo₂O₃ on alumina at 773 K, 10–20 atm (aromatisation).", "(i) Ethyne ko 873 K red hot iron tube se guzaro.|(ii) Ethene + Br₂ → 1,2-dibromoethane; alc. KOH phir NaNH₂ → ethyne; trimer.|(iii) n-Hexane ko alumina par Cr₂O₃/V₂O₅/Mo₂O₃, 773 K, 10–20 atm (aromatisation)."],
+["Which alkenes give 2-methylbutane on hydrogenation?", "Kaunse alkene hydrogenation par 2-methylbutane dete hain?", "Place one double bond at each possible position of the skeleton.", "Dhanche ki har mumkin jagah par ek double bond rakho.",
+ "2-methylbut-1-ene CH₂=C(CH₃)CH₂CH₃.|2-methylbut-2-ene (CH₃)₂C=CHCH₃.|3-methylbut-1-ene (CH₃)₂CHCH=CH₂.", "2-methylbut-1-ene CH₂=C(CH₃)CH₂CH₃.|2-methylbut-2-ene (CH₃)₂C=CHCH₃.|3-methylbut-1-ene (CH₃)₂CHCH=CH₂."],
+["Order by decreasing reactivity towards an electrophile: (a) chlorobenzene, 2,4-dinitrochlorobenzene, p-nitrochlorobenzene (b) toluene, p-CH₃C₆H₄NO₂, p-O₂NC₆H₄NO₂.", "Electrophile ke liye ghatti reactivity: (a) chlorobenzene, 2,4-dinitrochlorobenzene, p-nitrochlorobenzene (b) toluene, p-CH₃C₆H₄NO₂, p-O₂NC₆H₄NO₂.", "Each nitro group drains the ring.", "Har nitro group ring ko khali karta hai.",
+ "(a) chlorobenzene > p-nitrochlorobenzene > 2,4-dinitrochlorobenzene.|(b) toluene > p-CH₃C₆H₄NO₂ > p-O₂NC₆H₄NO₂.", "(a) chlorobenzene > p-nitrochlorobenzene > 2,4-dinitrochlorobenzene.|(b) toluene > p-CH₃C₆H₄NO₂ > p-O₂NC₆H₄NO₂."],
+["Which nitrates most easily: benzene, m-dinitrobenzene or toluene? Why?", "Sabse aasani se nitration: benzene, m-dinitrobenzene ya toluene? Kyun?", "Which ring is richest in electrons?", "Kis ring mein sabse zyada electron?",
+ "Toluene: the methyl group donates electrons (+I and hyperconjugation).|m-Dinitrobenzene is the slowest.", "Toluene: methyl electron deta hai (+I, hyperconjugation).|m-Dinitrobenzene sabse dheema."],
+["Name a Lewis acid other than AlCl₃ that can be used to ethylate benzene.", "AlCl₃ ke alawa benzene ki ethylation ke liye ek Lewis acid batao.", "It must be able to accept a halide.", "Jo halide le sake.",
+ "Anhydrous FeCl₃ (also SnCl₄ or BF₃).", "Anhydrous FeCl₃ (SnCl₄ ya BF₃ bhi)."],
+["Why is Wurtz reaction poor for alkanes with an odd number of carbons? Give an example.", "Odd carbon wale alkane ke liye Wurtz reaction achhi kyun nahi? Udaharan do.", "You would need two different halides.", "Do alag halide lene padenge.",
+ "For propane you need CH₃Br and C₂H₅Br together.|They give ethane, propane and butane.|The mixture is hard to separate, and the yield of propane is low.", "Propane ke liye CH₃Br aur C₂H₅Br saath chahiye.|Inse ethane, propane aur butane teeno bante hain.|Mixture alag karna mushkil, propane kam milta hai."]
+]);
+
+// NCERT Class 12, Unit 6 (Haloalkanes and haloarenes). Format: ncert-11-8.js.
+NC("12-6", [
+["Name and classify: (i) (CH₃)₂CHCH(Cl)CH₃ (ii) CH₃CH₂CH(CH₃)CH(C₂H₅)Cl (iii) CH₃CH₂C(CH₃)₂CH₂I (iv) (CH₃)₃CCH₂CH(Br)C₆H₅ (v) CH₃CH(CH₃)CH(Br)CH₃ (vi) CH₃C(C₂H₅)₂CH₂Br (vii) CH₃C(Cl)(C₂H₅)CH₂CH₃ (viii) CH₃CH=C(Cl)CH₂CH(CH₃)₂ (ix) CH₃CH=CHC(Br)(CH₃)₂ (x) p-ClC₆H₄CH₂CH(CH₃)₂ (xi) m-ClCH₂C₆H₄CH₂C(CH₃)₃ (xii) o-BrC₆H₄CH(CH₃)CH₂CH₃.", "Naam aur prakar batao: (i) se (xii) tak upar diye halide: (CH₃)₂CHCH(Cl)CH₃, CH₃CH₂CH(CH₃)CH(C₂H₅)Cl, CH₃CH₂C(CH₃)₂CH₂I, (CH₃)₃CCH₂CH(Br)C₆H₅, CH₃CH(CH₃)CH(Br)CH₃, CH₃C(C₂H₅)₂CH₂Br, CH₃C(Cl)(C₂H₅)CH₂CH₃, CH₃CH=C(Cl)CH₂CH(CH₃)₂, CH₃CH=CHC(Br)(CH₃)₂, p-ClC₆H₄CH₂CH(CH₃)₂, m-ClCH₂C₆H₄CH₂C(CH₃)₃, o-BrC₆H₄CH(CH₃)CH₂CH₃.", "Look at the carbon holding the halogen: its degree, and whether it is next to C=C or a ring.", "Halogen wale carbon ko dekho: degree, aur kya woh C=C ya ring ke paas hai.",
+ "(i) 2-chloro-3-methylbutane, 2° alkyl.|(ii) 3-chloro-4-methylhexane, 2° alkyl.|(iii) 1-iodo-2,2-dimethylbutane, 1° alkyl.|(iv) 1-bromo-3,3-dimethyl-1-phenylbutane, 2° benzyl.|(v) 2-bromo-3-methylbutane, 2° alkyl.|(vi) 1-bromo-2-ethyl-2-methylbutane, 1° alkyl.|(vii) 3-chloro-3-methylpentane, 3° alkyl.|(viii) 3-chloro-5-methylhex-2-ene, vinyl.|(ix) 4-bromo-4-methylpent-2-ene, allyl (3°).|(x) 1-chloro-4-(2-methylpropyl)benzene, aryl.|(xi) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, 1° benzyl.|(xii) 1-bromo-2-(butan-2-yl)benzene, aryl.", "(i) 2-chloro-3-methylbutane, 2° alkyl.|(ii) 3-chloro-4-methylhexane, 2° alkyl.|(iii) 1-iodo-2,2-dimethylbutane, 1° alkyl.|(iv) 1-bromo-3,3-dimethyl-1-phenylbutane, 2° benzyl.|(v) 2-bromo-3-methylbutane, 2° alkyl.|(vi) 1-bromo-2-ethyl-2-methylbutane, 1° alkyl.|(vii) 3-chloro-3-methylpentane, 3° alkyl.|(viii) 3-chloro-5-methylhex-2-ene, vinyl.|(ix) 4-bromo-4-methylpent-2-ene, allyl (3°).|(x) 1-chloro-4-(2-methylpropyl)benzene, aryl.|(xi) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, 1° benzyl.|(xii) 1-bromo-2-(butan-2-yl)benzene, aryl."],
+["Give IUPAC names: (i) CH₃CH(Cl)CH(Br)CH₃ (ii) CHF₂CBrClF (iii) ClCH₂C≡CCH₂Br (iv) (CCl₃)₃CCl (v) CH₃C(p-ClC₆H₄)₂CH(Br)CH₃ (vi) (CH₃)₃CCH=CClC₆H₄I-p.", "IUPAC naam do: (i) CH₃CH(Cl)CH(Br)CH₃ (ii) CHF₂CBrClF (iii) ClCH₂C≡CCH₂Br (iv) (CCl₃)₃CCl (v) CH₃C(p-ClC₆H₄)₂CH(Br)CH₃ (vi) (CH₃)₃CCH=CClC₆H₄I-p.", "Halogens are only substituents; list them alphabetically.", "Halogen sirf substituent hain; alphabet ke kram mein likho.",
+ "(i) 2-bromo-3-chlorobutane.|(ii) 1-bromo-1-chloro-1,2,2-trifluoroethane.|(iii) 1-bromo-4-chlorobut-2-yne.|(iv) 2-(trichloromethyl)-1,1,1,2,3,3,3-heptachloropropane.|(v) 2-bromo-3,3-bis(4-chlorophenyl)butane.|(vi) 1-chloro-1-(4-iodophenyl)-3,3-dimethylbut-1-ene.", "(i) 2-bromo-3-chlorobutane.|(ii) 1-bromo-1-chloro-1,2,2-trifluoroethane.|(iii) 1-bromo-4-chlorobut-2-yne.|(iv) 2-(trichloromethyl)-1,1,1,2,3,3,3-heptachloropropane.|(v) 2-bromo-3,3-bis(4-chlorophenyl)butane.|(vi) 1-chloro-1-(4-iodophenyl)-3,3-dimethylbut-1-ene."],
+["Write structures: (i) 2-chloro-3-methylpentane (ii) p-bromochlorobenzene (iii) 1-chloro-4-ethylcyclohexane (iv) 2-(2-chlorophenyl)-1-iodooctane (v) 2-bromobutane (vi) 4-tert-butyl-3-iodoheptane (vii) 1-bromo-4-sec-butyl-2-methylbenzene (viii) 1,4-dibromobut-2-ene.", "Structure likho: (i) 2-chloro-3-methylpentane (ii) p-bromochlorobenzene (iii) 1-chloro-4-ethylcyclohexane (iv) 2-(2-chlorophenyl)-1-iodooctane (v) 2-bromobutane (vi) 4-tert-butyl-3-iodoheptane (vii) 1-bromo-4-sec-butyl-2-methylbenzene (viii) 1,4-dibromobut-2-ene.", "Write the parent chain or ring first, then place groups by number.", "Pehle parent chain ya ring, phir number par group.",
+ "(i) CH₃CH(Cl)CH(CH₃)CH₂CH₃.|(ii) benzene with Br and Cl at 1 and 4.|(iii) cyclohexane with Cl on C1 and C₂H₅ on C4.|(iv) ICH₂CH(C₆H₄Cl-o)(CH₂)₅CH₃.|(v) CH₃CH(Br)CH₂CH₃.|(vi) CH₃CH₂CH(I)CH(C(CH₃)₃)CH₂CH₂CH₃.|(vii) benzene: Br at 1, CH₃ at 2, CH(CH₃)C₂H₅ at 4.|(viii) BrCH₂CH=CHCH₂Br.", "(i) CH₃CH(Cl)CH(CH₃)CH₂CH₃.|(ii) benzene par 1 aur 4 par Br aur Cl.|(iii) cyclohexane: C1 par Cl, C4 par C₂H₅.|(iv) ICH₂CH(C₆H₄Cl-o)(CH₂)₅CH₃.|(v) CH₃CH(Br)CH₂CH₃.|(vi) CH₃CH₂CH(I)CH(C(CH₃)₃)CH₂CH₂CH₃.|(vii) benzene: 1 par Br, 2 par CH₃, 4 par CH(CH₃)C₂H₅.|(viii) BrCH₂CH=CHCH₂Br."],
+["Which has the highest dipole moment: CH₂Cl₂, CHCl₃ or CCl₄?", "Sabse zyada dipole moment: CH₂Cl₂, CHCl₃ ya CCl₄?", "Add the bond dipoles as vectors.", "Bond dipole ko vector ki tarah jodo.",
+ "CCl₄ is symmetrical: zero.|In CHCl₃ the three C–Cl dipoles partly cancel.|CH₂Cl₂ has the highest.", "CCl₄ symmetrical: zero.|CHCl₃ mein teen C–Cl dipole kuch cancel hote hain.|CH₂Cl₂ sabse zyada."],
+["A hydrocarbon C₅H₁₀ does not react with Cl₂ in the dark but gives only one monochloro product in sunlight. Identify it.", "C₅H₁₀ andhere mein Cl₂ se react nahi karta, par dhoop mein sirf ek monochloro product deta hai. Pehchano.", "No reaction in the dark means no C=C.", "Andhere mein reaction nahi matlab C=C nahi.",
+ "So it is a ring (C₅H₁₀).|Only one monochloro compound means all ten H are equivalent.|It is cyclopentane.", "To yeh ring hai.|Ek hi monochloro matlab dason H ek jaise.|Yeh cyclopentane hai."],
+["Write the isomers of C₄H₉Br.", "C₄H₉Br ke isomer likho.", "Change the skeleton, then the position of Br.", "Pehle dhancha badlo, phir Br ki jagah.",
+ "1-bromobutane CH₃CH₂CH₂CH₂Br.|2-bromobutane CH₃CH₂CHBrCH₃ (has a pair of enantiomers).|1-bromo-2-methylpropane (CH₃)₂CHCH₂Br.|2-bromo-2-methylpropane (CH₃)₃CBr.", "1-bromobutane CH₃CH₂CH₂CH₂Br.|2-bromobutane CH₃CH₂CHBrCH₃ (do enantiomer).|1-bromo-2-methylpropane (CH₃)₂CHCH₂Br.|2-bromo-2-methylpropane (CH₃)₃CBr."],
+["Prepare 1-iodobutane from (i) butan-1-ol (ii) 1-chlorobutane (iii) but-1-ene.", "1-Iodobutane banao: (i) butan-1-ol (ii) 1-chlorobutane (iii) but-1-ene se.", "Use Finkelstein for the chloride; the alkene needs anti-Markovnikov addition first.", "Chloride par Finkelstein; alkene par pehle anti-Markovnikov.",
+ "(i) CH₃(CH₂)₃OH with KI + 95% H₃PO₄ (or red P + I₂).|(ii) CH₃(CH₂)₃Cl + NaI in dry acetone.|(iii) But-1-ene + HBr/peroxide → 1-bromobutane; then NaI in acetone.", "(i) CH₃(CH₂)₃OH, KI + 95% H₃PO₄ (ya red P + I₂).|(ii) CH₃(CH₂)₃Cl + NaI, dry acetone.|(iii) But-1-ene + HBr/peroxide → 1-bromobutane; phir NaI, acetone."],
+["What are ambident nucleophiles? Give an example.", "Ambident nucleophile kya hai? Udaharan do.", "One ion, two possible attacking atoms.", "Ek ion, hamla karne wale do atom.",
+ "A nucleophile with two different atoms that can attack.|CN⁻: attack by C gives cyanide (with KCN), by N gives isocyanide (with AgCN).|NO₂⁻ is another: nitrite or nitro compound.", "Jis nucleophile ke do alag atom hamla kar sakte hain.|CN⁻: C se cyanide (KCN), N se isocyanide (AgCN).|NO₂⁻ bhi: nitrite ya nitro compound."],
+["Which reacts faster by SN2 with OH⁻: (i) CH₃Br or CH₃I (ii) (CH₃)₃CCl or CH₃Cl?", "OH⁻ se SN2 mein tez kaun: (i) CH₃Br ya CH₃I (ii) (CH₃)₃CCl ya CH₃Cl?", "Think of the leaving group, then of crowding.", "Pehle leaving group, phir bheed socho.",
+ "(i) CH₃I: I⁻ is the better leaving group.|(ii) CH₃Cl: the back side is open.", "(i) CH₃I: I⁻ behtar leaving group.|(ii) CH₃Cl: peeche ka raasta khula."],
+["Give all alkenes and the major one from sodium ethoxide on (i) 1-bromo-1-methylcyclohexane (ii) 2-chloro-2-methylbutane (iii) 3-bromo-2,2,3-trimethylpentane.", "Sodium ethoxide se saare alkene aur major batao: (i) 1-bromo-1-methylcyclohexane (ii) 2-chloro-2-methylbutane (iii) 3-bromo-2,2,3-trimethylpentane.", "Remove H from each kind of β carbon; the most substituted alkene wins.", "Har tarah ke β carbon se H hatao; sabse substituted jeetega.",
+ "(i) 1-methylcyclohexene (major) and methylidenecyclohexane.|(ii) 2-methylbut-2-ene (major) and 2-methylbut-1-ene.|(iii) 3,4,4-trimethylpent-2-ene (major) and 2-ethyl-3,3-dimethylbut-1-ene.", "(i) 1-methylcyclohexene (major) aur methylidenecyclohexane.|(ii) 2-methylbut-2-ene (major) aur 2-methylbut-1-ene.|(iii) 3,4,4-trimethylpent-2-ene (major) aur 2-ethyl-3,3-dimethylbut-1-ene."],
+["Convert: (i) ethanol → but-1-yne (ii) ethane → bromoethene (iii) propene → 1-nitropropane (iv) toluene → benzyl alcohol (v) propene → propyne (vi) ethanol → ethyl fluoride (vii) bromomethane → propanone (viii) but-1-ene → but-2-ene (ix) 1-chlorobutane → n-octane (x) benzene → biphenyl.", "Badlo: (i) ethanol → but-1-yne (ii) ethane → bromoethene (iii) propene → 1-nitropropane (iv) toluene → benzyl alcohol (v) propene → propyne (vi) ethanol → ethyl fluoride (vii) bromomethane → propanone (viii) but-1-ene → but-2-ene (ix) 1-chlorobutane → n-octane (x) benzene → biphenyl.", "Count carbons first: if they increase, you need a C–C forming step.", "Pehle carbon gino: badh rahe hain to C–C banane wala step chahiye.",
+ "(i) SOCl₂ → C₂H₅Cl; with sodium acetylide (HC≡CNa).|(ii) Br₂/light → C₂H₅Br; alc. KOH → ethene; Br₂; alc. KOH → bromoethene.|(iii) HBr/peroxide → 1-bromopropane; AgNO₂.|(iv) Cl₂/light → benzyl chloride; aqueous KOH.|(v) Br₂ → 1,2-dibromopropane; alc. KOH, then NaNH₂.|(vi) SOCl₂ → C₂H₅Cl; AgF (Swarts).|(vii) KCN → CH₃CN; CH₃MgBr, then H₃O⁺.|(viii) HBr → 2-bromobutane; alc. KOH → but-2-ene.|(ix) Na, dry ether (Wurtz).|(x) Br₂/FeBr₃ → bromobenzene; Na, dry ether (Fittig).", "(i) SOCl₂ → C₂H₅Cl; sodium acetylide (HC≡CNa).|(ii) Br₂/light → C₂H₅Br; alc. KOH → ethene; Br₂; alc. KOH → bromoethene.|(iii) HBr/peroxide → 1-bromopropane; AgNO₂.|(iv) Cl₂/light → benzyl chloride; aqueous KOH.|(v) Br₂ → 1,2-dibromopropane; alc. KOH, phir NaNH₂.|(vi) SOCl₂ → C₂H₅Cl; AgF (Swarts).|(vii) KCN → CH₃CN; CH₃MgBr, phir H₃O⁺.|(viii) HBr → 2-bromobutane; alc. KOH → but-2-ene.|(ix) Na, dry ether (Wurtz).|(x) Br₂/FeBr₃ → bromobenzene; Na, dry ether (Fittig)."],
+["Explain: (i) chlorobenzene has a smaller dipole moment than cyclohexyl chloride (ii) alkyl halides are polar but do not mix with water (iii) Grignard reagents need dry conditions.", "Samjhao: (i) chlorobenzene ka dipole moment cyclohexyl chloride se kam (ii) alkyl halide polar hokar bhi paani mein nahi ghulte (iii) Grignard reagent ke liye sookhi halat.", "Think of resonance, hydrogen bonds and acidic H.", "Resonance, H-bond aur acidic H socho.",
+ "(i) The ring carbon is sp² and the C–Cl bond has partial double bond character, so charge separation is smaller.|(ii) They cannot form H-bonds with water, and the new attractions are too weak to break water's H-bonds.|(iii) Water gives a proton to the Grignard reagent and destroys it, giving R–H.", "(i) Ring carbon sp² aur C–Cl mein kuch double bond gun, charge kam alag.|(ii) Paani se H-bond nahi banate; naye akarshan itne kamzor ki paani ke H-bond nahi todte.|(iii) Paani Grignard ko proton dekar R–H bana deta hai."],
+["Give uses of freon-12, DDT, carbon tetrachloride and iodoform.", "Freon-12, DDT, carbon tetrachloride aur iodoform ke upyog.", "One is a refrigerant, one an insecticide.", "Ek refrigerant, ek keetnashak.",
+ "Freon-12: aerosol propellant and refrigerant.|DDT: insecticide, used against mosquitoes and lice (now banned in many places).|CCl₄: making refrigerants and propellants; solvent.|Iodoform: was used as an antiseptic.", "Freon-12: aerosol propellant aur refrigerant.|DDT: keetnashak, machchhar aur joo ke khilaaf (kai jagah ban).|CCl₄: refrigerant aur propellant banane mein; solvent.|Iodoform: pehle antiseptic."],
+["Give the major product: (i) CH₃CH₂CH₂Cl + NaI (ii) (CH₃)₃CBr + KOH (iii) CH₃CH(Br)CH₂CH₃ + NaOH (iv) CH₃CH₂Br + KCN (v) C₆H₅ONa + C₂H₅Cl (vi) CH₃CH₂CH₂OH + SOCl₂ (vii) CH₃CH₂CH=CH₂ + HBr (peroxide) (viii) CH₃CH=C(CH₃)₂ + HBr.", "Major product do: (i) CH₃CH₂CH₂Cl + NaI (ii) (CH₃)₃CBr + KOH (iii) CH₃CH(Br)CH₂CH₃ + NaOH (iv) CH₃CH₂Br + KCN (v) C₆H₅ONa + C₂H₅Cl (vi) CH₃CH₂CH₂OH + SOCl₂ (vii) CH₃CH₂CH=CH₂ + HBr (peroxide) (viii) CH₃CH=C(CH₃)₂ + HBr.", "The solvent and conditions decide substitution or elimination.", "Solvent aur condition tay karte hain substitution ya elimination.",
+ "(i) CH₃CH₂CH₂I.|(ii) (CH₃)₂C=CH₂ with alcoholic KOH; (CH₃)₃COH with aqueous KOH.|(iii) CH₃CH(OH)CH₂CH₃ (aqueous).|(iv) CH₃CH₂CN.|(v) C₆H₅OC₂H₅.|(vi) CH₃CH₂CH₂Cl + SO₂ + HCl.|(vii) CH₃CH₂CH₂CH₂Br with peroxide (2-bromobutane without it).|(viii) CH₃CH₂CBr(CH₃)₂.", "(i) CH₃CH₂CH₂I.|(ii) alcoholic KOH se (CH₃)₂C=CH₂; aqueous KOH se (CH₃)₃COH.|(iii) CH₃CH(OH)CH₂CH₃ (aqueous).|(iv) CH₃CH₂CN.|(v) C₆H₅OC₂H₅.|(vi) CH₃CH₂CH₂Cl + SO₂ + HCl.|(vii) peroxide ke saath CH₃CH₂CH₂CH₂Br (bina peroxide 2-bromobutane).|(viii) CH₃CH₂CBr(CH₃)₂."],
+["Write the mechanism of n-butyl bromide + KCN → n-butyl cyanide.", "n-Butyl bromide + KCN → n-butyl cyanide ka mechanism likho.", "A primary halide with a good nucleophile.", "1° halide aur achha nucleophile.",
+ "SN2, one step: CN⁻ attacks the carbon from the side opposite Br.|In the transition state C–CN is forming while C–Br is breaking.|Br⁻ leaves and CH₃(CH₂)₃CN forms. C attacks because KCN is ionic.", "SN2, ek step: CN⁻ Br ke ulti taraf se carbon par hamla karta hai.|Transition state mein C–CN ban raha aur C–Br toot raha.|Br⁻ nikalta hai, CH₃(CH₂)₃CN banta hai. KCN ionic hai isliye C se hamla."],
+["Order by SN2 reactivity: (i) 2-bromo-2-methylbutane, 1-bromopentane, 2-bromopentane (ii) 1-bromo-3-methylbutane, 2-bromo-2-methylbutane, 2-bromo-3-methylbutane (iii) 1-bromobutane, 1-bromo-2,2-dimethylpropane, 1-bromo-2-methylbutane, 1-bromo-3-methylbutane.", "SN2 reactivity ka kram: (i) 2-bromo-2-methylbutane, 1-bromopentane, 2-bromopentane (ii) 1-bromo-3-methylbutane, 2-bromo-2-methylbutane, 2-bromo-3-methylbutane (iii) 1-bromobutane, 1-bromo-2,2-dimethylpropane, 1-bromo-2-methylbutane, 1-bromo-3-methylbutane.", "Less crowding, faster; branches near the reacting carbon matter most.", "Kam bheed, tez; reacting carbon ke paas ki branch sabse zyada asar karti hai.",
+ "(i) 1-bromopentane > 2-bromopentane > 2-bromo-2-methylbutane.|(ii) 1-bromo-3-methylbutane > 2-bromo-3-methylbutane > 2-bromo-2-methylbutane.|(iii) 1-bromobutane > 1-bromo-3-methylbutane > 1-bromo-2-methylbutane > 1-bromo-2,2-dimethylpropane.", "(i) 1-bromopentane > 2-bromopentane > 2-bromo-2-methylbutane.|(ii) 1-bromo-3-methylbutane > 2-bromo-3-methylbutane > 2-bromo-2-methylbutane.|(iii) 1-bromobutane > 1-bromo-3-methylbutane > 1-bromo-2-methylbutane > 1-bromo-2,2-dimethylpropane."],
+["Which is hydrolysed more easily by aqueous KOH: C₆H₅CH₂Cl or C₆H₅CHClC₆H₅?", "Aqueous KOH se aasani se hydrolysis: C₆H₅CH₂Cl ya C₆H₅CHClC₆H₅?", "Compare the two carbocations.", "Dono carbocation compare karo.",
+ "(C₆H₅)₂CH⁺ is stabilised by two rings.|So C₆H₅CHClC₆H₅ is hydrolysed more easily (SN1).", "(C₆H₅)₂CH⁺ ko do ring stable karti hain.|Isliye C₆H₅CHClC₆H₅ aasani se (SN1)."],
+["Why does p-dichlorobenzene melt higher than the o and m isomers?", "p-Dichlorobenzene ka melting point o aur m se zyada kyun?", "Think how the molecules fit in a crystal.", "Crystal mein molecule kaise baithte hain socho.",
+ "The para isomer is the most symmetrical.|It packs closely in the crystal, so more energy is needed to break the lattice.", "Para isomer sabse symmetrical.|Crystal mein kas kar baithta hai, lattice todne ko zyada energy."],
+["Carry out: (i) propene → propan-1-ol (ii) ethanol → but-1-yne (iii) 1-bromopropane → 2-bromopropane (iv) toluene → benzyl alcohol (v) benzene → 4-bromonitrobenzene (vi) benzyl alcohol → 2-phenylethanoic acid (vii) ethanol → propanenitrile (viii) aniline → chlorobenzene (ix) 2-chlorobutane → 3,4-dimethylhexane (x) 2-methylpropene → 2-chloro-2-methylpropane (xi) ethyl chloride → propanoic acid (xii) but-1-ene → n-butyl iodide (xiii) 2-chloropropane → propan-1-ol (xiv) isopropyl alcohol → iodoform (xv) chlorobenzene → p-nitrophenol (xvi) 2-bromopropane → 1-bromopropane (xvii) chloroethane → butane (xviii) benzene → biphenyl (xix) tert-butyl bromide → isobutyl bromide (xx) aniline → phenyl isocyanide.", "Badlo: (i) se (xx): propene → propan-1-ol; ethanol → but-1-yne; 1-bromopropane → 2-bromopropane; toluene → benzyl alcohol; benzene → 4-bromonitrobenzene; benzyl alcohol → 2-phenylethanoic acid; ethanol → propanenitrile; aniline → chlorobenzene; 2-chlorobutane → 3,4-dimethylhexane; 2-methylpropene → 2-chloro-2-methylpropane; ethyl chloride → propanoic acid; but-1-ene → n-butyl iodide; 2-chloropropane → propan-1-ol; isopropyl alcohol → iodoform; chlorobenzene → p-nitrophenol; 2-bromopropane → 1-bromopropane; chloroethane → butane; benzene → biphenyl; tert-butyl bromide → isobutyl bromide; aniline → phenyl isocyanide.", "Elimination then addition moves a group along a chain.", "Elimination phir addition se group chain par khisakta hai.",
+ "(i) HBr/peroxide, then aq. KOH.|(ii) SOCl₂, then HC≡CNa.|(iii) alc. KOH → propene; HBr.|(iv) Cl₂/light, then aq. KOH.|(v) Br₂/FeBr₃, then HNO₃/H₂SO₄ (take para).|(vi) SOCl₂ → benzyl chloride; KCN; H₃O⁺.|(vii) SOCl₂, then KCN.|(viii) NaNO₂/HCl cold, then Cu₂Cl₂.|(ix) Na, dry ether (Wurtz).|(x) HCl.|(xi) KCN, then H₃O⁺.|(xii) HBr/peroxide, then NaI in acetone.|(xiii) alc. KOH → propene; HBr/peroxide; aq. KOH.|(xiv) I₂ + NaOH.|(xv) HNO₃/H₂SO₄ → p-nitrochlorobenzene; NaOH, 443 K; H⁺.|(xvi) alc. KOH → propene; HBr/peroxide.|(xvii) Na, dry ether.|(xviii) Br₂/FeBr₃, then Na in dry ether.|(xix) alc. KOH → 2-methylpropene; HBr/peroxide.|(xx) CHCl₃ + alc. KOH.", "(i) HBr/peroxide, phir aq. KOH.|(ii) SOCl₂, phir HC≡CNa.|(iii) alc. KOH → propene; HBr.|(iv) Cl₂/light, phir aq. KOH.|(v) Br₂/FeBr₃, phir HNO₃/H₂SO₄ (para lo).|(vi) SOCl₂ → benzyl chloride; KCN; H₃O⁺.|(vii) SOCl₂, phir KCN.|(viii) thanda NaNO₂/HCl, phir Cu₂Cl₂.|(ix) Na, dry ether (Wurtz).|(x) HCl.|(xi) KCN, phir H₃O⁺.|(xii) HBr/peroxide, phir acetone mein NaI.|(xiii) alc. KOH → propene; HBr/peroxide; aq. KOH.|(xiv) I₂ + NaOH.|(xv) HNO₃/H₂SO₄ → p-nitrochlorobenzene; NaOH, 443 K; H⁺.|(xvi) alc. KOH → propene; HBr/peroxide.|(xvii) Na, dry ether.|(xviii) Br₂/FeBr₃, phir dry ether mein Na.|(xix) alc. KOH → 2-methylpropene; HBr/peroxide.|(xx) CHCl₃ + alc. KOH."],
+["Why does aqueous KOH give alcohols from alkyl chlorides while alcoholic KOH gives mainly alkenes?", "Aqueous KOH se alcohol par alcoholic KOH se mainly alkene kyun?", "Which species is present in each solution?", "Har solution mein kaun sa ion hai?",
+ "In water, OH⁻ is surrounded by water molecules: a weaker base, it acts as a nucleophile.|In alcohol, ethoxide ions are present, a stronger base.|It removes a β hydrogen, so elimination wins.", "Paani mein OH⁻ paani se ghira, kamzor base, nucleophile jaisa.|Alcohol mein ethoxide ion, strong base.|Woh β-H nikalta hai, elimination jeetta hai."],
+["A primary C₄H₉Br (a) gives (b) with alcoholic KOH; (b) with HBr gives (c), an isomer of (a). With sodium, (a) gives C₈H₁₈ (d), different from the product of n-butyl bromide. Identify (a) and write all equations.", "1° C₄H₉Br (a) alcoholic KOH se (b); (b) HBr se (c), (a) ka isomer. Sodium se (a) C₈H₁₈ (d) deta hai, jo n-butyl bromide wale se alag. (a) pehchano, equations likho.", "There are only two primary C₄H₉Br.", "1° C₄H₉Br sirf do hain.",
+ "It is not n-butyl bromide, so (a) = (CH₃)₂CHCH₂Br.|(b) = (CH₃)₂C=CH₂.|(c) = (CH₃)₃CBr.|(d) = 2,5-dimethylhexane: 2(CH₃)₂CHCH₂Br + 2Na → (CH₃)₂CHCH₂CH₂CH(CH₃)₂ + 2NaBr.", "n-butyl bromide nahi, to (a) = (CH₃)₂CHCH₂Br.|(b) = (CH₃)₂C=CH₂.|(c) = (CH₃)₃CBr.|(d) = 2,5-dimethylhexane: 2(CH₃)₂CHCH₂Br + 2Na → (CH₃)₂CHCH₂CH₂CH(CH₃)₂ + 2NaBr."],
+["What happens when (i) n-butyl chloride meets alcoholic KOH (ii) bromobenzene meets Mg in dry ether (iii) chlorobenzene is hydrolysed (iv) ethyl chloride meets aqueous KOH (v) methyl bromide meets Na in dry ether (vi) methyl chloride meets KCN?", "Kya hota hai jab: (i) n-butyl chloride + alcoholic KOH (ii) bromobenzene + Mg, dry ether (iii) chlorobenzene ka hydrolysis (iv) ethyl chloride + aqueous KOH (v) methyl bromide + Na, dry ether (vi) methyl chloride + KCN?", "Name the reaction type for each.", "Har ek ka reaction type socho.",
+ "(i) But-1-ene (elimination).|(ii) Phenylmagnesium bromide.|(iii) Phenol, only under drastic conditions: NaOH, 623 K, 300 atm, then H⁺.|(iv) Ethanol.|(v) Ethane (Wurtz).|(vi) Ethanenitrile.", "(i) But-1-ene (elimination).|(ii) Phenylmagnesium bromide.|(iii) Phenol, sirf tez halat mein: NaOH, 623 K, 300 atm, phir H⁺.|(iv) Ethanol.|(v) Ethane (Wurtz).|(vi) Ethanenitrile."]
+]);
+
+// NCERT Class 12, Unit 7 (Alcohols, phenols and ethers). Format: ncert-11-8.js.
+NC("12-7", [
+["Name: (i) CH₃CH(CH₃)CH(OH)C(CH₃)₃ (ii) CH₃CH(OH)CH₂CH(OH)CH(C₂H₅)CH₂CH₃ (iii) CH₃CH(OH)CH(OH)CH₃ (iv) HOCH₂CH(OH)CH₂OH (v)–(viii) the four methylphenols drawn: 2-CH₃; 4-CH₃; 2,5-(CH₃)₂; 2,6-(CH₃)₂ (ix) CH₃OCH₂CH(CH₃)₂ (x) C₆H₅OC₂H₅ (xi) C₆H₅OC₇H₁₅ (xii) CH₃CH₂OCH(CH₃)CH₂CH₃.", "Naam do: (i) CH₃CH(CH₃)CH(OH)C(CH₃)₃ (ii) CH₃CH(OH)CH₂CH(OH)CH(C₂H₅)CH₂CH₃ (iii) CH₃CH(OH)CH(OH)CH₃ (iv) HOCH₂CH(OH)CH₂OH (v)–(viii) drawing wale phenol: 2-CH₃; 4-CH₃; 2,5-(CH₃)₂; 2,6-(CH₃)₂ (ix) CH₃OCH₂CH(CH₃)₂ (x) C₆H₅OC₂H₅ (xi) C₆H₅OC₇H₁₅ (xii) CH₃CH₂OCH(CH₃)CH₂CH₃.", "In ethers the smaller group with O is named as alkoxy.", "Ether mein chhota group alkoxy kehlata hai.",
+ "(i) 2,2,4-trimethylpentan-3-ol.|(ii) 5-ethylheptane-2,4-diol.|(iii) butane-2,3-diol.|(iv) propane-1,2,3-triol.|(v) 2-methylphenol.|(vi) 4-methylphenol.|(vii) 2,5-dimethylphenol.|(viii) 2,6-dimethylphenol.|(ix) 1-methoxy-2-methylpropane.|(x) ethoxybenzene.|(xi) 1-phenoxyheptane.|(xii) 2-ethoxybutane.", "(i) 2,2,4-trimethylpentan-3-ol.|(ii) 5-ethylheptane-2,4-diol.|(iii) butane-2,3-diol.|(iv) propane-1,2,3-triol.|(v) 2-methylphenol.|(vi) 4-methylphenol.|(vii) 2,5-dimethylphenol.|(viii) 2,6-dimethylphenol.|(ix) 1-methoxy-2-methylpropane.|(x) ethoxybenzene.|(xi) 1-phenoxyheptane.|(xii) 2-ethoxybutane."],
+["Write structures: (i) 2-methylbutan-2-ol (ii) 1-phenylpropan-2-ol (iii) 3,5-dimethylhexane-1,3,5-triol (iv) 2,3-diethylphenol (v) 1-ethoxypropane (vi) 2-ethoxy-3-methylpentane (vii) cyclohexylmethanol (viii) 3-cyclohexylpentan-3-ol (ix) cyclopent-3-en-1-ol (x) 4-chloro-3-ethylbutan-1-ol.", "Structure likho: (i) 2-methylbutan-2-ol (ii) 1-phenylpropan-2-ol (iii) 3,5-dimethylhexane-1,3,5-triol (iv) 2,3-diethylphenol (v) 1-ethoxypropane (vi) 2-ethoxy-3-methylpentane (vii) cyclohexylmethanol (viii) 3-cyclohexylpentan-3-ol (ix) cyclopent-3-en-1-ol (x) 4-chloro-3-ethylbutan-1-ol.", "Number the parent chain first.", "Pehle parent chain ko number do.",
+ "(i) (CH₃)₂C(OH)CH₂CH₃.|(ii) C₆H₅CH₂CH(OH)CH₃.|(iii) HOCH₂CH₂C(CH₃)(OH)CH₂C(CH₃)₂OH.|(iv) phenol with C₂H₅ at 2 and 3.|(v) C₂H₅OCH₂CH₂CH₃.|(vi) CH₃CH(OC₂H₅)CH(CH₃)CH₂CH₃.|(vii) C₆H₁₁CH₂OH.|(viii) (C₂H₅)₂C(OH)C₆H₁₁.|(ix) five-membered ring with OH on C1 and C3=C4.|(x) HOCH₂CH₂CH(C₂H₅)CH₂Cl.", "(i) (CH₃)₂C(OH)CH₂CH₃.|(ii) C₆H₅CH₂CH(OH)CH₃.|(iii) HOCH₂CH₂C(CH₃)(OH)CH₂C(CH₃)₂OH.|(iv) phenol par 2 aur 3 par C₂H₅.|(v) C₂H₅OCH₂CH₂CH₃.|(vi) CH₃CH(OC₂H₅)CH(CH₃)CH₂CH₃.|(vii) C₆H₁₁CH₂OH.|(viii) (C₂H₅)₂C(OH)C₆H₁₁.|(ix) paanch ki ring, C1 par OH, C3=C4.|(x) HOCH₂CH₂CH(C₂H₅)CH₂Cl."],
+["Draw and name all isomeric alcohols C₅H₁₂O and class them as 1°, 2° or 3°.", "C₅H₁₂O ke saare alcohol banao, naam do, aur 1°, 2°, 3° batao.", "There are eight.", "Aath hain.",
+ "1°: pentan-1-ol; 2-methylbutan-1-ol; 3-methylbutan-1-ol; 2,2-dimethylpropan-1-ol.|2°: pentan-2-ol; pentan-3-ol; 3-methylbutan-2-ol.|3°: 2-methylbutan-2-ol.", "1°: pentan-1-ol; 2-methylbutan-1-ol; 3-methylbutan-1-ol; 2,2-dimethylpropan-1-ol.|2°: pentan-2-ol; pentan-3-ol; 3-methylbutan-2-ol.|3°: 2-methylbutan-2-ol."],
+["Why does propanol boil higher than butane?", "Propanol butane se zyada temperature par kyun ubalta hai?", "Similar mass, different attraction.", "Mass milta-julta, akarshan alag.",
+ "Propanol molecules are held by hydrogen bonds.|Butane has only weak van der Waals forces.", "Propanol ke molecule H-bond se jude hain.|Butane mein sirf kamzor van der Waals force."],
+["Why are alcohols more soluble in water than hydrocarbons of similar mass?", "Same mass wale hydrocarbon se alcohol paani mein zyada kyun ghulte hain?", "What can the –OH do with water?", "–OH paani ke saath kya kar sakta hai?",
+ "The –OH group forms hydrogen bonds with water.|A hydrocarbon cannot, so it stays out.", "–OH paani ke saath H-bond banata hai.|Hydrocarbon nahi bana sakta, isliye alag rehta hai."],
+["What is hydroboration–oxidation? Give an example.", "Hydroboration–oxidation kya hai? Udaharan do.", "It adds water against Markovnikov's rule.", "Paani Markovnikov ke ulta judta hai.",
+ "Diborane adds to an alkene to give a trialkylborane.|H₂O₂ with NaOH oxidises it to an alcohol.|3CH₃CH=CH₂ + BH₃ → (CH₃CH₂CH₂)₃B → 3CH₃CH₂CH₂OH.", "Diborane alkene par judkar trialkylborane banata hai.|H₂O₂ aur NaOH use alcohol mein oxidise karte hain.|3CH₃CH=CH₂ + BH₃ → (CH₃CH₂CH₂)₃B → 3CH₃CH₂CH₂OH."],
+["Give the monohydric phenols of formula C₇H₈O with names.", "C₇H₈O formula wale monohydric phenol aur naam.", "Where can the methyl sit relative to OH?", "OH ke hisaab se methyl kahan-kahan?",
+ "2-methylphenol (o-cresol).|3-methylphenol (m-cresol).|4-methylphenol (p-cresol).", "2-methylphenol (o-cresol).|3-methylphenol (m-cresol).|4-methylphenol (p-cresol)."],
+["In steam distillation of o- and p-nitrophenol, which one is steam volatile and why?", "o- aur p-nitrophenol mein kaun steam volatile hai, kyun?", "Where is the hydrogen bond?", "H-bond kahan banta hai?",
+ "o-Nitrophenol is steam volatile.|Its H-bond is inside the molecule.|p-Nitrophenol is held to its neighbours by intermolecular H-bonds.", "o-Nitrophenol steam volatile.|Uska H-bond molecule ke andar.|p-Nitrophenol padosiyon se H-bond se juda."],
+["Write the equations for phenol from cumene.", "Cumene se phenol ki equations.", "Air first, then acid.", "Pehle hawa, phir acid.",
+ "C₆H₅CH(CH₃)₂ + O₂ → C₆H₅C(CH₃)₂OOH.|C₆H₅C(CH₃)₂OOH + H⁺/H₂O → C₆H₅OH + CH₃COCH₃.", "C₆H₅CH(CH₃)₂ + O₂ → C₆H₅C(CH₃)₂OOH.|C₆H₅C(CH₃)₂OOH + H⁺/H₂O → C₆H₅OH + CH₃COCH₃."],
+["Write the preparation of phenol from chlorobenzene.", "Chlorobenzene se phenol banao.", "Drastic conditions are needed.", "Tez halat chahiye.",
+ "C₆H₅Cl + 2NaOH (623 K, 300 atm) → C₆H₅ONa + NaCl + H₂O.|C₆H₅ONa + HCl → C₆H₅OH + NaCl.", "C₆H₅Cl + 2NaOH (623 K, 300 atm) → C₆H₅ONa + NaCl + H₂O.|C₆H₅ONa + HCl → C₆H₅OH + NaCl."],
+["Give the mechanism of hydration of ethene to ethanol.", "Ethene ke hydration se ethanol ka mechanism.", "Three steps, starting with protonation.", "Teen step, pehla protonation.",
+ "H₃O⁺ protonates ethene: CH₃CH₂⁺ forms.|Water attacks the carbocation: CH₃CH₂OH₂⁺.|Water removes H⁺: CH₃CH₂OH.", "H₃O⁺ ethene ko protonate karta hai: CH₃CH₂⁺.|Paani carbocation par hamla: CH₃CH₂OH₂⁺.|Paani H⁺ hatata hai: CH₃CH₂OH."],
+["Using benzene, conc. H₂SO₄ and NaOH, prepare phenol.", "Benzene, conc. H₂SO₄ aur NaOH se phenol banao.", "Sulphonate, then fuse.", "Pehle sulphonation, phir fusion.",
+ "C₆H₆ + H₂SO₄ → C₆H₅SO₃H.|Fuse with NaOH: C₆H₅SO₃H → C₆H₅ONa.|Acidify: C₆H₅OH.", "C₆H₆ + H₂SO₄ → C₆H₅SO₃H.|NaOH ke saath fuse: C₆H₅ONa.|Acid do: C₆H₅OH."],
+["Synthesise (i) 1-phenylethanol from an alkene (ii) cyclohexylmethanol by an SN2 reaction of an alkyl halide (iii) pentan-1-ol from an alkyl halide.", "Banao: (i) alkene se 1-phenylethanol (ii) SN2 se cyclohexylmethanol (iii) alkyl halide se pentan-1-ol.", "For SN2 use a primary halide.", "SN2 ke liye 1° halide.",
+ "(i) Styrene + H₂O, H⁺ → C₆H₅CH(OH)CH₃.|(ii) C₆H₁₁CH₂Br + aq. NaOH → C₆H₁₁CH₂OH.|(iii) CH₃(CH₂)₄Br + aq. NaOH → CH₃(CH₂)₄OH.", "(i) Styrene + H₂O, H⁺ → C₆H₅CH(OH)CH₃.|(ii) C₆H₁₁CH₂Br + aq. NaOH → C₆H₁₁CH₂OH.|(iii) CH₃(CH₂)₄Br + aq. NaOH → CH₃(CH₂)₄OH."],
+["Give two reactions showing that phenol is acidic, and compare it with ethanol.", "Phenol acidic hai dikhane wali do reaction, aur ethanol se compare karo.", "One of them ethanol cannot do.", "Ek reaction ethanol nahi karta.",
+ "2C₆H₅OH + 2Na → 2C₆H₅ONa + H₂.|C₆H₅OH + NaOH → C₆H₅ONa + H₂O (ethanol does not react).|Phenol is more acidic: phenoxide is stabilised by resonance; ethoxide is not.", "2C₆H₅OH + 2Na → 2C₆H₅ONa + H₂.|C₆H₅OH + NaOH → C₆H₅ONa + H₂O (ethanol nahi karta).|Phenol zyada acidic: phenoxide resonance se stable, ethoxide nahi."],
+["Why is o-nitrophenol more acidic than o-methoxyphenol?", "o-Nitrophenol, o-methoxyphenol se zyada acidic kyun?", "One group pulls, the other pushes.", "Ek group kheenchta hai, doosra deta hai.",
+ "–NO₂ withdraws electrons (−R, −I) and stabilises the phenoxide ion.|–OCH₃ donates electrons (+R) and destabilises it.", "–NO₂ electron kheenchta hai (−R, −I), phenoxide stable.|–OCH₃ electron deta hai (+R), phenoxide unstable."],
+["How does –OH on a benzene ring activate it towards electrophiles?", "Benzene ring par –OH electrophile ke liye ring ko active kaise karta hai?", "Draw the resonance forms.", "Resonance form banao.",
+ "The oxygen lone pair is delocalised into the ring (+R).|Electron density rises, especially at ortho and para.|Electrophiles attack there easily.", "Oxygen ka lone pair ring mein phailta hai (+R).|Ortho aur para par electron badhte hain.|Electrophile wahin aasani se hamla karta hai."],
+["Write: (i) oxidation of propan-1-ol with alkaline KMnO₄ (ii) phenol with Br₂ in CS₂ (iii) phenol with dilute HNO₃ (iv) phenol with CHCl₃ and aqueous NaOH.", "Equations: (i) propan-1-ol ka alkaline KMnO₄ se oxidation (ii) CS₂ mein Br₂ + phenol (iii) dilute HNO₃ + phenol (iv) CHCl₃, aq. NaOH + phenol.", "The solvent controls how many bromines enter.", "Solvent tay karta hai kitne bromine.",
+ "(i) CH₃CH₂CH₂OH → CH₃CH₂COOH (as its salt in alkali, then acidify).|(ii) o-bromophenol and p-bromophenol (para major).|(iii) o-nitrophenol and p-nitrophenol.|(iv) salicylaldehyde after acidification (Reimer–Tiemann).", "(i) CH₃CH₂CH₂OH → CH₃CH₂COOH (alkali mein salt, phir acid).|(ii) o- aur p-bromophenol (para zyada).|(iii) o- aur p-nitrophenol.|(iv) acid ke baad salicylaldehyde (Reimer–Tiemann)."],
+["Explain with examples: (i) Kolbe's reaction (ii) Reimer–Tiemann reaction (iii) Williamson synthesis (iv) unsymmetrical ether.", "Udaharan se samjhao: (i) Kolbe (ii) Reimer–Tiemann (iii) Williamson (iv) unsymmetrical ether.", "Named reactions page has the animations.", "Named reactions page par inke animation hain.",
+ "(i) C₆H₅ONa + CO₂, then H⁺ → salicylic acid.|(ii) C₆H₅OH + CHCl₃ + NaOH, then H⁺ → salicylaldehyde.|(iii) C₂H₅ONa + CH₃Br → C₂H₅OCH₃ + NaBr.|(iv) An ether with two different groups on O, e.g. CH₃OC₂H₅.", "(i) C₆H₅ONa + CO₂, phir H⁺ → salicylic acid.|(ii) C₆H₅OH + CHCl₃ + NaOH, phir H⁺ → salicylaldehyde.|(iii) C₂H₅ONa + CH₃Br → C₂H₅OCH₃ + NaBr.|(iv) O par do alag group wala ether, jaise CH₃OC₂H₅."],
+["Give the mechanism of acid dehydration of ethanol to ethene.", "Ethanol ke acid dehydration se ethene ka mechanism.", "Protonate, lose water, lose H⁺.", "Protonate, paani nikalo, H⁺ nikalo.",
+ "C₂H₅OH + H⁺ → C₂H₅OH₂⁺ (fast).|C₂H₅OH₂⁺ → CH₃CH₂⁺ + H₂O (slow).|CH₃CH₂⁺ → CH₂=CH₂ + H⁺. Conditions: conc. H₂SO₄, 443 K.", "C₂H₅OH + H⁺ → C₂H₅OH₂⁺ (tez).|C₂H₅OH₂⁺ → CH₃CH₂⁺ + H₂O (dheema).|CH₃CH₂⁺ → CH₂=CH₂ + H⁺. Condition: conc. H₂SO₄, 443 K."],
+["Convert: (i) propene → propan-2-ol (ii) benzyl chloride → benzyl alcohol (iii) ethylmagnesium chloride → propan-1-ol (iv) methylmagnesium bromide → 2-methylpropan-2-ol.", "Badlo: (i) propene → propan-2-ol (ii) benzyl chloride → benzyl alcohol (iii) ethylmagnesium chloride → propan-1-ol (iv) methylmagnesium bromide → 2-methylpropan-2-ol.", "Grignard + which carbonyl compound gives the right carbon count?", "Carbon ginti ke liye Grignard ke saath kaunsa carbonyl?",
+ "(i) H₂O in dilute H₂SO₄.|(ii) aqueous NaOH.|(iii) HCHO, then H₃O⁺.|(iv) CH₃COCH₃, then H₃O⁺.", "(i) dilute H₂SO₄ mein H₂O.|(ii) aqueous NaOH.|(iii) HCHO, phir H₃O⁺.|(iv) CH₃COCH₃, phir H₃O⁺."],
+["Name the reagents: (i) 1° alcohol → acid (ii) 1° alcohol → aldehyde (iii) phenol → 2,4,6-tribromophenol (iv) benzyl alcohol → benzoic acid (v) propan-2-ol → propene (vi) butan-2-one → butan-2-ol.", "Reagent batao: (i) 1° alcohol → acid (ii) 1° alcohol → aldehyde (iii) phenol → 2,4,6-tribromophenol (iv) benzyl alcohol → benzoic acid (v) propan-2-ol → propene (vi) butan-2-one → butan-2-ol.", "The reagent chart helps here.", "Reagent chart madad karega.",
+ "(i) acidified KMnO₄ or K₂Cr₂O₇.|(ii) PCC.|(iii) bromine water.|(iv) acidified or alkaline KMnO₄ (then acidify).|(v) 85% H₃PO₄, 440 K.|(vi) H₂/Ni or NaBH₄.", "(i) acidic KMnO₄ ya K₂Cr₂O₇.|(ii) PCC.|(iii) bromine water.|(iv) acidic ya alkaline KMnO₄ (phir acid).|(v) 85% H₃PO₄, 440 K.|(vi) H₂/Ni ya NaBH₄."],
+["Why does ethanol boil higher than methoxymethane?", "Ethanol methoxymethane se zyada temperature par kyun ubalta hai?", "Same formula, different bonding.", "Formula same, bonding alag.",
+ "Ethanol forms intermolecular hydrogen bonds.|Methoxymethane has no H on oxygen, so it cannot.", "Ethanol molecules ke beech H-bond banata hai.|Methoxymethane mein oxygen par H nahi."],
+["Name the ethers: (i) C₂H₅OCH₂CH(CH₃)₂ (ii) CH₃OCH₂CH₂Cl (iii) p-O₂NC₆H₄OCH₃ (iv) CH₃CH₂CH₂OCH₃ (v) 4-ethoxy ring with two methyls on C1 of cyclohexane (vi) C₆H₅OC₂H₅.", "Ether ke naam: (i) C₂H₅OCH₂CH(CH₃)₂ (ii) CH₃OCH₂CH₂Cl (iii) p-O₂NC₆H₄OCH₃ (iv) CH₃CH₂CH₂OCH₃ (v) cyclohexane: C1 par do methyl, C4 par OC₂H₅ (vi) C₆H₅OC₂H₅.", "The alkoxy group is a substituent on the bigger part.", "Alkoxy bade hisse ka substituent hai.",
+ "(i) 1-ethoxy-2-methylpropane.|(ii) 1-chloro-2-methoxyethane.|(iii) 1-methoxy-4-nitrobenzene.|(iv) 1-methoxypropane.|(v) 4-ethoxy-1,1-dimethylcyclohexane.|(vi) ethoxybenzene.", "(i) 1-ethoxy-2-methylpropane.|(ii) 1-chloro-2-methoxyethane.|(iii) 1-methoxy-4-nitrobenzene.|(iv) 1-methoxypropane.|(v) 4-ethoxy-1,1-dimethylcyclohexane.|(vi) ethoxybenzene."],
+["Give reagents and equations for the Williamson synthesis of (i) 1-propoxypropane (ii) ethoxybenzene (iii) 2-methoxy-2-methylpropane (iv) methoxyethane.", "Williamson se banane ke reagent aur equation: (i) 1-propoxypropane (ii) ethoxybenzene (iii) 2-methoxy-2-methylpropane (iv) methoxyethane.", "Keep the halide primary.", "Halide 1° rakho.",
+ "(i) CH₃CH₂CH₂ONa + CH₃CH₂CH₂Br.|(ii) C₆H₅ONa + C₂H₅Br.|(iii) (CH₃)₃CONa + CH₃Br.|(iv) C₂H₅ONa + CH₃Br.|Each gives the ether + NaBr.", "(i) CH₃CH₂CH₂ONa + CH₃CH₂CH₂Br.|(ii) C₆H₅ONa + C₂H₅Br.|(iii) (CH₃)₃CONa + CH₃Br.|(iv) C₂H₅ONa + CH₃Br.|Har ek se ether + NaBr."],
+["Show the limits of Williamson synthesis with examples.", "Williamson synthesis ki seemayein udaharan se.", "What does a 3° halide do with a strong base?", "3° halide strong base ke saath kya karta hai?",
+ "With a 3° halide elimination wins: (CH₃)₃CBr + CH₃ONa → (CH₃)₂C=CH₂.|Aryl halides do not react: use a phenoxide with an alkyl halide instead.", "3° halide ke saath elimination: (CH₃)₃CBr + CH₃ONa → (CH₃)₂C=CH₂.|Aryl halide react nahi karte: phenoxide aur alkyl halide lo."],
+["How is 1-propoxypropane made from propan-1-ol? Give the mechanism.", "Propan-1-ol se 1-propoxypropane kaise banta hai? Mechanism do.", "Heat with acid below the dehydration temperature.", "Dehydration se kam temperature par acid.",
+ "Heat with conc. H₂SO₄ at about 413 K.|One molecule is protonated.|A second alcohol molecule attacks it (SN2) and water leaves.|Loss of H⁺ gives CH₃CH₂CH₂OCH₂CH₂CH₃.", "Conc. H₂SO₄ ke saath lagbhag 413 K.|Ek molecule protonate hota hai.|Doosra alcohol us par hamla karta hai (SN2), paani nikalta hai.|H⁺ nikalne par CH₃CH₂CH₂OCH₂CH₂CH₃."],
+["Why is acid dehydration a poor way to make ethers from 2° or 3° alcohols?", "2° ya 3° alcohol se acid dehydration dwara ether banana theek kyun nahi?", "Which reaction competes?", "Kaunsi reaction muqabla karti hai?",
+ "The path is SN1 through a carbocation, and crowding hinders substitution.|These carbocations easily lose H⁺, so alkenes form instead.", "Raasta SN1 aur carbocation wala hai, bheed substitution rokti hai.|Carbocation aasani se H⁺ chhodta hai, alkene banta hai."],
+["Write the reaction of HI with (i) 1-propoxypropane (ii) methoxybenzene (iii) benzyl ethyl ether.", "HI ke saath reaction: (i) 1-propoxypropane (ii) methoxybenzene (iii) benzyl ethyl ether.", "Which C–O bond can break?", "Kaunsa C–O bond toot sakta hai?",
+ "(i) CH₃CH₂CH₂OH + CH₃CH₂CH₂I (excess HI gives two moles of iodide).|(ii) C₆H₅OH + CH₃I.|(iii) C₆H₅CH₂I + C₂H₅OH.", "(i) CH₃CH₂CH₂OH + CH₃CH₂CH₂I (excess HI se do mole iodide).|(ii) C₆H₅OH + CH₃I.|(iii) C₆H₅CH₂I + C₂H₅OH."],
+["In aryl alkyl ethers, why does the alkoxy group (i) activate the ring and (ii) direct to ortho and para?", "Aryl alkyl ether mein alkoxy group (i) ring ko active kyun karta hai aur (ii) ortho-para par kyun bhejta hai?", "Draw resonance forms of anisole.", "Anisole ke resonance form banao.",
+ "(i) The oxygen lone pair is donated to the ring (+R), raising its electron density.|(ii) In the resonance forms the negative charge sits at the ortho and para carbons, so electrophiles go there.", "(i) Oxygen ka lone pair ring ko milta hai (+R), electron density badhti hai.|(ii) Resonance form mein negative charge ortho aur para par, electrophile wahin jata hai."],
+["Give the mechanism of HI with methoxymethane.", "HI aur methoxymethane ka mechanism.", "Protonation, then SN2.", "Pehle protonation, phir SN2.",
+ "H⁺ protonates the ether oxygen.|I⁻ attacks a methyl carbon (SN2): CH₃I + CH₃OH.|With excess hot HI, CH₃OH is also changed to CH₃I.", "H⁺ ether oxygen ko protonate karta hai.|I⁻ methyl carbon par SN2: CH₃I + CH₃OH.|Excess garam HI se CH₃OH bhi CH₃I."],
+["Write equations for anisole: (i) Friedel–Crafts alkylation (ii) nitration (iii) bromination in ethanoic acid (iv) Friedel–Crafts acetylation.", "Anisole ki equations: (i) Friedel–Crafts alkylation (ii) nitration (iii) ethanoic acid mein bromination (iv) acetylation.", "OCH₃ sends the new group ortho and para.", "OCH₃ naya group ortho-para bhejta hai.",
+ "(i) CH₃Cl/anhyd. AlCl₃ → 2-methylanisole + 4-methylanisole (para major).|(ii) HNO₃/H₂SO₄ → 2- and 4-nitroanisole.|(iii) Br₂/CH₃COOH → mainly 4-bromoanisole.|(iv) CH₃COCl/anhyd. AlCl₃ → 2- and 4-methoxyacetophenone.", "(i) CH₃Cl/anhyd. AlCl₃ → 2- aur 4-methylanisole (para zyada).|(ii) HNO₃/H₂SO₄ → 2- aur 4-nitroanisole.|(iii) Br₂/CH₃COOH → mainly 4-bromoanisole.|(iv) CH₃COCl/anhyd. AlCl₃ → 2- aur 4-methoxyacetophenone."],
+["Make these alcohols from suitable alkenes: (i) 1-methylcyclohexanol (ii) 4-methylheptan-4-ol (iii) pentan-2-ol (iv) 2-cyclohexylbutan-2-ol.", "Alkene se yeh alcohol banao: (i) 1-methylcyclohexanol (ii) 4-methylheptan-4-ol (iii) pentan-2-ol (iv) 2-cyclohexylbutan-2-ol.", "Acid-catalysed hydration follows Markovnikov's rule.", "Acid hydration Markovnikov se chalta hai.",
+ "(i) 1-methylcyclohexene + H₂O/H⁺.|(ii) 4-methylhept-3-ene + H₂O/H⁺.|(iii) pent-1-ene + H₂O/H⁺.|(iv) 2-cyclohexylbut-2-ene + H₂O/H⁺.", "(i) 1-methylcyclohexene + H₂O/H⁺.|(ii) 4-methylhept-3-ene + H₂O/H⁺.|(iii) pent-1-ene + H₂O/H⁺.|(iv) 2-cyclohexylbut-2-ene + H₂O/H⁺."],
+["3-Methylbutan-2-ol with HBr gives 2-bromo-2-methylbutane. Explain with a mechanism.", "3-Methylbutan-2-ol, HBr se 2-bromo-2-methylbutane deta hai. Mechanism se samjhao.", "A hydride shift happens.", "Hydride shift hota hai.",
+ "The OH is protonated.|Water leaves, giving a 2° carbocation.|A hydride moves from C3, giving the more stable 3° carbocation.|Br⁻ joins: (CH₃)₂CBrCH₂CH₃.", "OH protonate hota hai.|Paani nikalta hai, 2° carbocation.|C3 se hydride khisakta hai, zyada stable 3° carbocation.|Br⁻ judta hai: (CH₃)₂CBrCH₂CH₃."]
+]);
+
+// NCERT Class 12, Unit 8 (Aldehydes, ketones and carboxylic acids). Format: ncert-11-8.js.
+NC("12-8", [
+["Explain with a reaction each: cyanohydrin, acetal, semicarbazone, aldol, hemiacetal, oxime, ketal, imine, 2,4-DNP derivative, Schiff's base.", "Ek-ek reaction ke saath samjhao: cyanohydrin, acetal, semicarbazone, aldol, hemiacetal, oxime, ketal, imine, 2,4-DNP derivative, Schiff's base.", "All start from C=O; note what adds.", "Sab C=O se shuru; dekho kya judta hai.",
+ "Cyanohydrin: RCHO + HCN → RCH(OH)CN.|Hemiacetal: RCHO + R'OH ⇌ RCH(OH)OR'.|Acetal: RCHO + 2R'OH (dry HCl) → RCH(OR')₂.|Ketal: ketone + ethylene glycol (dry HCl) → cyclic ketal.|Oxime: C=O + NH₂OH → C=NOH.|Semicarbazone: C=O + NH₂NHCONH₂ → C=NNHCONH₂.|2,4-DNP derivative: C=O + 2,4-dinitrophenylhydrazine → orange hydrazone.|Imine: C=O + NH₃ → C=NH.|Schiff's base: C=O + RNH₂ → C=NR.|Aldol: 2CH₃CHO (dil. NaOH) → CH₃CH(OH)CH₂CHO.", "Cyanohydrin: RCHO + HCN → RCH(OH)CN.|Hemiacetal: RCHO + R'OH ⇌ RCH(OH)OR'.|Acetal: RCHO + 2R'OH (dry HCl) → RCH(OR')₂.|Ketal: ketone + ethylene glycol (dry HCl) → cyclic ketal.|Oxime: C=O + NH₂OH → C=NOH.|Semicarbazone: C=O + NH₂NHCONH₂ → C=NNHCONH₂.|2,4-DNP derivative: C=O + 2,4-dinitrophenylhydrazine → narangi hydrazone.|Imine: C=O + NH₃ → C=NH.|Schiff's base: C=O + RNH₂ → C=NR.|Aldol: 2CH₃CHO (dil. NaOH) → CH₃CH(OH)CH₂CHO."],
+["Name: (i) CH₃CH(CH₃)CH₂CH₂CHO (ii) CH₃CH₂COCH(C₂H₅)CH₂CH₂Cl (iii) CH₃CH=CHCHO (iv) CH₃COCH₂COCH₃ (v) CH₃CH(CH₃)CH₂C(CH₃)₂COCH₃ (vi) (CH₃)₃CCH₂COOH (vii) p-OHCC₆H₄CHO.", "Naam do: (i) CH₃CH(CH₃)CH₂CH₂CHO (ii) CH₃CH₂COCH(C₂H₅)CH₂CH₂Cl (iii) CH₃CH=CHCHO (iv) CH₃COCH₂COCH₃ (v) CH₃CH(CH₃)CH₂C(CH₃)₂COCH₃ (vi) (CH₃)₃CCH₂COOH (vii) p-OHCC₆H₄CHO.", "–CHO and –COOH carbons are C1.", "–CHO aur –COOH ka carbon C1.",
+ "(i) 4-methylpentanal.|(ii) 6-chloro-4-ethylhexan-3-one.|(iii) but-2-enal.|(iv) pentane-2,4-dione.|(v) 3,3,5-trimethylhexan-2-one.|(vi) 3,3-dimethylbutanoic acid.|(vii) benzene-1,4-dicarbaldehyde.", "(i) 4-methylpentanal.|(ii) 6-chloro-4-ethylhexan-3-one.|(iii) but-2-enal.|(iv) pentane-2,4-dione.|(v) 3,3,5-trimethylhexan-2-one.|(vi) 3,3-dimethylbutanoic acid.|(vii) benzene-1,4-dicarbaldehyde."],
+["Draw: (i) 3-methylbutanal (ii) p-nitropropiophenone (iii) p-methylbenzaldehyde (iv) 4-methylpent-3-en-2-one (v) 4-chloropentan-2-one (vi) 3-bromo-4-phenylpentanoic acid (vii) p,p'-dihydroxybenzophenone (viii) hex-2-en-4-ynoic acid.", "Structure banao: (i) 3-methylbutanal (ii) p-nitropropiophenone (iii) p-methylbenzaldehyde (iv) 4-methylpent-3-en-2-one (v) 4-chloropentan-2-one (vi) 3-bromo-4-phenylpentanoic acid (vii) p,p'-dihydroxybenzophenone (viii) hex-2-en-4-ynoic acid.", "Propiophenone is C₆H₅COC₂H₅.", "Propiophenone C₆H₅COC₂H₅ hai.",
+ "(i) (CH₃)₂CHCH₂CHO.|(ii) p-O₂NC₆H₄COCH₂CH₃.|(iii) p-CH₃C₆H₄CHO.|(iv) (CH₃)₂C=CHCOCH₃.|(v) CH₃COCH₂CHClCH₃.|(vi) CH₃CH(C₆H₅)CHBrCH₂COOH.|(vii) p-HOC₆H₄COC₆H₄OH-p.|(viii) CH₃C≡CCH=CHCOOH.", "(i) (CH₃)₂CHCH₂CHO.|(ii) p-O₂NC₆H₄COCH₂CH₃.|(iii) p-CH₃C₆H₄CHO.|(iv) (CH₃)₂C=CHCOCH₃.|(v) CH₃COCH₂CHClCH₃.|(vi) CH₃CH(C₆H₅)CHBrCH₂COOH.|(vii) p-HOC₆H₄COC₆H₄OH-p.|(viii) CH₃C≡CCH=CHCOOH."],
+["Give IUPAC and common names: (i) CH₃CO(CH₂)₄CH₃ (ii) CH₃CH₂CHBrCH₂CH(CH₃)CHO (iii) CH₃(CH₂)₅CHO (iv) C₆H₅CH=CHCHO (v) cyclopentane ring with –CHO (vi) C₆H₅COC₆H₅.", "IUPAC aur common naam: (i) CH₃CO(CH₂)₄CH₃ (ii) CH₃CH₂CHBrCH₂CH(CH₃)CHO (iii) CH₃(CH₂)₅CHO (iv) C₆H₅CH=CHCHO (v) cyclopentane ring par –CHO (vi) C₆H₅COC₆H₅.", "A CHO on a ring takes the ending carbaldehyde.", "Ring par CHO ho to 'carbaldehyde'.",
+ "(i) heptan-2-one (methyl pentyl ketone).|(ii) 4-bromo-2-methylhexanal.|(iii) heptanal.|(iv) 3-phenylprop-2-enal (cinnamaldehyde).|(v) cyclopentanecarbaldehyde.|(vi) diphenylmethanone (benzophenone).", "(i) heptan-2-one (methyl pentyl ketone).|(ii) 4-bromo-2-methylhexanal.|(iii) heptanal.|(iv) 3-phenylprop-2-enal (cinnamaldehyde).|(v) cyclopentanecarbaldehyde.|(vi) diphenylmethanone (benzophenone)."],
+["Draw: (i) 2,4-dinitrophenylhydrazone of benzaldehyde (ii) cyclopropanone oxime (iii) acetaldehyde dimethyl acetal (iv) semicarbazone of cyclobutanone (v) ethylene ketal of hexan-3-one (vi) methyl hemiacetal of formaldehyde.", "Banao: (i) benzaldehyde ka 2,4-DNP hydrazone (ii) cyclopropanone oxime (iii) acetaldehyde dimethyl acetal (iv) cyclobutanone ka semicarbazone (v) hexan-3-one ka ethylene ketal (vi) formaldehyde ka methyl hemiacetal.", "Replace the carbonyl O by the nitrogen group, or add the alcohol.", "Carbonyl O ki jagah nitrogen group, ya alcohol jodo.",
+ "(i) C₆H₅CH=N–NH–C₆H₃(NO₂)₂.|(ii) three-membered ring carbon =N–OH.|(iii) CH₃CH(OCH₃)₂.|(iv) four-membered ring carbon =N–NHCONH₂.|(v) CH₃CH₂C(–OCH₂CH₂O–)CH₂CH₂CH₃, a five-membered dioxolane ring.|(vi) HOCH₂OCH₃.", "(i) C₆H₅CH=N–NH–C₆H₃(NO₂)₂.|(ii) teen wali ring ka carbon =N–OH.|(iii) CH₃CH(OCH₃)₂.|(iv) chaar wali ring ka carbon =N–NHCONH₂.|(v) CH₃CH₂C(–OCH₂CH₂O–)CH₂CH₂CH₃, paanch wali dioxolane ring.|(vi) HOCH₂OCH₃."],
+["Predict the products of cyclohexanecarbaldehyde with (i) PhMgBr then H₃O⁺ (ii) Tollens' reagent (iii) semicarbazide, weak acid (iv) excess ethanol, acid (v) Zn–Hg, dil. HCl.", "Cyclohexanecarbaldehyde ke product: (i) PhMgBr phir H₃O⁺ (ii) Tollens (iii) semicarbazide, weak acid (iv) excess ethanol, acid (v) Zn–Hg, dil. HCl.", "It is an ordinary aldehyde with no ring double bond.", "Yeh saada aldehyde hai.",
+ "(i) cyclohexyl(phenyl)methanol, C₆H₁₁CH(OH)C₆H₅.|(ii) cyclohexanecarboxylate ion + silver mirror.|(iii) C₆H₁₁CH=NNHCONH₂.|(iv) C₆H₁₁CH(OC₂H₅)₂.|(v) methylcyclohexane.", "(i) cyclohexyl(phenyl)methanol, C₆H₁₁CH(OH)C₆H₅.|(ii) cyclohexanecarboxylate ion + silver mirror.|(iii) C₆H₁₁CH=NNHCONH₂.|(iv) C₆H₁₁CH(OC₂H₅)₂.|(v) methylcyclohexane."],
+["Which give aldol, which Cannizzaro, which neither: methanal, 2-methylpentanal, benzaldehyde, benzophenone, cyclohexanone, 1-phenylpropanone, phenylacetaldehyde, butan-1-ol, 2,2-dimethylbutanal? Give the products.", "Kaun aldol, kaun Cannizzaro, kaun koi nahi: methanal, 2-methylpentanal, benzaldehyde, benzophenone, cyclohexanone, 1-phenylpropanone, phenylacetaldehyde, butan-1-ol, 2,2-dimethylbutanal? Product do.", "Look for an α hydrogen next to C=O.", "C=O ke bagal α-H dhoondo.",
+ "Aldol (have α-H): 2-methylpentanal → CH₃CH₂CH₂CH(CH₃)CH(OH)C(CH₃)(C₃H₇)CHO.|cyclohexanone → 2-(1-hydroxycyclohexyl)cyclohexanone.|1-phenylpropanone → C₆H₅C(OH)(C₂H₅)CH(CH₃)COC₆H₅.|phenylacetaldehyde → C₆H₅CH₂CH(OH)CH(C₆H₅)CHO.|Cannizzaro: methanal → CH₃OH + HCOO⁻.|benzaldehyde → C₆H₅CH₂OH + C₆H₅COO⁻.|2,2-dimethylbutanal → 2,2-dimethylbutan-1-ol + 2,2-dimethylbutanoate.|Neither: benzophenone (no α-H, ketone) and butan-1-ol (not a carbonyl).", "Aldol (α-H wale): 2-methylpentanal → CH₃CH₂CH₂CH(CH₃)CH(OH)C(CH₃)(C₃H₇)CHO.|cyclohexanone → 2-(1-hydroxycyclohexyl)cyclohexanone.|1-phenylpropanone → C₆H₅C(OH)(C₂H₅)CH(CH₃)COC₆H₅.|phenylacetaldehyde → C₆H₅CH₂CH(OH)CH(C₆H₅)CHO.|Cannizzaro: methanal → CH₃OH + HCOO⁻.|benzaldehyde → C₆H₅CH₂OH + C₆H₅COO⁻.|2,2-dimethylbutanal → 2,2-dimethylbutan-1-ol + 2,2-dimethylbutanoate.|Koi nahi: benzophenone (α-H nahi, ketone) aur butan-1-ol (carbonyl nahi)."],
+["Convert ethanal into (i) butane-1,3-diol (ii) but-2-enal (iii) but-2-enoic acid.", "Ethanal se banao: (i) butane-1,3-diol (ii) but-2-enal (iii) but-2-enoic acid.", "Start with an aldol.", "Aldol se shuru karo.",
+ "(i) dil. NaOH → 3-hydroxybutanal; NaBH₄ → butane-1,3-diol.|(ii) heat the aldol: –H₂O → but-2-enal.|(iii) but-2-enal with Tollens' reagent, then acidify.", "(i) dil. NaOH → 3-hydroxybutanal; NaBH₄ → butane-1,3-diol.|(ii) aldol garam karo: –H₂O → but-2-enal.|(iii) but-2-enal par Tollens, phir acid."],
+["Write the four aldol condensation products from propanal and butanal, saying which is nucleophile and which electrophile.", "Propanal aur butanal ke chaar aldol condensation product likho, aur nucleophile-electrophile batao.", "Either can give the enolate, and either can be attacked.", "Dono enolate de sakte hain, dono par hamla ho sakta hai.",
+ "Propanal + propanal → 2-methylpent-2-enal.|Butanal + butanal → 2-ethylhex-2-enal.|Propanal (nucleophile) + butanal (electrophile) → 2-methylhex-2-enal.|Butanal (nucleophile) + propanal (electrophile) → 2-ethylpent-2-enal.", "Propanal + propanal → 2-methylpent-2-enal.|Butanal + butanal → 2-ethylhex-2-enal.|Propanal (nucleophile) + butanal (electrophile) → 2-methylhex-2-enal.|Butanal (nucleophile) + propanal (electrophile) → 2-ethylpent-2-enal."],
+["C₉H₁₀O forms a 2,4-DNP derivative, reduces Tollens', gives Cannizzaro, and on strong oxidation gives benzene-1,2-dicarboxylic acid. Identify it.", "C₉H₁₀O 2,4-DNP derivative banata hai, Tollens reduce karta hai, Cannizzaro deta hai, aur tez oxidation par benzene-1,2-dicarboxylic acid. Pehchano.", "Two neighbouring carbon groups on benzene, one of them CHO with no α-H.", "Benzene par do padosi carbon group, ek CHO.",
+ "2,4-DNP and Tollens: an aldehyde.|Cannizzaro: no α-H, so CHO is directly on the ring.|Phthalic acid: two groups ortho.|It is 2-ethylbenzaldehyde.", "2,4-DNP aur Tollens: aldehyde.|Cannizzaro: α-H nahi, CHO seedha ring par.|Phthalic acid: do group ortho.|Yeh 2-ethylbenzaldehyde hai."],
+["Ester A, C₈H₁₆O₂, hydrolyses to acid B and alcohol C. Chromic acid oxidises C to B; C dehydrates to but-1-ene. Write the equations.", "Ester A, C₈H₁₆O₂, hydrolysis se acid B aur alcohol C. C chromic acid se B banta hai; C dehydration se but-1-ene. Equations likho.", "C and B have the same number of carbons.", "C aur B mein carbon barabar.",
+ "C gives but-1-ene, so C is butan-1-ol, and B is butanoic acid.|A is butyl butanoate.|CH₃CH₂CH₂COOC₄H₉ + H₂O (H⁺) → C₃H₇COOH + C₄H₉OH.|C₄H₉OH + [O] (CrO₃) → C₃H₇COOH.|C₄H₉OH (conc. H₂SO₄, heat) → CH₃CH₂CH=CH₂.", "C se but-1-ene, to C butan-1-ol, B butanoic acid.|A = butyl butanoate.|CH₃CH₂CH₂COOC₄H₉ + H₂O (H⁺) → C₃H₇COOH + C₄H₉OH.|C₄H₉OH + [O] (CrO₃) → C₃H₇COOH.|C₄H₉OH (conc. H₂SO₄, heat) → CH₃CH₂CH=CH₂."],
+["Arrange in increasing order: (i) ethanal, propanone, di-tert-butyl ketone, methyl tert-butyl ketone (reaction with HCN) (ii) 2-bromobutanoic, 3-bromobutanoic, 2-methylpropanoic, butanoic acid (acid strength) (iii) benzoic, 4-nitrobenzoic, 3,4-dinitrobenzoic, 4-methoxybenzoic acid (acid strength).", "Badhte kram mein: (i) ethanal, propanone, di-tert-butyl ketone, methyl tert-butyl ketone (HCN se reactivity) (ii) 2-bromobutanoic, 3-bromobutanoic, 2-methylpropanoic, butanoic acid (acid strength) (iii) benzoic, 4-nitrobenzoic, 3,4-dinitrobenzoic, 4-methoxybenzoic acid (acid strength).", "Crowding slows HCN; electron withdrawal strengthens acids.", "Bheed HCN ko dheema karti hai; electron kheenchna acid ko tez.",
+ "(i) di-tert-butyl ketone < methyl tert-butyl ketone < propanone < ethanal.|(ii) 2-methylpropanoic < butanoic < 3-bromobutanoic < 2-bromobutanoic.|(iii) 4-methoxybenzoic < benzoic < 4-nitrobenzoic < 3,4-dinitrobenzoic.", "(i) di-tert-butyl ketone < methyl tert-butyl ketone < propanone < ethanal.|(ii) 2-methylpropanoic < butanoic < 3-bromobutanoic < 2-bromobutanoic.|(iii) 4-methoxybenzoic < benzoic < 4-nitrobenzoic < 3,4-dinitrobenzoic."],
+["Give a test to tell apart: (i) propanal/propanone (ii) acetophenone/benzophenone (iii) phenol/benzoic acid (iv) benzoic acid/ethyl benzoate (v) pentan-2-one/pentan-3-one (vi) benzaldehyde/acetophenone (vii) ethanal/propanal.", "Pehchan test: (i) propanal/propanone (ii) acetophenone/benzophenone (iii) phenol/benzoic acid (iv) benzoic acid/ethyl benzoate (v) pentan-2-one/pentan-3-one (vi) benzaldehyde/acetophenone (vii) ethanal/propanal.", "Tollens, iodoform and NaHCO₃ cover most of these.", "Tollens, iodoform aur NaHCO₃ se zyadatar ho jata hai.",
+ "(i) Tollens': propanal gives a mirror.|(ii) Iodoform: acetophenone gives yellow CHI₃.|(iii) NaHCO₃: benzoic acid gives CO₂.|(iv) NaHCO₃: benzoic acid gives CO₂.|(v) Iodoform: pentan-2-one is positive.|(vi) Tollens': benzaldehyde gives a mirror.|(vii) Iodoform: ethanal is positive.", "(i) Tollens: propanal mirror deta hai.|(ii) Iodoform: acetophenone peela CHI₃.|(iii) NaHCO₃: benzoic acid CO₂.|(iv) NaHCO₃: benzoic acid CO₂.|(v) Iodoform: pentan-2-one positive.|(vi) Tollens: benzaldehyde mirror.|(vii) Iodoform: ethanal positive."],
+["From benzene, with inorganic reagents and one-carbon organic reagents, make (i) methyl benzoate (ii) m-nitrobenzoic acid (iii) p-nitrobenzoic acid (iv) phenylacetic acid (v) p-nitrobenzaldehyde.", "Benzene se, inorganic reagent aur ek-carbon wale organic reagent se banao: (i) methyl benzoate (ii) m-nitrobenzoic acid (iii) p-nitrobenzoic acid (iv) phenylacetic acid (v) p-nitrobenzaldehyde.", "Make toluene first, then decide the order of oxidation and nitration.", "Pehle toluene, phir oxidation aur nitration ka kram socho.",
+ "First: C₆H₆ + CH₃Cl/AlCl₃ → toluene.|(i) KMnO₄ → benzoic acid; CH₃OH, H⁺.|(ii) KMnO₄ first, then HNO₃/H₂SO₄ (meta).|(iii) HNO₃/H₂SO₄ first (para), then KMnO₄.|(iv) Cl₂/light → benzyl chloride; KCN; H₃O⁺.|(v) p-nitrotoluene, then CrO₂Cl₂ and water (Etard).", "Pehle: C₆H₆ + CH₃Cl/AlCl₃ → toluene.|(i) KMnO₄ → benzoic acid; CH₃OH, H⁺.|(ii) Pehle KMnO₄, phir HNO₃/H₂SO₄ (meta).|(iii) Pehle HNO₃/H₂SO₄ (para), phir KMnO₄.|(iv) Cl₂/light → benzyl chloride; KCN; H₃O⁺.|(v) p-nitrotoluene, phir CrO₂Cl₂ aur paani (Etard)."],
+["Convert in not more than two steps: (i) propanone → propene (ii) benzoic acid → benzaldehyde (iii) ethanol → 3-hydroxybutanal (iv) benzene → m-nitroacetophenone (v) benzaldehyde → benzophenone (vi) bromobenzene → 1-phenylethanol (vii) benzaldehyde → 3-phenylpropan-1-ol (viii) benzaldehyde → α-hydroxyphenylacetic acid (ix) benzoic acid → m-nitrobenzyl alcohol.", "Do step ke andar badlo: (i) propanone → propene (ii) benzoic acid → benzaldehyde (iii) ethanol → 3-hydroxybutanal (iv) benzene → m-nitroacetophenone (v) benzaldehyde → benzophenone (vi) bromobenzene → 1-phenylethanol (vii) benzaldehyde → 3-phenylpropan-1-ol (viii) benzaldehyde → α-hydroxyphenylacetic acid (ix) benzoic acid → m-nitrobenzyl alcohol.", "Plan backwards from the product.", "Product se ulta socho.",
+ "(i) NaBH₄; conc. H₂SO₄, heat.|(ii) SOCl₂; H₂/Pd–BaSO₄.|(iii) PCC; dil. NaOH.|(iv) CH₃COCl/AlCl₃; HNO₃/H₂SO₄.|(v) C₆H₅MgBr then H₃O⁺; CrO₃.|(vi) Mg/dry ether; CH₃CHO then H₃O⁺.|(vii) CH₃CHO, dil. NaOH, heat; H₂/Ni.|(viii) HCN; H₃O⁺.|(ix) HNO₃/H₂SO₄; B₂H₆ then H₃O⁺.", "(i) NaBH₄; conc. H₂SO₄, heat.|(ii) SOCl₂; H₂/Pd–BaSO₄.|(iii) PCC; dil. NaOH.|(iv) CH₃COCl/AlCl₃; HNO₃/H₂SO₄.|(v) C₆H₅MgBr phir H₃O⁺; CrO₃.|(vi) Mg/dry ether; CH₃CHO phir H₃O⁺.|(vii) CH₃CHO, dil. NaOH, heat; H₂/Ni.|(viii) HCN; H₃O⁺.|(ix) HNO₃/H₂SO₄; B₂H₆ phir H₃O⁺."],
+["Describe: (i) acetylation (ii) Cannizzaro reaction (iii) cross aldol condensation (iv) decarboxylation.", "Samjhao: (i) acetylation (ii) Cannizzaro (iii) cross aldol (iv) decarboxylation.", "One line and one equation each.", "Har ek ki ek line aur ek equation.",
+ "(i) Replacing an H of –OH or –NH by CH₃CO–: C₂H₅OH + CH₃COCl → CH₃COOC₂H₅.|(ii) Aldehydes without α-H give alcohol + acid salt with conc. alkali.|(iii) Aldol between two different carbonyl compounds, e.g. benzaldehyde + ethanal → cinnamaldehyde.|(iv) Loss of CO₂: CH₃COONa + NaOH (CaO, heat) → CH₄ + Na₂CO₃.", "(i) –OH ya –NH ke H ki jagah CH₃CO–: C₂H₅OH + CH₃COCl → CH₃COOC₂H₅.|(ii) Bina α-H wale aldehyde conc. alkali se alcohol + acid salt.|(iii) Do alag carbonyl ka aldol, jaise benzaldehyde + ethanal → cinnamaldehyde.|(iv) CO₂ nikalna: CH₃COONa + NaOH (CaO, heat) → CH₄ + Na₂CO₃."],
+["Complete: (i) ethylbenzene, KMnO₄/KOH (ii) phthalic acid, SOCl₂ (iii) C₆H₅CHO + H₂NCONHNH₂ (iv) benzene → benzophenone (v) 4-oxocyclohexanecarbaldehyde + [Ag(NH₃)₂]⁺ (vi) 2-formylbenzoic acid, NaCN/HCl (vii) C₆H₅CHO + CH₃CH₂CHO, dil. NaOH, heat (viii) CH₃COCH₂COOC₂H₅, NaBH₄ then H⁺ (ix) cyclohexanol, CrO₃ (x) methylidenecyclohexane → cyclohexanecarbaldehyde (xi) ? ozonolysis → 2 cyclohexanone.", "Synthesis poora karo: (i) ethylbenzene, KMnO₄/KOH (ii) phthalic acid, SOCl₂ (iii) C₆H₅CHO + H₂NCONHNH₂ (iv) benzene → benzophenone (v) 4-oxocyclohexanecarbaldehyde + [Ag(NH₃)₂]⁺ (vi) 2-formylbenzoic acid, NaCN/HCl (vii) C₆H₅CHO + CH₃CH₂CHO, dil. NaOH, heat (viii) CH₃COCH₂COOC₂H₅, NaBH₄ phir H⁺ (ix) cyclohexanol, CrO₃ (x) methylidenecyclohexane → cyclohexanecarbaldehyde (xi) ? ozonolysis → 2 cyclohexanone.", "Watch which group each reagent leaves untouched.", "Dekho kaunsa reagent kis group ko chhod deta hai.",
+ "(i) potassium benzoate (benzoic acid after acid).|(ii) benzene-1,2-dicarbonyl chloride.|(iii) benzaldehyde semicarbazone.|(iv) C₆H₅COCl, anhydrous AlCl₃.|(v) only CHO is oxidised: 4-oxocyclohexanecarboxylate.|(vi) the cyanohydrin on the CHO: 2-[CH(OH)CN]C₆H₄COOH.|(vii) C₆H₅CH=C(CH₃)CHO.|(viii) only the ketone is reduced: CH₃CH(OH)CH₂COOC₂H₅.|(ix) cyclohexanone.|(x) BH₃, then H₂O₂/OH⁻, then PCC.|(xi) cyclohexylidenecyclohexane.", "(i) potassium benzoate (acid ke baad benzoic acid).|(ii) benzene-1,2-dicarbonyl chloride.|(iii) benzaldehyde semicarbazone.|(iv) C₆H₅COCl, anhydrous AlCl₃.|(v) sirf CHO oxidise: 4-oxocyclohexanecarboxylate.|(vi) CHO par cyanohydrin: 2-[CH(OH)CN]C₆H₄COOH.|(vii) C₆H₅CH=C(CH₃)CHO.|(viii) sirf ketone reduce: CH₃CH(OH)CH₂COOC₂H₅.|(ix) cyclohexanone.|(x) BH₃, phir H₂O₂/OH⁻, phir PCC.|(xi) cyclohexylidenecyclohexane."],
+["Explain: (i) cyclohexanone gives a cyanohydrin well but 2,2,6-trimethylcyclohexanone does not (ii) only one –NH₂ of semicarbazide reacts (iii) water or ester should be removed during esterification.", "Samjhao: (i) cyclohexanone achha cyanohydrin deta hai, 2,2,6-trimethylcyclohexanone nahi (ii) semicarbazide ka ek hi –NH₂ react karta hai (iii) esterification mein paani ya ester hatate rehna chahiye.", "Crowding, resonance and equilibrium.", "Bheed, resonance aur equilibrium.",
+ "(i) Three methyl groups crowd the C=O, so CN⁻ cannot reach.|(ii) The –NH₂ next to C=O shares its lone pair with it (resonance), so only the other one attacks.|(iii) The reaction is reversible; removing a product pushes it forward.", "(i) Teen methyl C=O ko gher lete hain, CN⁻ pahunch nahi pata.|(ii) C=O ke bagal wale –NH₂ ka lone pair resonance mein hai, isliye doosra hi hamla karta hai.|(iii) Reaction ulti bhi hoti hai; product hatane se aage badhti hai."],
+["A compound has 69.77% C, 11.63% H, rest O, molar mass 86. No Tollens' test, gives a bisulphite adduct and iodoform; vigorous oxidation gives ethanoic and propanoic acids. Find it.", "Compound mein 69.77% C, 11.63% H, baaki O, molar mass 86. Tollens nahi, bisulphite adduct aur iodoform deta hai; tez oxidation se ethanoic aur propanoic acid. Structure?", "Get the formula first.", "Pehle formula nikalo.",
+ "C : H : O = 5.81 : 11.63 : 1.16 = 5 : 10 : 1, so C₅H₁₀O.|No Tollens' but bisulphite: a ketone. Iodoform: a methyl ketone.|Oxidation to C₂ and C₃ acids: pentan-2-one, CH₃COCH₂CH₂CH₃.", "C : H : O = 5.81 : 11.63 : 1.16 = 5 : 10 : 1, yaani C₅H₁₀O.|Tollens nahi par bisulphite: ketone. Iodoform: methyl ketone.|C₂ aur C₃ acid: pentan-2-one, CH₃COCH₂CH₂CH₃."],
+["Phenoxide has more resonance structures than carboxylate, yet carboxylic acids are stronger than phenols. Why?", "Phenoxide ke resonance structure carboxylate se zyada hain, phir bhi carboxylic acid phenol se tez kyun?", "Where does the negative charge sit in each?", "Negative charge har ek mein kahan hai?",
+ "In carboxylate the charge is shared equally by two electronegative oxygens; the two forms are equivalent.|In phenoxide most forms put the charge on carbon, and they are not equivalent.|So carboxylate is more stable.", "Carboxylate mein charge do oxygen par barabar; dono form equivalent.|Phenoxide ke zyadatar form mein charge carbon par, aur form equivalent nahi.|Isliye carboxylate zyada stable."]
+]);
+
+// NCERT Class 12, Unit 9 (Amines). Format: ncert-11-8.js.
+NC("12-9", [
+["Name and classify: (i) (CH₃)₂CHNH₂ (ii) CH₃(CH₂)₂NH₂ (iii) CH₃NHCH(CH₃)₂ (iv) (CH₃)₃CNH₂ (v) C₆H₅NHCH₃ (vi) (CH₃CH₂)₂NCH₃ (vii) m-BrC₆H₄NH₂.", "Naam aur prakar: (i) (CH₃)₂CHNH₂ (ii) CH₃(CH₂)₂NH₂ (iii) CH₃NHCH(CH₃)₂ (iv) (CH₃)₃CNH₂ (v) C₆H₅NHCH₃ (vi) (CH₃CH₂)₂NCH₃ (vii) m-BrC₆H₄NH₂.", "Class amines by the number of carbon groups on N, not on carbon.", "Amine ka class N par lage carbon group se.",
+ "(i) propan-2-amine, 1°.|(ii) propan-1-amine, 1°.|(iii) N-methylpropan-2-amine, 2°.|(iv) 2-methylpropan-2-amine, 1°.|(v) N-methylaniline, 2°.|(vi) N-ethyl-N-methylethanamine, 3°.|(vii) 3-bromoaniline, 1°.", "(i) propan-2-amine, 1°.|(ii) propan-1-amine, 1°.|(iii) N-methylpropan-2-amine, 2°.|(iv) 2-methylpropan-2-amine, 1°.|(v) N-methylaniline, 2°.|(vi) N-ethyl-N-methylethanamine, 3°.|(vii) 3-bromoaniline, 1°."],
+["Give a test to tell apart: (i) methylamine/dimethylamine (ii) 2°/3° amines (iii) ethylamine/aniline (iv) aniline/benzylamine (v) aniline/N-methylaniline.", "Pehchan test: (i) methylamine/dimethylamine (ii) 2°/3° amine (iii) ethylamine/aniline (iv) aniline/benzylamine (v) aniline/N-methylaniline.", "Carbylamine, Hinsberg and diazotisation.", "Carbylamine, Hinsberg aur diazotisation.",
+ "(i) Carbylamine test: only methylamine gives the bad smell.|(ii) Hinsberg: a 2° amine gives a solid insoluble in alkali; a 3° does not react.|(iii) Diazotise and add β-naphthol: only aniline gives an orange dye.|(iv) Nitrous acid in cold: benzylamine gives N₂ gas; aniline gives a stable diazonium salt.|(v) Carbylamine test: only aniline responds.", "(i) Carbylamine: sirf methylamine badboo deta hai.|(ii) Hinsberg: 2° alkali mein na ghulne wala solid; 3° react nahi karta.|(iii) Diazotise karke β-naphthol: sirf aniline narangi dye.|(iv) Thande HNO₂: benzylamine N₂ gas; aniline stable diazonium salt.|(v) Carbylamine: sirf aniline."],
+["Explain: (i) aniline has a higher pKb than methylamine (ii) ethylamine dissolves in water, aniline does not (iii) methylamine precipitates hydrated ferric oxide from FeCl₃ (iv) nitration of aniline gives much m-nitroaniline (v) aniline gives no Friedel–Crafts reaction (vi) aromatic diazonium salts are more stable than aliphatic (vii) Gabriel synthesis is preferred for 1° amines.", "Wajah do: (i) aniline ka pKb methylamine se zyada (ii) ethylamine paani mein ghulta hai, aniline nahi (iii) methylamine FeCl₃ se hydrated ferric oxide girata hai (iv) aniline ke nitration se kaafi m-nitroaniline (v) aniline Friedel–Crafts nahi deta (vi) aromatic diazonium salt zyada stable (vii) 1° amine ke liye Gabriel behtar.", "Think of the lone pair in each case.", "Har jagah lone pair socho.",
+ "(i) Aniline's lone pair is delocalised into the ring, so it is a weaker base.|(ii) Ethylamine H-bonds with water; aniline's large phenyl group resists.|(iii) It makes OH⁻ in water, which precipitates Fe³⁺.|(iv) In strong acid aniline becomes anilinium ion, which directs meta.|(v) It forms a salt with AlCl₃, deactivating the ring.|(vi) The ring spreads the positive charge by resonance.|(vii) Only one alkyl group can enter, so no 2° or 3° amine forms.", "(i) Aniline ka lone pair ring mein phaila, kamzor base.|(ii) Ethylamine paani se H-bond; aniline ka bada phenyl rokta hai.|(iii) Paani mein OH⁻ banata hai jo Fe³⁺ girata hai.|(iv) Tez acid mein anilinium ion, jo meta bhejta hai.|(v) AlCl₃ se salt, ring deactivate.|(vi) Ring resonance se positive charge phailati hai.|(vii) Sirf ek alkyl lagta hai, 2° ya 3° nahi banta."],
+["Arrange: (i) decreasing pKb: C₂H₅NH₂, C₆H₅NHCH₃, (C₂H₅)₂NH, C₆H₅NH₂ (ii) increasing basicity: C₆H₅NH₂, C₆H₅N(CH₃)₂, (C₂H₅)₂NH, CH₃NH₂ (iii) increasing basicity: (a) aniline, p-nitroaniline, p-toluidine (b) C₆H₅NH₂, C₆H₅NHCH₃, C₆H₅CH₂NH₂ (iv) decreasing gas phase basicity: C₂H₅NH₂, (C₂H₅)₂NH, (C₂H₅)₃N, NH₃ (v) increasing b.p.: C₂H₅OH, (CH₃)₂NH, C₂H₅NH₂ (vi) increasing water solubility: C₆H₅NH₂, (C₂H₅)₂NH, C₂H₅NH₂.", "Kram lagao: (i) ghatta pKb: C₂H₅NH₂, C₆H₅NHCH₃, (C₂H₅)₂NH, C₆H₅NH₂ (ii) badhti basicity: C₆H₅NH₂, C₆H₅N(CH₃)₂, (C₂H₅)₂NH, CH₃NH₂ (iii) badhti basicity: (a) aniline, p-nitroaniline, p-toluidine (b) C₆H₅NH₂, C₆H₅NHCH₃, C₆H₅CH₂NH₂ (iv) gas phase mein ghatti: C₂H₅NH₂, (C₂H₅)₂NH, (C₂H₅)₃N, NH₃ (v) badhta b.p.: C₂H₅OH, (CH₃)₂NH, C₂H₅NH₂ (vi) badhti solubility: C₆H₅NH₂, (C₂H₅)₂NH, C₂H₅NH₂.", "A big pKb means a weak base. In the gas phase only the +I effect counts.", "Bada pKb matlab kamzor base. Gas phase mein sirf +I effect.",
+ "(i) C₆H₅NH₂ > C₆H₅NHCH₃ > C₂H₅NH₂ > (C₂H₅)₂NH.|(ii) C₆H₅NH₂ < C₆H₅N(CH₃)₂ < CH₃NH₂ < (C₂H₅)₂NH.|(iii a) p-nitroaniline < aniline < p-toluidine.|(iii b) C₆H₅NH₂ < C₆H₅NHCH₃ < C₆H₅CH₂NH₂.|(iv) (C₂H₅)₃N > (C₂H₅)₂NH > C₂H₅NH₂ > NH₃.|(v) (CH₃)₂NH < C₂H₅NH₂ < C₂H₅OH.|(vi) C₆H₅NH₂ < (C₂H₅)₂NH < C₂H₅NH₂.", "(i) C₆H₅NH₂ > C₆H₅NHCH₃ > C₂H₅NH₂ > (C₂H₅)₂NH.|(ii) C₆H₅NH₂ < C₆H₅N(CH₃)₂ < CH₃NH₂ < (C₂H₅)₂NH.|(iii a) p-nitroaniline < aniline < p-toluidine.|(iii b) C₆H₅NH₂ < C₆H₅NHCH₃ < C₆H₅CH₂NH₂.|(iv) (C₂H₅)₃N > (C₂H₅)₂NH > C₂H₅NH₂ > NH₃.|(v) (CH₃)₂NH < C₂H₅NH₂ < C₂H₅OH.|(vi) C₆H₅NH₂ < (C₂H₅)₂NH < C₂H₅NH₂."],
+["Convert: (i) ethanoic acid → methanamine (ii) hexanenitrile → 1-aminopentane (iii) methanol → ethanoic acid (iv) ethanamine → methanamine (v) ethanoic → propanoic acid (vi) methanamine → ethanamine (vii) nitromethane → dimethylamine (viii) propanoic → ethanoic acid.", "Badlo: (i) ethanoic acid → methanamine (ii) hexanenitrile → 1-aminopentane (iii) methanol → ethanoic acid (iv) ethanamine → methanamine (v) ethanoic → propanoic acid (vi) methanamine → ethanamine (vii) nitromethane → dimethylamine (viii) propanoic → ethanoic acid.", "Hofmann removes one carbon; KCN adds one.", "Hofmann ek carbon hatata hai; KCN ek jodta hai.",
+ "(i) SOCl₂; NH₃; Br₂/KOH.|(ii) partial hydrolysis → hexanamide; Br₂/KOH.|(iii) PCl₅ → CH₃Cl; KCN; H₃O⁺.|(iv) HNO₂ → ethanol; oxidise → ethanoic acid; NH₃, heat; Br₂/KOH.|(v) LiAlH₄ → ethanol; HBr; KCN; H₃O⁺.|(vi) HNO₂ → methanol; PCl₅; KCN; LiAlH₄.|(vii) Sn/HCl → methanamine; CHCl₃/KOH → CH₃NC; H₂/Pd or LiAlH₄.|(viii) NH₃, heat → propanamide; Br₂/KOH; HNO₂ → ethanol; KMnO₄.", "(i) SOCl₂; NH₃; Br₂/KOH.|(ii) partial hydrolysis → hexanamide; Br₂/KOH.|(iii) PCl₅ → CH₃Cl; KCN; H₃O⁺.|(iv) HNO₂ → ethanol; oxidise → ethanoic acid; NH₃, heat; Br₂/KOH.|(v) LiAlH₄ → ethanol; HBr; KCN; H₃O⁺.|(vi) HNO₂ → methanol; PCl₅; KCN; LiAlH₄.|(vii) Sn/HCl → methanamine; CHCl₃/KOH → CH₃NC; H₂/Pd ya LiAlH₄.|(viii) NH₃, heat → propanamide; Br₂/KOH; HNO₂ → ethanol; KMnO₄."],
+["Describe how to identify 1°, 2° and 3° amines, with equations.", "1°, 2°, 3° amine pehchanne ka tareeka, equations ke saath.", "Hinsberg's reagent is benzenesulphonyl chloride.", "Hinsberg reagent benzenesulphonyl chloride hai.",
+ "Shake with C₆H₅SO₂Cl and aqueous KOH.|1°: C₆H₅SO₂NHR forms and dissolves in alkali (it has an acidic H).|2°: C₆H₅SO₂NR₂ forms as a solid that does not dissolve.|3°: no reaction; it dissolves only when acid is added.", "C₆H₅SO₂Cl aur aqueous KOH ke saath hilao.|1°: C₆H₅SO₂NHR banta hai aur alkali mein ghulta hai (acidic H).|2°: C₆H₅SO₂NR₂ thos, nahi ghulta.|3°: reaction nahi; acid dalne par ghulta hai."],
+["Write notes on: carbylamine reaction, diazotisation, Hofmann bromamide reaction, coupling, ammonolysis, acetylation, Gabriel synthesis.", "Note likho: carbylamine, diazotisation, Hofmann bromamide, coupling, ammonolysis, acetylation, Gabriel synthesis.", "One line and one equation each.", "Har ek ki ek line, ek equation.",
+ "Carbylamine: RNH₂ + CHCl₃ + 3KOH → RNC + 3KCl + 3H₂O.|Diazotisation: C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O.|Hofmann: RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O.|Coupling: C₆H₅N₂⁺Cl⁻ + C₆H₅OH (OH⁻) → p-hydroxyazobenzene.|Ammonolysis: RX + NH₃ → RNH₂, then 2°, 3° and salt.|Acetylation: RNH₂ + (CH₃CO)₂O → RNHCOCH₃ + CH₃COOH.|Gabriel: phthalimide + KOH, then RX, then hydrolysis → RNH₂.", "Carbylamine: RNH₂ + CHCl₃ + 3KOH → RNC + 3KCl + 3H₂O.|Diazotisation: C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O.|Hofmann: RCONH₂ + Br₂ + 4NaOH → RNH₂ + Na₂CO₃ + 2NaBr + 2H₂O.|Coupling: C₆H₅N₂⁺Cl⁻ + C₆H₅OH (OH⁻) → p-hydroxyazobenzene.|Ammonolysis: RX + NH₃ → RNH₂, phir 2°, 3° aur salt.|Acetylation: RNH₂ + (CH₃CO)₂O → RNHCOCH₃ + CH₃COOH.|Gabriel: phthalimide + KOH, phir RX, phir hydrolysis → RNH₂."],
+["Convert: (i) nitrobenzene → benzoic acid (ii) benzene → m-bromophenol (iii) benzoic acid → aniline (iv) aniline → 2,4,6-tribromofluorobenzene (v) benzyl chloride → 2-phenylethanamine (vi) chlorobenzene → p-chloroaniline (vii) aniline → p-bromoaniline (viii) benzamide → toluene (ix) aniline → benzyl alcohol.", "Badlo: (i) nitrobenzene → benzoic acid (ii) benzene → m-bromophenol (iii) benzoic acid → aniline (iv) aniline → 2,4,6-tribromofluorobenzene (v) benzyl chloride → 2-phenylethanamine (vi) chlorobenzene → p-chloroaniline (vii) aniline → p-bromoaniline (viii) benzamide → toluene (ix) aniline → benzyl alcohol.", "The diazonium salt is the doorway to most groups.", "Diazonium salt zyadatar group ka darwaza hai.",
+ "(i) Sn/HCl; NaNO₂/HCl; CuCN; H₃O⁺.|(ii) HNO₃/H₂SO₄; Br₂/Fe (meta); Sn/HCl; NaNO₂/HCl; warm water.|(iii) SOCl₂; NH₃; Br₂/NaOH.|(iv) bromine water; NaNO₂/HCl; HBF₄, heat.|(v) KCN; LiAlH₄.|(vi) HNO₃/H₂SO₄ (take para); Sn/HCl.|(vii) acetylate; Br₂ in CH₃COOH; hydrolyse.|(viii) Br₂/KOH → aniline; NaNO₂/HCl; H₃PO₂ → benzene; CH₃Cl/AlCl₃.|(ix) NaNO₂/HCl; CuCN; H₃O⁺; LiAlH₄.", "(i) Sn/HCl; NaNO₂/HCl; CuCN; H₃O⁺.|(ii) HNO₃/H₂SO₄; Br₂/Fe (meta); Sn/HCl; NaNO₂/HCl; garam paani.|(iii) SOCl₂; NH₃; Br₂/NaOH.|(iv) bromine water; NaNO₂/HCl; HBF₄, heat.|(v) KCN; LiAlH₄.|(vi) HNO₃/H₂SO₄ (para lo); Sn/HCl.|(vii) acetylate; CH₃COOH mein Br₂; hydrolyse.|(viii) Br₂/KOH → aniline; NaNO₂/HCl; H₃PO₂ → benzene; CH₃Cl/AlCl₃.|(ix) NaNO₂/HCl; CuCN; H₃O⁺; LiAlH₄."],
+["Give A, B, C: (i) CH₃CH₂I, NaCN → A; OH⁻ partial hydrolysis → B; NaOH + Br₂ → C (ii) C₆H₅N₂Cl, CuCN → A; H₂O/H⁺ → B; NH₃, heat → C (iii) CH₃CH₂Br, KCN → A; LiAlH₄ → B; HNO₂, 0 °C → C (iv) C₆H₅NO₂, Fe/HCl → A; NaNO₂ + HCl, 273 K → B; H₂O/H⁺, warm → C (v) CH₃COOH, NH₃, heat → A; NaOBr → B; NaNO₂/HCl → C (vi) C₆H₅NO₂, Fe/HCl → A; HNO₂, 273 K → B; C₆H₅OH → C.", "A, B, C batao: (i) CH₃CH₂I, NaCN → A; OH⁻ partial hydrolysis → B; NaOH + Br₂ → C (ii) C₆H₅N₂Cl, CuCN → A; H₂O/H⁺ → B; NH₃, heat → C (iii) CH₃CH₂Br, KCN → A; LiAlH₄ → B; HNO₂, 0 °C → C (iv) C₆H₅NO₂, Fe/HCl → A; NaNO₂ + HCl, 273 K → B; H₂O/H⁺, warm → C (v) CH₃COOH, NH₃, heat → A; NaOBr → B; NaNO₂/HCl → C (vi) C₆H₅NO₂, Fe/HCl → A; HNO₂, 273 K → B; C₆H₅OH → C.", "Follow one arrow at a time.", "Ek-ek teer follow karo.",
+ "(i) A propanenitrile, B propanamide, C ethanamine.|(ii) A benzonitrile, B benzoic acid, C benzamide.|(iii) A propanenitrile, B propan-1-amine, C propan-1-ol.|(iv) A aniline, B benzenediazonium chloride, C phenol.|(v) A ethanamide, B methanamine, C methanol.|(vi) A aniline, B benzenediazonium chloride, C p-hydroxyazobenzene.", "(i) A propanenitrile, B propanamide, C ethanamine.|(ii) A benzonitrile, B benzoic acid, C benzamide.|(iii) A propanenitrile, B propan-1-amine, C propan-1-ol.|(iv) A aniline, B benzenediazonium chloride, C phenol.|(v) A ethanamide, B methanamine, C methanol.|(vi) A aniline, B benzenediazonium chloride, C p-hydroxyazobenzene."],
+["Aromatic compound A heated with aqueous ammonia gives B; B with Br₂ and KOH gives C, C₆H₇N. Identify A, B, C.", "Aromatic compound A aqueous ammonia ke saath garam karne par B; B, Br₂ aur KOH se C, C₆H₇N. A, B, C?", "C₆H₇N is an old friend.", "C₆H₇N jana-pehchana hai.",
+ "C is aniline (benzenamine).|Br₂/KOH is Hofmann, so B is benzamide.|A is benzoic acid (benzenecarboxylic acid).", "C aniline (benzenamine).|Br₂/KOH Hofmann hai, to B benzamide.|A benzoic acid (benzenecarboxylic acid)."],
+["Complete: (i) C₆H₅NH₂ + CHCl₃ + alc. KOH (ii) C₆H₅N₂Cl + H₃PO₂ + H₂O (iii) C₆H₅NH₂ + conc. H₂SO₄ (iv) C₆H₅N₂Cl + C₂H₅OH (v) C₆H₅NH₂ + Br₂(aq) (vi) C₆H₅NH₂ + (CH₃CO)₂O (vii) C₆H₅N₂Cl: HBF₄, then NaNO₂/Cu, heat.", "Poora karo: (i) C₆H₅NH₂ + CHCl₃ + alc. KOH (ii) C₆H₅N₂Cl + H₃PO₂ + H₂O (iii) C₆H₅NH₂ + conc. H₂SO₄ (iv) C₆H₅N₂Cl + C₂H₅OH (v) C₆H₅NH₂ + Br₂(aq) (vi) C₆H₅NH₂ + (CH₃CO)₂O (vii) C₆H₅N₂Cl: HBF₄, phir NaNO₂/Cu, heat.", "Ethanol and H₃PO₂ both reduce a diazonium salt.", "Ethanol aur H₃PO₂ dono diazonium salt reduce karte hain.",
+ "(i) C₆H₅NC (phenyl isocyanide).|(ii) C₆H₆ + N₂ + H₃PO₃ + HCl.|(iii) anilinium hydrogensulphate; on heating, sulphanilic acid.|(iv) C₆H₆ + CH₃CHO + N₂ + HCl.|(v) 2,4,6-tribromoaniline.|(vi) acetanilide, C₆H₅NHCOCH₃ + CH₃COOH.|(vii) C₆H₅NO₂.", "(i) C₆H₅NC (phenyl isocyanide).|(ii) C₆H₆ + N₂ + H₃PO₃ + HCl.|(iii) anilinium hydrogensulphate; garam karne par sulphanilic acid.|(iv) C₆H₆ + CH₃CHO + N₂ + HCl.|(v) 2,4,6-tribromoaniline.|(vi) acetanilide, C₆H₅NHCOCH₃ + CH₃COOH.|(vii) C₆H₅NO₂."],
+["Why can aromatic 1° amines not be made by Gabriel synthesis?", "Aromatic 1° amine Gabriel synthesis se kyun nahi bante?", "Which step is a nucleophilic substitution?", "Kaunsa step nucleophilic substitution hai?",
+ "The phthalimide ion must displace a halide from carbon.|Aryl halides do not undergo this substitution: the C–X bond has partial double bond character.", "Phthalimide ion ko carbon se halide hatana hota hai.|Aryl halide yeh substitution nahi dete: C–X mein kuch double bond gun."],
+["Write the reactions of aromatic and aliphatic 1° amines with nitrous acid.", "Aromatic aur aliphatic 1° amine ki nitrous acid se reaction.", "One salt survives in the cold, the other does not.", "Ek salt thande mein tikta hai, doosra nahi.",
+ "Aromatic: C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O.|Aliphatic: RNH₂ + HNO₂ → [RN₂⁺] → ROH + N₂ + HCl.", "Aromatic: C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O.|Aliphatic: RNH₂ + HNO₂ → [RN₂⁺] → ROH + N₂ + HCl."],
+["Explain: (i) amines are less acidic than alcohols of similar mass (ii) 1° amines boil higher than 3° (iii) aliphatic amines are stronger bases than aromatic.", "Samjhao: (i) amine, same mass wale alcohol se kam acidic (ii) 1° amine ka b.p. 3° se zyada (iii) aliphatic amine aromatic se tez base.", "Electronegativity, hydrogen bonding and resonance.", "Electronegativity, H-bond aur resonance.",
+ "(i) N is less electronegative than O, so RNH⁻ is less stable than RO⁻.|(ii) 1° amines have two N–H bonds for H-bonding; 3° have none.|(iii) In aromatic amines the lone pair is delocalised into the ring; alkyl groups instead push electrons to N.", "(i) N, O se kam electronegative, RNH⁻ kam stable.|(ii) 1° amine mein H-bond ke liye do N–H; 3° mein ek bhi nahi.|(iii) Aromatic mein lone pair ring mein phaila; alkyl group N ko electron dete hain."]
+]);
+
+// NCERT Class 12, Unit 10 (Biomolecules). Format: ncert-11-8.js.
+NC("12-10", [
+["What are monosaccharides?", "Monosaccharide kya hote hain?", "Can they be hydrolysed further?", "Kya inka aur hydrolysis hota hai?",
+ "Carbohydrates that cannot be hydrolysed to simpler polyhydroxy aldehydes or ketones.|Examples: glucose, fructose, ribose.", "Woh carbohydrate jinka hydrolysis se aur chhota polyhydroxy aldehyde ya ketone nahi banta.|Jaise glucose, fructose, ribose."],
+["What are reducing sugars?", "Reducing sugar kya hote hain?", "Think of Tollens' and Fehling's tests.", "Tollens aur Fehling socho.",
+ "Sugars that reduce Tollens' reagent or Fehling's solution.|They have a free aldehyde or ketone group (a free anomeric carbon), e.g. glucose, maltose, lactose.", "Jo Tollens ya Fehling ko reduce karte hain.|Free aldehyde ya ketone group (free anomeric carbon), jaise glucose, maltose, lactose."],
+["Give two main functions of carbohydrates in plants.", "Plants mein carbohydrate ke do mukhya kaam.", "Storage and structure.", "Bhandar aur dhancha.",
+ "Starch stores food.|Cellulose builds the cell wall.", "Starch bhojan jama karta hai.|Cellulose cell wall banata hai."],
+["Sort into mono- and disaccharides: ribose, 2-deoxyribose, maltose, galactose, fructose, lactose.", "Mono aur disaccharide mein baanto: ribose, 2-deoxyribose, maltose, galactose, fructose, lactose.", "Disaccharides give two units on hydrolysis.", "Disaccharide hydrolysis se do unit dete hain.",
+ "Monosaccharides: ribose, 2-deoxyribose, galactose, fructose.|Disaccharides: maltose, lactose.", "Monosaccharide: ribose, 2-deoxyribose, galactose, fructose.|Disaccharide: maltose, lactose."],
+["What is a glycosidic linkage?", "Glycosidic linkage kya hai?", "Water is lost between two sugar units.", "Do sugar ke beech paani nikalta hai.",
+ "The oxygen bridge joining two monosaccharide units, formed with loss of water.", "Do monosaccharide ko jodne wala oxygen ka pul, jo paani nikal kar banta hai."],
+["What is glycogen, and how does it differ from starch?", "Glycogen kya hai aur starch se kaise alag hai?", "Which organisms store which?", "Kaun kya jama karta hai?",
+ "Glycogen is the stored carbohydrate of animals, mainly in liver and muscles.|It is built like amylopectin but much more branched.|Starch is the plant store, a mix of amylose and amylopectin.", "Glycogen janwaron ka jama carbohydrate, mainly liver aur muscle mein.|Amylopectin jaisa par zyada branched.|Starch plant ka bhandar: amylose aur amylopectin."],
+["What do (i) sucrose and (ii) lactose give on hydrolysis?", "(i) sucrose aur (ii) lactose hydrolysis par kya dete hain?", "Each gives two sugars.", "Har ek do sugar deta hai.",
+ "(i) D-glucose + D-fructose.|(ii) D-galactose + D-glucose.", "(i) D-glucose + D-fructose.|(ii) D-galactose + D-glucose."],
+["What is the basic structural difference between starch and cellulose?", "Starch aur cellulose mein dhanche ka mool fark?", "Look at the glycosidic link.", "Glycosidic link dekho.",
+ "Starch is built from α-D-glucose (amylose straight, amylopectin branched).|Cellulose is a straight chain of β-D-glucose with β-1,4 links.", "Starch α-D-glucose se (amylose seedha, amylopectin branched).|Cellulose β-D-glucose ki seedhi chain, β-1,4 link."],
+["What does D-glucose give with (i) HI (ii) bromine water (iii) HNO₃?", "D-glucose (i) HI (ii) bromine water (iii) HNO₃ se kya deta hai?", "Mild oxidation touches only CHO.", "Halka oxidation sirf CHO ko chhoota hai.",
+ "(i) n-hexane (shows a straight six-carbon chain).|(ii) gluconic acid.|(iii) saccharic (glucaric) acid.", "(i) n-hexane (chhe carbon ki seedhi chain).|(ii) gluconic acid.|(iii) saccharic (glucaric) acid."],
+["Which reactions of D-glucose cannot be explained by the open chain structure?", "D-glucose ki kaunsi baatein open chain structure se samajh nahi aati?", "The aldehyde tests that fail.", "Jo aldehyde test fail hote hain.",
+ "It gives no Schiff's test and no NaHSO₃ adduct.|Its pentaacetate does not react with hydroxylamine.|It exists as α and β forms (mutarotation).", "Schiff test aur NaHSO₃ adduct nahi.|Pentaacetate hydroxylamine se react nahi karta.|α aur β do roop (mutarotation)."],
+["What are essential and non-essential amino acids? Give two of each.", "Essential aur non-essential amino acid kya hain? Do-do udaharan.", "Can the body make it?", "Kya body bana sakti hai?",
+ "Essential: must come from food, e.g. valine, leucine.|Non-essential: the body makes them, e.g. glycine, alanine.", "Essential: khane se lena padta hai, jaise valine, leucine.|Non-essential: body banati hai, jaise glycine, alanine."],
+["Define for proteins: peptide linkage, primary structure, denaturation.", "Protein ke sandarbh mein: peptide linkage, primary structure, denaturation.", "One line each.", "Har ek ek line.",
+ "Peptide linkage: the –CO–NH– bond between two amino acids.|Primary structure: the order of amino acids in the chain.|Denaturation: loss of shape and activity on heating or change of pH.", "Peptide linkage: do amino acid ke beech –CO–NH–.|Primary structure: chain mein amino acid ka kram.|Denaturation: garmi ya pH se aakar aur activity ka khona."],
+["What are the common secondary structures of proteins?", "Protein ke aam secondary structure?", "A coil and a sheet.", "Ek kundli aur ek chaadar.",
+ "α-Helix.|β-Pleated sheet.", "α-Helix.|β-Pleated sheet."],
+["Which bonding stabilises the α-helix?", "α-Helix ko kaunsa bond thaamta hai?", "Between C=O and N–H.", "C=O aur N–H ke beech.",
+ "Hydrogen bonds between the C=O of one residue and the N–H of the fourth residue ahead.", "Ek residue ke C=O aur chauthe aage wale ke N–H ke beech hydrogen bond."],
+["Differentiate globular and fibrous proteins.", "Globular aur fibrous protein mein fark.", "Shape and solubility.", "Aakar aur ghulna.",
+ "Globular: chains coiled into a ball, usually water soluble, e.g. insulin, albumin.|Fibrous: parallel chains like fibres, usually insoluble, e.g. keratin, myosin.", "Globular: gol mude, aam taur par paani mein ghulte hain, jaise insulin, albumin.|Fibrous: rese jaisi samantar chain, aam taur par nahi ghulte, jaise keratin, myosin."],
+["How do you explain the amphoteric nature of amino acids?", "Amino acid ka amphoteric swabhav kaise samjhaoge?", "Think of the zwitter ion.", "Zwitter ion socho.",
+ "They exist as zwitter ions, H₃N⁺–CHR–COO⁻.|COO⁻ accepts a proton from an acid; NH₃⁺ gives one to a base.", "Zwitter ion H₃N⁺–CHR–COO⁻ ke roop mein.|COO⁻ acid se proton leta hai; NH₃⁺ base ko deta hai."],
+["What are enzymes?", "Enzyme kya hain?", "Biological catalysts.", "Biological catalyst.",
+ "Biological catalysts, almost all globular proteins.|Each is highly specific for its reaction and substrate.", "Jeevit catalyst, lagbhag sab globular protein.|Har ek apni reaction aur substrate ke liye khaas."],
+["What does denaturation do to protein structure?", "Denaturation se protein structure par kya asar?", "Which level survives?", "Kaunsa level bachta hai?",
+ "Secondary and tertiary structures are destroyed: the globules unfold and helices uncoil.|The primary structure stays; biological activity is lost.", "Secondary aur tertiary structure toot jate hain: gole khulte aur helix seedhe hote hain.|Primary structure bacha; activity khatam."],
+["How are vitamins classified? Which vitamin is responsible for blood clotting?", "Vitamin kaise baante jate hain? Khoon jamane wala kaunsa?", "By solubility.", "Ghulne ke hisaab se.",
+ "Fat soluble: A, D, E, K.|Water soluble: B group and C.|Vitamin K is needed for clotting.", "Fat mein ghulne wale: A, D, E, K.|Paani mein: B group aur C.|Khoon jamane ke liye vitamin K."],
+["Why are vitamins A and C essential? Give their sources.", "Vitamin A aur C zaroori kyun? Source batao.", "Which disease comes without each?", "Kami se kaunsi bimari?",
+ "A: its lack causes xerophthalmia and night blindness. Sources: fish liver oil, carrots, butter, milk.|C: its lack causes scurvy. Sources: citrus fruits, amla, green leafy vegetables.", "A: kami se xerophthalmia aur raatondhi. Source: fish liver oil, gaajar, makhan, doodh.|C: kami se scurvy. Source: khatte phal, amla, hari sabziyan."],
+["What are nucleic acids? Give two important functions.", "Nucleic acid kya hain? Do mukhya kaam.", "Heredity and proteins.", "Vanshagati aur protein.",
+ "Polymers of nucleotides: DNA and RNA.|DNA carries hereditary information and copies itself.|Nucleic acids direct protein synthesis.", "Nucleotide ke polymer: DNA aur RNA.|DNA vanshagat jaankari rakhta aur apni copy banata hai.|Protein banane ka nirdesh dete hain."],
+["How does a nucleoside differ from a nucleotide?", "Nucleoside aur nucleotide mein fark?", "One has phosphate.", "Ek mein phosphate hai.",
+ "Nucleoside: sugar + base.|Nucleotide: sugar + base + phosphate.", "Nucleoside: sugar + base.|Nucleotide: sugar + base + phosphate."],
+["The two strands of DNA are not identical but complementary. Explain.", "DNA ke do strand ek jaise nahi, par poorak hain. Samjhao.", "Which base pairs with which?", "Kaunsa base kiske saath?",
+ "Strands are held by H-bonds between specific bases: A with T, G with C.|So the order on one strand fixes the order on the other, though they differ.", "Strand khaas base ke H-bond se jude: A, T se; G, C se.|Ek strand ka kram doosre ka kram tay karta hai, par dono alag."],
+["Give the main structural and functional differences between DNA and RNA.", "DNA aur RNA ke structure aur kaam ke mukhya fark.", "Sugar, base, strands and job.", "Sugar, base, strand aur kaam.",
+ "Sugar: DNA has 2-deoxyribose; RNA has ribose.|Bases: DNA has thymine; RNA has uracil.|DNA is usually a double helix; RNA a single strand.|DNA stores heredity; RNA helps make proteins.", "Sugar: DNA mein 2-deoxyribose; RNA mein ribose.|Base: DNA mein thymine; RNA mein uracil.|DNA aam taur par double helix; RNA ek strand.|DNA vanshagati rakhta hai; RNA protein banane mein."],
+["What types of RNA are found in the cell?", "Cell mein kaun-kaun se RNA hote hain?", "Three of them.", "Teen.",
+ "Messenger RNA (m-RNA).|Ribosomal RNA (r-RNA).|Transfer RNA (t-RNA).", "Messenger RNA (m-RNA).|Ribosomal RNA (r-RNA).|Transfer RNA (t-RNA)."]
+]);
 
 function runLab(CHAPTER) {
 // Draws one chapter's mixing lab from the global CHAPTER object.
@@ -6423,6 +7186,36 @@ function mountTopic(id) {
     if (!box.hidden && !box.children.length) { box.dataset.lesson = b.dataset.key; teacher(box); }
   });
   if (T.lab) miniLab(T, CH[T.lab.chapter]);
+  topicQuestions();
+}
+
+// the previous year questions of this topic, one at a time
+function topicQuestions() {
+  const box = document.querySelector("#app .paperq");
+  if (!box) return;
+  const here = location.hash.split("~")[0];
+  const list = paperQuestions().filter(q => q.topic === here);
+  let at = 0;
+  function show() {
+    const q = list[at];
+    box.querySelector(".pqcount").textContent = tr(`Question ${at + 1} of ${list.length}, from ${q.paper}.`, `Sawaal ${at + 1} / ${list.length}, ${q.paper} se.`);
+    box.querySelector(".pqbox").replaceChildren(...q.nodes.map(n => n.cloneNode(true)));
+    mountPyq(box);
+  }
+  box.querySelector(".pqnext").hidden = list.length < 2;
+  box.querySelector(".pqnext").onclick = () => { at = (at + 1) % list.length; activeLesson?.(); activeLesson = null; show(); };
+  show();
+}
+
+// every previous year question, copied from the paper chapters already in the page
+function paperQuestions() {
+  return [...document.querySelectorAll("template[id^='t-b5-ch']")].flatMap(t =>
+    [...t.content.querySelectorAll(".attempt")].map(a => {
+      const solve = a.nextElementSibling, link = solve.querySelector("a.revise");
+      return { nodes: [a.previousElementSibling, a, solve], key: solve.querySelector("figure").dataset.lesson,
+        paper: t.dataset.title.split(" · ")[1].split(":")[0], topic: link.getAttribute("href"),
+        name: link.querySelector(`.l-${LANG}`).textContent.split(": ").slice(1).join(": ") };
+    }));
 }
 
 // previous year paper: the answer opens only after the student answers; the animation is built then, so it can measure the screen
@@ -6430,8 +7223,8 @@ function mountTopic(id) {
 const ANSWERS = "chem-answers";
 const answers = () => { try { return JSON.parse(localStorage.getItem(ANSWERS)) || {}; } catch (e) { return {}; } };
 
-function mountPyq() {
-  document.querySelectorAll("#app .attempt").forEach(a => {
+function mountPyq(root = document.getElementById("app")) {
+  root.querySelectorAll(".attempt").forEach(a => {
     const options = a.querySelectorAll(".opt"), right = +a.dataset.right, solve = a.nextElementSibling;
     options.forEach(b => b.onclick = () => {
       const ok = +b.dataset.n === right;
@@ -6447,16 +7240,38 @@ function mountPyq() {
   });
 }
 
+// reference pages (named reactions and others): "watch" buttons open their animation in the next figure
+function mountExtra() {
+  document.querySelectorAll("#app button.watch").forEach(b => b.onclick = () => {
+    const box = b.closest(".row").nextElementSibling;
+    box.hidden = !box.hidden;
+    if (!box.hidden && !box.children.length) { box.dataset.lesson = b.dataset.key; teacher(box); }
+  });
+}
+
+// reagent chart: filter by reagent, by group, or both
+function mountReagents() {
+  const $ = id => document.getElementById(id), { groups, reagents } = REAGENT_CHART;
+  const label = Object.fromEntries(groups);
+  $("rg").innerHTML = `<option value="">${tr("All reagents", "Saare reagent")}</option>` + reagents.map((r, i) => `<option value="${i}">${r.name}</option>`).join("");
+  $("fg").innerHTML = `<option value="">${tr("All groups", "Saare group")}</option>` + groups.map(([id, name]) => `<option value="${id}">${name}</option>`).join("");
+  $("rg").value = "4";                                    // start with something to look at: LiAlH₄
+  function show() {
+    const r = $("rg").value, g = $("fg").value;
+    $("chart").innerHTML = reagents.map((x, i) => {
+      if (r && +r !== i) return "";
+      const rows = x.acts.filter(a => !g || a[0] === g);
+      return rows.length ? `<section class="reagent"><h3>${x.name}</h3><p>${x.note}</p><dl>${rows.map(a => `<dt>${label[a[0]]}</dt><dd>${a[1]}</dd>`).join("")}</dl></section>` : "";
+    }).join("") || `<p>${tr("This pair is not covered in this chart.", "Yeh jodi is chart mein nahi hai.")}</p>`;
+  }
+  $("rg").onchange = $("fg").onchange = show;
+  show();
+}
+
 // practice: the questions are copied from the paper chapters already in the page, so nothing is stored twice
 function mountPractice() {
   const $ = id => document.getElementById(id);
-  const all = [...document.querySelectorAll("template[id^='t-b5-ch']")].flatMap(t =>
-    [...t.content.querySelectorAll(".attempt")].map(a => {
-      const solve = a.nextElementSibling, link = solve.querySelector("a.revise");
-      return { nodes: [a.previousElementSibling, a, solve], key: solve.querySelector("figure").dataset.lesson,
-        paper: t.dataset.title.split(" · ")[1].split(":")[0], topic: link.getAttribute("href"),
-        name: link.querySelector(`.l-${LANG}`).textContent.split(": ").slice(1).join(": ") };
-    }));
+  const all = paperQuestions();
   const topics = [...new Map(all.map(q => [q.topic, q.name]))].sort((a, b) => a[1].localeCompare(b[1]));
   $("ptopic").innerHTML = `<option value="">${tr("All topics", "Saare topic")}</option>` +
     topics.map(([id, name]) => `<option value="${id}">${name} (${all.filter(q => q.topic === id).length})</option>`).join("");
@@ -6556,12 +7371,12 @@ function mountMap() {
 // leaving a chapter stops the voice
 addEventListener("hashchange", () => { activeLesson?.(); activeLesson = null; window.speechSynthesis?.cancel(); });
 
-return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountPractice, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
+return { TOPICS, LESSONS, DEEP, CH, PYQ, PAPERS, PYQ_OPTIONS, labText, mountPyq, mountPractice, mountExtra, mountReagents, NAMED, REAGENT_CHART, STRUCT, NCERT, mountTopic, mountLab, mountNotes, mountMechanisms, mountMap };
 }
 const get = () => { const l = window.Book ? window.Book.lang() : "en"; return made[l] || (made[l] = make(l)); };
 // a language switch redraws the open chemistry chapter in the new language, at the same place
 document.addEventListener("click", e => {
-  if (!e.target.closest || !e.target.closest("[data-setlang]") || !/^#b5-(ch|practice)/.test(location.hash)) return;
+  if (!e.target.closest || !e.target.closest("[data-setlang]") || !/^#b5-(?!index)/.test(location.hash)) return;
   const y = scrollY;
   setTimeout(() => { dispatchEvent(new HashChangeEvent("hashchange")); scrollTo(0, y); });
 });
@@ -6589,6 +7404,11 @@ document.addEventListener("click", e => {
     document.querySelectorAll("#app .askai.inline").forEach(x => x.remove());
     const li = b.closest("li"), solve = b.closest(".solve");
     let text = li ? li.querySelector(".point").innerText : "";
+    if (!li && !solve) {                                  // a reference page: the heading and the line above the button
+      let head = row.previousElementSibling, near = [];
+      while (head && head.tagName !== "H2") { near.unshift(head.innerText); head = head.previousElementSibling; }
+      text = [head ? head.innerText : "", ...near].join(" ");
+    }
     if (solve) {                                          // a previous year question: send the question and its options
       const attempt = solve.previousElementSibling;
       text = attempt.previousElementSibling.innerText + " " + [...attempt.querySelectorAll(".opt")].map(o => o.innerText).join(" ");

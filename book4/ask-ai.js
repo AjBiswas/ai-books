@@ -20,6 +20,11 @@ document.addEventListener("click", e => {
     document.querySelectorAll("#app .askai.inline").forEach(x => x.remove());
     const li = b.closest("li"), solve = b.closest(".solve");
     let text = li ? li.querySelector(".point").innerText : "";
+    if (!li && !solve) {                                  // a reference page: the heading and the line above the button
+      let head = row.previousElementSibling, near = [];
+      while (head && head.tagName !== "H2") { near.unshift(head.innerText); head = head.previousElementSibling; }
+      text = [head ? head.innerText : "", ...near].join(" ");
+    }
     if (solve) {                                          // a previous year question: send the question and its options
       const attempt = solve.previousElementSibling;
       text = attempt.previousElementSibling.innerText + " " + [...attempt.querySelectorAll(".opt")].map(o => o.innerText).join(" ");
