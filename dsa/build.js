@@ -100,7 +100,7 @@ ${lessons.map((l, i) => [l, i]).filter(([l]) => l.part === p).map(([l, i]) =>
   `<li><span class="cn">${nn(i)}</span><a class="ct" href="ch${nn(i)}.html">${bi(DSA.en.lessons[l.id].title, l.title)}<span>${bi(DSA.en.lessons[l.id].points[0].replace(/<[^>]+>/g, ""), l.points[0].replace(/<[^>]+>/g, ""))}</span></a><span class="st ready">${bi("Ready", "Taiyaar")}</span></li>`).join("\n")}
 </ol></section>`).join("\n");
 
-fs.writeFileSync(path.join(OUT, "index.html"), `<title>DSA khel khel mein</title>
+fs.writeFileSync(path.join(OUT, "index.html"), `<title>DSA, the Playful Way</title>
 ${FONTS}
 <style>
   .cover-grid { display: grid; grid-template-columns: 1fr 11rem; gap: 2rem; align-items: center; }
@@ -116,7 +116,7 @@ ${FONTS}
   <div class="cover-grid">
     <div>
       <div class="eyebrow">${bi(`With Haron as your mentor · ${lessons.length} chapters · English and Hinglish`, `Haron aapka mentor · ${lessons.length} chapters · English aur Hinglish`)}</div>
-      <h1>${bi("DSA, the playful way", "DSA khel khel mein")}</h1>
+      <h1>${bi("DSA, the Playful Way", "DSA khel khel mein")}</h1>
       <p class="lede">${bi("Data structures and algorithms with a story, a moving picture and small Python code for every idea.", "Data structures aur algorithms: har idea ke liye ek kahani, chalti hui tasveer aur chhota sa Python code.")}</p>
     </div>
     <svg viewBox="0 0 120 140" role="img" aria-label="Haron the robot"><use href="#tokku"/></svg>

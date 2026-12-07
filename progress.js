@@ -132,7 +132,7 @@
     else if (id === "home" || !document.getElementById("t-" + id)) homePage();
   }
   // what the menu drawer shows: where to go, and this book's chapters with done marks
-  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"], b4: ["DSA, the playful way", "DSA khel khel mein"], b5: ["Organic Chemistry Lab", "Organic Chemistry Lab"] };
+  var BOOKS = { b2: ["Becoming an AI Engineer", "AI Engineer Banna"], b1: ["Building the Harness", "Harness Banana"], b3: ["Python, from Zero to AI", "Python, Shunya se AI tak"], b4: ["DSA, the Playful Way", "DSA khel khel mein"], b5: ["Organic Chemistry Lab", "Organic Chemistry Lab"] };
   window.BookNav = function () {
     var id = (location.hash || "#home").slice(1).split("~")[0];
     var book = (id.match(/^(b[1-5])-/) || [])[1];

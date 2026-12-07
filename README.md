@@ -16,7 +16,7 @@ Three illustrated, animated storybooks about building with AI, in **English and 
 
 ## DSA course
 
-[DSA khel khel mein](https://ajbiswas.github.io/ai-books/#b4-index): 61 animated Data Structures and Algorithms chapters in English and Hinglish, written for beginners, inside the single-file edition. Hinglish lessons live in `dsa/l*.js`, English in `dsa/en.js`. After editing: `node dsa/test.js`, `node dsa/build.js` (writes `dsa/pages/`), then `python package_single_html.py`.
+[DSA, the Playful Way](https://ajbiswas.github.io/ai-books/#b4-index): 61 animated Data Structures and Algorithms chapters in English and Hinglish, written for beginners, inside the single-file edition. Hinglish lessons live in `dsa/l*.js`, English in `dsa/en.js`. After editing: `node dsa/test.js`, `node dsa/build.js` (writes `dsa/pages/`), then `python package_single_html.py`.
 
 ## Offline
 

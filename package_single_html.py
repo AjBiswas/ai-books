@@ -79,7 +79,7 @@ def split_index(html):
 pages = {}   # id -> (title, html, script)
 for folder, key, title in [("book", "b1", "Building the Harness"), ("book2", "b2", "Becoming an AI Engineer"),
                            ("book3", "b3", "Python, from Zero to AI"),
-                           ("dsa/pages", "b4", "DSA khel khel mein")]:
+                           ("dsa/pages", "b4", "DSA, the Playful Way")]:
     base = os.path.join(ROOT, folder)
     st, body, _ = split_index(read(os.path.join(base, "index.html")))
     body = body.replace('<div class="crumbs">', '<div class="crumbs"><a href="#home">All books</a>', 1)
@@ -108,7 +108,7 @@ HOME = """<div class="page wide">
   <li><span class="cn">1</span><a class="ct" href="#b2-index">Becoming an AI Engineer<span>47 chapters · from zero to AI engineer, A to Z: prompting, RAG, MCP, agents, local models, production</span></a><span class="st ready">Start here</span></li>
   <li><span class="cn">2</span><a class="ct" href="#b1-index">Building the Harness<span>18 chapters · LLM internals, agent harnesses, enterprise AI platforms</span></a><span class="st ready">Open</span></li>
   <li><span class="cn">3</span><a class="ct" href="#b3-index">Python, from Zero to AI<span>26 chapters · Python from the very first line to building a chatbot, RAG and an agent; run every example in the browser</span></a><span class="st ready">New</span></li>
-  <li><span class="cn">4</span><a class="ct" href="#b4-index">DSA khel khel mein<span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
+  <li><span class="cn">4</span><a class="ct" href="#b4-index"><span class="l-en">DSA, the Playful Way</span><span class="l-hi">DSA khel khel mein</span><span>61 chapters, English and Hinglish · data structures and algorithms, from arrays to graphs and dynamic programming</span></a><span class="st ready">New</span></li>
   <li><span class="cn">5</span><a class="ct" href="#b5-index">Organic Chemistry Lab<span>NCERT Class 11-12, JEE and NEET: 51 chapters with animated lessons, notes and mixing labs, English and Hinglish; not yet checked by a teacher</span></a><span class="st ready">New</span></li>
 </ol>
 </div>"""
